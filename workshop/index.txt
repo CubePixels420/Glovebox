@@ -114,24 +114,28 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.3	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.4	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
-file	rv	car.gd	d5fea342bd9866d2ae5982de34a09f32775bcc34d7c0eb92c5ecaa056a788a94	13312
+file	rv	canopy.gd	6a8435ba843a129c2f7296289f93904db53cc4daa77eef3f3b52f16b7a029bb6	6301
+file	rv	car.gd	d3a896f82b973ebda38bde5276ff495aa0b06a9d1fca00d38b2a9b20cd884734	13813
 file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
 file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
 file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
 file	rv	extinguisher.glb	4338caf75f6686232b55ad2e6114b348539526353dbe62c7cc693422d9ada5aa	366732
 file	rv	extinguisher.png	02f56941dd10717d8b6e69d9231144caf99aa6d8361eaa231c371d91c092550a	43518
-file	rv	fit.gd	bae259b721f350b7aeeed55fb55a15c27f00179dbe4f1207776700f77aef1f1d	19488
+file	rv	fit.gd	eff458f0cbe12bd85aa1c7790f499281b5dd59ebcd32f0964abf196ccbaebe0f	20706
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
+file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
 file	rv	mod.gd	d345496ffb05f85a4128dbda1f641baa0226f17632d1d1ac67216b37ffa554dc	1305
-file	rv	mod.txt	36a1732ccd540df17d57dff21d251d919c316b9b1a614faf13683f5f82d71916	341
+file	rv	mod.txt	1804a577c51c2aa15cd1c10b98cadbe8296ec457cd10505e998da7a8add905b7	341
 file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	6e3e6f2b37a92772ad3effeaeaa3d8d430b7d7c38c612390844d6007a777cc5d	6729572
 file	rv	rv.json	f5435800d9b30642ff43db3a4bcc349a1a163392e00001eebcf976788f94d931	9464
 file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	72326
+file	rv	stow.gd	b17ba8d12f3c2c9eda158707cf5fdc0d2161d2f7c2ad06f82df57ba6ac648479	15047
 file	rv	toilet.gd	e76416706f261b25d1051e422c628c7326ef434006ce05fe18d910bcff83cb83	7407
 mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
 part	scorpion-snack
@@ -182,6 +186,7 @@ change	1.7, December 29, 2026	Peel P50: look at the body where there's nothing e
 change	1.7, December 29, 2026	RV: the steering wheel doesn't wobble anymore when you turn it.
 change	1.7, December 29, 2026	New: you run one and a half times as fast. There's a switch for it in the settings.
 change	1.7, December 29, 2026	Peel P50: swinging it around doesn't break it or kill you anymore, it stays put on trailers and trucks, the suspension is calmer, and it has an inside mirror. Air fresheners hang on that.
+change	1.7, December 29, 2026	RV: put things in the cupboards, drawers, fridge and hatches and take them out again. Climb the ladder and crawl around in the top bunk. The yellow switch by the door rolls the awning out. Nobody gets stuck inside the furniture anymore.
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
