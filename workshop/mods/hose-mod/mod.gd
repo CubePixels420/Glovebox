@@ -87,7 +87,7 @@ class Hose extends Node3D:
 	var line := MeshInstance3D.new()
 	var elbow := Node3D.new()
 	var nozzle := Node3D.new()
-	const MAX_TILT := 0.104719755 # 6 degrees
+	const MAX_TILT := PI / 60.0 # 3 degrees
 	const SPOUT_LENGTH := 0.032
 
 	func _part(parent: Node3D, mesh: PrimitiveMesh, at: Vector3, angles := Vector3.ZERO) -> MeshInstance3D:
@@ -150,9 +150,9 @@ class Hose extends Node3D:
 		pendant.add_child(line)
 		pendant.add_child(elbow)
 		_part(elbow, _pipe(0.019, 0.014, 6), Vector3.ZERO)
-		# Aim twelve degrees behind vertical. The mesh and emitter share one axis.
+		# Keep the outlet and emitter parallel to the hose.
 		elbow.add_child(nozzle)
-		nozzle.rotation.x = deg_to_rad(-102.0)
+		nozzle.rotation.x = -PI / 2.0
 		var spout := _pipe(0.014, SPOUT_LENGTH)
 		spout.cap_top = false
 		_part(nozzle, spout, Vector3.FORWARD * (SPOUT_LENGTH * 0.5), -forward)
