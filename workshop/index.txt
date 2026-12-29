@@ -8,16 +8,16 @@ corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
 corefile	core	glovebox/share.gd	4cc6d62512a2de1e69b40681e27a90235b11505199d91bdf3f7955fdd008428e	12431
 corefile	core	glovebox/steady.gd	ef795f150e3d64de2076551ab07c84824e1f8a105de2c44254fa8c985e1f6126	2509
-mod	air-lift	1.1	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving.
+mod	air-lift	1.2	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part	air-lift
 file	air-lift	bag.gd	750c3db1567cd145778ce84fa14457a0effdbf0a51c7ac1709c7fdc0122b7619	7663
 file	air-lift	bag.png	b8141327a24bcacf4ca17a592cd03848ac2ea7c917085ea974c7be63dc728b46	23056
 file	air-lift	hiss.wav	6346d553b567c54746ce840758aeac9ecb18d28b9327eedcfcc2fd5b3a7c1b6f	44144
-file	air-lift	lift.gd	c106b2667dc98191d7979c65a9749d554f535fc4eb8bbdf4aa320b6326e9f0d8	5138
-file	air-lift	mod.gd	f636ddb867817a1fa2cf75986a0819d0c5c6730c27f39ab381d12163646808e0	2725
-file	air-lift	mod.txt	f5c745591749479c3dc947a9b55c4e0f85e990d23dc17884315dce458aaabcb3	303
+file	air-lift	lift.gd	75e12d1539baa09e7974f4fd8fe764eae7974d1e930c37aa8e29bb4e3807018a	7463
+file	air-lift	mod.gd	7a3a51eef0c1d7363cf7b3b569751e202240e753a31d3a6e97fdd1cb9c6b68f7	4210
+file	air-lift	mod.txt	4f615203dee6e34c21de7f02bcc07ab90200dd7ffea4effda3cd2a8aa6671269	362
 file	air-lift	pump.wav	9b3c2ea99f2fbf25828620ca85e89674ff42294972b688b58e5d6e06516f0a22	44144
-file	air-lift	remote.gd	3d96a2c755695bcd8d8dac6a7999bd5aaaf68e31096e9ae9ae6433dadd130608	6776
+file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d7441235208779937d	7084
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
 file	air-lift	remote.png	52aa61156b22891b2f3e3526bad59a4d8bd1fed7174bcfc56b14abee2823d2f8	46314
 file	air-lift	turn.gd	94419a019db132822e4db93e90f76bfd33f9a321cc36c484555d4e4ba2b99d70	1510
@@ -45,12 +45,12 @@ file	driver-bot	pilot.gd	eea43f7ad2f466f3f4d32ee44458c9ea81b351342336d219c47757d
 file	driver-bot	rig.gd	3e071bd2499b1ae4141cdb812b0555e1b756ce1a2373e11382c07e91b5aae924	8783
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	b996076e758baa23c3b98bbc0f927d60f1d2c5cef09ed10298c7229138d6fe65	6867
-mod	fast-parts	1.7	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
+mod	fast-parts	1.8	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
 part	fast-parts
-file	fast-parts	mod.gd	cec7469c3d88b42b15f170991bf55b5be13d9127cf81256d93d0d1c15f485a01	6371
-file	fast-parts	mod.txt	a3c6fb055cd70219496a67e1b75d1031afd2328b162e54037381046ec1138c0c	288
+file	fast-parts	mod.gd	fadde957fca838483555713ac2e94ad3b617b9432d65dc148f10feb68d846113	6465
+file	fast-parts	mod.txt	d9e14be81557146f851946fc19c8431e579fdcb0b462ee0eec7dc952a4d71847	288
 file	fast-parts	parts.gd	e019e9a6e34ecba7c752a62f419d4621614fa6127fe2f1c8671ba48aa4d3351f	20423
-file	fast-parts	spacer.gd	0ae4475600a79467efc51e14d453ba239d15a80434ab8858803344d639b946c6	12128
+file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	pictures/fast-engine.png	dd91e95900709882fde77c9868a6a1a6efbaf1d90d7aa1baf9a330f3c4a319dd	28655
 file	fast-parts	pictures/high-grip-wheel-bicycle.png	e00bff8ec36797da25c87fa14fbaef03760465c56bafb53d7e05070c546e4472	62569
 file	fast-parts	pictures/high-grip-wheel-bus.png	c768c77e85f84610aee384409625b88355897f75f98aec5449a74bdfe46494df	45172
@@ -124,6 +124,9 @@ part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	1.7, December 29, 2026	Slam it: with the air lift at 0, keep the right mouse button down on the remote for two seconds and the car drops to just above the ground. It still drives. The left button brings it back up.
+change	1.7, December 29, 2026	Camber: lean the front and back wheels in or out by up to 20 degrees, on any car. Glovebox > Tools > Air lift.
+change	1.7, December 29, 2026	Negative offsets: the spacer slider goes down to -150 mm, which pulls the wheels in.
 change	1.7, December 29, 2026	You decide what other people may do in your game: spawn, delete, god mode, flying, teleport, game speed, weather and the other developer tools. For everyone, or for one person. It's on Glovebox > Players, with a kick button.
 change	1.7, December 29, 2026	The limits also hold for people without Glovebox where your game has a say: they can't spawn or delete. When one of them flies you're told, or they get kicked, your choice in the settings.
 change	1.7, December 29, 2026	New Dev tab on the Glovebox page with everything from the game's hidden dev menu: god mode, flying, game speed, going to places and cars, weather and events, and all the other developer tools.
