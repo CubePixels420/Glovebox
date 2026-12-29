@@ -29,15 +29,18 @@ const MASS := { small = 17.0, big = 20.0, bike = 7.0, bus = 60.0 }
 const CAR_SIZES := Vector2(0.2, 0.42)     # wheels the "fits any car" kind changes its size for
 
 # How a wheel is set up. It's written into the wheel's own name for its looks, so it's saved and every player gets the same.
-# f: takes the car's own wheel size. g: grip. b: stability. s: size. w: width.
-const PLAIN := { f = 0.0, g = GRIP, b = 0.5, s = 1.0, w = 1.0 }
-const LIMITS := { f = Vector2(0, 1), g = Vector2(1, 3), b = Vector2(0, 1), s = Vector2(0.7, 1.5), w = Vector2(0.6, 2.5) }
+# f: takes the car's own wheel size. n: which look, see LOOKS. g: grip. b: stability. s: size. w: width.
+const PLAIN := { f = 0.0, n = 0.0, g = GRIP, b = 0.5, s = 1.0, w = 1.0 }
+const LIMITS := { f = Vector2(0, 1), n = Vector2(0, 2), g = Vector2(1, 3), b = Vector2(0, 1), s = Vector2(0.7, 1.5), w = Vector2(0.6, 2.5) }
 const MARK := "|make_wheel"
+# The looks: name, what it's called in wheels.glb, how much wider than the car's own tyre.
+const LOOKS := [["Red", "", 1.0], ["NT03, semi slick", "NT", 1.18], ["Big rig show wheel", "Show", 1.25]]
 
 static var _model: Node3D
 static var _tried := false
 static var _rim: StandardMaterial3D
 static var _hg: TextMesh
+static var _wheels := {}      # what is in wheels.glb
 
 # --- what gets spawned ---
 
@@ -98,11 +101,15 @@ static func make_engine(into: Node3D, _what: String) -> void:
 
 static func make_wheel(into: Node3D, what: String) -> void:
 	var h := read(what)
-	(load(FOUND) as GDScript).call("make_wheel", into, what.get_slice("#", 0))
-	for c: Node in into.get_children():
-		if c is MeshInstance3D and not VehiclePart.is_tyre(c):
-			(c as MeshInstance3D).material_override = _paint()
-	_letters(into, what.begins_with("R"), what.contains("bike"))
+	var wide := 1.0
+	if h.n > 0.5 and not what.contains("bike") and _own_wheel(into, roundi(h.n), what):
+		wide = LOOKS[roundi(h.n)][2]
+	else:
+		(load(FOUND) as GDScript).call("make_wheel", into, what.get_slice("#", 0))
+		for c: Node in into.get_children():
+			if c is MeshInstance3D and not VehiclePart.is_tyre(c):
+				(c as MeshInstance3D).material_override = _paint()
+		_letters(into, what.begins_with("R"), what.contains("bike"))
 	var k := Vector3(h.w, h.s, h.s)
 	var across := 0.0
 	var on := _wheel_of(into)
@@ -112,9 +119,39 @@ static func make_wheel(into: Node3D, what: String) -> void:
 		if own.radius >= CAR_SIZES.x and own.radius <= CAR_SIZES.y and mine.size.y > 0.1:
 			k.y *= own.radius * 2.0 / mine.size.y
 			k.z = k.y
-			k.x *= own.width / maxf(mine.size.x, 0.05)
+			k.x *= own.width * wide / maxf(mine.size.x, 0.05)
 			across = own.middle - mine.get_center().x * k.x
 	into.transform = Transform3D(Basis.from_scale(k), Vector3(across, 0, 0)) * into.transform
+
+# One of the two wheels from wheels.glb, as big as the wheel it stands in for. Further away the rim has fewer triangles.
+static func _own_wheel(into: Node3D, look: int, what: String) -> bool:
+	if _wheels.is_empty():
+		_wheels["none"] = null
+		var doc := GLTFDocument.new()
+		var st := GLTFState.new()
+		if doc.append_from_buffer(FileAccess.get_file_as_bytes(SELF.get_base_dir().path_join("wheels.glb")), "", st) == OK:
+			var made := doc.generate_scene(st)
+			for m: MeshInstance3D in made.find_children("*", "MeshInstance3D", true, false):
+				_wheels[str(m.name)] = m.mesh
+			made.free()
+	var n: String = LOOKS[look][1]
+	if not _wheels.has(n + "_Rim"):
+		return false
+	var size := "small"
+	for s: String in WHEELS:
+		if what.contains(WHEELS[s]):
+			size = s
+	var k := Vector3(WIDTH[size] * LOOKS[look][2] / (_wheels[n + "_Tire"] as Mesh).get_aabb().size.x, RADIUS[size] / 0.3, RADIUS[size] / 0.3)
+	for e: Array in [["Tire", 0.0, 90.0], ["Rim", 0.0, 9.0], ["RimLow", 9.0, 90.0]]:
+		var m := MeshInstance3D.new()
+		m.name = e[0]
+		m.mesh = _wheels[n + "_" + e[0]]
+		m.visibility_range_begin = e[1]
+		m.visibility_range_end = e[2]
+		m.set_meta(&"tld_no_wear", true)
+		m.transform = Transform3D(Basis(Vector3.UP, PI if what.begins_with("R") else 0.0) * Basis.from_scale(k), Vector3.ZERO)
+		into.add_child(m)
+	return true
 
 # White HG on the side of the tyre, twice.
 static func _letters(into: Node3D, right: bool, thin: bool) -> void:
@@ -448,7 +485,7 @@ func _tune(how: Dictionary, size := "small") -> void:
 		if not (m is VehicleWheel and m.mounted) or (float(m.radius) <= 0.15 if none else not is_grip(m.look_src)):
 			continue
 		var h := read(m.look_src) if not none else _suited(m, size)
-		for k: String in ["g", "b", "s", "w"]:
+		for k: String in ["n", "g", "b", "s", "w"]:
 			if how.get(k) is float and is_finite(how[k]):
 				h[k] = clampf(how[k] * (float(h.get("fit", 1.0)) if k == "s" else 1.0), LIMITS[k].x, LIMITS[k].y)
 		var look: String = m.look_src.get_slice("#", 0)

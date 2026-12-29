@@ -6,7 +6,7 @@ const SIZES := [["Fits the car", "small"], ["Large", "big"], ["Bicycle", "bike"]
 
 var glovebox: Node
 var size := 0
-var how := { g = 1.7, b = 0.5, s = 1.0, w = 1.0 }
+var how := { n = 0.0, g = 1.7, b = 0.5, s = 1.0, w = 1.0 }
 var mm := 40.0
 
 func _ready() -> void:
@@ -18,7 +18,15 @@ func _ready() -> void:
 	for i in SIZES.size():
 		_add(["High-grip wheel", "High-grip wheel, large", "High-grip wheel, bicycle", "High-grip wheel, bus"][i], func() -> Dictionary: return Parts.wheel_data(SIZES[i][1], how),
 				["Takes the size of the car you put it on.", "Always large.", "For bikes.", "For buses and trucks."][i], "High-grip wheels", func() -> void: size = i)
+	for i in [1, 2]:
+		_add(["", "NT03 wheel, semi slick", "Big rig show wheel"][i], func() -> Dictionary: return Parts.wheel_data("small" if i == 1 or size != 3 else "bus", _with(float(i))),
+				["", "Light twelve spoke rim with semi slick tyres. Takes the size of the car you put it on. Rim model by flathat3d.", "Polished rim with a deep lip and a thin tyre. Takes the size of the car you put it on, for trucks and buses too."][i], "High-grip wheels")
 	_add("Wheel spacer", func() -> Dictionary: return Parts.spacer_data(mm), "Take the wheel off, put this on the hub, then put the wheel back. You can stack up to four.", "Wheel spacers")
+
+func _with(look: float) -> Dictionary:
+	var h: Dictionary = how.duplicate()
+	h.n = look
+	return h
 
 # The part's data is worked out when it's spawned, with the numbers you picked last.
 func _add(label: String, data: Callable, about: String, settings: String, first := Callable()) -> void:
@@ -45,6 +53,16 @@ func _wheels() -> Control:
 	kind.tooltip_text = "The first one takes the size of the car's own wheels."
 	row.add_child(_label("High-grip wheel"))
 	row.add_child(kind)
+	var look := OptionButton.new()
+	for l: Array in Parts.LOOKS:
+		look.add_item(l[0])
+	look.selected = roundi(how.n)
+	look.item_selected.connect(func(i: int) -> void:
+		how.n = float(i)
+		glovebox.keep("wheels", how))
+	look.tooltip_text = "The rim and the tyre. Bicycle wheels are always red."
+	row.add_child(_label("Look"))
+	row.add_child(look)
 	var percent := func(v: float) -> String: return "%d%%" % roundi(v * 100)
 	_slide(row, "Grip", how.g, 1.0, 3.0, 0.1, func(v: float) -> String: return "x%.1f" % v, func(v: float) -> void: how.g = v)
 	_slide(row, "Stability", how.b, 0.0, 1.0, 0.05, percent, func(v: float) -> void: how.b = v)
