@@ -9,14 +9,14 @@ corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
 corefile	core	glovebox/share.gd	4188ca75b37d55c8ee3b76520886910ca82e92ceda19355474ba8906f95c7d89	12663
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
-mod	air-lift	1.6	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
+mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part	air-lift
 file	air-lift	bag.gd	5c9a61779fa4bcd8b4ca1cbd15ee32577b4688ba04c6af8c78437d5cdb73c0fa	7812
 file	air-lift	bag.png	b8141327a24bcacf4ca17a592cd03848ac2ea7c917085ea974c7be63dc728b46	23056
 file	air-lift	hiss.wav	6346d553b567c54746ce840758aeac9ecb18d28b9327eedcfcc2fd5b3a7c1b6f	44144
 file	air-lift	lift.gd	315d0ba6c94a40f7eff2e7ec7ca5590746d68b8e02c133b76f76ee335bca4737	10729
-file	air-lift	mod.gd	7a3a51eef0c1d7363cf7b3b569751e202240e753a31d3a6e97fdd1cb9c6b68f7	4210
-file	air-lift	mod.txt	d00eb14223d6e1be6632c0b1e97787b72d2177126fa1d637b9f8254082693679	362
+file	air-lift	mod.gd	23507378954c6e125be262a0c5f6faa5743b57f9b4ca6ba2280628c4e5f15048	4408
+file	air-lift	mod.txt	9a2008941ff3922f09a81026343e85011c40aa7ab038ad410609914fea5815a2	362
 file	air-lift	pump.wav	9b3c2ea99f2fbf25828620ca85e89674ff42294972b688b58e5d6e06516f0a22	44144
 file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d7441235208779937d	7084
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
@@ -36,21 +36,21 @@ part	doors
 file	doors	mod.gd	6cb5626e4b0d3182f04bbdd58e046616f213acaeaeade0820a00571b8e719dee	5171
 file	doors	mod.txt	3bb35e52dbd441a5f227e09e4442bd484009bfacc85380566538be338a5ba0bd	212
 file	doors	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
-mod	driver-bot	1.3	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed and a button to turn around. On a motorbike the panel is on the tail.
+mod	driver-bot	1.4	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed and a button to turn around. On a motorbike the panel is on the tail.
 file	driver-bot	bot.glb	3baf7410ae479dc1764a00d6f27022ea9ffb229140ecab44f0f0592e78b5eae2	274712
 file	driver-bot	bot.png	451fb1dcc7bfa2855ca786e0879fdbf3073507df40011a92c118e6ef75ea9887	38946
 file	driver-bot	box.gd	cc66018c774cb308b9e687884c4a8c2c03b37cd3786e374d235dffd45a48a064	4751
-file	driver-bot	mod.gd	96b86758b4b39c8e46732da600ed07d18ad1af4d5c42183121df9783e7513652	1400
-file	driver-bot	mod.txt	4dd4579224f4298ac0c750ea8c311788a07a6d84d909d183463d8b3688abbf88	453
+file	driver-bot	mod.gd	3faac7348543679f9078024ea08041fd1b6a42d3f071e0bd85e986ed71256150	1448
+file	driver-bot	mod.txt	83cb8c08539df0988a0b103fcae02eded84a8dff6902a35090001daec0c4a5c0	453
 file	driver-bot	pilot.gd	88b5c5ff8d60381f4d1b5ac5d7bacb9a19cf2625eed0fd9ab9c28d0d811d7b35	26144
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	4121019d3657bf8b0a11423988c90eccdfd1262abc2f330657378f0cc9d38650	7232
-mod	fast-parts	2.1	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels in three looks that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
+mod	fast-parts	2.2	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels in three looks that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
 part	fast-parts
-file	fast-parts	mod.gd	180792f65b34a7e93175403a11957e44723701329c80b5b0da47881f77c3136b	7666
-file	fast-parts	mod.txt	ae307ef9bdaa943f1dc3deb956351886904405e48e81395bd5d857710fe94218	417
-file	fast-parts	parts.gd	26c29812c10f03538c9b6de04f5a8825d905d86442c77156036da8574fe0e1d9	23592
+file	fast-parts	mod.gd	9feb0b909e6bbca279b4204f02647b0698ec4da9b7fc0709c6486b6754012587	7958
+file	fast-parts	mod.txt	3f57e91f58cf67cf5b3aa3f006da5aae3328124f0c610b79e3a472d9b87b81ec	417
+file	fast-parts	parts.gd	9b38259900ce6b86396fd301b2649b7a55d6ed6e1fa6f4fa8a20de0b58c2abfc	23657
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	wheels.glb	ccb74b84f8f0ab9c71e4a8e94383ceb3eeca911ff5f35c7e8b4b230e0852a4c6	1261836
 file	fast-parts	pictures/big-rig-show-wheel.png	437951e0131d771d25b4f0bd5c2d1fffc99753d42a11b4c5470d0dceca66321a	113531
@@ -114,7 +114,7 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.4	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.5	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
@@ -128,8 +128,8 @@ file	rv	extinguisher.png	02f56941dd10717d8b6e69d9231144caf99aa6d8361eaa231c371d9
 file	rv	fit.gd	eff458f0cbe12bd85aa1c7790f499281b5dd59ebcd32f0964abf196ccbaebe0f	20706
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
-file	rv	mod.gd	d345496ffb05f85a4128dbda1f641baa0226f17632d1d1ac67216b37ffa554dc	1305
-file	rv	mod.txt	1804a577c51c2aa15cd1c10b98cadbe8296ec457cd10505e998da7a8add905b7	341
+file	rv	mod.gd	e4909937ea28a9e1199aa11a51fb11fc66b1b57075888ff333b49d75b7558932	1368
+file	rv	mod.txt	9d679a4b1386e371f8d5646a50d069efe0c649a570f207087e5c171c8d0aca71	341
 file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	6e3e6f2b37a92772ad3effeaeaa3d8d430b7d7c38c612390844d6007a777cc5d	6729572
@@ -141,23 +141,23 @@ mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
 file	scorpion-snack	mod.txt	0ff5e4674dfbca58473f638fb5ff6a6c5b20371d926ccebc2f5de2c4fa7b40bb	141
-mod	spoilers	1.1	Spoilers	CubePixels420	Four spoilers that fit the back of every car: a lip, a ducktail, a GT wing and a double wing. Hold one near the trunk and put it on like any other part. It follows the lid when you open it. Paint it with the game's spray paint cans.
+mod	spoilers	1.2	Spoilers	CubePixels420	Four spoilers that fit the back of every car: a lip, a ducktail, a GT wing and a double wing. Hold one near the trunk and put it on like any other part. It follows the lid when you open it. Paint it with the game's spray paint cans.
 part	spoilers
 file	spoilers	double-wing.png	e3ae39ccdf3a9187d120469063414c267fe32f0afe19a44ce31d734f09faac0c	16519
 file	spoilers	ducktail.png	5a2215397b7d11973438aa5451a44e91bef8e5ba66719dc1963e3c45c88bd8c1	12783
 file	spoilers	gt-wing.png	e4cfdd0e3ed5800235e31d41b673c17b47e95f2c7bd841fdfd4ec05124f642e8	16649
 file	spoilers	lip.png	026d644d3b3e2eed1a33204e396f0d4a4a5a58fc1858a0b5954e6ee4a154fec4	9727
-file	spoilers	mod.gd	3888a405ec486b6f9e36f90b7007ccc9c9607dcdcce23136ad1a94b4c531db13	5037
-file	spoilers	mod.txt	455c623a9a02c9fa535a7126f5b19a203161585424543bcf615f9fa0cbc37709	295
+file	spoilers	mod.gd	6928a34937bcd11381c0a1776fb81402676e223ccc232ee60281f4be25338477	5087
+file	spoilers	mod.txt	8c612cad0e1ac1a567f873ed40a637e30a02c221ff013dd5445b60821abb3d4d	295
 file	spoilers	place.gd	98f4a3d180e128ec97d0f8eadaf407d43831a06e99db9bf230936f39cb2775f2	7164
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	underglow	1.0	Underglow	CubePixels420	Neon tubes under the car and rock lights in the wheel arches, with a remote for the color. 24 colors and white, and they can stay on, breathe, flash or run through the rainbow. Fits everything with wheels.
+mod	underglow	1.1	Underglow	CubePixels420	Neon tubes under the car and rock lights in the wheel arches, with a remote for the color. 24 colors and white, and they can stay on, breathe, flash or run through the rainbow. Fits everything with wheels.
 part	underglow
 file	underglow	glow.glb	2b098eb793593ab7b341bce8b4793e9961c8c1882575ac89a3510bb54ffa70d7	190172
 file	underglow	glow.png	964d122fc80012df30b2fb8f33b1890123b21efe3d460fa759f2d03e63df19bc	36608
 file	underglow	kit.gd	c11de32af13ccbfa86420baf7e2e372636fe2b0541274a727f95de2f72cc52e7	9887
-file	underglow	mod.gd	fee93b730f8b4cccf910e18ce95bca3ecbe78cdb8e6e3c3f2d481c102f20e438	2377
-file	underglow	mod.txt	54d33ac9bd8aae9fe7f1dc82282ff42fce4e4484b63665189b84b9399db4472f	269
+file	underglow	mod.gd	9ac8466ae3814865039db01de1ea003cb60e3e26255cffea0a60a3f3d7c6280f	2424
+file	underglow	mod.txt	96659336f8589ad035d250ac41bd7e1a7501eb044e8c534f64f4afdc030b2d23	269
 file	underglow	remote.gd	2e7e3c4539b2fcc92562ce4c61e81b222270366154ddde156b31e11b6ef7ab88	6862
 mod	window-hammer	1.0	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings.
 part	window-hammer
@@ -166,11 +166,11 @@ file	window-hammer	hammer.glb	09ce16cb8eb47eb6c7a6e6c0d3aeb929680b8747f2ded0447e
 file	window-hammer	hammer.png	8b3a8089e95689de569d0d3cfb7921fafbf9274a3762ec919bf4012d5ed06373	32251
 file	window-hammer	mod.gd	37e17ec9d221091bcb1e60ed7af3c0b3a3e64f8b40ee177616a2b3c773a06858	4500
 file	window-hammer	mod.txt	d5fdf72472d54dd807d5ceb1862a3a35ee01e11461c5b22d40d53f24f6172143	225
-mod	world	1.1	World	CubePixels420	Choose how often buildings, towers and shacks turn up along the road. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
+mod	world	1.2	World	CubePixels420	Choose how often buildings, towers and shacks turn up along the road, and find the modded cars and items out in the world. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
 part	world
-file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
-file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
-file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+file	world	mod.gd	f6ec14f776b7e25d9e74594593e9ff5152aac190aae7dbd1a2896e171aa81c65	4415
+file	world	mod.txt	6810e1e61bde969c3c404456de70d1d3a6706f4bb561e0fe980ac125d8789b33	285
+file	world	sets.gd	7a21f819e2bb3c74a6d33b23cc48c006d644dee35811bd58c065aa610d9288ea	8548
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
@@ -187,6 +187,7 @@ change	1.7, December 29, 2026	RV: the steering wheel doesn't wobble anymore when
 change	1.7, December 29, 2026	New: you run one and a half times as fast. There's a switch for it in the settings.
 change	1.7, December 29, 2026	Peel P50: swinging it around doesn't break it or kill you anymore, it stays put on trailers and trucks, the suspension is calmer, and it has an inside mirror. Air fresheners hang on that.
 change	1.7, December 29, 2026	RV: put things in the cupboards, drawers, fridge and hatches and take them out again. Climb the ladder and crawl around in the top bunk. The yellow switch by the door rolls the awning out. Nobody gets stuck inside the furniture anymore.
+change	1.7, December 29, 2026	The RV, the Peel and the modded items now turn up out in the world: cars at buildings, garages and gas stations, items lying around them. Only the host needs to have it on. World page, "Modded cars and items". The high-grip wheels and the fast engine still only come from the menu.
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
