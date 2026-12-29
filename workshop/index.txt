@@ -1,10 +1,10 @@
 glovebox-workshop	1
-core	1.8.0
+core	1.8.1
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
-corefile	core	glovebox/lend.gd	5f0b7ad66c0291a5a9411ab95bfd3f04787b46875a98cb1d635cd5b7a3d9bede	5700
-corefile	core	glovebox/loader.gd	534fb7e6eef47d3d099908baa31e10b902a24f054a486da24b73d8d341c1bef6	8638
+corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
+corefile	core	glovebox/loader.gd	58f615f5f75dc4b183cf2862ae67a0e68fb7a2be89671cf559c33dc4ddcdafeb	8638
 corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12bbf33de3b731420	23960
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
@@ -46,17 +46,27 @@ file	driver-bot	pilot.gd	88b5c5ff8d60381f4d1b5ac5d7bacb9a19cf2625eed0fd9ab9c28d0
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	4121019d3657bf8b0a11423988c90eccdfd1262abc2f330657378f0cc9d38650	7232
-mod	fast-parts	2.3	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels in three looks that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
+mod	fast-parts	2.4	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger and turbochargers for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
-file	fast-parts	mod.gd	7c4c64dc38a597044820988b3b1ab3e377a735769bdbadd86535301ef7cd0d9a	8115
-file	fast-parts	mod.txt	81bcad4ee1d2e676e14db937eefd601738ebc2a40afaf9be9bff8b9c4a947028	417
-file	fast-parts	parts.gd	b72ffcdf7083dfc51cf2d21f226cc27dfd72fd62997792d96f2a359aac129805	23857
+file	fast-parts	boost.gd	78943d69da1fc3943aef68111fd7bb9a9800997e44b339c51031fe5fecb53977	11278
+file	fast-parts	bov1.wav	99e8c9e7d0dcebabdf05a9ff15f8c9b2648c4de10fbbd89f44e16c4b98d7d1dc	54728
+file	fast-parts	bov2.wav	c4c23ed29aa8f7ffca7928f487359858a2f3ffa6059a3fae9cd12f7f5dd95d64	66194
+file	fast-parts	bov3.wav	2481b77540f0b731c3ed5e412b9269d54b47fd78f765f15d3fd32e6a68cad2f3	75014
+file	fast-parts	fitting.gd	b27f035d0117a70217ab53c5f63d0d31bb3be0536a72b81d2a6c2a66467354c0	7243
+file	fast-parts	mod.gd	d254b26b23288711aa8b3de277247ca684992bf0ee36b7de3f1ab97c0016988d	8823
+file	fast-parts	mod.txt	1836e6824d833459637f577b104f92d98034d5a014d65093f3ecd69d2e29a53d	425
+file	fast-parts	parts.gd	8dcfadca6b2fd0981bbb95c0ea10ed83a3587ceca455f60d6f8290fa0ef51e07	23948
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
+file	fast-parts	spool.wav	b8ee36a799b51989937af2a8ec8aabc0e1bfec2913f2440a161ff98ee664080b	88244
+file	fast-parts	v8.glb	522eac48b92ba7cafca2792c366c0dd799ac0f66b98459f656c08f9b8b3b9e41	1495492
 file	fast-parts	wheels.glb	ccb74b84f8f0ab9c71e4a8e94383ceb3eeca911ff5f35c7e8b4b230e0852a4c6	1261836
+file	fast-parts	whine.wav	876a9eebc07da87d0bd218abdd0dd223f216d6b872abe9a9f8c0c0c1bf4d8de1	88244
 file	fast-parts	pictures/big-rig-show-wheel.png	437951e0131d771d25b4f0bd5c2d1fffc99753d42a11b4c5470d0dceca66321a	113531
-file	fast-parts	pictures/fast-engine.png	dd91e95900709882fde77c9868a6a1a6efbaf1d90d7aa1baf9a330f3c4a319dd	28655
+file	fast-parts	pictures/fast-engine.png	76a93ba6a71d1f9b3bb25ccd794f8901407e067b12d5ca479b0f7367bd2a03ec	72121
 file	fast-parts	pictures/high-grip-wheel.png	dacec2590a76523083184f6acfe60a8f7b8da87ef2b81a160091e2450fb89cba	42393
 file	fast-parts	pictures/nt03-wheel-semi-slick.png	4d68830a8606c52c453238c4058b04b1577bbcca24221679dc4163ab98fbe91c	106230
+file	fast-parts	pictures/supercharger.png	93bf178b0e8011df020b4b3230b063bbf2cd52dc1807d9f7d2c86210acb39f13	54932
+file	fast-parts	pictures/turbocharger.png	91e389f46b7a1f0df281f245b8d4cfa1add55e7e0b26d6e17d4c48c49b136cac	50829
 file	fast-parts	pictures/wheel-spacer.png	403d0be5f5f16db9a3c3f64f469476b610d4fda6a456e7807e8e84b211da83b4	50480
 mod	fps-boost	1.4	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
 part	fps-boost
@@ -207,6 +217,8 @@ change	1.8, December 29, 2026	New: gas and diesel you drink go into your pee bar
 change	1.8, December 29, 2026	New: welding torch. Click a loose thing, then click where it goes: a chair on a roof, a barrel on a bumper, a couch on a door. Scroll turns it, R turns it over, Shift leaves it where it is. Right click cuts it loose. It holds while driving, stays after saving, and everybody sees it.
 change	1.8, December 29, 2026	Fixed: a siphon hose lying in a car or truck no longer shoves it around, shakes it or tips it.
 change	1.8, December 29, 2026	Wheels: the menu has one high-grip wheel. Its settings icon picks what it's for (car, large, bicycle, bus or truck) and the rim. The NT03 and big rig wheels have normal grip now, and you can find them in the world too.
+change	1.8, December 29, 2026	New look for the fast engine: a big V8 with red valve covers, a round red air cleaner, headers, belts and pulleys that turn.
+change	1.8, December 29, 2026	New: supercharger and turbocharger for every engine. Take the engine out, hold the part, look at the engine and click. One supercharger and two turbos fit on one engine. R takes them off again. The supercharger whines, the turbo whistles, and its valve blows off when you let go of the gas.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
