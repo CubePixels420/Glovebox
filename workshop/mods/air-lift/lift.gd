@@ -13,6 +13,8 @@ var car: RigidBody3D
 var bags: Array = []         # one for every wheel, also where there's none on
 var want := PackedFloat32Array()
 var camber := PackedFloat32Array()  # degrees for every wheel, below zero: the top leans in
+var _tilt := PackedFloat32Array()   # how far they lean right now, on the way to that
+var _wide := {}              # [which wheel is on, its left edge, its right edge]
 var _drawn := {}
 var _loose := {}             # things lying in the car that are free to slide: how long they've been still
 var _shake := 0.0
@@ -38,6 +40,7 @@ func _ready() -> void:
 			bags.append(b)
 	want.resize(bags.size())
 	camber.resize(bags.size())
+	_tilt.resize(bags.size())
 
 func has_any() -> bool:
 	return bags.any(func(b: Node) -> bool: return b.mounted)
@@ -95,7 +98,7 @@ func slam(which: Array) -> void:
 	var low: float = (car.get("_body_box") as AABB).position.y
 	for i: int in which:
 		var w: VehicleWheel = bags[i].wheel
-		var ground: float = w.mount.y + bags[i].up - w.distance - w.radius
+		var ground: float = bags[i].own + _rise(i, camber[i]) - w.distance - w.radius
 		want[i] = -clampf(low - ground - 0.02, 0.03, DEEP)
 
 # The front or the back wheels lean by this many degrees.
@@ -103,7 +106,33 @@ func lean(front: bool, deg: float) -> void:
 	_claim()
 	for i in bags.size():
 		if is_front(bags[i]) == front:
-			camber[i] = clampf(deg, -TILT, TILT)
+			var to := clampf(deg, -TILT, TILT)
+			# Slammed already: it stays just above the ground.
+			if want[i] < 0.0:
+				want[i] = clampf(want[i] + _rise(i, to) - _rise(i, camber[i]), -DEEP, 0.0)
+			camber[i] = to
+
+# A leaning wheel stands on the edge of its tyre, and with spacers it swings up or down around the hub.
+# This is how much higher its lowest point is then. The car sits that much lower.
+func _rise(i: int, deg: float) -> float:
+	var w: VehicleWheel = bags[i].wheel
+	if deg == 0.0 or not w.mounted:
+		return 0.0
+	var key := [w.look_src, w.radius, w.get("_look")]
+	if not _wide.has(i) or _wide[i][0] != key:
+		var half := 0.1
+		var mid := 0.0
+		var look: Variant = w.get("_look")
+		var list: Array = w.call("_own_geometry", w) if not is_instance_valid(look) else look.find_children("*", "MeshInstance3D", true, false)
+		if not list.is_empty():
+			var b: AABB = w.call("_bounds_in", w, w, list)
+			if b.size.x > 0.05:
+				half = b.size.x * 0.45
+				mid = b.get_center().x
+		_wide[i] = [key, mid - half, mid + half]
+	var a := deg_to_rad(-deg * bags[i].side)
+	var out: float = w.mount.x - bags[i].place.x
+	return minf((out + _wide[i][1]) * sin(a), (out + _wide[i][2]) * sin(a)) + w.radius * (1.0 - cos(a))
 
 func is_front(b: Node) -> bool:
 	var mid := 0.0
@@ -113,16 +142,16 @@ func is_front(b: Node) -> bool:
 
 # The game draws the wheels upright every frame, right before this.
 func _process(_dt: float) -> void:
-	for i in camber.size():
-		if camber[i] == 0.0:
+	for i in _tilt.size():
+		if _tilt[i] == 0.0 and bags[i].sag == 0.0:
 			continue
 		var b: Node = bags[i]
 		var w: VehicleWheel = b.wheel
 		if _drawn.has(i) and w.transform.is_equal_approx(_drawn[i]):
 			continue
-		var turn := Basis(Vector3.BACK, deg_to_rad(-camber[i] * b.side))
+		var turn := Basis(Vector3.BACK, deg_to_rad(-_tilt[i] * b.side))
 		var hub := Vector3(b.place.x, w.position.y, w.position.z)
-		w.transform = Transform3D(turn * w.basis, hub + turn * (w.position - hub))
+		w.transform = Transform3D(turn * w.basis, hub + turn * (w.position - hub) - Vector3(0, b.sag, 0))
 		if is_instance_valid(w.hub):
 			w.hub.transform = w.transform
 		_drawn[i] = w.transform
@@ -140,6 +169,12 @@ func _physics_process(dt: float) -> void:
 	for i in bags.size():
 		var b: Node = bags[i]
 		var to: float = want[i] if b.mounted else 0.0
+		if _tilt[i] != camber[i]:
+			_tilt[i] = move_toward(_tilt[i], camber[i], 25.0 * dt)
+			if car.sleeping and car.get("_remote") != true:
+				car.sleeping = false
+		if _tilt[i] != 0.0 or b.sag != 0.0:
+			b.sink(move_toward(b.sag, _rise(i, _tilt[i]), 0.4 * dt))
 		if absf(b.up - to) > 0.0005:
 			_slams = _slams or to < 0.0 and to < b.up
 			goes += to - b.up

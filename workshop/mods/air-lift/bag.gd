@@ -14,6 +14,7 @@ var big := 1.0
 var own := 0.0               # where the wheel hangs without it
 var place := Vector3.ZERO    # and where the hub is, without spacers
 var up := 0.0                # how far it's lifted now
+var sag := 0.0               # how much lower the car sits because the wheel leans
 var gone := Callable()       # tells the lift that this one came off
 var _parts := {}
 
@@ -69,7 +70,12 @@ func lift(m: float) -> void:
 		wheel.contact = false
 	up = m
 	if is_instance_valid(wheel):
-		wheel.mount.y = own - m
+		wheel.mount.y = own - m + sag
+
+func sink(m: float) -> void:
+	sag = m
+	if is_instance_valid(wheel):
+		wheel.mount.y = own - up + m
 
 func _process(_dt: float) -> void:
 	_follow()
@@ -78,9 +84,7 @@ func _process(_dt: float) -> void:
 func _follow() -> void:
 	if not is_instance_valid(wheel):
 		return
-	var hub := wheel.position
-	if not wheel.mounted:
-		hub = wheel.mount - Vector3(0, float(wheel.distance), 0)
+	var hub := wheel.mount - Vector3(0, sag + float(wheel.distance), 0)
 	transform = Transform3D(Basis(), Vector3(place.x - side * IN * big, hub.y, place.z))
 	# Where the game looks for a free place when you hold one: out at the hub, so you can reach it on big trucks too.
 	base = Transform3D(Basis(), Vector3(place.x + side * 0.12 * big, hub.y, place.z))
