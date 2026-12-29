@@ -2,6 +2,7 @@
 
 ## 1.5, December 29, 2026
 
+- Hose Mod 1.2 adds multiplayer visibility, more bounce and a plain tan corrugated hose without a mounting block or nozzle. Each viewer needs the mod enabled.
 - Hose Mod 1.1 centers the hose on the belt and follows the animated hips while you crouch or sit. Hold the pee key to show it.
 - Removed Hot Dog from the Workshop, standalone download and Unity plugins.
 - Workshop and Mods are separate pages: get new mods in the Workshop, switch the ones you have on and off under Mods
