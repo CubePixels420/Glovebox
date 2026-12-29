@@ -1,0 +1,5 @@
+name=Running
+version=1.0
+author=CubePixels420
+about=You run one and a half times as fast as in the normal game. There's a switch for it in the settings.
+part=yes

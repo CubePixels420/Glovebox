@@ -46,7 +46,7 @@ func _physics_process(dt: float) -> void:
 	var there := {}
 	for n in get_tree().get_nodes_in_group(&"vehicle"):
 		var car := n as RigidBody3D
-		if car == null or not car.has_meta(&"glovebox") or car.freeze or car.has_meta(&"carried_by") or car.has_meta(&"on_deck") or not _mine(car):
+		if car == null or not car.has_meta(&"glovebox") or car.freeze or car.has_meta(&"carried_by") or car.has_meta(&"on_deck") or car.has_meta(&"glovebox_soft") or not _mine(car):
 			continue
 		there[car.get_instance_id()] = true
 		_watch(car)

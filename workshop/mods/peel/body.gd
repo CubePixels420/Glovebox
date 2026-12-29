@@ -75,6 +75,7 @@ func _make() -> void:
 	_borrow(d, "Slots/EngineSlot", real(0.129, 0.084, -0.236))
 	d.free()
 	d = (load(V8) as PackedScene).instantiate() as Node3D
+	_borrow(d, "Slots/FrontMirrorCraft", real(0.0, 0.225, 0.487), Basis(Vector3.UP, PI))
 	_borrow(d, "Slots/RadioSlot", real(-0.165, 0.424, -0.058))
 	# The tow ball, at the height the trailers want it.
 	_borrow(d, "VonoHorog", real(0.0, -0.655, -0.165))
