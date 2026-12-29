@@ -76,7 +76,7 @@ class Hose extends Node3D:
 	var pelvis := -1
 	var frame := -1
 	var wearer_id := 0
-	var drop := 0.074
+	var drop := 0.0814
 	var previous := Vector3.ZERO
 	var speed := Vector3.ZERO
 	var swing := Vector3.DOWN
@@ -87,7 +87,7 @@ class Hose extends Node3D:
 	var line := MeshInstance3D.new()
 	var elbow := Node3D.new()
 	var nozzle := Node3D.new()
-	const MAX_TILT := 0.174532925 # 10 degrees
+	const MAX_TILT := 0.104719755 # 6 degrees
 	const SPOUT_LENGTH := 0.032
 
 	func _part(parent: Node3D, mesh: PrimitiveMesh, at: Vector3, angles := Vector3.ZERO) -> MeshInstance3D:
@@ -108,6 +108,33 @@ class Hose extends Node3D:
 		mesh.radial_segments = sides
 		return mesh
 
+	func _mount() -> void:
+		# A flat stamped plate. The swivel sits at the origin, above the two fasteners.
+		var outline := PackedVector3Array()
+		for i in 48:
+			var a := TAU * i / 48.0
+			var width := 0.041 * (1.0 - 0.52 * cos(a))
+			outline.append(Vector3(width * sin(a), 0.058 * cos(a) - 0.033, 0.021))
+		var surface := SurfaceTool.new()
+		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		surface.set_material(tan)
+		var center := Vector3(0, -0.033, 0.021)
+		var back := Vector3.BACK * 0.013
+		for i in outline.size():
+			var a := outline[i]
+			var b := outline[(i + 1) % outline.size()]
+			for v: Vector3 in [center, b, a, center + back, a + back, b + back, a, b, b + back, a, b + back, a + back]:
+				surface.add_vertex(v)
+		surface.generate_normals()
+		var plate := MeshInstance3D.new()
+		plate.mesh = surface.commit()
+		add_child(plate)
+		var axial := Vector3(PI / 2, 0, 0)
+		for x: float in [-0.029, 0.029]:
+			_part(self, _pipe(0.006, 0.006, 6), Vector3(x, -0.058, 0.018), axial)
+		_part(self, _pipe(0.017, 0.026, 6), Vector3(0, 0, 0.009), axial)
+		_part(self, _pipe(0.015, 0.012), Vector3(0, 0, -0.009), axial)
+
 	func _ready() -> void:
 		hide()
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -116,8 +143,7 @@ class Hose extends Node3D:
 		tan.cull_mode = BaseMaterial3D.CULL_DISABLED
 		# Belt mount and compact hex coupling.
 		var forward := Vector3(PI / 2, 0, 0)
-		_part(self, _pipe(0.037, 0.035, 6), Vector3(0, 0, 0.018), forward)
-		_part(self, _pipe(0.025, 0.014), Vector3(0, 0, -0.006), forward)
+		_mount()
 		add_child(pendant)
 		line.mesh = _pipe(0.013, 1.0)
 		line.mesh.material = tan
@@ -175,8 +201,8 @@ class Hose extends Node3D:
 			var steps := ceili(dt * 120.0)
 			var h := dt / steps
 			for i in steps:
-				var restoring := Vector3.DOWN.slide(swing) * 165.0
-				rate = (rate + (force.slide(swing) / drop + restoring) * h) * exp(-19.0 * h)
+				var restoring := Vector3.DOWN.slide(swing) * 295.0
+				rate = (rate + (force.slide(swing) / drop + restoring) * h) * exp(-28.0 * h)
 				swing = (swing + rate * h).normalized()
 				# Limit travel at the swivel to keep the valve below the belt.
 				if swing.y > -cos(MAX_TILT):
@@ -203,5 +229,5 @@ class Hose extends Node3D:
 			if knee >= 0:
 				var hip := skeleton.get_bone_global_rest(pelvis).origin
 				var leg := skeleton.get_bone_global_rest(knee).origin - hip
-				return clampf((skeleton.global_basis * leg).length() * 0.16, 0.058, 0.096)
-		return 0.074
+				return clampf((skeleton.global_basis * leg).length() * 0.176, 0.0638, 0.1056)
+		return 0.0814
