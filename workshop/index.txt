@@ -80,12 +80,13 @@ file	hornet-spray	mod.txt	bb11d01b98abb4500dfdde6bbb1701e03830ca8acb7286c1ab6c8c
 mod	hose-mod	1.17	Hose Mod	CubePixels420 with Codex	Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
 file	hose-mod	mod.gd	ea32949248e62e86459138bc0a403a43246abfe01c840b491b3b932c48a24885	17717
 file	hose-mod	mod.txt	e1ce83aa043f3537fc4e105c71ed4d8f561dbbbba7cc465f256f35f93156e41b	197
-mod	interiors	1.5	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	1.6	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
-file	interiors	mod.gd	ed97d2e166b3621f859800c20306b73d3105fb99fe862b724ae16bdb19d74db6	2184
-file	interiors	mod.txt	09f91923843e9841ca08b4bece7b958661f969b6f65b5373f2068873d7276726	162
+file	interiors	mod.gd	c9a09ab04ee7f9406a91cab9866a7625f9051f33752b1b1938cda4df35e344c8	2336
+file	interiors	mod.txt	2b1f6bfadcd23710310621aca165ffa0fd756b6a9f889b22bb1fc185265f85fb	162
 file	interiors	parts.gd	24b27bf03ef0623cf70f20f66d98720a5750710acb41fd315eed6a4248a18cea	16645
+file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec652442533ec55d	1646
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
@@ -207,6 +208,7 @@ change	1.8, December 29, 2026	Fixed: changes to the mod loader since 1.7.3 never
 change	1.8, December 29, 2026	New: rain and its splashes stay out of closed cars. Inside you hear the rain on the roof and the storm is muffled, and an open door or window lets the noise in.
 change	1.8, December 29, 2026	New: gas and diesel you drink go into your pee bar (the green part) instead of hurting you. Aim at an open fuel tank or a can and pee to put it back. Two litres at most.
 change	1.8, December 29, 2026	New: welding torch. Click a loose thing, then click where it goes: a chair on a roof, a barrel on a bumper, a couch on a door. Scroll turns it, R turns it over, Shift leaves it where it is. Right click cuts it loose. It holds while driving, stays after saving, and everybody sees it.
+change	1.8, December 29, 2026	Fixed: a siphon hose lying in a car or truck no longer shoves it around, shakes it or tips it.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
