@@ -31,7 +31,7 @@ func _added(n: Node) -> void:
 	if "_peeing" in n and "_stream" in n and "player" in n:
 		needs = n
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
 	if not enabled or not is_instance_valid(needs) or not needs.is_inside_tree():
 		local.hide()
 		if not others.is_empty():
@@ -40,7 +40,7 @@ func _process(_dt: float) -> void:
 	var player := needs.get("player") as Node3D
 	if not get_tree().paused and is_instance_valid(player) and player.is_inside_tree() and InputMap.has_action(ACTION) and Input.is_action_pressed(ACTION):
 		var stream := needs.get("_stream") as GPUParticles3D
-		local.follow(player, stream if needs.get("_peeing") == true else null)
+		local.follow(player, stream if needs.get("_peeing") == true else null, dt)
 	else:
 		local.hide()
 	# The game already replicates active streams as [particles, sound, player].
@@ -60,7 +60,7 @@ func _process(_dt: float) -> void:
 		if not others.has(peer):
 			others[peer] = Hose.new()
 			add_child(others[peer])
-		others[peer].follow(remote, particles)
+		others[peer].follow(remote, particles, dt)
 		others[peer].frame = Engine.get_process_frames()
 	for peer: int in others.keys():
 		if not active.has(peer) or others[peer].frame != Engine.get_process_frames():
@@ -70,22 +70,29 @@ func _process(_dt: float) -> void:
 
 class Hose extends Node3D:
 	const ANCHOR := Vector3(0, 0.045, -0.11)
-	const FIRST := Vector3(0.12, 0.045, -0.23)
-	const SECOND := Vector3(0.0, -0.045, -0.275)
-	const OUTLET := Vector3(0, -0.205, -0.30)
 	const JET := Vector3(0, 0.35, -1)
-	const RINGS := 32
-	const SIDES := 20
-	const RADIUS := 0.010
+	const RINGS := 16
+	const SIDES := 14
+	const RADIUS := 0.013
 	var body: Node3D
 	var skeleton: Skeleton3D
 	var pelvis := -1
 	var frame := -1
+	var previous_tip := Vector3.ZERO
+	var outlet := Vector3.ZERO
+	var grip := Vector3.ZERO
+	var tube := MeshInstance3D.new()
+	var rubber := StandardMaterial3D.new()
+	var sway := Vector2.ZERO
+	var wearer_id := 0
 
 	func _ready() -> void:
 		hide()
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-		_build()
+		rubber.albedo_color = Color("#d2b48c")
+		rubber.roughness = 0.78
+		rubber.cull_mode = BaseMaterial3D.CULL_DISABLED
+		add_child(tube)
 
 	func _hip_pose(player: Node3D) -> Transform3D:
 		if not is_instance_valid(body) or body.get_parent() != player or not is_instance_valid(skeleton) or not skeleton.is_inside_tree():
@@ -112,33 +119,67 @@ class Hose extends Node3D:
 			height = 0.5
 		return player.global_transform.orthonormalized().translated_local(Vector3.UP * height)
 
-	func follow(player: Node3D, stream: GPUParticles3D) -> void:
+	func follow(player: Node3D, stream: GPUParticles3D, dt: float) -> void:
 		var pose := _hip_pose(player)
-		# Keep the bend hanging under gravity even when the pelvis tilts.
-		var ahead := -pose.basis.z.slide(Vector3.UP)
-		if ahead.length_squared() < 0.0001:
-			ahead = Vector3.UP.cross(pose.basis.x)
-		var level := Basis.looking_at(ahead.normalized(), Vector3.UP)
-		global_transform = Transform3D(level, pose * ANCHOR - level * ANCHOR)
+		var view := player.global_basis.orthonormalized()
+		if player.has_method("view_transform"):
+			var look: Variant = player.call("view_transform")
+			if look is Transform3D:
+				view = look.basis.orthonormalized()
+		var aim := -view.z
+		var pivot := pose * ANCHOR
+		var free_end := pivot + view.x * 0.21 + aim * 0.38
+		var travel := free_end - previous_tip
+		if not visible or wearer_id != player.get_instance_id() or travel.length() > 1.5 or dt > 0.2:
+			sway = Vector2.ZERO
+		elif dt > 0.0:
+			var speed := view.inverse() * travel / dt
+			var target := Vector2(speed.y * 0.13 + speed.z * 0.065, -speed.x * 0.12).limit_length(0.32)
+			# Exponential smoothing settles without rebound and is independent of frame rate.
+			sway = sway.lerp(target, 1.0 - exp(-9.0 * dt))
+		previous_tip = free_end
+		wearer_id = player.get_instance_id()
+		global_transform = Transform3D(Basis.IDENTITY, pivot)
+		var wrist := pivot + Vector3.UP * 0.29 + view.x * 0.21 + aim * 0.36
+		if is_instance_valid(skeleton) and is_instance_valid(body) and pelvis >= 0:
+			wrist = _reach(wrist, view)
+		grip = wrist + aim * 0.055
+		outlet = grip + aim * 0.095
+		# Keep both ends fixed. Only the slack between belt and hand swings.
+		var sag := view.x * (0.19 + sway.y * 0.36) + Vector3.UP * (-0.19 + sway.x * 0.27)
+		_build(sag + pose.basis * Vector3.FORWARD * 0.12, grip - pivot, aim)
 		show()
 		if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
-			var aim := Basis(Quaternion(JET.normalized(), (OUTLET - SECOND).normalized()))
-			stream.global_transform = Transform3D(level * aim, to_global(OUTLET))
+			var correction := Basis(Quaternion(JET.normalized(), Vector3.FORWARD))
+			stream.global_transform = Transform3D(view * correction, outlet)
 
-	func _build() -> void:
-		var rubber := StandardMaterial3D.new()
-		rubber.albedo_color = Color("#d2b48c")
-		rubber.roughness = 0.78
-		rubber.cull_mode = BaseMaterial3D.CULL_DISABLED
+	func _reach(fallback: Vector3, view: Basis) -> Vector3:
+		var upper := skeleton.find_bone("upperarm_r")
+		var lower := skeleton.find_bone("lowerarm_r")
+		var hand := skeleton.find_bone("hand_r")
+		if mini(upper, mini(lower, hand)) < 0 or not body.has_method("_limb_ik"):
+			return fallback
+		var shoulder := skeleton.to_global(skeleton.get_bone_global_pose(upper).origin)
+		var target := shoulder - view.z * 0.41 - view.y * 0.19 + view.x * 0.035
+		var pole := shoulder + view.x * 0.35 - view.y * 0.55 + view.z * 0.12
+		# Use the game's arm solver after animation, without modifying networked hand anchors.
+		body.call("_limb_ik", "upperarm_r", "lowerarm_r", "hand_r", skeleton.to_local(target), skeleton.to_local(pole), 1.0, false)
+		return skeleton.to_global(skeleton.get_bone_global_pose(hand).origin)
+
+	func _build(first: Vector3, palm: Vector3, aim: Vector3) -> void:
+		var second := palm - aim * 0.16
 		var surface := SurfaceTool.new()
 		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 		surface.set_material(rubber)
-		# Transport a circular cross section along the bend without twisting it.
-		var side := Vector3.RIGHT
-		for i in RINGS + 1:
-			var t := float(i) / RINGS
-			var center := ANCHOR.bezier_interpolate(FIRST, SECOND, OUTLET, t)
-			var tangent := ANCHOR.bezier_derivative(FIRST, SECOND, OUTLET, t).normalized()
+		var side := Vector3.UP
+		for i in RINGS + 2:
+			var t := minf(1.0, float(i) / RINGS)
+			var center := Vector3.ZERO.bezier_interpolate(first, second, palm, t)
+			var tangent := Vector3.ZERO.bezier_derivative(first, second, palm, t).normalized()
+			if i > RINGS:
+				center = palm + aim * 0.095
+			if side.slide(tangent).length_squared() < 0.0001:
+				side = Vector3.RIGHT if absf(tangent.x) < 0.9 else Vector3.UP
 			side = side.slide(tangent).normalized()
 			var up := tangent.cross(side)
 			for j in SIDES:
@@ -151,6 +192,4 @@ class Hose extends Node3D:
 					var b := (i - 1) * SIDES + (j + 1) % SIDES
 					for index: int in [a, a + SIDES, b, b, a + SIDES, b + SIDES]:
 						surface.add_index(index)
-		var tube := MeshInstance3D.new()
 		tube.mesh = surface.commit()
-		add_child(tube)
