@@ -19,6 +19,10 @@ func _ready() -> void:
 		glovebox.say("The seat add-on didn't load, so rear seats stay in.")
 		opts.seats = false
 	get_tree().node_added.connect(_added)
+	var s := Node.new()
+	s.name = "Siphon"
+	s.set_script(load((get_script() as Script).resource_path.get_base_dir().path_join("siphon.gd")))
+	add_child(s)
 
 func car_added(car: Node) -> void:
 	var got: Dictionary = Parts.fit(car, opts)
