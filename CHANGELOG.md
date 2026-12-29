@@ -11,6 +11,7 @@
 - New: gas and diesel you drink go into your pee bar (the green part) instead of hurting you. Aim at an open fuel tank or a can and pee to put it back. Two litres at most.
 - New: welding torch. Click a loose thing, then click where it goes: a chair on a roof, a barrel on a bumper, a couch on a door. Scroll turns it, R turns it over, Shift leaves it where it is. Right click cuts it loose. It holds while driving, stays after saving, and everybody sees it.
 - Fixed: a siphon hose lying in a car or truck no longer shoves it around, shakes it or tips it.
+- Wheels: the menu has one high-grip wheel. Its settings icon picks what it's for (car, large, bicycle, bus or truck) and the rim. The NT03 and big rig wheels have normal grip now, and you can find them in the world too.
 
 ## 1.7, December 29, 2026
 
