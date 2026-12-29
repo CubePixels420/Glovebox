@@ -28,7 +28,7 @@ In the game, there's a **Glovebox** page in the settings. There's also a **Mods*
 
 ## The older `beta` version
 
-Glovebox also sets up mods for Steam's `beta` branch: BepInEx, an in-game menu, optional lag fixes, save backups and TLD RevaMP, which replaces that version's multiplayer. It switches over by itself when you change the version in Steam. Codex's Hot Dog mod for this version is [Glovebox.HotDog.dll](https://github.com/CubePixels420/Glovebox/raw/main/plugin/Glovebox.HotDog.dll): download it and use **Add mods** on the Mods page.
+Glovebox also sets up mods for Steam's `beta` branch: BepInEx, an in-game menu, optional lag fixes, save backups and TLD RevaMP, which replaces that version's multiplayer. It switches over by itself when you change the version in Steam.
 
 ## Code
 
