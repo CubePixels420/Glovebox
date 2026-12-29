@@ -88,12 +88,12 @@ func _tell(p: int) -> void:
 	var who := bare(str(net.call("player_name_of", p)))
 	if _policy == 2:
 		_toast("%s doesn't have Glovebox and was sent to get it." % who)
-		net.call("kick", p, "This game needs Glovebox, a free mod loader. Get it at github.com/%s, then join again." % REPO)
+		net.call("kick", p, "This game needs Glovebox (free): github.com/%s" % REPO)
 		return
 	_toast("%s doesn't have Glovebox, so they can't see your mods." % who)
 	var chat := get_node_or_null(^"/root/Chat")
 	if _policy == 0 and chat and chat.has_method("_line"):
-		chat.rpc_id(p, &"_line", "This game has mods you can't see yet. To see them, get Glovebox (free): github.com/%s" % REPO)
+		chat.rpc_id(p, &"_line", "This game has mods. To see them, get Glovebox (free): github.com/%s" % REPO)
 
 static func bare(n: String) -> String:
 	while n.begins_with(TAG.strip_edges()):
