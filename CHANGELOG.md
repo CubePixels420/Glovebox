@@ -1,5 +1,11 @@
 # What's new
 
+## Mods, December 29, 2026
+
+- Multiplayer: a friend's car that starts bouncing and flipping on your screen is put right again straight away
+- The host can let friends use the Mods page: open it and tick their name
+- New mod: Hot dog
+
 ## 1.4.1, December 28, 2026
 
 - Cancelling in Steam's window no longer leaves Glovebox saying you're playing
