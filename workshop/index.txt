@@ -72,6 +72,17 @@ mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
 file	punching	mod.txt	ac3d3ef9c33bffb4cfc2ec2a3dd0a28b4170f60f47f95a00555aa49fed7187a6	104
+mod	rv	1.0	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, bathroom, bed and a bunk over the cab. Every door, window, drawer and cupboard opens, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+file	rv	body.gd	1169f5b6f1348e2b1484d471c187b263f33710674cb06128e0805ac8f62774e7	6990
+file	rv	car.gd	bca6262f7ebd0ded55c3945f8add695ba8e051167a39051d4f462daabea09658	9892
+file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
+file	rv	fit.gd	7fba9ec20583f9fc086013c25707d91977aa70a11043f1e11298c96aef3148a3	12133
+file	rv	mod.gd	d9269315a225ac86df8fa22a58fa6b16552ab1faa1333786d75fe9c96ef5cce9	676
+file	rv	mod.txt	9c74e0d1f437eb469fecadeb375fdf7014867882bdcb6811258a6957b5fd0011	293
+file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
+file	rv	rv.glb	771db74dbd9ed194b3ad9088bc33207520d37969f904f1b8727a4dfe03bc5807	5428076
+file	rv	rv.json	49b45887ab00e3c01f43082c06fec9721cd64f8c799b35c49dc1c73a1b2ac433	9700
+file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	72326
 mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
@@ -81,6 +92,7 @@ part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	Mods, December 29, 2026	New mod: RV. A 1970s camper to drive and live in: dinette, sofa, kitchen, bathroom, bed and a bunk over the cab. About a hundred drawers, cupboards, windows, curtains and switches work, eight people can sit down, and you can walk around inside while it drives. The engine, radiator, headlights, radio, battery, bumpers, doors and wheels come off like on any other car.
 change	Mods, December 29, 2026	New mod: Driver bot. Spawn the robot, put it in an empty driver seat and ride along. It follows the road, waits a minute at every building and only drives with someone on board. Its speed and its waiting time are in the mod settings.
 change	Mods, December 29, 2026	Hose Mod 1.17 keeps the seated fitting attached to the waist when the hose rises over a cushion.
 change	Mods, December 29, 2026	Hose Mod 1.16 releases the pee action when the bar empties so it can refill. Updated players can still see the hose until you put it away.
