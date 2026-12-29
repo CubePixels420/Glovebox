@@ -1,60 +1,79 @@
 glovebox-workshop	1
-core	2.4
+core	2.5
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
-corefile	core	glovebox/loader.gd	aa7e0bdb16c197bd4e8d348b091a67c7251a0fa1c13ed6f42578fbee9c5ce297	6040
-corefile	core	glovebox/menu.gd	7efd009cd989d23f02ecb0256d4ad974a4338516d0804f807e9e41f93cf059f0	9705
+corefile	core	glovebox/loader.gd	f6dc43db6a5460c78ea3dec9af5a57c8473b32664d10f9158baeeaa22006298d	7825
+corefile	core	glovebox/menu.gd	d7225f78550fc643827f93974e5a418cd125b15d10b8ee799c97c18e18e91bf1	17869
 corefile	core	glovebox/steady.gd	ef795f150e3d64de2076551ab07c84824e1f8a105de2c44254fa8c985e1f6126	2509
-mod	car-paint	1.0	Car paint	CubePixels420	Pick the color and finish of cars you spawn, or repaint any car. It is on the Mods page in the pause menu.
+mod	car-paint	1.1	Car paint	CubePixels420	Pick the color and finish of cars you spawn, or repaint any car. Use the settings icon on a car in the spawn list.
+part	car-paint
 file	car-paint	coat.gd	82dffbeceee0336ad130b17cc26c223d5c3a9ed6a485365eb05f6d321d98b495	3526
-file	car-paint	mod.gd	88df871efe3ba292c535730662488fa29166c3427469a32f0cf97e110f2a0a8c	2490
-file	car-paint	mod.txt	2030b5981439cd932c6b4bd353e1d9b4299fa3c91f41d4078bf87fb49275c73d	161
-mod	crash	1.1	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
+file	car-paint	mod.gd	072473df0b4648c761196fe92d29b73fc0a08ad3e4f294ce84eaaed133e45bc5	2846
+file	car-paint	mod.txt	18ca35795a3780aad762093b3eba3ddebcc62bbedb3f46ff97ebd94a476be707	178
+mod	crash	1.2	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
+part	crash
 file	crash	mod.gd	8e0a401c566796e5dc3623b89a560d7e429faea8b994de209c2574f79667a5c2	9419
-file	crash	mod.txt	48daa32b2309f0d82732b3074762b15486e8ce509fe92a1470d1ba7fd268017c	180
-mod	doors	1.0	Hand doors	CubePixels420	Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.
+file	crash	mod.txt	39aecf1dcc08035d2c96e0dc1de4965b2dc2b2f3bc0b84241c312be9e25e093d	189
+mod	doors	1.1	Hand doors	CubePixels420	Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.
+part	doors
 file	doors	mod.gd	0e1ffd5961381dd9383de9fff3f04998f7236ad8e22ec744db39fd4137e4db76	3148
-file	doors	mod.txt	1cefa1516182120b4249a99e66a73871e2967de5afb81fd8d92b1e168a20bc34	203
-mod	fast-parts	1.1	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness on the Mods page.
-file	fast-parts	mod.gd	148f5ca7a0bdc42a0af2871bf4a31499cec295246aada05a5952e758094c0863	4718
-file	fast-parts	mod.txt	60dfd749bdcce427d2b333d4fda258907c3b6ab70d5846a30b3d3163e0173d52	233
-file	fast-parts	parts.gd	3424faf88d8765efa3bac1f388b0d19211accffe013b76a02d9521e65a51b921	13881
+file	doors	mod.txt	036e944eca02c89ab869e09efadded8c0ac119e157ce15406bed83dd1852d478	212
+mod	fast-parts	1.2	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
+part	fast-parts
+file	fast-parts	mod.gd	b15d9f1f735f2ef7f9f4aa4cf310f17bc39e62aab02e9b2a66ac39f1c1e9b6c4	5273
+file	fast-parts	mod.txt	9d98905dd3be4442c1edfcd6cc94f234776bfda4aed9e5e4c2bb57f80ee6ead2	266
+file	fast-parts	parts.gd	8b4addc6b9077d7f93f51d118da4e5e16b9c8692fe07be526a0a061ada6dc7ed	13896
 file	fast-parts	spacer.gd	4d033c2fd0ce73094b63d7ddbb85ea3cdcd560158b9b80d4dace654004d7456a	10667
-mod	fps-boost	1.2	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Has its own settings page.
+mod	fps-boost	1.3	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
+part	fps-boost
 file	fps-boost	check.gd	32d9c087a17c412e0bbad3ea7a583f480379553ab8009d53521141cbfb93adc2	6608
 file	fps-boost	mod.gd	4d1513d4a3817022b37e42db5efe7d4bd05d2a67d1a7c33d4772c0eee43156fc	12762
-file	fps-boost	mod.txt	b1294af059c9e080762dbe8c081860e1476a01e70bdad0678833a343b3ca951f	209
+file	fps-boost	mod.txt	d4ff445ad75734a09d0bdc1d114c0a58f7f071a4d5867131a8f3416eebd9b99b	237
 mod	hose-mod	1.2	Hose Mod	CubePixels420 with Codex	Hold the pee key for a bouncy tan hose that follows your hips. Enable this mod to see other players' hoses during their streams.
 file	hose-mod	mod.gd	aa4cf9a82cb120ab0a874633c5513b1952ca8361151280e1f340c52c5ac8edab	6250
 file	hose-mod	mod.txt	7006ad836f25131d92b4681ab10f0e94ece5090aa53932c015624099b87a7ecc	193
-mod	interiors	1.1	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	1.2	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
 file	interiors	mod.gd	d8a21f7e0c9b097b5472aefd324ad54fed96c3ca4fa336872d2e7697e148d9c3	1967
-file	interiors	mod.txt	d4b0b210b555b393e96bd375e87c48cff5f7a90b23bd16a3d443efe257209812	153
+file	interiors	mod.txt	d2c0efadfcb7fcd1cdda80d741feba464ea52373ca3d7c2954b5eb7eebb146d2	162
 file	interiors	parts.gd	7175dc4b61c5ff145602fe3402213d59800f82f5079d061c57fd3d28041fc0fb	16644
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	0406cb81f3a1840f9765c86d4eb8cf33ebc84b41e231f965289f43e89c976824	3704
-mod	loose-guns	1.0	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
-file	loose-guns	airgun.gd	1cc936cad4a445cce8154926f8b8dde1356247fdd3a0e826484e0759d76f7527	1126
-file	loose-guns	firearm.gd	43b6c62fb02d611ab1127b813dc4fa91a3dc95b8ae16cf4df3f8d509fbe157a0	1471
+mod	loose-guns	1.1	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
+part	loose-guns
+file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
+file	loose-guns	firearm.gd	7ef8433c674247b427b44943d8bbb68a12863641d14506b886faf692d0f10544	1616
+file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	269d5ff57f4cace4484384a0911fa57952e62950891815a08e3d279e4c734479	922
-file	loose-guns	mod.txt	76d0582131a848805c291e045a0c8d05739c701474120c90a4fa2d32dd84c403	203
+file	loose-guns	mod.txt	a893f63ef05842c75ff8d84db923f98a8bb8ce5a89f1ba0fdf0e6ebb73b7e94c	212
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
-mod	mirrors	1.0	Mirrors and visors	CubePixels420	The rear-view mirror turns to the passenger, and sun visors stay where you put them.
+mod	mirrors	1.1	Mirrors and visors	CubePixels420	The rear-view mirror turns to the passenger, and sun visors stay where you put them.
+part	mirrors
 file	mirrors	mod.gd	a0de3bdc03d4e77e2a8a24aac2f2ea076e8413421825eaed7215f225647b062a	4299
-file	mirrors	mod.txt	9ff3f655aff39864e0798b2ec132858ae8a59bfc63a3abdf050f586d678f441d	148
-mod	punching	1.0	Punching switch	CubePixels420	A setting that turns punching off.
+file	mirrors	mod.txt	3e319eae07458df41fb29c6916f1703a90b376143289995d1567c5fe61ceecd2	157
+mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off.
+part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
-file	punching	mod.txt	3c66ed6c178a57abf4782d2e172cf671298ef90124dd1b2418949aab8430049c	95
-mod	scorpion-snack	1.0	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
+file	punching	mod.txt	ac3d3ef9c33bffb4cfc2ec2a3dd0a28b4170f60f47f95a00555aa49fed7187a6	104
+mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
+part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
-file	scorpion-snack	mod.txt	8a9895384f7b03217f58bdf9b1a5fcbbf2f7d537bc4da6a374ff1cae51f39fbb	132
-mod	world	1.0	World	CubePixels420	Choose how often buildings, towers and shacks turn up along the road. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
+file	scorpion-snack	mod.txt	0ff5e4674dfbca58473f638fb5ff6a6c5b20371d926ccebc2f5de2c4fa7b40bb	141
+mod	world	1.1	World	CubePixels420	Choose how often buildings, towers and shacks turn up along the road. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
+part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
-file	world	mod.txt	faa96c353d4dd857966116aeee9b2b8d610de17ff07b690059c8f4b92e2b896c	223
+file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	1.6, December 29, 2026	What Glovebox does is part of Glovebox now: it installs itself when you press Play, and you switch it on and off in Settings. The Workshop and Mods pages are for extra mods, like Hose and Low gravity
+change	1.6, December 29, 2026	Close the game from Glovebox: the Play button turns into Close game while you're playing. If it's frozen, you can force it to close
+change	1.6, December 29, 2026	In the game, the spawn list gets the whole page, with new Weapons and Modded groups. Things you can adjust have a settings icon in the corner
+change	1.6, December 29, 2026	The list no longer jumps back while you scroll in multiplayer
+change	1.6, December 29, 2026	All Glovebox settings are on one page in the game's settings
+change	1.6, December 29, 2026	Guns you carry loosely are held by the grip with both hands
+change	1.6, December 29, 2026	Your wheel, spacer and paint choices are remembered
 change	1.5, December 29, 2026	Hose Mod 1.2 adds multiplayer visibility, more bounce and a plain tan corrugated hose without a mounting block or nozzle. Each viewer needs the mod enabled.
 change	1.5, December 29, 2026	Hose Mod 1.1 centers the hose on the belt and follows the animated hips while you crouch or sit. Hold the pee key to show it.
 change	1.5, December 29, 2026	Removed Hot Dog from the Workshop, standalone download and Unity plugins.

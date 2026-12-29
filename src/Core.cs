@@ -67,6 +67,10 @@ namespace Glovebox {
     static readonly string[] RootFiles = { "winhttp.dll", "doorstop_config.ini", ".doorstop_version" };
     static readonly string[] Blocked = { ".exe", ".bat", ".cmd", ".ps1", ".vbs", ".js", ".lnk", ".scr", ".msi", ".com", ".hta", ".reg" };
     public static bool GameRunning() { try { var p = Process.GetProcessesByName("TheLongDrive"); foreach (var x in p) x.Dispose(); return p.Length > 0; } catch (Exception) { return false; } }
+    // Asks the game to quit the way its own Quit button does. With force it's ended on the spot. False when there was no window to ask.
+    public Func<bool, bool> CloseGame = CloseRunning;
+    [System.Runtime.InteropServices.DllImport("user32.dll", SetLastError = true)] static extern bool PostMessage(IntPtr window, uint message, IntPtr a, IntPtr b);
+    public static bool CloseRunning(bool force) { bool asked = false; try { foreach (var p in Process.GetProcessesByName("TheLongDrive")) using (p) { try { if (force) { p.Kill(); asked = true; } else if (p.MainWindowHandle != IntPtr.Zero) asked |= PostMessage(p.MainWindowHandle, 0x10, IntPtr.Zero, IntPtr.Zero); } catch (InvalidOperationException) { asked = true; } catch (System.ComponentModel.Win32Exception) { } } } catch (InvalidOperationException) { } return asked; }
     void MustBeParked() { if (Running()) throw new UserError("The game is running. Close it first, then try again."); }
 
     public Engine Engine { get {

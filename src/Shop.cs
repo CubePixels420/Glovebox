@@ -2,7 +2,7 @@
 using System; using System.Collections.Generic; using System.IO; using System.IO.Compression; using System.Linq; using System.Net; using System.Security.Cryptography; using System.Text; using System.Text.RegularExpressions;
 namespace Glovebox {
   public class ShopFile { public string Path, Sum; public long Size; }
-  public class ShopMod { public string Id, Name, Version = "", Author = "", About = "", Have = ""; public bool Installed, On, Listed; public List<ShopFile> Files = new List<ShopFile>(); public bool Old { get { return Listed && Installed && Have != Version; } } }
+  public class ShopMod { public string Id, Name, Version = "", Author = "", About = "", Have = ""; public bool Installed, On, Listed, Part; public List<ShopFile> Files = new List<ShopFile>(); public bool Old { get { return Listed && Installed && Have != Version; } } }
   public class Change { public string Title; public List<string> Lines = new List<string>(); }
 
   public class Shop {
@@ -36,6 +36,7 @@ namespace Glovebox {
         case "core": if (l.Length > 1) cv = l[1]; break;
         case "corefile": if (l.Length >= 5) cf.Add(FileOf(l)); break;
         case "mod": if (l.Length >= 6 && Regex.IsMatch(l[1], "^[a-z0-9]+(-[a-z0-9]+)*$")) ms.Add(new ShopMod { Id = l[1], Version = l[2], Name = l[3], Author = l[4], About = l[5], Listed = true }); break;
+        case "part": foreach (var x in ms) if (l.Length > 1 && x.Id == l[1]) x.Part = true; break; // one of Glovebox's own features, not an extra mod
         case "file": var m = ms.FirstOrDefault(x => x.Id == (l.Length > 1 ? l[1] : "")); if (m != null && l.Length >= 5) m.Files.Add(FileOf(l)); break;
         case "change": if (l.Length >= 3) { if (ch.Count == 0 || ch[ch.Count - 1].Title != l[1]) ch.Add(new Change { Title = l[1] }); ch[ch.Count - 1].Lines.Add(l[2]); } break; }
       coreVersion = cv; core = cf; listed = ms; Changes = ch;
@@ -43,7 +44,7 @@ namespace Glovebox {
     static ShopFile FileOf(string[] l) { long n; long.TryParse(l[4], out n); return new ShopFile { Path = l[2], Sum = l[3].ToLowerInvariant(), Size = n }; }
 
     public List<ShopMod> Mods() {
-      var all = listed.Select(m => new ShopMod { Id = m.Id, Name = m.Name, Version = m.Version, Author = m.Author, About = m.About, Listed = true, Files = m.Files }).ToList(); if (Game == null) return all;
+      var all = listed.Select(m => new ShopMod { Id = m.Id, Name = m.Name, Version = m.Version, Author = m.Author, About = m.About, Listed = true, Part = m.Part, Files = m.Files }).ToList(); if (Game == null) return all;
       foreach (var on in new[] { true, false }) { string d = on ? ModsDir : OffDir; if (!Directory.Exists(d)) continue;
         foreach (var f in Directory.GetDirectories(d)) { if (!File.Exists(Path.Combine(f, "mod.gd"))) continue; string id = Path.GetFileName(f), txt = Path.Combine(f, "mod.txt"); var m = all.FirstOrDefault(x => x.Id == id);
           if (m == null) { string n = Value(txt, "name"); m = new ShopMod { Id = id, Name = n == "" ? id : n, Version = Value(txt, "version"), Author = Value(txt, "author"), About = Value(txt, "about") }; if (m.About == "") m.About = "Added by you."; all.Add(m); }
@@ -67,14 +68,17 @@ namespace Glovebox {
       Write(Game, files); foreach (var old in new[] { "parts.gd", "car.gd" }) if (File.Exists(P("glovebox", old))) File.Delete(P("glovebox", old)); // the first version kept its parts here
       File.WriteAllText(P("glovebox", "core.txt"), "version=" + coreVersion + "\n");
     }
-    void Need() { if (!Known && !Refresh()) throw new UserError("Couldn't reach the Workshop. Check your internet connection and try again."); if (Game == null) throw new UserError("Glovebox needs to find your game first."); }
+    void Need() { if (!Known && !Refresh()) throw new UserError("Couldn't reach GitHub. Check your internet connection and try again."); if (Game == null) throw new UserError("Glovebox needs to find your game first."); }
     public void Install(string id) {
       Parked(); Need(); if (!Ready || HaveCore != coreVersion) InstallCore(); var m = Mods().First(x => x.Id == id); if (!m.Listed) return; string root = Path.Combine(m.Installed && !m.On ? OffDir : ModsDir, id); var files = Fetch("mods/" + id + "/", m.Files); Write(root, files);
       foreach (var f in Directory.GetFiles(root, "*.gd", SearchOption.AllDirectories)) if (!files.Keys.Any(k => string.Equals(Inside(root, k), Path.GetFullPath(f), StringComparison.OrdinalIgnoreCase))) File.Delete(f); // scripts the new version no longer has; your own models stay
     }
-    public int InstallAll() { Parked(); Need(); InstallCore(); int n = 0; foreach (var m in Mods().Where(m => m.Listed && (!m.Installed || m.Old))) { Install(m.Id); n++; } return n; }
-    // Brings what's installed up to date. Never adds a mod you don't have.
-    public List<string> Update() { var done = new List<string>(); if (!Ready || Running()) return done; if (HaveCore != coreVersion && coreVersion != "") { InstallCore(); done.Add("Glovebox"); } foreach (var m in Mods().Where(m => m.Old)) { Install(m.Id); done.Add(m.Name); } return done; }
+    // Glovebox's own features always come along. Extra mods only when you ask for them.
+    public int InstallParts() { Parked(); Need(); InstallCore(); return Parts(); }
+    int Parts() { int n = 0; foreach (var m in Mods().Where(m => m.Listed && m.Part && !m.Installed)) { Install(m.Id); n++; if (Directory.Exists(P("glovebox", "removed", m.Id))) Toggle(Mods().First(x => x.Id == m.Id), false); } return n; } // taken out in an older Glovebox: it comes back switched off
+    public int InstallAll() { int n = InstallParts(); foreach (var m in Mods().Where(m => m.Listed && (!m.Installed || m.Old))) { Install(m.Id); n++; } return n; }
+    // Brings everything up to date. Never adds an extra mod you don't have.
+    public List<string> Update() { var done = new List<string>(); if (!Ready || Running()) return done; if (HaveCore != coreVersion && coreVersion != "") { InstallCore(); done.Add("Glovebox"); } if (Parts() > 0 && done.Count == 0) done.Add("Glovebox"); foreach (var m in Mods().Where(m => m.Old)) { Install(m.Id); string n = m.Part ? "Glovebox" : m.Name; if (!done.Contains(n)) done.Add(n); } return done; }
 
     static void Move(string a, string b) { Directory.CreateDirectory(Path.GetDirectoryName(b)); if (Directory.Exists(b)) Directory.Delete(b, true); Directory.Move(a, b); }
     public void Toggle(ShopMod m, bool on) { Parked(); if (m.On != on) Move(Path.Combine(m.On ? ModsDir : OffDir, m.Id), Path.Combine(on ? ModsDir : OffDir, m.Id)); }

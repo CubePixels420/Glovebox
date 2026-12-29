@@ -1,4 +1,5 @@
 name=Hand doors
-version=1.0
+version=1.1
 author=CubePixels420
 about=Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.
+part=yes

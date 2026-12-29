@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "2.4"
+const VERSION := "2.5"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -12,10 +12,12 @@ const PAGE := "Glovebox"
 var home := ""
 var items: Array[Dictionary] = []   # buttons on the Mods page: { label, what, about }
 var tools: Array[Dictionary] = []   # buttons on the Mods page that do something: { label, run, about }
-var panels: Array[Callable] = []    # extra rows on the Mods page; each makes a Control
+var panels: Array[Dictionary] = []  # extra tabs on the Mods page: { make, tab }
 var mods: Array[Node] = []
 var told := {}
-var _order := 0
+var _groups := [""]                 # headings on the settings page, in order
+var _count := {}
+var _loading := ""                  # heading for the mod that's being loaded
 
 func _ready() -> void:
 	name = &"Glovebox"
@@ -64,30 +66,60 @@ func _mods() -> void:
 		if "glovebox" in m:
 			m.set("glovebox", self)
 		mods.append(m)
+		_loading = "" if _part(home.path_join("mods").path_join(n)) else "Mods"
 		add_child(m)
+		_loading = ""
 		say("Mod %s loaded." % n)
 
+# Glovebox's own features say part=yes in their mod.txt. Everything else is an extra mod.
+static func _part(folder: String) -> bool:
+	return FileAccess.get_file_as_string(folder.path_join("mod.txt")).contains("part=yes")
+
+# Everything is on the one Glovebox page of the game's settings, under headings.
+func _info(page: String, label: String, about: String) -> Dictionary:
+	var g := page if page != PAGE else _loading
+	if not _groups.has(g):
+		_groups.append(g)
+	var at := 900 if g == "Mods" else _groups.find(g) * 50
+	_count[g] = int(_count.get(g, 0)) + 1
+	return { page = PAGE, group = g, label = label, tooltip = about, order = at + _count[g] }
+
 # A button on the Mods page. `what` is a scene, its path, { scene, data }, or a function that returns one of those.
-func add_item(label: String, what: Variant, about := "") -> void:
-	items.append({ label = label, what = what, about = about })
+# `group` also puts it in one of the game's own groups: "Vehicle parts", "Vehicles", "Weapons" or "NPC". It's always under Modded.
+# `settings` is the name of a panel: the thing gets a settings icon that opens it. `first` runs just before it opens.
+func add_item(label: String, what: Variant, about := "", group := "", settings := "", first := Callable()) -> void:
+	items.append({ label = label, what = what, about = about, group = group, settings = settings, first = first })
 
 # A button on the Mods page that runs a function instead of spawning something.
 func add_tool(label: String, run: Callable, about := "") -> void:
 	tools.append({ label = label, run = run, about = about })
 
-# A row of your own on the Mods page. `make` returns a new Control each time the page opens.
-func add_panel(make: Callable) -> void:
-	panels.append(make)
+# Controls of your own. They open from a button on the Tools tab, and from the settings icon of things that name this panel.
+func add_panel(make: Callable, tab := "More") -> void:
+	panels.append({ make = make, tab = tab })
 
-# A setting with several choices. `changed` is called with the number of the chosen one. `page` is the settings tab.
+# Remembers something of yours until the next time you play.
+func keep(key: String, value: Variant) -> void:
+	var st := get_node_or_null(^"/root/Settings")
+	if st:
+		st.call("set_value", "glovebox/kept/" + key, value)
+
+func kept(key: String, otherwise: Variant) -> Variant:
+	var st := get_node_or_null(^"/root/Settings")
+	if st == null or not st.has_method("define"):
+		return otherwise
+	st.call("define", "glovebox/kept/" + key, otherwise, { hidden = true })
+	var v: Variant = st.call("get_value", "glovebox/kept/" + key, otherwise)
+	return v if typeof(v) == typeof(otherwise) else otherwise
+
+# A setting with several choices. `changed` is called with the number of the chosen one. `page` is a heading on the Glovebox page.
 func add_choice(key: String, label: String, about: String, choices: Array, chosen: int, changed: Callable, page := PAGE) -> void:
 	var st := get_node_or_null(^"/root/Settings")
 	if st == null or not st.has_method("define") or not st.has_method("bind"):
 		changed.call(chosen)
 		return
-	st.call("define", "glovebox/" + key, chosen, { page = page, label = label, tooltip = about, options = choices, order = _order })
+	st.call("define", "glovebox/" + key, chosen, _info(page, label, about).merged({ options = choices }))
 	st.call("bind", "glovebox/" + key, func(v: Variant) -> void: changed.call(int(v)))
-	_order += 1
 
 # A slider. `changed` is called with the number now and whenever it moves.
 func add_slider(key: String, label: String, about: String, low: float, high: float, step: float, value: float, changed: Callable, page := PAGE) -> void:
@@ -95,9 +127,8 @@ func add_slider(key: String, label: String, about: String, low: float, high: flo
 	if st == null or not st.has_method("define") or not st.has_method("bind"):
 		changed.call(value)
 		return
-	st.call("define", "glovebox/" + key, value, { page = page, label = label, tooltip = about, min = low, max = high, step = step, order = _order })
+	st.call("define", "glovebox/" + key, value, _info(page, label, about).merged({ min = low, max = high, step = step }))
 	st.call("bind", "glovebox/" + key, func(v: Variant) -> void: changed.call(float(v)))
-	_order += 1
 
 # A switch on the Glovebox page of the game's settings. `changed` is called with true or false now and whenever it's flipped.
 func add_switch(key: String, label: String, about: String, on: bool, changed: Callable, page := PAGE) -> void:
@@ -105,9 +136,8 @@ func add_switch(key: String, label: String, about: String, on: bool, changed: Ca
 	if st == null or not st.has_method("define") or not st.has_method("bind"):
 		changed.call(on)
 		return
-	st.call("define", "glovebox/" + key, on, { page = page, label = label, tooltip = about, order = _order })
+	st.call("define", "glovebox/" + key, on, _info(page, label, about))
 	st.call("bind", "glovebox/" + key, func(v: Variant) -> void: changed.call(bool(v)))
-	_order += 1
 
 func _added(n: Node) -> void:
 	if n is RigidBody3D and _is_car(n):

@@ -114,7 +114,7 @@ static func make_wheel(into: Node3D, what: String) -> void:
 
 static func _wheel_of(n: Node) -> VehicleWheel:
 	for i in 3:
-		n = n.get_parent()
+		n = n.get_parent() if n else null
 		if n is VehicleWheel:
 			return n
 	return null

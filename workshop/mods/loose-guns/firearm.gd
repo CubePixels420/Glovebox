@@ -1,6 +1,8 @@
 extends "res://addons/tld_items/tld_firearm.gd"
 # The game's guns, also while they're carried loosely.
 
+const Hold := preload("hold.gd")
+
 static var loose_on := true
 const KICK := 1.6        # how hard a shot throws the gun back in your hands, for each kilogram
 
@@ -14,10 +16,12 @@ func _held() -> RigidBody3D:
 	var b := super()
 	return b if b else _loose()
 
-# Where it's carried is up to the player, so it isn't put in shooting position.
+# Where it's carried is up to the player, so it isn't put in shooting position. The hands do go where they belong on it.
 func _pose(b: RigidBody3D, dt: float) -> void:
 	if b != _loose():
 		super(b, dt)
+	elif Hold.can(self, b):
+		_hands(b, _grip(b, "RHPos", Vector3.ZERO))
 
 # Backwards along the barrel, which is how the game asks for it.
 func cam_fwd() -> Vector3:
