@@ -2,6 +2,7 @@
 
 ## Mods, December 29, 2026
 
+- New mod: RV. A 1970s camper to drive and live in: dinette, sofa, kitchen, bathroom, bed and a bunk over the cab. About a hundred drawers, cupboards, windows, curtains and switches work, eight people can sit down, and you can walk around inside while it drives. The engine, radiator, headlights, radio, battery, bumpers, doors and wheels come off like on any other car.
 - New mod: Driver bot. Spawn the robot, put it in an empty driver seat and ride along. It follows the road, waits a minute at every building and only drives with someone on board. Its speed and its waiting time are in the mod settings.
 - Hose Mod 1.17 keeps the seated fitting attached to the waist when the hose rises over a cushion.
 - Hose Mod 1.16 releases the pee action when the bar empties so it can refill. Updated players can still see the hose until you put it away.
