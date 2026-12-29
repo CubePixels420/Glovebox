@@ -1,0 +1,4 @@
+name=Punching switch
+version=1.0
+author=CubePixels420
+about=A setting that turns punching off.

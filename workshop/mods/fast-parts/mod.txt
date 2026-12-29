@@ -1,0 +1,4 @@
+name=Fast engine and grip wheels
+version=1.0
+author=CubePixels420
+about=A very fast engine that fits any car, and high-grip wheels. Spawn them from Mods in the pause menu.
