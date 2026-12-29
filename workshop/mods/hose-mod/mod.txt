@@ -1,4 +1,4 @@
 name=Hose Mod
-version=1.3
+version=1.4
 author=CubePixels420 with Codex
-about=Hold the pee key for a short, smooth tan hose that follows your hips. Enable this mod to see other players' hoses during their streams.
+about=Hold the pee key for a hand-held tan hose that aims with your view and sways as you move. Enable this mod to see other players' hoses during their streams.
