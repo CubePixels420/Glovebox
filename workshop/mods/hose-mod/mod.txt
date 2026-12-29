@@ -1,4 +1,4 @@
 name=Hose Mod
-version=1.6
+version=1.7
 author=CubePixels420 with Codex
 about=Hold the pee key for a short, all-tan belt hose with a swinging drain valve. Enable this mod to see other players' hoses during their streams.

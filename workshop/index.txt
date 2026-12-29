@@ -35,9 +35,9 @@ part	fps-boost
 file	fps-boost	check.gd	32d9c087a17c412e0bbad3ea7a583f480379553ab8009d53521141cbfb93adc2	6608
 file	fps-boost	mod.gd	4d1513d4a3817022b37e42db5efe7d4bd05d2a67d1a7c33d4772c0eee43156fc	12762
 file	fps-boost	mod.txt	d4ff445ad75734a09d0bdc1d114c0a58f7f071a4d5867131a8f3416eebd9b99b	237
-mod	hose-mod	1.6	Hose Mod	CubePixels420 with Codex	Hold the pee key for a short, all-tan belt hose with a swinging drain valve. Enable this mod to see other players' hoses during their streams.
-file	hose-mod	mod.gd	dc77e229d9dd51d132c6b038436b980baaf125adc23ee58d38e1297d1b1ae743	7718
-file	hose-mod	mod.txt	c3fc9bce3db8434a8e99cf4f890972a6cd3d59d02a230c032778be0efd1928a8	207
+mod	hose-mod	1.7	Hose Mod	CubePixels420 with Codex	Hold the pee key for a short, all-tan belt hose with a swinging drain valve. Enable this mod to see other players' hoses during their streams.
+file	hose-mod	mod.gd	da26315d5349760a544b0e0b5404453c7e2929d53ad3c0ff5497b37733e1befb	7946
+file	hose-mod	mod.txt	442d00aed7dacbb5c7bc7c436ac51744db43e5f3378c52db927528593017894d	207
 mod	interiors	1.2	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
@@ -73,6 +73,7 @@ part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	1.6.1, December 29, 2026	Hose Mod 1.7 shortens the hose, limits its swing and angles the outlet 12 degrees back from vertical.
 change	1.6.1, December 29, 2026	Hose Mod 1.6 uses one tan finish on the centered belt fitting, short gravity-driven hose and angled outlet. The stream follows the outlet.
 change	1.6.1, December 29, 2026	Space no longer spins the car round at speed with high-grip wheels or the fast engine. Slow handbrake turns still work
 change	1.6.1, December 29, 2026	The fast engine doesn't swing the back out in turns

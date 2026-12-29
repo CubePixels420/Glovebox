@@ -76,7 +76,7 @@ class Hose extends Node3D:
 	var pelvis := -1
 	var frame := -1
 	var wearer_id := 0
-	var drop := 0.115
+	var drop := 0.074
 	var previous := Vector3.ZERO
 	var speed := Vector3.ZERO
 	var swing := Vector3.DOWN
@@ -86,6 +86,8 @@ class Hose extends Node3D:
 	var pendant := Node3D.new()
 	var line := MeshInstance3D.new()
 	var elbow := Node3D.new()
+	var nozzle := Node3D.new()
+	const SPOUT_LENGTH := 0.032
 
 	func _part(parent: Node3D, mesh: PrimitiveMesh, at: Vector3, angles := Vector3.ZERO) -> MeshInstance3D:
 		mesh.material = tan
@@ -111,7 +113,7 @@ class Hose extends Node3D:
 		tan.albedo_color = Color("#d2b48c")
 		tan.roughness = 0.72
 		tan.cull_mode = BaseMaterial3D.CULL_DISABLED
-		# Belt bulkhead, hex union and a hanging right-angle drain valve.
+		# Belt bulkhead, hex union and a hanging drain valve.
 		var forward := Vector3(PI / 2, 0, 0)
 		_part(self, _pipe(0.037, 0.035, 6), Vector3(0, 0, 0.018), forward)
 		_part(self, _pipe(0.025, 0.014), Vector3(0, 0, -0.006), forward)
@@ -121,10 +123,13 @@ class Hose extends Node3D:
 		pendant.add_child(line)
 		pendant.add_child(elbow)
 		_part(elbow, _pipe(0.022, 0.032, 6), Vector3.ZERO)
-		var spout := _pipe(0.014, 0.043)
+		# Aim twelve degrees behind vertical. The mesh and emitter share one axis.
+		elbow.add_child(nozzle)
+		nozzle.rotation.x = deg_to_rad(-102.0)
+		var spout := _pipe(0.014, SPOUT_LENGTH)
 		spout.cap_top = false
-		_part(elbow, spout, Vector3(0, 0, -0.022), -forward)
-		_part(elbow, _pipe(0.018, 0.009, 6), Vector3(0, 0, -0.029), -forward)
+		_part(nozzle, spout, Vector3.FORWARD * (SPOUT_LENGTH * 0.5), -forward)
+		_part(nozzle, _pipe(0.018, 0.006, 6), Vector3.FORWARD * 0.022, -forward)
 		var lever := BoxMesh.new()
 		lever.size = Vector3(0.012, 0.046, 0.009)
 		_part(elbow, _pipe(0.007, 0.034), Vector3(0.016, 0, 0), Vector3(0, 0, PI / 2))
@@ -177,8 +182,8 @@ class Hose extends Node3D:
 				rate = (rate + force.slide(swing) * (h / drop)) * exp(-5.5 * h)
 				swing = (swing + rate * h).normalized()
 				# Limit travel at the swivel to keep the valve below the belt.
-				if swing.y > -0.78:
-					swing = (Vector3.DOWN + swing.slide(Vector3.UP).normalized() * 0.8).normalized()
+				if swing.y > -0.91:
+					swing = (Vector3.DOWN + swing.slide(Vector3.UP).normalized() * 0.45).normalized()
 					rate *= 0.25
 				rate = rate.slide(swing)
 		previous = pivot
@@ -189,11 +194,11 @@ class Hose extends Node3D:
 		line.scale.y = drop
 		line.position.y = -drop * 0.5
 		elbow.position.y = -drop
-		outlet = elbow.to_global(Vector3.FORWARD * 0.0435)
+		outlet = nozzle.to_global(Vector3.FORWARD * SPOUT_LENGTH)
 		show()
 		if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
 			var correction := Basis(Quaternion(JET.normalized(), Vector3.FORWARD))
-			stream.global_transform = Transform3D(elbow.global_basis * correction, outlet)
+			stream.global_transform = Transform3D(nozzle.global_basis * correction, outlet)
 
 	func _length() -> float:
 		if pelvis >= 0 and is_instance_valid(skeleton):
@@ -201,5 +206,5 @@ class Hose extends Node3D:
 			if knee >= 0:
 				var hip := skeleton.get_bone_global_rest(pelvis).origin
 				var leg := skeleton.get_bone_global_rest(knee).origin - hip
-				return clampf((skeleton.global_basis * leg).length() * 0.25, 0.09, 0.15)
-		return 0.115
+				return clampf((skeleton.global_basis * leg).length() * 0.16, 0.058, 0.096)
+		return 0.074
