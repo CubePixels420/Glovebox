@@ -5,10 +5,15 @@ const Bag := preload("bag.gd")
 const DIR := "res://glovebox/mods/air-lift/"
 const MOST := 0.5            # metres
 const RATE := 0.20           # metres a second
+const DEEP := 0.35           # how far it may be slammed at the most
+const DROP := 0.9            # metres a second when it slams
+const TILT := 20.0           # degrees of camber
 
 var car: RigidBody3D
 var bags: Array = []         # one for every wheel, also where there's none on
 var want := PackedFloat32Array()
+var camber := PackedFloat32Array()  # degrees for every wheel, below zero: the top leans in
+var _drawn := {}
 var _until := 0
 var _pump: AudioStreamPlayer3D
 var _hiss: AudioStreamPlayer3D
@@ -28,6 +33,7 @@ func _ready() -> void:
 			b.set("gone", _gone)
 			bags.append(b)
 	want.resize(bags.size())
+	camber.resize(bags.size())
 
 func has_any() -> bool:
 	return bags.any(func(b: Node) -> bool: return b.mounted)
@@ -71,8 +77,51 @@ func height(which: Array) -> float:
 
 func move(which: Array, by: float) -> void:
 	_claim()
+	# Coming up from slammed, all of them get level at 0 first.
+	var deep := which.any(func(i: int) -> bool: return want[i] < 0.0)
 	for i: int in which:
-		want[i] = clampf(want[i] + by, 0.0, MOST)
+		if by > 0.0 and deep:
+			want[i] = minf(want[i] + by, 0.0) if want[i] < 0.0 else want[i]
+		else:
+			want[i] = clampf(want[i] + by, minf(want[i], 0.0), MOST)
+
+# All the way down: the bags let go and the body comes to just above the ground.
+func slam(which: Array) -> void:
+	_claim()
+	var low: float = (car.get("_body_box") as AABB).position.y
+	for i: int in which:
+		var w: VehicleWheel = bags[i].wheel
+		var ground: float = w.mount.y + bags[i].up - w.distance - w.radius
+		want[i] = -clampf(low - ground - 0.02, 0.03, DEEP)
+
+# The front or the back wheels lean by this many degrees.
+func lean(front: bool, deg: float) -> void:
+	_claim()
+	for i in bags.size():
+		if is_front(bags[i]) == front:
+			camber[i] = clampf(deg, -TILT, TILT)
+
+func is_front(b: Node) -> bool:
+	var mid := 0.0
+	for q: Node in bags:
+		mid += q.wheel.mount.z / bags.size()
+	return b.wheel.mount.z < mid
+
+# The game draws the wheels upright every frame, right before this.
+func _process(_dt: float) -> void:
+	for i in camber.size():
+		if camber[i] == 0.0:
+			continue
+		var b: Node = bags[i]
+		var w: VehicleWheel = b.wheel
+		if _drawn.has(i) and w.transform.is_equal_approx(_drawn[i]):
+			continue
+		var turn := Basis(Vector3.BACK, deg_to_rad(-camber[i] * b.side))
+		var hub := Vector3(b.place.x, w.position.y, w.position.z)
+		w.transform = Transform3D(turn * w.basis, hub + turn * (w.position - hub))
+		if is_instance_valid(w.hub):
+			w.hub.transform = w.transform
+		_drawn[i] = w.transform
 
 func _claim() -> void:
 	_until = Time.get_ticks_msec() + 900
@@ -89,7 +138,7 @@ func _physics_process(dt: float) -> void:
 		var to: float = want[i] if b.mounted else 0.0
 		if absf(b.up - to) > 0.0005:
 			goes += to - b.up
-			b.lift(move_toward(b.up, to, RATE * 1.3 * dt))
+			b.lift(move_toward(b.up, to, (DROP if to < 0.0 and to < b.up else RATE * 1.3) * dt))
 	if goes != 0.0 and car.sleeping and car.get("_remote") != true:
 		car.sleeping = false
 	_noise(goes)
@@ -155,18 +204,20 @@ func _change(on: bool) -> void:
 # ---------- shared and saved ----------
 
 func save_data() -> Dictionary:
-	return { want = Array(want).map(func(h: float) -> float: return snappedf(h, 0.001)) } if has_any() else {}
+	var leans := Array(camber).any(func(c: float) -> bool: return c != 0.0)
+	return { want = Array(want).map(func(h: float) -> float: return snappedf(h, 0.001)), camber = Array(camber) } if has_any() or leans else {}
 
 func load_data(d: Dictionary) -> void:
 	var l: Variant = d.get("want", [])
 	if l is Array:
-		_take(l)
+		var c: Variant = d.get("camber", [])
+		_take(l + (c if c is Array and l.size() == want.size() else []))
 		for i in bags.size():
 			if bags[i].mounted:
 				bags[i].lift(want[i])
 
 func get_net_state() -> Array:
-	return Array(want).map(func(h: float) -> float: return snappedf(h, 0.005))
+	return Array(want).map(func(h: float) -> float: return snappedf(h, 0.005)) + Array(camber).map(func(c: float) -> float: return snappedf(c, 0.5))
 
 func apply_net_state(state: Array, _age := 0.0) -> void:
 	if Time.get_ticks_msec() >= _until:
@@ -175,4 +226,8 @@ func apply_net_state(state: Array, _age := 0.0) -> void:
 func _take(l: Array) -> void:
 	for i in mini(l.size(), want.size()):
 		if l[i] is float or l[i] is int:
-			want[i] = clampf(float(l[i]), 0.0, MOST)
+			want[i] = clampf(float(l[i]), -DEEP, MOST)
+	var n := want.size()
+	for i in mini(l.size() - n, n):
+		if l[n + i] is float or l[n + i] is int:
+			camber[i] = clampf(float(l[n + i]), -TILT, TILT)

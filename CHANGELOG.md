@@ -2,6 +2,9 @@
 
 ## 1.7, December 29, 2026
 
+- Slam it: with the air lift at 0, keep the right mouse button down on the remote for two seconds and the car drops to just above the ground. It still drives. The left button brings it back up.
+- Camber: lean the front and back wheels in or out by up to 20 degrees, on any car. Glovebox > Tools > Air lift.
+- Negative offsets: the spacer slider goes down to -150 mm, which pulls the wheels in.
 - You decide what other people may do in your game: spawn, delete, god mode, flying, teleport, game speed, weather and the other developer tools. For everyone, or for one person. It's on Glovebox > Players, with a kick button.
 - The limits also hold for people without Glovebox where your game has a say: they can't spawn or delete. When one of them flies you're told, or they get kicked, your choice in the settings.
 - New Dev tab on the Glovebox page with everything from the game's hidden dev menu: god mode, flying, game speed, going to places and cars, weather and events, and all the other developer tools.

@@ -64,14 +64,14 @@ func _spacers() -> Control:
 	all.name = "Spacers"
 	all.add_theme_constant_override("separation", 14)
 	var grid := _grid(all)
-	_slide(grid, "Thickness", mm, 10.0, 200.0, 5.0, func(v: float) -> String: return "%d mm" % int(v), func(v: float) -> void: mm = v)
+	_slide(grid, "Offset", mm, -150.0, 200.0, 5.0, func(v: float) -> String: return "%d mm%s" % [int(v), "" if v > 5.0 else " (wheel goes in)" if v < -5.0 else " (none)"], func(v: float) -> void: mm = v)
 	_slide(grid, "On every wheel", each, 1.0, 4.0, 1.0, func(v: float) -> String: return str(int(v)), func(v: float) -> void: each = v)
 	var two := HFlowContainer.new()
 	all.add_child(two)
 	var tip := "Take the wheel off, put this on the hub, then put the wheel back. You can stack up to four."
 	_button(two, "Spawn 1", tip, func() -> void: _spawn(Parts.spacer_data(mm), 1))
 	_button(two, "Spawn 4", tip, func() -> void: _spawn(Parts.spacer_data(mm), 4))
-	_button(two, "Put on the car I'm looking at", "Spacers on every wheel, as many as you picked. The wheels stay on.", func() -> void: _put(int(each)))
+	_button(two, "Put on the car I'm looking at", "Spacers on every wheel, as many as you picked. The wheels stay on.", func() -> void: _put(int(each) if absf(mm) > 5.0 else 0))
 	_button(two, "Take them off that car", "", func() -> void: _put(0))
 	return all
 

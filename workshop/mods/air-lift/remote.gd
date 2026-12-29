@@ -11,6 +11,7 @@ static var _tried := false
 
 var pick := 0
 var _dir := 0
+var _low := 0.0              # how long down has been held with the car all the way down
 var _lift: Node              # the car it's working on
 var _t := 0.0
 var _text: Label3D
@@ -171,13 +172,20 @@ func _physics_process(dt: float) -> void:
 		_lift = _find(who)
 		if _hint == 0:
 			_hint = 1
-			get_node(^"/root/Core").call("toast", "Air lift: scroll picks the wheels, left mouse button up, right mouse button down." if _lift else "No car with an air lift near you. Put one on from Glovebox > Tools > Air lift.")
+			get_node(^"/root/Core").call("toast", "Air lift: scroll picks the wheels, left mouse button up, right mouse button down. Hold down for two seconds at 0 to slam it." if _lift else "No car with an air lift near you. Put one on from Glovebox > Tools > Air lift.")
 	if _lift:
 		var g: Array = _lift.groups()
 		if not g.is_empty():
 			pick = posmod(pick, g.size())
 			if _dir != 0:
 				_lift.move(g[pick][1], _dir * Lift.RATE * dt)
+			# Keep holding down at zero for two seconds and it slams.
+			var h: float = _lift.height(g[pick][1])
+			_low = _low + dt if _dir < 0 and absf(h) < 0.0015 else 0.0
+			if _low >= 2.0:
+				_low = 0.0
+				_lift.slam(g[pick][1])
+				_click()
 	_show()
 
 func _show() -> void:
@@ -187,10 +195,11 @@ func _show() -> void:
 		var g: Array = _lift.groups()
 		if not g.is_empty():
 			var now: Array = g[posmod(pick, g.size())]
-			t = "%s\n%d cm" % [now[0], roundi(_lift.height(now[1]) * 100.0)]
+			var h: float = _lift.height(now[1])
+			t = "%s\n%s" % [now[0], "SLAMMED" if h < -0.01 else "SLAM..." if _low > 0.3 else "%d cm" % roundi(h * 100.0)]
 			for i: int in now[1]:
 				var b: Node = _lift.bags[i]
-				lit.append(("F" if _is_front(b) else "R") + ("L" if b.side < 0.0 else "R"))
+				lit.append(("F" if _lift.is_front(b) else "R") + ("L" if b.side < 0.0 else "R"))
 	var all := "%s %s %d" % [t, lit, _dir]
 	if all == _shown or _text == null:
 		return
@@ -204,9 +213,3 @@ func _show() -> void:
 			(_keys[n] as Node3D).transform = (_rest[n] as Transform3D).translated(Vector3(0, 0, -0.0022 if down else 0.0))
 	if _keys.has("Knob"):
 		(_keys.Knob as Node3D).transform = (_rest.Knob as Transform3D).rotated_local(Vector3.RIGHT, pick * 0.5)
-
-func _is_front(b: Node) -> bool:
-	var mid := 0.0
-	for q: Node in _lift.bags:
-		mid += q.wheel.mount.z / _lift.bags.size()
-	return b.wheel.mount.z < mid
