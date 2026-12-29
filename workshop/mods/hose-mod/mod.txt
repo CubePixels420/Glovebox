@@ -1,0 +1,4 @@
+name=Hose Mod
+version=1.0
+author=CubePixels420 with Codex
+about=Hold the pee key to reveal a springy peach-tan rubber hose clipped to your right hip. The stream follows its metal nozzle. Only you see it.
