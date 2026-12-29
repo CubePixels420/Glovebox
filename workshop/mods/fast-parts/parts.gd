@@ -56,7 +56,7 @@ static func wheel_data(size: String, how := {}) -> Dictionary:
 	h.f = 1.0 if size == "small" else 0.0
 	h.merge(how, true)
 	var r: float = RADIUS[size] * h.s
-	return { type = "wheel", title = ["High-grip wheel", "NT03 wheel", "Big rig show wheel"][clampi(roundi(h.n), 0, 2)], mass = MASS[size], tyre = true,
+	return { type = "wheel", title = "High-grip wheel" if not plain(h) else ["Red wheel", "NT03 wheel", "Big rig wheel"][clampi(roundi(h.n), 0, 2)], mass = MASS[size], tyre = true,
 			source = "maker:%s%s:L~%s%s#%s" % [SELF, MARK, DIR, WHEELS[size], write(h)], boxes = [[Vector3(WIDTH[size] * h.w * minf(1.0, h.s / 0.7), r * 2.0, r * 2.0), Transform3D()]] }
 
 static func write(h: Dictionary) -> String:
@@ -69,6 +69,10 @@ static func read(src: String) -> Dictionary:
 		if out.has(k) and e.get_slice("=", 1).is_valid_float():
 			out[k] = clampf(e.get_slice("=", 1).to_float(), LIMITS[k].x, LIMITS[k].y)
 	return out
+
+# One of ours that only looks good: as much grip as the car's own.
+static func plain(h: Dictionary) -> bool:
+	return h.g <= 1.001 and h.b <= 0.001
 
 static func is_grip(src: String) -> bool:
 	return src.begins_with("maker:" + SELF + MARK)
@@ -336,10 +340,11 @@ func _physics_process(dt: float) -> void:
 		if m is VehicleWheel and m.mounted:
 			on += 1
 			if is_grip(m.look_src) and not m.has_meta(&"no_tyre"):
-				good += 1
 				var h := read(m.look_src)
-				grips += h.g
-				calm += h.b
+				if not plain(h):
+					good += 1
+					grips += h.g
+					calm += h.b
 				# The game doesn't believe in wheels under 10 cm and would keep the old height for them.
 				var look: Variant = m.get("_look")
 				if is_instance_valid(look):
