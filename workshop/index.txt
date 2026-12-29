@@ -3,8 +3,8 @@ core	1.7.3
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
-corefile	core	glovebox/lend.gd	87e71d5b4e69b154d549409e9e169e5f58c9733327ef9cc3de4860cc88d6d426	5640
-corefile	core	glovebox/loader.gd	7e43a7a748c07b2451fc0fecf98cfa411fcc4bce0b8c5225b865d66896f2e59c	8638
+corefile	core	glovebox/lend.gd	5f0b7ad66c0291a5a9411ab95bfd3f04787b46875a98cb1d635cd5b7a3d9bede	5700
+corefile	core	glovebox/loader.gd	b9ac82723f92d2034271ce2809c0946cde9507165d7bba47b16caa40e27f5cc9	8638
 corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12bbf33de3b731420	23960
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
 corefile	core	glovebox/share.gd	4188ca75b37d55c8ee3b76520886910ca82e92ceda19355474ba8906f95c7d89	12663
@@ -97,6 +97,15 @@ mod	mirrors	1.3	Mirrors and visors	CubePixels420	The rear-view mirror turns to t
 part	mirrors
 file	mirrors	mod.gd	a06f249bd0f9a98c82d7a43615b60d7fbbf61611983ab339e0330b42f93a2d77	6230
 file	mirrors	mod.txt	791865a545c35161e462ea52fe4fc567f2c01ef20fa204d1bab9b00406b44919	157
+mod	peel	1.0	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
+file	peel	body.gd	30ed7f9ef1e11885c6ed6cf8d7f6099208bfc9c070c7f823e6827dd3fc83c2dc	5466
+file	peel	car.gd	b0376e14c93ce0445eb86727cfc72090269b3afa97ae3c43f37fb233dd81946e	6301
+file	peel	dial.png	7b4d83edc2033769c1841263e1771a161e3f928baec6ba3417035658107ace7f	14442
+file	peel	mod.gd	33cb00e9513ca6b7b60656855e4a5c9f231ec6c0242e6b9d7f3873c35dacc9b5	694
+file	peel	mod.txt	96a38c64314b8a3ce2583388cc5b5131d7bcc36efce8f6e6dca3bac1b3672564	284
+file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
+file	peel	peel.glb	ec05c366148eccb1a70640bf63675ed101b63b160c2f6c40f7b49cd825efd79e	661204
+file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
 mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off.
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
@@ -153,6 +162,7 @@ change	1.7, December 29, 2026	The pop-up and the chat message for people without
 change	1.7, December 29, 2026	FPS boost: cars and items more than 250 metres from everybody that keep moving for no reason are put to sleep, so stuff you left far away no longer costs FPS. The log also says what's awake, to find out what's slow.
 change	1.7, December 29, 2026	People without Glovebox get the link in chat a second time a minute after they join.
 change	1.7, December 29, 2026	Spoilers: putting one on while the trunk is open no longer leaves it turned over when you close it.
+change	1.7, December 29, 2026	New: Peel P50, the smallest car ever made. One seat, one door, three wheels and a moped engine beside you. In the spawn list under Vehicles. (Model: "Peel P50 Low Poly" by alexabbbb, CC BY 4.0)
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
