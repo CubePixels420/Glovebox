@@ -9,6 +9,7 @@
 - FPS boost: cars and items more than 250 metres from everybody that keep moving for no reason are put to sleep, so stuff you left far away no longer costs FPS. The log also says what's awake, to find out what's slow.
 - People without Glovebox get the link in chat a second time a minute after they join.
 - Spoilers: putting one on while the trunk is open no longer leaves it turned over when you close it.
+- New: Peel P50, the smallest car ever made. One seat, one door, three wheels and a moped engine beside you. In the spawn list under Vehicles. (Model: "Peel P50 Low Poly" by alexabbbb, CC BY 4.0)
 - New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 - Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 - The fire extinguisher has its nozzle on top now, and that's where the powder comes out.

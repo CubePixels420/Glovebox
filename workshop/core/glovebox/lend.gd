@@ -10,7 +10,7 @@ const OURS := "maker:res://glovebox/"
 const DISC := "parts/tire_disztarcsa/tire_disztarcsa.tscn"
 # A piece of our source, and what the others see.
 const LOOKS := { "make_engine": "maker:res://addons/tld_items/tld_engines.gd|make:car07engine1", "make_spacer": FOUND + DISC, "make_bag": FOUND + "ballfocilabda/ballfocilabda.tscn", "make_bot": FOUND + "music_box/music_box.tscn", "make_spoiler": FOUND + "deszka/deszka.tscn" }
-const SCENES := { "rv.tscn": "res://addons/tld_items/cars/car07_full.tscn", "extinguisher.tscn": FOUND + "cleaning/paint_spray/paint_spray.tscn", "torch.tscn": FOUND + "cleaning/paint_spray/paint_spray.tscn", "glow.tscn": FOUND + "music_box/music_box.tscn", "hammer.tscn": FOUND + "melee/crowbar/crowbar.tscn", "remote.tscn": FOUND + "music_box/music_box.tscn" }
+const SCENES := { "peel.tscn": "res://addons/tld_items/cars/car03_full.tscn", "rv.tscn": "res://addons/tld_items/cars/car07_full.tscn", "extinguisher.tscn": FOUND + "cleaning/paint_spray/paint_spray.tscn", "torch.tscn": FOUND + "cleaning/paint_spray/paint_spray.tscn", "glow.tscn": FOUND + "music_box/music_box.tscn", "hammer.tscn": FOUND + "melee/crowbar/crowbar.tscn", "remote.tscn": FOUND + "music_box/music_box.tscn" }
 const AGAIN := [3.0, 7.0, 14.0, 25.0]  # seconds after somebody came in: he may still have been loading
 
 var glovebox: Node
