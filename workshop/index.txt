@@ -97,12 +97,12 @@ mod	mirrors	1.3	Mirrors and visors	CubePixels420	The rear-view mirror turns to t
 part	mirrors
 file	mirrors	mod.gd	a06f249bd0f9a98c82d7a43615b60d7fbbf61611983ab339e0330b42f93a2d77	6230
 file	mirrors	mod.txt	791865a545c35161e462ea52fe4fc567f2c01ef20fa204d1bab9b00406b44919	157
-mod	peel	1.1	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
-file	peel	body.gd	5dbebf83a6b48573a876979b5dc86759a33e559522d5102655261394e470bf63	5756
-file	peel	car.gd	4e3ad6663b147cb3b95d623d409c6b5d5c4f20c26b2eb6893a57ae2438335fef	7069
+mod	peel	1.2	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
+file	peel	body.gd	138a92d749529f974b8a50e4d8ebd17541f3dc435d888c195b07ee5d658f4fb0	5804
+file	peel	car.gd	93c44f05cc095827714958e17e2e8e785b6d6e8211a0653f52e9daaa96c43661	8351
 file	peel	dial.png	7b4d83edc2033769c1841263e1771a161e3f928baec6ba3417035658107ace7f	14442
 file	peel	mod.gd	33cb00e9513ca6b7b60656855e4a5c9f231ec6c0242e6b9d7f3873c35dacc9b5	694
-file	peel	mod.txt	7d0ad9e0a596f48140dd15b6f8175bbf4b05193d8b89bea801e2f1d15ec36be5	284
+file	peel	mod.txt	54a11071ad66467fa0a2e1d7584f1cb2cb952f755dfb7fb154519ab74d0e29ff	284
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
@@ -110,10 +110,10 @@ mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
 file	punching	mod.txt	ac3d3ef9c33bffb4cfc2ec2a3dd0a28b4170f60f47f95a00555aa49fed7187a6	104
-mod	rv	1.2	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.3	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
-file	rv	car.gd	02963bf757883ab86bc14b9735329d22e5c3b029f79357d476ae0bace0849dce	12741
+file	rv	car.gd	d5fea342bd9866d2ae5982de34a09f32775bcc34d7c0eb92c5ecaa056a788a94	13312
 file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
 file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
 file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
@@ -122,7 +122,7 @@ file	rv	extinguisher.png	02f56941dd10717d8b6e69d9231144caf99aa6d8361eaa231c371d9
 file	rv	fit.gd	bae259b721f350b7aeeed55fb55a15c27f00179dbe4f1207776700f77aef1f1d	19488
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	mod.gd	d345496ffb05f85a4128dbda1f641baa0226f17632d1d1ac67216b37ffa554dc	1305
-file	rv	mod.txt	d27422ce2e9ea4be0f380941b442c353c56817de17d016f39d0ccf7a452dffef	341
+file	rv	mod.txt	36a1732ccd540df17d57dff21d251d919c316b9b1a614faf13683f5f82d71916	341
 file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	6e3e6f2b37a92772ad3effeaeaa3d8d430b7d7c38c612390844d6007a777cc5d	6729572
@@ -174,6 +174,8 @@ change	1.7, December 29, 2026	New: Peel P50, the smallest car ever made. One sea
 change	1.7, December 29, 2026	Peel P50: its real size now, and you still fit. The engine sits next to the seat where you can reach it, the radio, key and light switch are on the dash, and the door opens wider. The single back wheel always stands straight, also with camber.
 change	1.7, December 29, 2026	New: underglow and rock lights with a color remote, for every car. 24 colors and white, steady, breathing, flashing or rainbow.
 change	1.7, December 29, 2026	Grip wheels: the size goes down to 10 percent, and they now fit the Peel P50 too.
+change	1.7, December 29, 2026	Peel P50: look at the body where there's nothing else to use and press F, and you carry the whole car. It also has a tow ball now, so trailers hook onto it.
+change	1.7, December 29, 2026	RV: the steering wheel doesn't wobble anymore when you turn it.
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
