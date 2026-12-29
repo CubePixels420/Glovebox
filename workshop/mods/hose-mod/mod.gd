@@ -113,7 +113,7 @@ class Hose extends Node3D:
 		tan.albedo_color = Color("#d2b48c")
 		tan.roughness = 0.72
 		tan.cull_mode = BaseMaterial3D.CULL_DISABLED
-		# Belt bulkhead, hex union and a hanging drain valve.
+		# Belt mount and compact hex coupling.
 		var forward := Vector3(PI / 2, 0, 0)
 		_part(self, _pipe(0.037, 0.035, 6), Vector3(0, 0, 0.018), forward)
 		_part(self, _pipe(0.025, 0.014), Vector3(0, 0, -0.006), forward)
@@ -122,18 +122,13 @@ class Hose extends Node3D:
 		line.mesh.material = tan
 		pendant.add_child(line)
 		pendant.add_child(elbow)
-		_part(elbow, _pipe(0.022, 0.032, 6), Vector3.ZERO)
+		_part(elbow, _pipe(0.019, 0.014, 6), Vector3.ZERO)
 		# Aim twelve degrees behind vertical. The mesh and emitter share one axis.
 		elbow.add_child(nozzle)
 		nozzle.rotation.x = deg_to_rad(-102.0)
 		var spout := _pipe(0.014, SPOUT_LENGTH)
 		spout.cap_top = false
 		_part(nozzle, spout, Vector3.FORWARD * (SPOUT_LENGTH * 0.5), -forward)
-		_part(nozzle, _pipe(0.018, 0.006, 6), Vector3.FORWARD * 0.022, -forward)
-		var lever := BoxMesh.new()
-		lever.size = Vector3(0.012, 0.046, 0.009)
-		_part(elbow, _pipe(0.007, 0.034), Vector3(0.016, 0, 0), Vector3(0, 0, PI / 2))
-		_part(elbow, lever, Vector3(0.032, 0.009, 0), Vector3(0.4, 0, 0))
 
 	func _hip_pose(player: Node3D) -> Transform3D:
 		if not is_instance_valid(body) or body.get_parent() != player or not is_instance_valid(skeleton) or not skeleton.is_inside_tree():
