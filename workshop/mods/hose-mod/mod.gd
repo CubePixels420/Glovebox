@@ -114,8 +114,8 @@ func _process(dt: float) -> void:
 
 class Hose extends Node3D:
 	const LINKS := 14
-	const ANCHOR := Vector3(0, 0.045, -0.135)
-	const OUTLET := Vector3(0, -0.0375, -0.41625)
+	const ANCHOR := Vector3(0, 0.045, -0.115)
+	const OUTLET := Vector3(0, -0.0375, -0.39625)
 	const JET := Vector3(0, 0.35, -1)
 	var body: Node3D
 	var skeleton: Skeleton3D
@@ -132,6 +132,7 @@ class Hose extends Node3D:
 	var wearer: Node3D
 	var lift := 0.0
 	var reach := 1.0
+	var deflection := Vector3.ZERO
 	var pending := false
 
 	func _ready() -> void:
@@ -212,6 +213,7 @@ class Hose extends Node3D:
 			velocity = Vector3(0.06, 0.36, 0.0)
 			lift = 0.0
 			reach = 1.0
+			deflection = Vector3.ZERO
 		else:
 			var motion := pose.basis.inverse() * ((last * OUTLET) - (pose * OUTLET))
 			velocity += motion.limit_length(0.15) * 2.0
@@ -235,14 +237,35 @@ class Hose extends Node3D:
 		if not ProjectSettings.get_setting("physics/3d/run_on_separate_thread", false):
 			_resolve()
 		var start := ANCHOR + Vector3.UP * lift
-		var tip := start + delta * reach
+		var corner := start + delta * reach
+		var tip := corner + deflection
 		var direction := delta.normalized().rotated(Vector3.RIGHT, deg_to_rad(8.0))
-		for part in hose:
-			part.visible = reach > 0.1
-		if reach > 0.1:
+		if deflection.length() > 0.005:
+			_wrap(start, corner, tip)
+			direction = deflection.normalized()
+		else:
+			tip = corner
 			_bend(start, tip, direction)
-			if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
-				stream.global_transform = Transform3D(pose.basis * Basis(Quaternion(JET.normalized(), direction)), pose * tip)
+		if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
+			stream.global_transform = Transform3D(pose.basis * Basis(Quaternion(JET.normalized(), direction)), pose * tip)
+
+	func _wrap(start: Vector3, corner: Vector3, tip: Vector3) -> void:
+		# Round the contact point, leaving the final link tangent to the outlet.
+		var length := start.distance_to(corner)
+		var total := length + corner.distance_to(tip)
+		var first := (corner - start).normalized()
+		var second := (tip - corner).normalized()
+		var radius := minf(0.045, minf(length, total - length) * 0.45)
+		var a := start
+		for i in LINKS:
+			var x := total * (i + 1) / LINKS - length
+			var b := corner + (first if x < 0 else second) * x
+			if absf(x) < radius:
+				var t := (x + radius) / (2.0 * radius)
+				b = corner - first * radius * (1.0 - t) * (1.0 - t) + second * radius * t * t
+			var pad := a.direction_to(b) * 0.003
+			_span(hose[i], a - pad, b if i == LINKS - 1 else b + pad)
+			a = b
 
 	func _physics_process(_dt: float) -> void:
 		if pending and visible and is_instance_valid(wearer):
@@ -260,24 +283,71 @@ class Hose extends Node3D:
 		var travel := global_basis * target
 		lift = 0.0
 		reach = 0.0
-		# Try successively higher routes. Never push a vehicle or another player.
+		deflection = Vector3.ZERO
+		# A car can wrap the cabin in a single collision body. Ignore that body
+		# only when the mount starts inside it. Still test seats, limbs and props.
+		if seated and "seat" in wearer:
+			var seat := wearer.get("seat") as Node3D
+			if is_instance_valid(seat):
+				var car := seat.get("vehicle") as CollisionObject3D if "vehicle" in seat else null
+				if not car:
+					car = seat.get_parent() as CollisionObject3D
+				if is_instance_valid(car):
+					probe.motion = Vector3.ZERO
+					probe.transform = Transform3D(Basis.IDENTITY, to_global(ANCHOR))
+					for hit: Dictionary in space.intersect_shape(probe, 12):
+						if hit.get("rid") == car.get_rid():
+							excluded.append(car.get_rid())
+							probe.exclude = excluded
+							break
+		var found_start := false
 		for step in (5 if seated else 1):
 			var rise := step * 0.035
-			var from := to_global(ANCHOR + Vector3.UP * rise)
-			if seated and _touches_leg(from, from + travel):
+			var origin := to_global(ANCHOR + Vector3.UP * rise)
+			if seated and _touches_leg(origin, origin + travel):
 				continue
-			probe.transform = Transform3D(Basis.IDENTITY, from)
-			probe.motion = Vector3.ZERO
-			if not space.intersect_shape(probe, 1).is_empty():
+			var fraction := _sweep(space, origin, travel)
+			if fraction < 0.0:
 				continue
-			probe.motion = travel
-			var hit := space.cast_motion(probe)
-			var fraction := hit[0] if hit.size() > 0 else 1.0
-			if fraction > reach:
+			if not found_start or fraction > reach:
+				found_start = true
 				reach = fraction
 				lift = rise
 			if reach >= 0.999:
+				return
+		# Interior hitboxes can fill every sample. Keep a visible raised fallback.
+		if not found_start:
+			lift = 0.07 if seated else 0.0
+			reach = 0.65 if seated else 0.3
+			return
+		reach = maxf(reach, 0.025)
+		var corner := to_global(ANCHOR + Vector3.UP * lift) + travel * reach
+		var left := travel.length() * (1.0 - reach)
+		if left < 0.006:
+			return
+		# Test alternatives in vehicle space so the bend follows a banked car.
+		var best := 0.0
+		for axis: Vector3 in [Vector3.UP, Vector3.RIGHT, Vector3.LEFT, Vector3.BACK]:
+			var path := global_basis * axis * left
+			if seated and _touches_leg(corner, corner + path):
+				continue
+			var clear := _sweep(space, corner, path)
+			if clear > best:
+				deflection = axis * left * clear
+				best = clear
+			if best >= 0.999:
 				break
+
+	func _sweep(space: PhysicsDirectSpaceState3D, origin: Vector3, travel: Vector3) -> float:
+		probe.transform = Transform3D(Basis.IDENTITY, origin)
+		probe.motion = Vector3.ZERO
+		if not space.intersect_shape(probe, 1).is_empty():
+			return -1.0
+		probe.motion = travel
+		var hit := space.cast_motion(probe)
+		if hit.is_empty() or hit[0] >= 1.0:
+			return 1.0
+		return maxf(0.0, hit[0] - 0.005 / travel.length())
 
 	func _touches_leg(a: Vector3, b: Vector3) -> bool:
 		for i in range(0, thighs.size(), 2):

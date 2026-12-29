@@ -1,9 +1,9 @@
 glovebox-workshop	1
-core	2.6
+core	2.7
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
-corefile	core	glovebox/loader.gd	069de109ec6170671444b0c9ff8d2a1ff70c487366b6a5706a3da490f73354bd	7924
-corefile	core	glovebox/menu.gd	f567aa497ab81cc848bf037d5b5be39bc858acc6ae4422372d94b49df62b1f9a	18144
+corefile	core	glovebox/loader.gd	f6e510a3a4062b7062256ca58a5115fd5e2c212e00db9b1954ad50a824ed2830	7997
+corefile	core	glovebox/menu.gd	39f95266f77ed60918da6c3bc610317db40e1402458e920fdca7b1860dc3ae04	20368
 corefile	core	glovebox/steady.gd	ef795f150e3d64de2076551ab07c84824e1f8a105de2c44254fa8c985e1f6126	2509
 mod	car-paint	1.1	Car paint	CubePixels420	Pick the color and finish of cars you spawn, or repaint any car. Use the settings icon on a car in the spawn list.
 part	car-paint
@@ -35,9 +35,9 @@ part	fps-boost
 file	fps-boost	check.gd	32d9c087a17c412e0bbad3ea7a583f480379553ab8009d53521141cbfb93adc2	6608
 file	fps-boost	mod.gd	4d1513d4a3817022b37e42db5efe7d4bd05d2a67d1a7c33d4772c0eee43156fc	12762
 file	fps-boost	mod.txt	d4ff445ad75734a09d0bdc1d114c0a58f7f071a4d5867131a8f3416eebd9b99b	237
-mod	hose-mod	1.14	Hose Mod	CubePixels420 with Codex	Tap the pee key to toggle a firmer tan hose with seat clearance and collision checks. Other players need the mod enabled to see it.
-file	hose-mod	mod.gd	06282cb0793d472d490537775e5921fe005258a21e756c0fde71fdf6cf376da8	11524
-file	hose-mod	mod.txt	a407fb7a5f7da79b6004f1c43f239bf18fc96aee6e3cd58546331c494bd46577	197
+mod	hose-mod	1.15	Hose Mod	CubePixels420 with Codex	Tap the pee key to toggle a tan hose that lifts over your lap and bends around obstacles. Other players need the mod enabled to see it.
+file	hose-mod	mod.gd	2fc310d961c366a6ebe03401d69fe188281bc896e66dc612c3a804da9121c0e5	14229
+file	hose-mod	mod.txt	0206b9ddb8ff9cd99cf58e1f348d56f4f053153282f8804bf566f2a3b48a1a40	201
 mod	interiors	1.4	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
@@ -74,6 +74,8 @@ part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	Mods, December 29, 2026	Hose Mod 1.15 moves the mount back 2 cm, keeps the hose visible in cars and bends it around obstacles for local and remote players.
+change	Mods, December 29, 2026	Glovebox 2.7 adds My settings and a read-only mod catalog for guests. Hosts still control Spawn and Tools under Players.
 change	Mods, December 29, 2026	Hose Mod 1.14 toggles on a tap, reduces flex and checks the raised hose against thighs and solid obstacles.
 change	Mods, December 29, 2026	Big slowdown fixed: cars with high-grip wheels or the fast engine never went to rest, so each one kept using your processor even when parked far away
 change	Mods, December 29, 2026	Wheel spacers snap onto the bare hub again when you hold one near it

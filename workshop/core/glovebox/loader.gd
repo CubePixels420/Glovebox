@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "2.6"
+const VERSION := "2.7"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -48,6 +48,8 @@ func _ready() -> void:
 func _mods() -> void:
 	var names := {}
 	for d: String in [ProjectSettings.globalize_path(home), OS.get_executable_path().get_base_dir().path_join("glovebox"), home]:
+		if not DirAccess.dir_exists_absolute(d.path_join("mods")):
+			continue
 		for n in DirAccess.get_directories_at(d.path_join("mods")):
 			names[n] = true
 	var list := names.keys()

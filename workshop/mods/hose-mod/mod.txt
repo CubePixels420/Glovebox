@@ -1,4 +1,4 @@
 name=Hose Mod
-version=1.14
+version=1.15
 author=CubePixels420 with Codex
-about=Tap the pee key to toggle a firmer tan hose with seat clearance and collision checks. Other players need the mod enabled to see it.
+about=Tap the pee key to toggle a tan hose that lifts over your lap and bends around obstacles. Other players need the mod enabled to see it.
