@@ -1,5 +1,6 @@
 name=Fast engine, grip wheels and spacers
-version=1.9
+version=2.0
 author=CubePixels420
-about=A very fast engine that runs on any fuel, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
+about=A very fast engine that runs on any fuel, high-grip wheels in three looks that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
 part=yes
+credits=NT03 rim: Enkei Nt03+m Wheels by flathat3d, sketchfab.com/flathat3d, CC BY 4.0, made lighter for the game
