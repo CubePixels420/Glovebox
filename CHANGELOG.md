@@ -13,6 +13,8 @@
 - Peel P50: its real size now, and you still fit. The engine sits next to the seat where you can reach it, the radio, key and light switch are on the dash, and the door opens wider. The single back wheel always stands straight, also with camber.
 - New: underglow and rock lights with a color remote, for every car. 24 colors and white, steady, breathing, flashing or rainbow.
 - Grip wheels: the size goes down to 10 percent, and they now fit the Peel P50 too.
+- Peel P50: look at the body where there's nothing else to use and press F, and you carry the whole car. It also has a tow ball now, so trailers hook onto it.
+- RV: the steering wheel doesn't wobble anymore when you turn it.
 - New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 - Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 - The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
