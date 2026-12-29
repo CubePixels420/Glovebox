@@ -71,27 +71,64 @@ func _process(dt: float) -> void:
 class Hose extends Node3D:
 	const ANCHOR := Vector3(0, 0.045, -0.11)
 	const JET := Vector3(0, 0.35, -1)
-	const RINGS := 16
-	const SIDES := 14
-	const RADIUS := 0.013
 	var body: Node3D
 	var skeleton: Skeleton3D
 	var pelvis := -1
 	var frame := -1
-	var previous_tip := Vector3.ZERO
-	var outlet := Vector3.ZERO
-	var tube := MeshInstance3D.new()
-	var rubber := StandardMaterial3D.new()
-	var sway := Vector2.ZERO
 	var wearer_id := 0
+	var drop := 0.115
+	var previous := Vector3.ZERO
+	var speed := Vector3.ZERO
+	var swing := Vector3.DOWN
+	var rate := Vector3.ZERO
+	var outlet := Vector3.ZERO
+	var tan := StandardMaterial3D.new()
+	var pendant := Node3D.new()
+	var line := MeshInstance3D.new()
+	var elbow := Node3D.new()
+
+	func _part(parent: Node3D, mesh: PrimitiveMesh, at: Vector3, angles := Vector3.ZERO) -> MeshInstance3D:
+		mesh.material = tan
+		var piece := MeshInstance3D.new()
+		piece.mesh = mesh
+		parent.add_child(piece)
+		piece.position = at
+		piece.rotation = angles
+		return piece
+
+	func _pipe(radius: float, height: float, sides := 20) -> CylinderMesh:
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = radius
+		mesh.bottom_radius = radius
+		mesh.height = height
+		mesh.rings = 0
+		mesh.radial_segments = sides
+		return mesh
 
 	func _ready() -> void:
 		hide()
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-		rubber.albedo_color = Color("#d2b48c")
-		rubber.roughness = 0.78
-		rubber.cull_mode = BaseMaterial3D.CULL_DISABLED
-		add_child(tube)
+		tan.albedo_color = Color("#d2b48c")
+		tan.roughness = 0.72
+		tan.cull_mode = BaseMaterial3D.CULL_DISABLED
+		# Belt bulkhead, hex union and a hanging right-angle drain valve.
+		var forward := Vector3(PI / 2, 0, 0)
+		_part(self, _pipe(0.037, 0.035, 6), Vector3(0, 0, 0.018), forward)
+		_part(self, _pipe(0.025, 0.014), Vector3(0, 0, -0.006), forward)
+		add_child(pendant)
+		line.mesh = _pipe(0.013, 1.0)
+		line.mesh.material = tan
+		pendant.add_child(line)
+		pendant.add_child(elbow)
+		_part(elbow, _pipe(0.022, 0.032, 6), Vector3.ZERO)
+		var spout := _pipe(0.014, 0.043)
+		spout.cap_top = false
+		_part(elbow, spout, Vector3(0, 0, -0.022), -forward)
+		_part(elbow, _pipe(0.018, 0.009, 6), Vector3(0, 0, -0.029), -forward)
+		var lever := BoxMesh.new()
+		lever.size = Vector3(0.012, 0.046, 0.009)
+		_part(elbow, _pipe(0.007, 0.034), Vector3(0.016, 0, 0), Vector3(0, 0, PI / 2))
+		_part(elbow, lever, Vector3(0.032, 0.009, 0), Vector3(0.4, 0, 0))
 
 	func _hip_pose(player: Node3D) -> Transform3D:
 		if not is_instance_valid(body) or body.get_parent() != player or not is_instance_valid(skeleton) or not skeleton.is_inside_tree():
@@ -120,66 +157,49 @@ class Hose extends Node3D:
 
 	func follow(player: Node3D, stream: GPUParticles3D, dt: float) -> void:
 		var pose := _hip_pose(player)
-		var view := player.global_basis.orthonormalized()
-		if player.has_method("view_transform"):
-			var look: Variant = player.call("view_transform")
-			if look is Transform3D:
-				view = look.basis.orthonormalized()
-		var aim := -view.z
-		var pivot := pose * ANCHOR
-		var free_end := pivot + view.x * 0.21 + aim * 0.38
-		var travel := free_end - previous_tip
-		if not visible or wearer_id != player.get_instance_id() or travel.length() > 1.5 or dt > 0.2:
-			sway = Vector2.ZERO
-		elif dt > 0.0:
-			var speed := view.inverse() * travel / dt
-			var target := Vector2(speed.y * 0.13 + speed.z * 0.065, -speed.x * 0.12).limit_length(0.32)
-			# Exponential smoothing settles without rebound and is independent of frame rate.
-			sway = sway.lerp(target, 1.0 - exp(-9.0 * dt))
-		previous_tip = free_end
-		wearer_id = player.get_instance_id()
-		global_transform = Transform3D(Basis.IDENTITY, pivot)
-		# Preserve the old aiming position without posing the character's arm.
-		var guide := pivot + Vector3.UP * 0.29 + view.x * 0.21 + aim * 0.36
-		if pelvis >= 0 and is_instance_valid(skeleton):
-			var upper := skeleton.find_bone("upperarm_r")
-			if upper >= 0:
-				var shoulder := skeleton.to_global(skeleton.get_bone_global_pose(upper).origin)
-				guide = shoulder + aim * 0.41 - view.y * 0.19 + view.x * 0.035
-		var bend := guide + aim * 0.055
-		outlet = bend + aim * 0.095
-		# Only the slack between belt and outlet swings.
-		var sag := view.x * (0.19 + sway.y * 0.36) + Vector3.UP * (-0.19 + sway.x * 0.27)
-		_build(sag + pose.basis * Vector3.FORWARD * 0.12, bend - pivot, aim)
+		var pivot := pose * (ANCHOR + Vector3.FORWARD * 0.035)
+		global_transform = Transform3D(pose.basis, pivot)
+		if not visible or wearer_id != player.get_instance_id() or pivot.distance_to(previous) > 1.5 or dt > 0.15:
+			wearer_id = player.get_instance_id()
+			drop = _length()
+			swing = Vector3.DOWN
+			speed = Vector3.ZERO
+			rate = Vector3.ZERO
+		elif dt > 0.0001:
+			# Relative acceleration drives a damped pendulum of fixed length.
+			var velocity := (pivot - previous) / dt
+			var acceleration := ((velocity - speed) / dt).limit_length(28.0)
+			speed = velocity
+			var force := Vector3.DOWN * 9.81 - acceleration
+			var steps := ceili(dt * 120.0)
+			var h := dt / steps
+			for i in steps:
+				rate = (rate + force.slide(swing) * (h / drop)) * exp(-5.5 * h)
+				swing = (swing + rate * h).normalized()
+				# Limit travel at the swivel to keep the valve below the belt.
+				if swing.y > -0.78:
+					swing = (Vector3.DOWN + swing.slide(Vector3.UP).normalized() * 0.8).normalized()
+					rate *= 0.25
+				rate = rate.slide(swing)
+		previous = pivot
+		var front := (-pose.basis.z).slide(swing)
+		if front.length_squared() < 0.0001:
+			front = swing.cross(pose.basis.x)
+		pendant.global_basis = Basis.looking_at(front.normalized(), -swing)
+		line.scale.y = drop
+		line.position.y = -drop * 0.5
+		elbow.position.y = -drop
+		outlet = elbow.to_global(Vector3.FORWARD * 0.0435)
 		show()
 		if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
 			var correction := Basis(Quaternion(JET.normalized(), Vector3.FORWARD))
-			stream.global_transform = Transform3D(view * correction, outlet)
+			stream.global_transform = Transform3D(elbow.global_basis * correction, outlet)
 
-	func _build(first: Vector3, bend: Vector3, aim: Vector3) -> void:
-		var second := bend - aim * 0.16
-		var surface := SurfaceTool.new()
-		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-		surface.set_material(rubber)
-		var side := Vector3.UP
-		for i in RINGS + 2:
-			var t := minf(1.0, float(i) / RINGS)
-			var center := Vector3.ZERO.bezier_interpolate(first, second, bend, t)
-			var tangent := Vector3.ZERO.bezier_derivative(first, second, bend, t).normalized()
-			if i > RINGS:
-				center = bend + aim * 0.095
-			if side.slide(tangent).length_squared() < 0.0001:
-				side = Vector3.RIGHT if absf(tangent.x) < 0.9 else Vector3.UP
-			side = side.slide(tangent).normalized()
-			var up := tangent.cross(side)
-			for j in SIDES:
-				var angle := TAU * j / SIDES
-				var normal := side * cos(angle) + up * sin(angle)
-				surface.set_normal(normal)
-				surface.add_vertex(center + normal * RADIUS)
-				if i > 0:
-					var a := (i - 1) * SIDES + j
-					var b := (i - 1) * SIDES + (j + 1) % SIDES
-					for index: int in [a, a + SIDES, b, b, a + SIDES, b + SIDES]:
-						surface.add_index(index)
-		tube.mesh = surface.commit()
+	func _length() -> float:
+		if pelvis >= 0 and is_instance_valid(skeleton):
+			var knee := skeleton.find_bone("calf_r")
+			if knee >= 0:
+				var hip := skeleton.get_bone_global_rest(pelvis).origin
+				var leg := skeleton.get_bone_global_rest(knee).origin - hip
+				return clampf((skeleton.global_basis * leg).length() * 0.25, 0.09, 0.15)
+		return 0.115

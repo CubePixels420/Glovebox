@@ -2,6 +2,7 @@
 
 ## 1.6.1, December 29, 2026
 
+- Hose Mod 1.6 uses one tan finish on the centered belt fitting, short gravity-driven hose and angled outlet. The stream follows the outlet.
 - Space no longer spins the car round at speed with high-grip wheels or the fast engine. Slow handbrake turns still work
 - The fast engine doesn't swing the back out in turns
 - High-grip wheels, spacers and the fast engine have pictures in the spawn list, and high-grip tyres say HG
