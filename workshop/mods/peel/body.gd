@@ -4,7 +4,8 @@ extends Node3D
 
 const Model := preload("model.gd")
 const PARTS := "res://assets/items/pickupable/parts/"
-const UP := 0.259            # the game's small cars have their middle this much lower, and people without Glovebox see one of those
+const S := 0.78             # the drawing is bigger than the real car: 1.4 m long, 1 m wide, 1.2 m high
+const UP := 0.081            # the game's small cars have their middle this much lower, and people without Glovebox see one of those
 const V8 := "res://assets/items/cars/full/car07_full/car07_full.tscn"
 
 static var donor: PackedScene
@@ -13,6 +14,10 @@ var used := {}
 
 # From the drawing (x right, y forward, z up) to the game.
 static func at(x: float, y: float, z: float) -> Vector3:
+	return Vector3(x * S, z * S + UP, -y * S)
+
+# The same in real metres, for the people and the game's own parts.
+static func real(x: float, y: float, z: float) -> Vector3:
 	return Vector3(x, z + UP, -y)
 
 func _enter_tree() -> void:
@@ -67,18 +72,18 @@ func _borrow(from: Node, path: String, where: Vector3, turn := Basis()) -> Node3
 
 func _make() -> void:
 	var d := donor.instantiate() as Node3D
-	_borrow(d, "Slots/EngineSlot", at(0.265, -0.19, -0.298))
+	_borrow(d, "Slots/EngineSlot", real(0.129, 0.084, -0.236))
 	d.free()
 	d = (load(V8) as PackedScene).instantiate() as Node3D
-	_borrow(d, "Slots/RadioSlot", at(-0.235, 0.345, -0.045))
+	_borrow(d, "Slots/RadioSlot", real(-0.165, 0.424, -0.058))
 	_borrow(d, "CarStuff/particles/Smoke", at(0.275, -0.80, -0.588), Basis(Vector3.UP, PI)).name = "Smoke"
 	d.free()
 	_mk("centerofmass", at(0.0, 0.18, -0.52))
-	_mk("Colliders/Seat/SitPos", at(-0.03, -0.14, -0.30))
-	_mk("GasPos", at(0.24, 0.52, -0.22))
-	_mk("BrakePos", at(0.155, 0.52, -0.22))
-	_mk("LLPos", at(-0.16, 0.52, -0.36))
-	_mk("RLPos", at(0.10, 0.45, -0.38))
+	_mk("Colliders/Seat/SitPos", real(-0.06, -0.12, -0.335))
+	_mk("GasPos", at(0.112, 0.50, -0.27))
+	_mk("BrakePos", at(-0.112, 0.50, -0.27))
+	_mk("LLPos", at(-0.20, 0.50, -0.40))
+	_mk("RLPos", at(0.112, 0.46, -0.41))
 
 	# Two wheels in front, one behind.
 	for w: Array in [["FR", 0.5, 0.807], ["FL", -0.5, 0.807], ["RR", 0.0, -0.479]]:
@@ -107,13 +112,13 @@ func _make() -> void:
 
 	# Controls.
 	put("SteeringWheel", _mk("SteeringWheelRot/SteeringWheel", at(0.0, 0.29, 0.14)), "steering wheel")
-	put("Pedal_3", _mk("Model/GasPedal", at(0.248, 0.61, -0.29)), "gas")
-	put("Pedal_1", _mk("Model/BrakePedal", at(0.155, 0.61, -0.30)), "brake")
-	put("Handbrake", _mk("HandBrakeRot/HandBrake", at(-0.336, -0.055, -0.424)), "handbrake")
-	_mk("HandBrakeRot/HandBrake/HandBrakeHandPos", at(-0.336, 0.13, -0.335))
-	put("GearStick", _mk("Transmission", at(0.22, 0.275, -0.452)), "stick")
-	_mk("Ignition", at(0.17, 0.30, 0.0))
-	_mk("LightSwitch", at(0.259, 0.30, 0.0))
+	put("Pedal_3", _mk("Model/GasPedal", at(0.11, 0.61, -0.335)), "gas")
+	put("Pedal_1", _mk("Model/BrakePedal", at(-0.108, 0.61, -0.345)), "brake")
+	put("Handbrake", _mk("HandBrakeRot/HandBrake", at(-0.385, -0.10, -0.446)), "handbrake")
+	_mk("HandBrakeRot/HandBrake/HandBrakeHandPos", at(-0.385, 0.085, -0.355))
+	put("GearStick", _mk("Transmission", at(-0.385, 0.264, -0.452)), "stick")
+	_mk("Ignition", at(0.17, 0.44, 0.0))
+	_mk("LightSwitch", at(0.259, 0.435, 0.0))
 	_mk("Horn", at(0.0, 0.29, 0.155))
 
 	# Lamps. The game lights whatever has the right name.

@@ -102,7 +102,7 @@ func slam(which: Array) -> void:
 func lean(front: bool, deg: float) -> void:
 	_claim()
 	for i in bags.size():
-		if is_front(bags[i]) == front:
+		if is_front(bags[i]) == front and not _middle(i):
 			var to := clampf(deg, -TILT, TILT)
 			# Slammed already: it stays just above the ground.
 			if want[i] < 0.0:
@@ -130,6 +130,10 @@ func _rise(i: int, deg: float) -> float:
 	var a := deg_to_rad(-deg * bags[i].side)
 	var out: float = w.mount.x - bags[i].place.x
 	return minf((out + _wide[i][1]) * sin(a), (out + _wide[i][2]) * sin(a)) + w.radius * (1.0 - cos(a))
+
+# A single wheel in the middle, like the back one of the Peel. It hasn't got a side to lean to.
+func _middle(i: int) -> bool:
+	return absf(bags[i].wheel.mount.x) < 0.12
 
 func is_front(b: Node) -> bool:
 	var mid := 0.0
@@ -300,4 +304,4 @@ func _take(l: Array) -> void:
 	var n := want.size()
 	for i in mini(l.size() - n, n):
 		if l[n + i] is float or l[n + i] is int:
-			camber[i] = clampf(float(l[n + i]), -TILT, TILT)
+			camber[i] = 0.0 if _middle(i) else clampf(float(l[n + i]), -TILT, TILT)
