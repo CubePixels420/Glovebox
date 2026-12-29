@@ -187,6 +187,19 @@ func _engine() -> void:
 	air_drag = 2.4
 	max_speed = minf(max_speed, 38.0)
 
+# The game guesses from the wheel's outline which way it turns, and with this one it guesses wrong: it wobbled.
+func _build_steering(old: Node3D, colliders: Array) -> void:
+	super(old, colliders)
+	var p := get_node_or_null(^"SteeringPivot") as Node3D
+	var w := get_node_or_null(^"SteeringPivot/SteeringWheel") as Node3D
+	if p == null or w == null:
+		return
+	var right := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(55.0)), p.position)
+	for m in w.get_children():
+		if m is Node3D:
+			m.transform = right.affine_inverse() * p.transform * m.transform
+	p.transform = right
+
 func _add_battery() -> void:
 	super()
 	var b := get_node_or_null(^"Battery") as VehicleMount

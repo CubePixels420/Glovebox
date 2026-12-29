@@ -76,6 +76,8 @@ func _make() -> void:
 	d.free()
 	d = (load(V8) as PackedScene).instantiate() as Node3D
 	_borrow(d, "Slots/RadioSlot", real(-0.165, 0.424, -0.058))
+	# The tow ball, at the height the trailers want it.
+	_borrow(d, "VonoHorog", real(0.0, -0.655, -0.165))
 	_borrow(d, "CarStuff/particles/Smoke", at(0.275, -0.80, -0.588), Basis(Vector3.UP, PI)).name = "Smoke"
 	d.free()
 	_mk("centerofmass", at(0.0, 0.18, -0.52))
@@ -134,7 +136,6 @@ func _make() -> void:
 	put("FuelCap", _mk("CarStuff/TankCap/Cap", at(0.665, -0.33, -0.22)), "cap")
 	_mk("CarStuff/TankCap/ClosedPos", at(0.665, -0.33, -0.22))
 	_mk("CarStuff/TankCap/OpenPos", at(0.70, -0.40, -0.29), Basis(Vector3.BACK, -1.2))
-	_mk("VonoHorog/VonoHorogTarget", at(0.0, -0.72, -0.50))
 
 	var needle := _mk("Needle", at(0.0, 0.5225, 0.112), Basis(Vector3.RIGHT, 0.0997))
 	var n := Model.piece("Needle")

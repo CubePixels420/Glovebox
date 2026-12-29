@@ -45,6 +45,9 @@ func _after() -> void:
 		door.open_angle = 1.85
 		door.exact_aim = false
 		_door = door
+	# Nobody needs a lift for this one.
+	use_picks_up = false
+	carry_distance = 1.5
 	_needle = get_node_or_null(^"Body/Needle")
 
 func _rear_driven() -> bool:
@@ -78,8 +81,9 @@ func _tune(n: int, com: Node3D) -> void:
 	base_mass = KILOS
 	brake_force = KILOS * 8.0
 	var each := KILOS / 3.0
+	# Stiff enough to carry the nose of a trailer.
 	suspension_length = 0.12
-	suspension_rest = 0.075
+	suspension_rest = 0.098
 	spring = each * 9.8 / (suspension_length - suspension_rest)
 	damping = 0.7 * 2.0 * sqrt(spring * each) * 0.6
 	third_person_distance = 3.0
@@ -120,7 +124,6 @@ const WALLS := [
 	[-0.60, 0.60, -0.72, -0.60, -0.47, 0.05], [-0.42, 0.42, -0.62, -0.555, 0.05, 0.13], [-0.42, 0.42, -0.62, -0.555, 0.13, 0.45, "s"], [-0.42, 0.42, -0.62, -0.555, 0.45, 0.66],
 	[-0.62, -0.42, -0.62, -0.38, -0.47, 0.08], [-0.44, -0.38, -0.57, -0.36, 0.08, 0.64], [-0.62, -0.44, 0.56, 0.66, -0.47, 0.02],
 	[-0.41, 0.41, -0.57, 0.36, 0.655, 0.71], [-0.37, 0.37, 0.34, 0.74, -0.06, 0.09, "s"],
-	[-0.10, 0.10, -0.70, -0.30, -0.60, -0.50],
 ]
 
 func _take_shapes(body: Node3D, _doors: Array = []) -> void:
@@ -185,3 +188,30 @@ func aim_of(by: Node3D) -> Dictionary:
 					near = t
 					a = { kind = "part", index = i }
 	return a
+
+# Where there's nothing else to use, F picks up the whole car. Not with somebody in it, and not with a trailer on it.
+func can_interact(by: Node) -> bool:
+	can_be_picked_up = not occupants.any(func(o: Variant) -> bool: return is_instance_valid(o)) and not _pulls()
+	var yes := super(by)
+	can_be_picked_up = yes and _last_aim.get("kind", "") == "body"
+	return yes
+
+func _pulls() -> bool:
+	return get_tree().get_nodes_in_group(&"tld_trailers").any(func(t: Node) -> bool: return is_same(t.get("towed"), self))
+
+# The way in is the door, not a window.
+func through_doorway(lfrom: Vector3, _ldir: Vector3, _t: float) -> bool:
+	if _look_box(null).grow(-0.05).has_point(lfrom):
+		return true
+	return lfrom.x < -0.2 and (_door == null or not _door.mounted or _door.amount > 0.3)
+
+# Air bags, spacers and so on that aren't on it don't make it lighter. On a big car nobody notices, on this one it's half of it.
+func _apply_mounts(states: Array, sound := false) -> void:
+	super(states, sound)
+	if has_meta(&"carry_mass"):
+		return
+	var gone := 0.0
+	for m in mounts:
+		if not m.mounted and not str(m.part_type).begins_with("glovebox_"):
+			gone += m.part_mass
+	mass = maxf(base_mass - gone, base_mass * 0.3)
