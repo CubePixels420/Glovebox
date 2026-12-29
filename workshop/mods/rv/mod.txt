@@ -1,0 +1,4 @@
+name=RV
+version=1.0
+author=CubePixels420
+about=A 1970s camper you can drive and live in. Kitchen, dinette, sofa, bathroom, bed and a bunk over the cab. Every door, window, drawer and cupboard opens, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
