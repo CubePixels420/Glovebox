@@ -1,4 +1,4 @@
 name=Hose Mod
-version=1.13
+version=1.14
 author=CubePixels420 with Codex
-about=A springy tan belt hose that lifts above your lap while seated. Hold the pee key to show it. Other players need the mod enabled to see it.
+about=Tap the pee key to toggle a firmer tan hose with seat clearance and collision checks. Other players need the mod enabled to see it.
