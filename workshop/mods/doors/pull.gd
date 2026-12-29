@@ -3,11 +3,14 @@ extends RefCounted
 # Working it out again on every little move is what made doors go a bit, turn around and snap shut.
 
 const FIRST := 0.02      # how far the mouse has to go before it's clear where you're pulling
+const STOP := 0.07       # how far back you have to go before it leaves its stop again
 const LOOK := 0.3        # how much of the swing decides which way it goes
 
 var dir := Vector2.ZERO  # the mouse direction that opens it
 var gain := 1.0
 var _acc := Vector2.ZERO
+var _against := 0.0      # 1 or -1: it's against the stop at that end
+var _back := 0.0
 var _of := 0             # what was pulled last, and from where
 var _last := Vector2.ZERO
 var _from := Vector3.ZERO
@@ -15,6 +18,8 @@ var _from := Vector3.ZERO
 func begin() -> void:
 	dir = Vector2.ZERO
 	_acc = Vector2.ZERO
+	_against = 0.0
+	_back = 0.0
 
 # look: mouse move in radians, right and down. at: where the grabbed spot is in the world for an amount. turn: how far it swings
 # in radians, 0 for something that slides. low: -1 for doors that open both ways. Gives back the new amount.
@@ -25,7 +30,19 @@ func move(id: int, look: Vector2, t: float, at: Callable, view: Basis, eye: Vect
 			return t
 		look = _acc
 		_start(id, t, at, view, eye, turn, low)
-	return clampf(t + look.dot(dir) * gain, low, 1.0)
+	var step := look.dot(dir) * gain
+	if _against != 0.0:
+		# At its limit. Pushing on does nothing, and a small slip back doesn't either: it takes a real pull the other way.
+		_back = maxf(_back - step * _against, 0.0)
+		if _back < STOP:
+			return t
+		step = -(_back - STOP) * _against
+		_against = 0.0
+	var to := clampf(t + step, low, 1.0)
+	if to != t and (to >= 1.0 or to <= low or to == 0.0 and low < 0.0):
+		_against = 1.0 if to > t else -1.0
+		_back = 0.0
+	return to
 
 func _start(id: int, t: float, at: Callable, view: Basis, eye: Vector3, turn: float, low: float) -> void:
 	var a := clampf(t - 0.1, low, 1.0 - LOOK)

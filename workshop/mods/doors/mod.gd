@@ -8,6 +8,7 @@ var glovebox: Node
 var on := true
 var hand := preload("pull.gd").new()
 var held: Object           # what's being pulled now
+var holder: Node           # by which hands
 var hands: Array = []      # the players' own "hands" nodes
 
 func _ready() -> void:
@@ -16,6 +17,23 @@ func _ready() -> void:
 		if n.has_signal(&"target_changed") and "_door_moved" in n:
 			hands.append(n))
 
+var _tell := 0.0
+
+# While you hold a car door it's yours, also when your hand rests. Otherwise the host's game would push it back to where it last knew it.
+func _process(dt: float) -> void:
+	_tell -= dt
+	if _tell > 0.0 or not is_instance_valid(held) or not held is VehicleOpening:
+		return
+	_tell = 0.1
+	var o := held as VehicleOpening
+	var car: Variant = o.get("vehicle")
+	if not is_instance_valid(car) or car.get("_remote") != true:
+		return
+	var u: Dictionary = car.get("_using")
+	if str(u.get("kind", "")) == "opening" and is_same(car.get("openings")[int(u.index)], o):
+		o.target = o.amount
+		car.call("set_opening", int(u.index), o.amount, true)
+
 func _input(event: InputEvent) -> void:
 	if not on or not (event is InputEventMouseMotion or event is InputEventAction or event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton):
 		return
@@ -23,7 +41,9 @@ func _input(event: InputEvent) -> void:
 	for h: Node in hands:
 		var door: Variant = h.get("_door")
 		if not is_instance_valid(door) or h.get("_key_down") != true and event is InputEventMouseMotion:
-			held = null
+			# Every player in the game has hands. Only the ones that hold it can let go of it.
+			if is_same(holder, h):
+				held = null
 			continue
 		if event is InputEventMouseMotion:
 			var o := _opening(door)
@@ -31,6 +51,7 @@ func _input(event: InputEvent) -> void:
 			if (part and door.call("wants_drag") or o and not o.has_method("pull_step")) and Core.mouse_should_be_captured():
 				if not is_same(held, o if o else door):
 					held = o if o else door
+					holder = h
 					hand.begin()
 				var look := Core.mouse_look((event as InputEventMouseMotion).screen_relative)
 				if part:
@@ -41,7 +62,8 @@ func _input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				return
 		elif event.is_action_released(h.get("action_interact")):
-			held = null
+			if is_same(holder, h):
+				held = null
 			if _opening(door) or _is_door(door):
 				h.set("_door_moved", HELD)
 
@@ -66,13 +88,13 @@ func _pull(car: Node, o: VehicleOpening, look: Vector2, by: Node) -> void:
 	var frame: Transform3D = (car as Node3D).get_global_transform_interpolated()
 	var t := hand.move(o.get_instance_id(), look, o.amount, func(a: float) -> Vector3: return frame * o.handle_at(a, grab),
 			by.call("look_basis"), _eye(by), absf(o.open_angle))
-	if t == o.amount:
-		return
+	var arrived := t != o.amount and (t <= 0.0 or t >= 1.0)
 	o.amount = t
 	o.target = t
 	o.follow = true
 	o.pose()
-	car.call("set_opening", int(u.index), t, true)
+	# The other players get where it stops for certain, not only roughly.
+	car.call("set_opening", int(u.index), t, true, arrived)
 
 func _pull_door(d: Node, look: Vector2, by: Node) -> void:
 	if d is Door:
