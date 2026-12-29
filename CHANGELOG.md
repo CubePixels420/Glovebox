@@ -2,6 +2,7 @@
 
 ## 1.6.1, December 29, 2026
 
+- Hose Mod 1.8 replaces the drain valve and lever with a small tan hex fitting.
 - Hose Mod 1.7 shortens the hose, limits its swing and angles the outlet 12 degrees back from vertical.
 - Hose Mod 1.6 uses one tan finish on the centered belt fitting, short gravity-driven hose and angled outlet. The stream follows the outlet.
 - Space no longer spins the car round at speed with high-grip wheels or the fast engine. Slow handbrake turns still work
