@@ -59,6 +59,7 @@ func _process(_dt: float) -> void:
 		var at: Transform3D = lid.transform * (lid.get("base") as Transform3D).affine_inverse() * home
 		if not transform.is_equal_approx(at):
 			transform = at
+			base = at          # you can put one on an open lid too
 	if mounted and part_color != _shown:
 		_shown = part_color
 		tint(_look, part_color)
@@ -71,6 +72,9 @@ func find_place() -> void:
 	var box: AABB = vehicle.get("_body_box")
 	if box.size.z < 0.5:
 		return
+	for o in vehicle.get("openings"):
+		if str(o.name).begins_with("Trunk") and o.get("mounted") == false:
+			return             # without its lid there's nothing to measure
 	var tris := _strip(box, 0.30, true)
 	var from := box.end.z + 0.05
 	var z := from
@@ -106,6 +110,7 @@ func find_place() -> void:
 	base = home
 	transform = home
 	set_process(true)
+	_process(0.0)
 
 # The triangles of the car's shell that a straight-down line in this strip can hit, in the car's own space.
 func _strip(box: AABB, at: float, long: bool) -> Array:
@@ -116,10 +121,14 @@ func _strip(box: AABB, at: float, long: bool) -> Array:
 			continue
 		var p := m.get_parent()
 		var skip := false
+		var shut := Transform3D()
 		while p and p != vehicle:
 			skip = skip or p is VehicleMount and not p is VehicleOpening or p is VehicleCargo
+			if p is VehicleOpening:
+				# As if it was closed, however far open it is right now.
+				shut = (p.get("base") as Transform3D) * (p as Node3D).transform.affine_inverse()
 			p = p.get_parent()
-		var xf := inv * m.global_transform
+		var xf := shut * inv * m.global_transform
 		var b := xf * m.get_aabb()
 		if skip or b.end.z < box.end.z - 2.8 or (b.position.x > at or b.end.x < at if long else b.position.z > at or b.end.z < at):
 			continue
