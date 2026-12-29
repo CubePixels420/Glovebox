@@ -5,6 +5,8 @@
 - Multiplayer: a friend's car that starts bouncing and flipping on your screen is put right again straight away
 - The host can let friends use the Mods page: open it and tick their name
 - New mod: Hot dog
+- New mod: FPS boost, with its own settings page and a check that finds what costs you the most
+- Delete tool on the Mods page: click things to delete them, Z brings the last one back
 
 ## 1.4.1, December 28, 2026
 

@@ -29,6 +29,8 @@ func car_added(car: Node) -> void:   # every car, once it's ready
 
 - `glovebox.add_switch(key, label, about, default, changed)`: a switch on the Glovebox page of the game's settings. `changed` runs at the start and on every flip.
 - `glovebox.add_item(label, what, about)`: a button on the Mods page in the pause menu (host only). `what` is a scene, a scene path, `{ scene, data }`, or a function that returns one of those.
+- `glovebox.add_choice(key, label, about, ["Off", "Low", "High"], default, changed, page)`: a setting with several choices. `changed` gets the number. `page` is optional and makes a settings tab of its own.
+- `glovebox.add_tool(label, function, about)`: a button on the Mods page that runs a function.
 - `glovebox.say(text)`: writes to `glovebox/log.txt` in the game folder. `glovebox.once(key, text)` writes it only the first time.
 - `workshop/mods/low-gravity` is the smallest working example. `fast-parts` adds spawnable parts.
 
