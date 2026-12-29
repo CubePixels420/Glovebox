@@ -1,8 +1,13 @@
 # What's new
 
+## Mods, December 29, 2026
+
+- Big slowdown fixed: cars with high-grip wheels or the fast engine never went to rest, so each one kept using your processor even when parked far away
+- Wheel spacers snap onto the bare hub again when you hold one near it
+- Put high-grip wheels on the car you look at with one button, also when it has ordinary wheels
+- The spot you grab to roll a window is smaller
+
 ## 1.6.2, December 29, 2026
-- Window handle is a little easier to miss: its reach is smaller
-- Mirror doesn't swing edge-on at the far end of its turn; it still reaches the passenger
 
 - Mod updates arrive the moment they're published. No more waiting five minutes
 - Hose Mod 1.13 raises the hose about 35 degrees above the thighs in a seat and limits seated bounce to keep it clear of the lap.

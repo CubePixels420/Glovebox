@@ -220,6 +220,7 @@ var own_power := 0.0
 var tip := 9.0            # sideways grip at which the car would roll over
 var fast := false
 var _pulled := 0.0
+var _seen := -1
 var _full := 0.0          # the fast engine's whole push on this car
 var stable := 0.0         # 0 to 1, how much the wheels hold the car straight and upright
 var _t := 0.0
@@ -269,14 +270,20 @@ func engine_changed() -> void:
 func _physics_process(dt: float) -> void:
 	if fast and "engine_temp" in car and float(car.get("engine_temp")) > COOL:
 		car.set("engine_temp", COOL)
-	if fast:
-		_ease()
-	if stable > 0.0 or fast:
-		_steady(dt, maxf(stable, CALM if fast else 0.0))
+	# A parked car is left alone: touching it would keep it awake, and the game would go on working out all of its physics.
+	var body := car as RigidBody3D
+	if not body.sleeping and (body.linear_velocity.length_squared() > 2.0 or car.call("driver") != null):
+		if fast:
+			_ease()
+		if stable > 0.0 or fast:
+			_steady(dt, maxf(stable, CALM if fast else 0.0))
 	_t -= dt
 	if _t > 0.0:
 		return
 	_t = 0.25
+	if body.sleeping and _seen == int(car.get("_mount_version")):
+		return
+	_seen = int(car.get("_mount_version"))
 	var on := 0
 	var good := 0
 	var grips := 0.0
@@ -301,17 +308,21 @@ func _physics_process(dt: float) -> void:
 	car.set("min_ground_grip", lerpf(own_ground, maxf(own_ground, GRIP_SOFT), k))
 
 # Stable wheels also bring the car's balance point closer to the road.
+# The suspension moves all the time, so small differences don't count. Following them would rock the car and never let it rest.
 func _balance() -> void:
 	var body := car as RigidBody3D
-	if not is_equal_approx(body.center_of_mass.y, _low):
-		_own_com = body.center_of_mass.y        # the game's own, or it worked it out again
+	var now := body.center_of_mass.y
+	if absf(now - _low) > 0.0005:
+		_own_com = now        # the game's own, or it worked it out again
+		_low = -INF
 	var ground := 0.0
 	for m: Node in car.get("mounts"):
 		if m is VehicleWheel and m.mounted:
 			ground = minf(ground, (m as Node3D).position.y - float(m.get("radius")))
-	_low = lerpf(_own_com, minf(_own_com, ground + 0.12), stable * 0.75) if _kind != "bike" else _own_com
-	if not is_equal_approx(body.center_of_mass.y, _low):
-		body.center_of_mass.y = _low
+	var want := lerpf(_own_com, minf(_own_com, ground + 0.12), stable * 0.75) if _kind != "bike" else _own_com
+	if absf(want - now) > (0.04 if is_finite(_low) and stable > 0.0 else 0.002):
+		body.center_of_mass.y = want
+	_low = body.center_of_mass.y
 
 func _measure() -> void:
 	var half := 0.0
@@ -374,32 +385,59 @@ func _steady(dt: float, much: float) -> void:
 		var slide := ahead.cross(v.normalized()).dot(up)
 		var extra := clampf((absf(slide) - 0.04) * 10.0, 0.0, 1.0)
 		turn += up * (slide * 26.0 - turn.dot(up) * 6.0) * minf(much * share, 1.2) * extra * dt
-	body.angular_velocity = turn
+	if not turn.is_equal_approx(body.angular_velocity):
+		body.angular_velocity = turn
 
-# New numbers for the grip wheels that are on this car. Whoever the car belongs to makes the change, and the game tells everyone.
-func tune(how: Dictionary) -> bool:
-	var some := false
+# New numbers for the grip wheels that are on this car. A car without any gets a set, in the size you picked.
+# Whoever the car belongs to makes the change, and the game tells everyone. Says how many wheels it was, below zero for new ones.
+func tune(how: Dictionary, size := "small") -> int:
+	var has := 0
+	var bare := 0
 	for m: Node in car.get("mounts"):
-		some = some or (m is VehicleWheel and m.mounted and is_grip(m.look_src))
-	if some:
+		if m is VehicleWheel and m.mounted:
+			has += int(is_grip(m.look_src))
+			bare += int(float(m.radius) > 0.15)
+	if has + bare > 0:
 		if car.get("_remote") == true:
-			_tune.rpc_id(int(car.call("_owner_id")) if car.has_method("_owner_id") else 1, how)
+			_tune.rpc_id(int(car.call("_owner_id")) if car.has_method("_owner_id") else 1, how, size)
 		else:
-			_tune(how)
-	return some
+			_tune(how, size)
+	return has if has > 0 else -bare
 
 @rpc("any_peer", "call_remote", "reliable")
-func _tune(how: Dictionary) -> void:
+func _tune(how: Dictionary, size := "small") -> void:
 	if car.get("_remote") == true:
 		return
 	var list: Array = car.get("mounts")
+	var none := not list.any(func(m: Node) -> bool: return m is VehicleWheel and m.mounted and is_grip(m.look_src))
 	for i in list.size():
 		var m: Node = list[i]
-		if not (m is VehicleWheel and m.mounted and is_grip(m.look_src)):
+		if not (m is VehicleWheel and m.mounted) or (float(m.radius) <= 0.15 if none else not is_grip(m.look_src)):
 			continue
-		var h := read(m.look_src)
+		var h := read(m.look_src) if not none else _suited(m, size)
 		for k: String in ["g", "b", "s", "w"]:
 			if how.get(k) is float and is_finite(how[k]):
-				h[k] = clampf(how[k], LIMITS[k].x, LIMITS[k].y)
-		car.call("_change_mount", i, true, m.part_color, m.look_src.get_slice("#", 0) + "#" + write(h), str(m.get_meta(&"engine_kind", "")), not m.has_meta(&"no_tyre"), int(m.get_meta(&"fez_state", -1)))
+				h[k] = clampf(how[k] * (float(h.get("fit", 1.0)) if k == "s" else 1.0), LIMITS[k].x, LIMITS[k].y)
+		var look: String = m.look_src.get_slice("#", 0)
+		if none:
+			look = wheel_data(h.kind).source.get_slice("#", 0)
+			if m.position.x > 0.0:
+				look = look.replace(":L~", ":R~")
+		car.call("_change_mount", i, true, m.part_color, look + "#" + write(h), str(m.get_meta(&"engine_kind", "")), true if none else not m.has_meta(&"no_tyre"), int(m.get_meta(&"fez_state", -1)))
 	_t = 0.0
+
+# Which wheel to use on this hub. "Fits the car" only stretches so far, so bikes and buses get their own kind in the right size.
+func _suited(m: VehicleWheel, size: String) -> Dictionary:
+	var h := PLAIN.duplicate()
+	h.kind = size if WHEELS.has(size) else "small"
+	if h.kind == "small":
+		var r: float = own_size(m).radius
+		if _kind == "bike":
+			h.kind = "bike"
+		elif r > CAR_SIZES.y:
+			h.kind = "bus"
+		if h.kind == "small":
+			h.f = 1.0
+		else:
+			h.fit = r / float(RADIUS[h.kind])
+	return h
