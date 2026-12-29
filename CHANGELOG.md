@@ -19,6 +19,7 @@
 - Peel P50: swinging it around doesn't break it or kill you anymore, it stays put on trailers and trucks, the suspension is calmer, and it has an inside mirror. Air fresheners hang on that.
 - RV: put things in the cupboards, drawers, fridge and hatches and take them out again. Climb the ladder and crawl around in the top bunk. The yellow switch by the door rolls the awning out. Nobody gets stuck inside the furniture anymore.
 - The RV, the Peel and the modded items now turn up out in the world: cars at buildings, garages and gas stations, items lying around them. Only the host needs to have it on. World page, "Modded cars and items". The high-grip wheels and the fast engine still only come from the menu.
+- New: tow rope. Hold it, click the front of a car, then the hitch of another car, and drive. An empty car steers after you and brakes by itself, or a friend sits in it. Pick the rope up to take it off.
 - New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 - Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 - The fire extinguisher has its nozzle on top now, and that's where the powder comes out.

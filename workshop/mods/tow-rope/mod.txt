@@ -1,0 +1,4 @@
+name=Tow rope
+version=1.0
+author=CubePixels420
+about=A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
