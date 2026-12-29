@@ -1,4 +1,4 @@
-# Workshop
+# Glovebox mods
 
 Every mod for the `new-test` branch. Glovebox installs them from here.
 

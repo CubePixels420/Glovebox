@@ -54,7 +54,7 @@ It isn't in this repo and must not be added to it. `tools/peek/Peek.cs` copies t
 - Don't use `OS.execute`, `OS.shell_open`, networking of your own, or files outside `res://glovebox/mods/<your mod>/`. Mods run with the player's full rights, so a pull request that does this is turned down.
 - Check that a node or property exists before using it. The game updates often.
 - Multiplayer: only the owner of a car may change its physics (`NetEntity.owner_peer`), and only the host spawns or removes things. Use the game's own openings, mounts and `net_sync` group, because those are already shared between players.
-- Extra mods are shared with players who join: the host's game sends their names, and Glovebox gets missing ones from this Workshop. So nothing from the host's computer may be needed to run your mod.
+- Extra mods are shared with players who join: the host's game sends their names, and Glovebox gets missing ones from this folder. So nothing from the host's computer may be needed to run your mod.
 - Static typing, tabs, short comments that say why.
 
 ## Before you commit

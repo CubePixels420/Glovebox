@@ -1,5 +1,13 @@
 # What's new
 
+## 1.8, December 29, 2026
+
+- The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
+- Every mod has an Update button instead of Remove. You can still switch mods off.
+- Import button at the bottom of the Mods page.
+- Peel P50: the hitch is invisible. Trailers and the tow rope still go on it.
+- Fixed: changes to the mod loader since 1.7.3 never reached you. Far away things rest, the shorter pop-up and what people without Glovebox see all come with this.
+
 ## 1.7, December 29, 2026
 
 - New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).

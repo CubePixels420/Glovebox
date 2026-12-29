@@ -44,6 +44,10 @@ def row(kind, owner, rel, p):
 
 def main():
     core = os.path.join(SHOP, "core")
+    # Nobody gets a new loader when only one of the two is raised.
+    said = re.search(r'const VERSION := "([0-9.]+)"', open(os.path.join(core, "glovebox", "loader.gd"), encoding="utf-8").read())
+    if not said or said.group(1) != info(os.path.join(core, "core.txt"))["version"]:
+        fail("The version in core/core.txt and VERSION in core/glovebox/loader.gd have to be the same.")
     out = ["glovebox-workshop\t1", "core\t" + info(os.path.join(core, "core.txt"))["version"]]
     packed = []
     for rel, p in files(core):

@@ -20,7 +20,7 @@ Download [Glovebox-new-test.zip](https://github.com/CubePixels420/Glovebox/raw/m
 
 ## The mods
 
-![The Workshop](art/workshop.png)
+![The Mods page](art/mods.png)
 
 **[See them all](workshop/)** or **[make your own](AGENTS.md)**, by hand or with Codex. [What's new](CHANGELOG.md)
 

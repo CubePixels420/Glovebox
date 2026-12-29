@@ -1,7 +1,7 @@
 extends Node
 # So everybody in a game sees the same mods. The host's game tells the names of its extra mods to whoever joins. If you don't
-# have one of them, you're asked, and Glovebox gets it from its own Workshop on GitHub, checks it, loads it and joins again.
-# Only names come from the host, never files: a mod that isn't in the Workshop can't get onto your computer this way.
+# have one of them, you're asked, and Glovebox gets it from its own list on GitHub, checks it, loads it and joins again.
+# Only names come from the host, never files: a mod that isn't in that list can't get onto your computer this way.
 
 const REPO := "CubePixels420/Glovebox"
 const SETTING := "get_mods"
@@ -25,7 +25,7 @@ var _ask: CanvasLayer
 var _note: Label
 
 func _ready() -> void:
-	glovebox.add_switch(SETTING, "Get a game's mods when I join it", "When you join a game with mods you don't have, Glovebox downloads them from its Workshop without asking first.", false, func(on: bool) -> void: _always = on)
+	glovebox.add_switch(SETTING, "Get a game's mods when I join it", "When you join a game with mods you don't have, Glovebox downloads them from its own mods without asking first.", false, func(on: bool) -> void: _always = on)
 	glovebox.add_choice("without", "People without Glovebox", "They can play along, but they don't see the mods. Tell them: they get a chat message with the link. Keep them out: they get a pop-up with the link instead.", ["Tell them", "Say nothing", "Keep them out"], 0, func(i: int) -> void: _policy = i)
 	var net := _net()
 	if net == null:
@@ -208,7 +208,7 @@ func _close() -> void:
 	get_node(^"/root/Core").call("release_free_mouse", self)
 
 func _question(need: Array[String], names: Array) -> void:
-	var v := _box("This game uses mods you don't have: %s.\n\nGet them from the Glovebox Workshop? You'll join again by yourself when they're in." % ", ".join(names))
+	var v := _box("This game uses mods you don't have: %s.\n\nGet them from Glovebox? You'll join again by yourself when they're in." % ", ".join(names))
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 12)
@@ -309,7 +309,7 @@ func _download(need: Array[String]) -> String:
 	for id in need:
 		var off := here.path_join("off").path_join(id)
 		if not rows.has(id):
-			return "%s isn't in the Workshop, so ask the host for that mod." % id
+			return "%s isn't one of the Glovebox mods, so ask the host for that mod." % id
 		for c: PackedStringArray in rows[id]:
 			var rel := c[2]
 			if rel.contains("..") or rel.contains(":") or rel.contains("\\") or rel.begins_with("/") or not KINDS.has(rel.get_extension().to_lower()):
