@@ -459,15 +459,28 @@ func _tune(how: Dictionary, size := "small") -> void:
 		car.call("_change_mount", i, true, m.part_color, look + "#" + write(h), str(m.get_meta(&"engine_kind", "")), true if none else not m.has_meta(&"no_tyre"), int(m.get_meta(&"fez_state", -1)))
 	_t = 0.0
 
-# Spacers on every wheel in one go, or none. The wheels stay on.
-func put_spacers(mm: float, each: int) -> void:
+# One more spacer on every wheel, one less, or all of them off. The wheels stay on. Says how many are on every wheel then, below zero if it's full.
+func spacer_set(mm: float, what: int) -> int:
+	var now := _piles()
+	var most: int = now.values().max() if not now.is_empty() else 0
+	if what > 0 and most >= Spacer.STACK and now.values().min() >= Spacer.STACK:
+		return -1
 	if car.get("_remote") == true:
-		_put_spacers.rpc_id(int(car.call("_owner_id")) if car.has_method("_owner_id") else 1, mm, each)
+		_spacer_set.rpc_id(int(car.call("_owner_id")) if car.has_method("_owner_id") else 1, mm, what)
 	else:
-		_put_spacers(mm, each)
+		_spacer_set(mm, what)
+	return mini(most + 1, Spacer.STACK) if what > 0 else maxi(most - 1, 0) if what < 0 else 0
+
+# How many are on each wheel.
+func _piles() -> Dictionary:
+	var out := {}
+	for m: Node in car.get("mounts"):
+		if str(m.get("part_type")) == Spacer.TYPE:
+			out[m.get("wheel")] = int(out.get(m.get("wheel"), 0)) + int(m.mounted)
+	return out
 
 @rpc("any_peer", "call_remote", "reliable")
-func _put_spacers(mm: float, each: int) -> void:
+func _spacer_set(mm: float, what: int) -> void:
 	if car.get("_remote") == true or not is_finite(mm):
 		return
 	var list: Array = car.get("mounts")
@@ -476,13 +489,17 @@ func _put_spacers(mm: float, each: int) -> void:
 		var m: Node = list[i]
 		if str(m.get("part_type")) != Spacer.TYPE:
 			continue
-		var n := 1
-		var u: Node = m.get("under")
-		while u:
-			n += 1
-			u = u.get("under")
-		if n <= each and (not m.mounted or m.look_src != src) or n > each and m.mounted:
-			car.call("_change_mount", i, n <= each, Color.WHITE, src)
+		var under: Variant = m.get("under")
+		var over: Variant = m.get("over")
+		if what > 0 and not m.mounted and (under == null or under.mounted) and not m.has_meta(&"glovebox_new"):
+			if under == null or not under.has_meta(&"glovebox_new"):
+				car.call("_change_mount", i, true, Color.WHITE, src)
+				m.set_meta(&"glovebox_new", true)
+		elif m.mounted and (what == 0 or what < 0 and (over == null or not over.mounted) and not (over != null and over.has_meta(&"glovebox_new"))):
+			car.call("_change_mount", i, false, Color.WHITE, src)
+			m.set_meta(&"glovebox_new", true)
+	for m: Node in list:
+		m.remove_meta(&"glovebox_new")
 
 # Which wheel to use on this hub. "Fits the car" only stretches so far, so bikes and buses get their own kind in the right size.
 func _suited(m: VehicleWheel, size: String) -> Dictionary:

@@ -85,7 +85,7 @@ func get_interact_text() -> String:
 	return "Pick up: fire extinguisher"
 
 func nozzle() -> Vector3:
-	return to_global(Vector3(-0.0655, 0.11, 0.0))
+	return to_global(Vector3(-0.100, 0.314, 0.0))
 
 func _smoke(n: int, life: float, size: Vector2, speed: Vector2, spread: float, alpha: float) -> CPUParticles3D:
 	var p := CPUParticles3D.new()

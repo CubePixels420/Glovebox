@@ -2,6 +2,8 @@
 
 ## 1.7, December 29, 2026
 
+- The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
+- A truck stuffed full of dolls no longer shoots into the air like a rocket.
 - People without Glovebox see your things too now, as something of the game's own: ordinary wheels for grip wheels, the big V8 for the fast engine, a car for the RV. Before, those were invisible to them or not there.
 - Slam it: with the air lift at 0, keep the right mouse button down on the remote for two seconds and the car drops to just above the ground. It still drives. The left button brings it back up.
 - Camber: lean the front and back wheels in or out by up to 20 degrees, on any car. Glovebox > Tools > Air lift.
@@ -11,7 +13,7 @@
 - New Dev tab on the Glovebox page with everything from the game's hidden dev menu: god mode, flying, game speed, going to places and cars, weather and events, and all the other developer tools.
 - People with Glovebox have [G] in front of their name, and everybody can see it. The Players tab says how many there are.
 - People without Glovebox get a message with the link when they join. You can also have them sent off with a pop-up, or say nothing.
-- Put spacers on every wheel of a car with one button, up to four on each. Another one takes them off.
+- Wheel spacers: Add 1 set and Remove 1 set put one more on every wheel of the car you look at, or take one off, up to four. Every set can have its own offset.
 - Spacers no longer slide into each other on a car that stands still, and the air lift stays where it is behind them.
 - The air lift bag is easier to put on by hand on big trucks and buses.
 
