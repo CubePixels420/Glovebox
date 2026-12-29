@@ -14,7 +14,7 @@ func _ready() -> void:
 	mm = glovebox.kept("spacer", mm)
 	glovebox.add_panel(_wheels, "High-grip wheels")
 	glovebox.add_panel(_spacers, "Wheel spacers")
-	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast.", "")
+	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast. Runs on petrol, diesel or a mix.", "")
 	for i in SIZES.size():
 		_add(["High-grip wheel", "High-grip wheel, large", "High-grip wheel, bicycle", "High-grip wheel, bus"][i], func() -> Dictionary: return Parts.wheel_data(SIZES[i][1], how),
 				["Takes the size of the car you put it on.", "Always large.", "For bikes.", "For buses and trucks."][i], "High-grip wheels", func() -> void: size = i)

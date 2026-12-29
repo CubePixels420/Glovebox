@@ -220,6 +220,8 @@ var own_power := 0.0
 var tip := 9.0            # sideways grip at which the car would roll over
 var fast := false
 var _pulled := 0.0
+var _diesel := 0.0        # litres of diesel in the tank while the fast engine is in
+var _fuel := 0.0
 var _seen := -1
 var _full := 0.0          # the fast engine's whole push on this car
 var stable := 0.0         # 0 to 1, how much the wheels hold the car straight and upright
@@ -270,6 +272,8 @@ func engine_changed() -> void:
 func _physics_process(dt: float) -> void:
 	if fast and "engine_temp" in car and float(car.get("engine_temp")) > COOL:
 		car.set("engine_temp", COOL)
+	if car.get("_remote") != true and (fast or _diesel > 0.0):
+		_drink()
 	# A parked car is left alone: touching it would keep it awake, and the game would go on working out all of its physics.
 	var body := car as RigidBody3D
 	if not body.sleeping and (body.linear_velocity.length_squared() > 2.0 or car.call("driver") != null):
@@ -333,6 +337,33 @@ func _measure() -> void:
 			ground = minf(ground, (m as Node3D).position.y - float(m.get("radius")))
 	var high: float = (car as RigidBody3D).center_of_mass.y - ground
 	tip = half / high if half > 0.2 and high > 0.05 else 9.0
+
+# The fast engine runs on petrol, diesel or any mix of them. The game only lets an engine have one kind, so while this one is in,
+# diesel counts as petrol. How much of it was diesel is remembered, and it's diesel again for the next engine.
+func _drink() -> void:
+	var key := "tank_diesel" if "tank_diesel" in car else ("fuel_diesel" if "fuel_diesel" in car else "")
+	if key == "":
+		return
+	var own_tank := key == "tank_diesel"     # the starter car keeps the two apart, other cars count it as part of the fuel
+	var fuel := float(car.get("fuel"))
+	if _diesel > 0.0 and fuel < _fuel:
+		_diesel *= clampf(fuel / maxf(_fuel, 0.001), 0.0, 1.0)     # burned or drained
+	if fast:
+		var d := float(car.get(key))
+		if d > 0.0:
+			_diesel += d
+			car.set(key, 0.0)
+			if own_tank:
+				fuel += d
+				car.set("fuel", fuel)
+	elif _diesel > 0.0:
+		_diesel = minf(_diesel, fuel)
+		car.set(key, maxf(float(car.get(key)), 0.0) + _diesel)
+		if own_tank:
+			fuel -= _diesel
+			car.set("fuel", fuel)
+		_diesel = 0.0
+	_fuel = fuel
 
 # In a turn or a slide the fast engine only pushes as hard as the tyres can take, or the back would swing round.
 func _ease() -> void:

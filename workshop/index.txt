@@ -18,11 +18,11 @@ mod	doors	1.1	Hand doors	CubePixels420	Doors, hoods and trunks work like in the 
 part	doors
 file	doors	mod.gd	0e1ffd5961381dd9383de9fff3f04998f7236ad8e22ec744db39fd4137e4db76	3148
 file	doors	mod.txt	036e944eca02c89ab869e09efadded8c0ac119e157ce15406bed83dd1852d478	212
-mod	fast-parts	1.4	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
+mod	fast-parts	1.5	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
 part	fast-parts
-file	fast-parts	mod.gd	25457ccfd2de7d6bcbc9e86a66352aee25332f942e54243694e9fc519b5dd799	5550
-file	fast-parts	mod.txt	9b331affaa938ad9f071709f35a35ab9cd843510a238ffcae02a51638864d908	266
-file	fast-parts	parts.gd	a28e983728c946b2be76137b746a2ea58481c681ae9c4ae752e73d68620ee881	18322
+file	fast-parts	mod.gd	9e556993cd3c1e97393a8aea81a846efa4216dd6938279363f7aa3a6ad26f2ca	5583
+file	fast-parts	mod.txt	3a2c14f8ab1ed70ca4c85262ab897e3714865bb7eca9b5489dbd0a98a445cc92	288
+file	fast-parts	parts.gd	8b8b2ab50f2f9812f0e09b7f519d1a766421e43cb892265ce400d0ab43f638c2	19508
 file	fast-parts	spacer.gd	4f37d8452acbf64758aecfc828a99ed2be691c7bcdff93179f5c35a2d43741b2	10747
 file	fast-parts	pictures/fast-engine.png	dd91e95900709882fde77c9868a6a1a6efbaf1d90d7aa1baf9a330f3c4a319dd	28655
 file	fast-parts	pictures/high-grip-wheel-bicycle.png	e00bff8ec36797da25c87fa14fbaef03760465c56bafb53d7e05070c546e4472	62569
@@ -77,6 +77,7 @@ file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd8
 change	Mods, December 29, 2026	Hose Mod 1.15 moves the mount back 2 cm, keeps the hose visible in cars and bends it around obstacles for local and remote players.
 change	Mods, December 29, 2026	Glovebox 2.7 adds My settings and a read-only mod catalog for guests. Hosts still control Spawn and Tools under Players.
 change	Mods, December 29, 2026	Hose Mod 1.14 toggles on a tap, reduces flex and checks the raised hose against thighs and solid obstacles.
+change	Mods, December 29, 2026	The fast engine runs on petrol, diesel or any mix of them
 change	Mods, December 29, 2026	Big slowdown fixed: cars with high-grip wheels or the fast engine never went to rest, so each one kept using your processor even when parked far away
 change	Mods, December 29, 2026	Wheel spacers snap onto the bare hub again when you hold one near it
 change	Mods, December 29, 2026	Put high-grip wheels on the car you look at with one button, also when it has ordinary wheels
