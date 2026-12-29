@@ -2,6 +2,8 @@
 
 ## Mods, December 29, 2026
 
+- Hose Mod 1.15 moves the mount back 2 cm, keeps the hose visible in cars and bends it around obstacles for local and remote players.
+- Glovebox 2.7 adds My settings and a read-only mod catalog for guests. Hosts still control Spawn and Tools under Players.
 - Hose Mod 1.14 toggles on a tap, reduces flex and checks the raised hose against thighs and solid obstacles.
 - Big slowdown fixed: cars with high-grip wheels or the fast engine never went to rest, so each one kept using your processor even when parked far away
 - Wheel spacers snap onto the bare hub again when you hold one near it

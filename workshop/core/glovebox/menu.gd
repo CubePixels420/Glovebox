@@ -1,5 +1,5 @@
 extends Node
-# The Glovebox page in the pause menu. The host can use it, and so can anyone the host allows.
+# The Glovebox page in the pause menu. Everyone has local settings. The host grants shared tools.
 
 const PANEL := "res://addons/alapok_menu/spawn_panel.gd"
 const ID := "glovebox_mods"
@@ -81,19 +81,12 @@ func page() -> Control:
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	if not may_spawn():
-		var l := Label.new()
-		l.text = "Only the host can spawn things. The host can let you in from this page."
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(l)
-		return v
-	# One tab at a time, so the list of things to spawn gets the whole page.
-	var tabs := ["Spawn", "Tools"]
+	var tabs := ["Spawn", "Tools", "My settings"] if may_spawn() else ["My settings", "Catalog"]
 	if _online() and _host():
 		tabs.append("Players")
 	var now := str(state.get("tab", "Spawn"))
 	if not tabs.has(now):
-		now = "Spawn"
+		now = tabs[0]
 	var row := HBoxContainer.new()
 	row.name = "Tabs"
 	v.add_child(row)
@@ -126,6 +119,12 @@ func _empty(body: Control) -> void:
 
 func _show_tab(body: Control, tab: String) -> void:
 	_empty(body)
+	if tab == "My settings" or tab == "Catalog":
+		_guest_content(body, tab == "Catalog")
+		return
+	if not may_spawn():
+		_guest_content(body, false)
+		return
 	match tab:
 		"Spawn":
 			_spawn_list(body)
@@ -136,6 +135,65 @@ func _show_tab(body: Control, tab: String) -> void:
 			for p: Dictionary in glovebox.panels:
 				list.append({ label = p.tab + "...", run = open_panel.bind(body, str(p.tab), "Tools"), about = "" })
 			_buttons(body, "Tools", list)
+
+func _note(box: Control, text: String) -> void:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(label)
+
+func _guest_content(body: Control, catalog: bool) -> void:
+	if not may_spawn():
+		_note(body, "Your settings are available here. For Spawn and Tools, ask the host to select your name under Glovebox > Players.")
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	body.add_child(scroll)
+	var rows := LocalRows.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(rows)
+	if catalog:
+		_note(rows, "Items from your installed mods")
+		for item: Dictionary in glovebox.items:
+			var entry := Label.new()
+			entry.text = str(item.label)
+			entry.tooltip_text = str(item.about)
+			entry.mouse_filter = Control.MOUSE_FILTER_PASS
+			entry.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			rows.add_child(entry)
+		if glovebox.items.is_empty():
+			_note(rows, "No installed mods add items.")
+		return
+	var settings := get_node_or_null(^"/root/Settings")
+	var path := "res://addons/alapok_menu/setting_row.gd"
+	if not settings or not settings.has_method("get_page_defs") or not ResourceLoader.exists(path):
+		_note(rows, "Open Settings > Glovebox to change your preferences.")
+		return
+	var row_script := load(path) as GDScript
+	var heading := ""
+	for def: Variant in settings.call("get_page_defs", "Glovebox", false):
+		if not def is Object or not "key" in def or str(def.key) == SAVED:
+			continue
+		if "group" in def and str(def.group) != heading:
+			heading = str(def.group)
+			rows.add_child(HSeparator.new())
+			_note(rows, heading)
+		var control := row_script.new(def, true) as Control
+		rows.add_child(control)
+		rows.by_key[str(def.key)] = control
+	if rows.by_key.is_empty():
+		_note(rows, "No installed mods have settings.")
+	elif settings.has_signal("changed"):
+		settings.connect("changed", rows.sync_value)
+
+class LocalRows extends VBoxContainer:
+	var by_key := {}
+
+	func sync_value(key: String, value: Variant) -> void:
+		var row := by_key.get(key) as Control
+		if is_instance_valid(row) and row.has_method("update"):
+			row.call("update", value)
 
 # The settings of something, with a way back to where you were.
 func open_panel(body: Control, title: String, from: String) -> void:

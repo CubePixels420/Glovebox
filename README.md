@@ -24,7 +24,7 @@ Download [Glovebox-new-test.zip](https://github.com/CubePixels420/Glovebox/raw/m
 
 **[See them all](workshop/)** or **[make your own](AGENTS.md)**, by hand or with Codex. [What's new](CHANGELOG.md)
 
-In the game, there's a **Glovebox** page in the settings. There's also a **Mods** page in the pause menu for spawning things. The host can use it, and can let friends use it too.
+In the game, there's a **Glovebox** page in the settings. Open **Glovebox** in the pause menu to change **My settings** on any server. Guests can browse installed mod items in **Catalog**. The host can grant **Spawn** and **Tools** access under **Players**.
 
 ## The older `beta` version
 
