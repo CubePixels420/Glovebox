@@ -238,9 +238,11 @@ func _ready() -> void:
 	own_power = float(car.get("engine_power"))
 	_kind = str(car.get("vclass"))
 	if _kind != "bike":
-		for w: Node in (car.get("mounts") as Array).duplicate():
-			if w is VehicleWheel and (w as VehicleWheel).radius > 0.15:
-				Spacer.fit(car, w)
+		var on := {}
+		for n in Spacer.STACK:
+			for w: Node in (car.get("mounts") as Array).duplicate():
+				if w is VehicleWheel and (w as VehicleWheel).radius > 0.15:
+					on[w] = Spacer.fit(car, w, on.get(w), n + 1)
 	engine_changed()
 
 func _mount() -> Node:
