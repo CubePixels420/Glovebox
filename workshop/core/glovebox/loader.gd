@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "2"
+const VERSION := "2.1"
 const CARS := ["tld_car.gd", "car01_vehicle.gd", "car01e_vehicle.gd"]
 const NEEDS := ["res://addons/alapok_vehicle/vehicle.gd", "res://addons/alapok_vehicle/vehicle_mount.gd", "res://addons/alapok_vehicle/vehicle_opening.gd", "res://addons/alapok_character/usable.gd", "res://addons/tld_items/tld_car.gd"]
 const PAGE := "Glovebox"
@@ -24,11 +24,15 @@ func _ready() -> void:
 			say("This game version is missing %s, so Glovebox stays off." % p)
 			return
 	_mods()
-	var menu := load(home.path_join("menu.gd")) as GDScript
-	if menu and menu.can_instantiate():
-		add_child(menu.new())
-	else:
-		say("menu.gd didn't load, so there is no Mods page.")
+	for part: String in ["menu.gd", "steady.gd"]:
+		var scr := load(home.path_join(part)) as GDScript
+		if scr and scr.can_instantiate():
+			var n: Node = scr.new()
+			n.set("glovebox", self)
+			n.name = "ModMenu" if part == "menu.gd" else "Steady"
+			add_child(n)
+		else:
+			say("%s didn't load. Everything else still works." % part)
 	get_tree().node_added.connect(_added)
 	say("Ready.")
 
