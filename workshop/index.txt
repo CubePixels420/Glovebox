@@ -12,10 +12,10 @@ mod	fast-parts	1.0	Fast engine and grip wheels	CubePixels420	A very fast engine 
 file	fast-parts	mod.gd	cd5e0883187a4cdc2ebd0aa51322e2bfece8f6b8386b5ae8ea2d4315fa929494	873
 file	fast-parts	mod.txt	889d291eb411557522debc00d1a42f30cd1abfc49364a78492cb6f95e9896434	172
 file	fast-parts	parts.gd	e146ec7cffa220839fed93980e00e3b0ef4f488ed258a60f1ac202d1ce1c43a4	7216
-mod	fps-boost	1.0	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: mirrors, reflections, fog, shadows and tiny far-off parts. Has its own settings page.
+mod	fps-boost	1.1	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Has its own settings page.
 file	fps-boost	check.gd	23a6e5de053c0c359ed779bf272e0655473f2fa889e6c02290c55fe3e84bd8f0	6588
-file	fps-boost	mod.gd	d67fb58442541a424ec7f3a30b6a1b1df0ecc2f716f9bc5653665285a6fb71f1	7289
-file	fps-boost	mod.txt	3f379a0c43af27806ecda2af23580c38cc4aab05ad89b9e68ff2a956f614b301	205
+file	fps-boost	mod.gd	e45ac986cdf6af461bcf7da38a02b476873e4cad23a701936c6e7823fbd02c1a	10312
+file	fps-boost	mod.txt	1aa6822716de908e9501f374cb696be369def77e86f4914f5615e41efeec9132	209
 mod	hot-dog	1.0	Hot dog	CubePixels420 with Codex	A mustard hot dog bounces around on your screen while you pee. Only you see it.
 file	hot-dog	mod.gd	16cf778c7d9e4fba1fe3cd72eb1f0e72697688be90a6b9aafe876dff22231466	2856
 file	hot-dog	mod.txt	fa5b15443b02f5f7b7595760647a70bd43891e33f8bf8b2940cf8dca11a11c81	143
@@ -38,7 +38,7 @@ file	punching	mod.txt	3c66ed6c178a57abf4782d2e172cf671298ef90124dd1b2418949aab84
 change	Mods, December 29, 2026	Multiplayer: a friend's car that starts bouncing and flipping on your screen is put right again straight away
 change	Mods, December 29, 2026	The host can let friends use the Mods page: open it and tick their name
 change	Mods, December 29, 2026	New mod: Hot dog
-change	Mods, December 29, 2026	New mod: FPS boost, with its own settings page and a check that finds what costs you the most
+change	Mods, December 29, 2026	New mod: FPS boost. The game drew every small car part again for each layer of shadow, about 500 extra drawings for each car. This cuts a nearby car's drawing work by about 40% and a far one's by about 70%
 change	Mods, December 29, 2026	Delete tool on the Mods page: click things to delete them, Z brings the last one back
 change	1.4.1, December 28, 2026	Cancelling in Steam's window no longer leaves Glovebox saying you're playing
 change	1.4.1, December 28, 2026	A save file that's in use no longer stops the game from starting
