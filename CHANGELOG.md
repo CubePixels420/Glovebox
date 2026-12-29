@@ -12,6 +12,8 @@
 - New: welding torch. Click a loose thing, then click where it goes: a chair on a roof, a barrel on a bumper, a couch on a door. Scroll turns it, R turns it over, Shift leaves it where it is. Right click cuts it loose. It holds while driving, stays after saving, and everybody sees it.
 - Fixed: a siphon hose lying in a car or truck no longer shoves it around, shakes it or tips it.
 - Wheels: the menu has one high-grip wheel. Its settings icon picks what it's for (car, large, bicycle, bus or truck) and the rim. The NT03 and big rig wheels have normal grip now, and you can find them in the world too.
+- New look for the fast engine: a big V8 with red valve covers, a round red air cleaner, headers, belts and pulleys that turn.
+- New: supercharger and turbocharger for every engine. Take the engine out, hold the part, look at the engine and click. One supercharger and two turbos fit on one engine. R takes them off again. The supercharger whines, the turbo whistles, and its valve blows off when you let go of the gas.
 
 ## 1.7, December 29, 2026
 

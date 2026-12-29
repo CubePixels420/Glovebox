@@ -3,6 +3,7 @@ extends Node
 # This script builds their looks, and one copy of it sits on every car and does the boosting while they are fitted.
 
 const Spacer := preload("spacer.gd")
+const Boost := preload("boost.gd")
 const SELF := "res://glovebox/mods/fast-parts/parts.gd"
 const FOUND := "res://addons/tld_items/tld_found_parts.gd"
 const ENGINES := "res://addons/tld_items/tld_engines.gd"
@@ -85,7 +86,7 @@ static func spacer_data(mm: float) -> Dictionary:
 static func home_frame(_what: String) -> Transform3D:
 	return Transform3D()
 
-static func make_engine(into: Node3D, _what: String) -> void:
+static func make_engine(into: Node3D, what: String) -> void:
 	var E: GDScript = load(ENGINES)
 	var room: AABB = E.call("spec", V8).box
 	var m := _own_model()
@@ -98,6 +99,8 @@ static func make_engine(into: Node3D, _what: String) -> void:
 			look.transform = Transform3D(Basis.from_scale(Vector3.ONE * k), Vector3.ZERO) * look.transform
 			b = VehicleMount._bounds_in(look, into, [])
 			look.position += Vector3(room.get_center().x, room.position.y, room.get_center().z) - Vector3(b.get_center().x, b.position.y, b.get_center().z)
+		return
+	if bool(Boost.v8(into, what.contains("+sc"))):
 		return
 	E.call("make", into, V8)
 	for c: MeshInstance3D in into.find_children("*", "MeshInstance3D", true, false):

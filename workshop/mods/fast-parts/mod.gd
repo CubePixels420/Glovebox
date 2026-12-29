@@ -2,6 +2,7 @@ extends Node
 # Adds the fast engine, the high-grip wheel, two good looking ordinary wheels and wheel spacers.
 
 const Parts := preload("parts.gd")
+const Boost := preload("boost.gd")
 const SIZES := [["Car (takes its size)", "small"], ["Large", "big"], ["Bicycle", "bike"], ["Bus or truck", "bus"]]
 
 var glovebox: Node
@@ -14,8 +15,14 @@ func _ready() -> void:
 	mm = glovebox.kept("spacer", mm)
 	size = clampi(int(glovebox.kept("wheel_for", 0)), 0, SIZES.size() - 1)
 	glovebox.add_panel(_wheels, "High-grip wheels")
+	var f := Node.new()
+	f.name = "Fitting"
+	f.set_script(load((get_script() as Script).resource_path.get_base_dir().path_join("fitting.gd")))
+	add_child(f)
 	glovebox.add_panel(_spacers, "Wheel spacers")
 	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast. Runs on petrol, diesel or a mix.", "", 0.0)
+	for k: String in ["sc", "tb"]:
+		_add(["Supercharger", "Turbocharger"][int(k == "tb")], func() -> Dictionary: return Boost.data(k), ["Always pushes, and you hear it. ", "Pushes the most once it spins, with a blow-off valve when you let go of the gas. An engine takes two. "][int(k == "tb")] + "Take an engine out of a car, hold this, look at the engine and click. Then put the engine back in.", "", 1.0, "", false)
 	_add("High-grip wheel", func() -> Dictionary: return Parts.wheel_data(SIZES[size][1], how), "For cars, buses, trucks and bicycles. The settings icon has everything: what it's for, the rim, grip, size and width.", "High-grip wheels", 0.0)
 	_add("NT03 wheel", func() -> Dictionary: return Parts.wheel_data("small", _plain(1.0)), "Light twelve spoke rim with semi slick tyres and normal grip. Takes the size of the car you put it on. Rim model by flathat3d.", "", 0.9, "nt03-wheel-semi-slick")
 	_add("Big rig wheel", func() -> Dictionary: return Parts.wheel_data("small", _plain(2.0)), "Polished rim with a deep lip, a thin tyre and normal grip. Takes the size of the car you put it on.", "", 0.6, "big-rig-show-wheel")
@@ -27,16 +34,19 @@ func _plain(look: float) -> Dictionary:
 	return { n = look, g = 1.0, b = 0.0, s = 1.0, w = 1.0 }
 
 # The part's data is worked out when it's spawned, with the numbers you picked last.
-func _add(label: String, data: Callable, about: String, settings: String, found: float, pic := "") -> void:
+func _add(label: String, data: Callable, about: String, settings: String, found: float, pic := "", fours := true) -> void:
 	glovebox.add_item(label, func() -> Dictionary: return { scene = Parts.PART, data = data.call() }, about, "Vehicle parts", settings)
 	glovebox.items[-1]["picture"] = (get_script() as Script).resource_path.get_base_dir().path_join("pictures").path_join((pic if pic != "" else label.to_lower().replace(",", "").replace(" ", "-")) + ".png")
 	# The fast engine and the high-grip wheels only come from the menu. The rest can be found in the world, in fours.
-	glovebox.items[-1]["found"] = { chance = found, with = [label, label, label] }
+	glovebox.items[-1]["found"] = { chance = found, with = [label, label, label] if fours else [] }
 
 func car_added(car: Node) -> void:
 	var x: Node = Parts.new()
 	x.name = "GloveboxFastParts"
 	car.add_child(x)
+	var b: Node = Boost.new()
+	b.name = "GloveboxBoost"
+	car.add_child(b)
 
 # ---------- your own wheels and spacers ----------
 
