@@ -3,6 +3,7 @@
 ## 1.6.2, December 29, 2026
 
 - Mod updates arrive the moment they're published. No more waiting five minutes
+- Hose Mod 1.13 raises the hose about 35 degrees above the thighs in a seat and limits seated bounce to keep it clear of the lap.
 - Hose Mod 1.12 brings back the v1.2 hose with 25% less length at rest, seven ribs instead of twelve and more bounce.
 - Hose Mod 1.11 straightens the outlet and limits swivel movement to 3 degrees.
 - Hose Mod 1.10 mounts the swivel at the narrow top of a tan teardrop plate, lengthens the hose by 10% and limits swing to 6 degrees.
