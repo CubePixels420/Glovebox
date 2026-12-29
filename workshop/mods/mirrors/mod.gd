@@ -1,7 +1,7 @@
 extends Node
 # The rear-view mirror turns far enough for the passenger, and a sun visor stays where a passenger puts it.
 
-const REACH := 1.0       # radians either way; the game stops mirrors at 0.4
+const REACH := 0.7       # radians either way; the game stops mirrors at 0.4. 1.0 let it swing edge-on
 
 var glovebox: Node
 

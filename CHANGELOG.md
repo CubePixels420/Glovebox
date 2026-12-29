@@ -1,6 +1,8 @@
 # What's new
 
 ## 1.6.2, December 29, 2026
+- Window handle is a little easier to miss: its reach is smaller
+- Mirror doesn't swing edge-on at the far end of its turn; it still reaches the passenger
 
 - Mod updates arrive the moment they're published. No more waiting five minutes
 - Hose Mod 1.12 brings back the v1.2 hose with 25% less length at rest, seven ribs instead of twelve and more bounce.

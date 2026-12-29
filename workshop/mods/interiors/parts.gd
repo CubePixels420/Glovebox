@@ -389,7 +389,7 @@ static func _make(car: Node3D, o: VehicleOpening, p: Dictionary, rims: Array, mo
 	u.way = move
 	var cs := CollisionShape3D.new()
 	var ball := SphereShape3D.new()
-	ball.radius = 0.1
+	ball.radius = 0.07
 	cs.shape = ball
 	u.add_child(cs)
 	o.add_child(u)
