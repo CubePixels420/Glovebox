@@ -77,8 +77,12 @@ func _make() -> void:
 	d = (load(V8) as PackedScene).instantiate() as Node3D
 	_borrow(d, "Slots/FrontMirrorCraft", real(0.0, 0.225, 0.487), Basis(Vector3.UP, PI))
 	_borrow(d, "Slots/RadioSlot", real(-0.165, 0.424, -0.058))
-	# The tow ball, at the height the trailers want it.
-	_borrow(d, "VonoHorog", real(0.0, -0.655, -0.165))
+	# The tow ball, at the height the trailers want it. It works, but you don't see it.
+	var ball := _borrow(d, "VonoHorog", real(0.0, -0.655, -0.165))
+	for m: Node in [ball] + ball.find_children("*", "GeometryInstance3D", true, false):
+		if m is GeometryInstance3D:
+			(m as GeometryInstance3D).layers = 0
+			(m as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_borrow(d, "CarStuff/particles/Smoke", at(0.275, -0.80, -0.588), Basis(Vector3.UP, PI)).name = "Smoke"
 	d.free()
 	_mk("centerofmass", at(0.0, 0.18, -0.52))
