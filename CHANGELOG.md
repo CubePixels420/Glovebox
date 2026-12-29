@@ -9,6 +9,8 @@
 - People without Glovebox see your things too now, as something of the game's own: ordinary wheels for grip wheels, the big V8 for the fast engine, a car for the RV. Before, those were invisible to them or not there.
 - Slam it: with the air lift at 0, keep the right mouse button down on the remote for two seconds and the car drops to just above the ground. It still drives. The left button brings it back up.
 - Camber: lean the front and back wheels in or out by up to 20 degrees, on any car. Glovebox > Tools > Air lift.
+- Driver bot: a button on his panel to turn around and go the other way. On a motorbike the panel is on the tail, behind you.
+- Driver bot: his arms no longer come apart after he's been taken out or the car was loaded again.
 - Leaning wheels change how high the car sits now. With wide spacers the tyres used to hang above the ground.
 - Negative offsets: the spacer slider goes down to -150 mm, which pulls the wheels in.
 - You decide what other people may do in your game: spawn, delete, god mode, flying, teleport, game speed, weather and the other developer tools. For everyone, or for one person. It's on Glovebox > Players, with a kick button.

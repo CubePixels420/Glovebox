@@ -53,6 +53,8 @@ var _no_way := 0
 var _side := 1.0
 var _side_t := 0.0
 var _told := ""
+var _turns := 0              # how often he has been told to turn around so far
+var _about := false          # has to go the other way
 var _long := 2.5
 var _front := 2.0
 var _nose := 0.6
@@ -78,7 +80,7 @@ func _process(dt: float) -> void:
 			return
 		if _alone() and not box.touched:
 			box.halted = true
-			say("Press the red button on his shoulder and he rides off.")
+			say("Press the red button behind him and he rides off.")
 	var cam := get_viewport().get_camera_3d()
 	if cam and cam.global_position.distance_squared_to(car.global_position) < 1600.0:
 		var push := float(car.get("throttle_input"))
@@ -122,7 +124,13 @@ func _physics_process(dt: float) -> void:
 	remote = car.get("_remote") == true
 	var who: Array = car.get("occupants")
 	if who.is_empty() or (is_instance_valid(who[0]) and not is_same(who[0], self)):
+		_turns = box.turns
 		return
+	if _turns != box.turns:
+		_about = _about != (absi(box.turns - _turns) % 2 == 1) and not remote
+		_turns = box.turns
+		if _about:
+			say("Okay, the other way." if going else "Okay, the other way, as soon as we go.")
 	if remote:
 		# Another player's game drives it. Here it only keeps the seat taken.
 		going = false
@@ -145,7 +153,7 @@ func _physics_process(dt: float) -> void:
 	intent.jump = false
 	if not on or box.halted:
 		if going:
-			say("Waiting. It only drives with someone inside." if not on and not _alone() else "Stopped. The red button on his shoulder makes him drive on.")
+			say("Waiting. It only drives with someone inside." if not on and not _alone() else "Stopped. The red button makes him drive on.")
 		going = false
 		waiting = -1.0
 		_stop()
@@ -200,6 +208,9 @@ func _begin() -> bool:
 	var s := _along()
 	_find_track(s)
 	_pick_way(s)
+	if _about and track.is_empty():
+		way = -way
+		_about = false
 	going = true
 	_told = ""
 	_clear = false           # looks before he sets off
@@ -357,6 +368,29 @@ func _drive(dt: float) -> void:
 	if not track.is_empty() and _off_road(s) < 4.5:
 		track = PackedVector2Array()
 		_pick_way(s)
+		if _about:
+			way = -way
+			_about = false
+			_clear = false
+			_find_stops(s)
+	# Turning around: he stops first, then he looks how he gets the car round.
+	if _about and track.is_empty():
+		waiting = -1.0
+		yard = null
+		if absf(v) > 0.8:
+			intent.move = Vector2(0, -0.6 * signf(v))
+			return
+		_about = false
+		way = -way
+		_clear = false
+		_no_way = 0
+		_still = 0.0
+		_pedal = 0.0
+		_slowing = false
+		_find_stops(s)
+		for e: Array in stops:
+			if absf(float(e[0]) - s) < 40.0:
+				done[(e[1] as Object).get_instance_id()] = true
 	var spot: Vector3        # where he steers to, in world space
 	if track.is_empty():
 		_scan_t -= dt

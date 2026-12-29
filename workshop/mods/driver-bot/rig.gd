@@ -21,7 +21,8 @@ var _nod := 0.0
 var _gas := 0.0
 var _v := 0.0
 var _t := 0.0
-var _wheel_rest: Basis
+var _panel := Transform3D()  # where his panel is, if it isn't on his shoulder
+var _moved := false
 var _wheel: Node3D
 
 static func of(place: Node, in_car: RigidBody3D) -> RefCounted:
@@ -33,8 +34,11 @@ static func of(place: Node, in_car: RigidBody3D) -> RefCounted:
 	r.root = head.get_parent()
 	for n in (r.root as Node).get_children():
 		if n is Node3D:
+			# How he was built. He may have been moved about already, then his arms would go on wrong.
+			if not n.has_meta(&"as_built"):
+				n.set_meta(&"as_built", (n as Node3D).transform)
 			r.part[str(n.name)] = n
-			r.rest[str(n.name)] = (n as Node3D).transform
+			r.rest[str(n.name)] = n.get_meta(&"as_built")
 	r._wheel = in_car.get_node_or_null(^"SteeringPivot/SteeringWheel") as Node3D
 	r._sit(place)
 	return r
@@ -52,6 +56,45 @@ func _sit(place: Node) -> void:
 	if back < INF:
 		seated.z = clampf(back - 0.05 - 0.185, -0.12, 0.16)
 	root.position = seated
+	if car.get("vclass") == "bike" and rest.has("Panel"):
+		_on_the_back(place)
+
+# On a motorbike there's nobody next to him. His panel goes on the tail: behind you when you ride along, and if there's no room for
+# you it faces whoever stands behind the bike.
+func _on_the_back(place: Node) -> void:
+	var seats: Array = car.get("seats")
+	var last: Vector3 = (seats[-1] as Node3D).position
+	var tail: float = (car.get("_body_box") as AABB).end.z
+	var alone := seats.size() == 1
+	var z := minf(last.z + (0.30 if alone else 0.33), tail - 0.02)
+	var top := INF
+	while top == INF and z > last.z + (0.12 if alone else 0.26):
+		top = _hit(Vector3(0, last.y, z), Vector3.DOWN, 1.1, place)
+		if top == INF:
+			z -= 0.03
+	var floor_y := last.y - (top if top < INF else 0.7)
+	var y := floor_y if alone else maxf(floor_y, last.y - 0.60)       # with somebody on the seat in front of it: as high as the seat
+	var to := Vector3.FORWARD if not alone else Vector3.BACK      # the side it's read from
+	var b := Basis(to, Vector3.UP, to.cross(Vector3.UP)) * Basis(Vector3.BACK, deg_to_rad(-34.0))
+	var built := Transform3D(Basis(Vector3.BACK, deg_to_rad(-38.0)), (rest.Panel as Transform3D).origin)
+	_panel = root.transform.affine_inverse() * (place as Node3D).transform.affine_inverse() * Transform3D(b, Vector3(0, y + 0.095, z)) * built.affine_inverse()
+	_moved = true
+	var panel: Node3D = part.Panel
+	if y - floor_y > 0.03 and not panel.has_node(^"Stem"):
+		var stem := MeshInstance3D.new()
+		stem.name = "Stem"
+		var c := CylinderMesh.new()
+		c.top_radius = 0.012
+		c.bottom_radius = 0.012
+		c.height = y + 0.05 - floor_y
+		c.radial_segments = 8
+		c.rings = 0
+		stem.mesh = c
+		var dark := StandardMaterial3D.new()
+		dark.albedo_color = Color(0.1, 0.1, 0.1)
+		stem.material_override = dark
+		panel.add_child(stem)
+		stem.transform = (_panel * (rest.Panel as Transform3D)).affine_inverse() * root.transform.affine_inverse() * (place as Node3D).transform.affine_inverse() * Transform3D(Basis(), Vector3(0, (y + 0.05 + floor_y) * 0.5, z))
 
 func _hit(from: Vector3, dir: Vector3, far: float, but: Node) -> float:
 	var best := INF
@@ -110,10 +153,11 @@ func step(dt: float, brakes: bool, gas: bool) -> void:
 	# His back leans a little into bends, his head looks where the car is going.
 	var shake := sin(_t * 23.0) * minf(absf(v) * 0.00012, 0.003)
 	var torso := Basis.from_euler(Vector3(_nod, 0.0, _lean))
-	for n: String in ["Body", "Button", "Dial", "Head", "ArmU_L", "ArmU_R"]:
+	for n: String in ["Body", "Head", "ArmU_L", "ArmU_R", "Panel", "Button", "Dial", "Turn"]:
 		if part.has(n):
 			var r: Transform3D = rest[n]
-			(part[n] as Node3D).transform = Transform3D((torso if n != "Dial" else torso * (part[n].get_meta(&"turn", Basis()) as Basis)) * r.basis, torso * r.origin + Vector3(0, shake, 0))
+			var own := Transform3D((part[n].get_meta(&"turn", Basis()) as Basis) * r.basis, r.origin)
+			(part[n] as Node3D).transform = _panel * own if _moved and n in ["Panel", "Button", "Dial", "Turn"] else Transform3D(torso, Vector3(0, shake, 0)) * own
 	var look := clampf(_steer * 1.5, -0.9, 0.9) + sin(_t * 0.37) * 0.10 * float(absf(_steer) < 0.05)
 	var head: Node3D = part.Head
 	head.basis = torso * Basis.from_euler(Vector3(-0.04 + _nod, look, -_lean * 0.6)) * (rest.Head as Transform3D).basis

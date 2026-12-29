@@ -1,5 +1,5 @@
 extends Node3D
-# The box on his shoulder: a red button that makes him stop or drive on, and a dial for how fast he goes.
+# The panel on his shoulder: a red button that makes him stop or drive on, a dial for how fast he goes, and one to turn around.
 # Shared with the other players and saved with the car.
 
 const SLOW := 10.0
@@ -12,6 +12,7 @@ var vehicle: Node:           # what the player ends up aiming at
 	get: return self
 var halted := false
 var touched := false        # somebody has pressed the button
+var turns := 0               # how often he was told to turn around
 var speed := 0.0             # km/h; 0: the speed from the settings
 var _what := ""
 var _until := 0
@@ -46,7 +47,9 @@ func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
 	if not is_inside_tree() or not _here():
 		return INF
 	var best := INF
-	for n: String in ["Button", "Dial"]:
+	for n: String in ["Button", "Dial", "Turn"]:
+		if not pilot.rig.part.has(n):
+			continue
 		var at: Vector3 = (pilot.rig.part[n] as Node3D).global_position
 		var along := (at - from).dot(dir)
 		if along < 0.05 or along > minf(most + 0.12, 2.2):
@@ -64,7 +67,9 @@ func can_interact(_by: Node) -> bool:
 func get_interact_text() -> String:
 	if _what == "Dial":
 		return "Speed (scroll, or hold and move)"
-	return "Drive on" if halted else "Stop the car"
+	if _what == "Turn":
+		return "Turn around"
+	return "Drive on" if halted else "Stop"
 
 func get_aim_value() -> String:
 	return "" if _what != "Dial" else "Flat out" if limit() > FAST + 1.0 else "%d km/h" % roundi(limit())
@@ -79,7 +84,10 @@ func use_press(_by: Node) -> void:
 	_moved = 0.0
 	_dial = _what == "Dial"
 	_claim()
-	if not _dial:
+	if _what == "Turn":
+		turns += 1
+		_click()
+	elif not _dial:
 		halted = not halted
 		touched = true
 		_click()
@@ -142,7 +150,7 @@ func load_data(d: Dictionary) -> void:
 	speed = float(d.get("speed", 0.0))
 
 func get_net_state() -> Array:
-	return [halted, roundf(speed)]
+	return [halted, roundf(speed), turns]
 
 func apply_net_state(state: Array, _age := 0.0) -> void:
 	if state.size() < 2 or Time.get_ticks_msec() < _until:
@@ -150,3 +158,5 @@ func apply_net_state(state: Array, _age := 0.0) -> void:
 	halted = bool(state[0])
 	touched = true
 	speed = float(state[1])
+	if state.size() > 2:
+		turns = int(state[2])
