@@ -1,5 +1,5 @@
 name=Air lift
-version=1.1
+version=1.2
 author=CubePixels420
-about=Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving.
+about=Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part=yes

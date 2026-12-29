@@ -8,6 +8,8 @@ const HUB := 0.1            # radius of a car's hub
 const FACE := 0.065         # how far out of the wheel's middle the rim sits on the hub
 const MOST := 200.0
 const LEAST := 10.0
+const TUCK := -150.0         # below zero it isn't a spacer but a narrower hub: the wheel goes in
+const THIN := 0.012          # what that looks like
 const STACK := 4           # how many fit on one hub
 
 var wheel: VehicleWheel
@@ -21,9 +23,15 @@ var _bare: Node3D
 var _hub: Array = []        # the hub's own pieces, which stay where they are when the wheel moves out
 
 static func data(mm: float) -> Dictionary:
-	mm = clampf(roundf(mm), LEAST, MOST)
-	return { type = TYPE, title = "Wheel spacer, %d mm" % int(mm), mass = 0.6 + mm * 0.02, source = "maker:%s|make_spacer:%d" % [SELF, int(mm)],
+	mm = roundf(limit(mm))
+	return { type = TYPE, title = name_of(mm), mass = 0.6 + absf(mm) * 0.02, source = "maker:%s|make_spacer:%d" % [SELF, int(mm)],
 			boxes = [[Vector3(maxf(mm * 0.001, 0.03), HUB * 2.0, HUB * 2.0), Transform3D()]] }
+
+static func limit(mm: float) -> float:
+	return clampf(mm, TUCK, -LEAST) if mm < 0.0 else clampf(mm, LEAST, MOST)
+
+static func name_of(mm: float) -> String:
+	return "Wheel spacer, %d mm" % int(mm) if mm > 0.0 else "Narrow hub, %d mm" % int(mm)
 
 static func fit(car: Node, w: VehicleWheel, on: VehicleMount = null, n := 1) -> VehicleMount:
 	var m: VehicleMount = (load(SELF) as GDScript).new()
@@ -90,7 +98,7 @@ func ray_mesh(from: Vector3, dir: Vector3) -> float:
 func set_look(src: String) -> void:
 	super(src)
 	var mm := mm_of(look_src)
-	title = "Wheel spacer, %d mm" % int(mm) if mm > 0.0 else "Wheel spacer"
+	title = name_of(mm) if mm != 0.0 else "Wheel spacer"
 	_move()
 
 func set_mounted(on: bool) -> void:
@@ -100,7 +108,7 @@ func set_mounted(on: bool) -> void:
 
 static func mm_of(src: String) -> float:
 	var t := src.get_slice("make_spacer:", 1) if src.contains("make_spacer:") else ""
-	return clampf(t.to_float(), LEAST, MOST) if t.is_valid_float() else 0.0
+	return limit(t.to_float()) if t.is_valid_float() else 0.0
 
 # How thick the pile is up to and with this one.
 func pile() -> float:
@@ -133,7 +141,7 @@ func _settle() -> void:
 			while p and p != wheel:
 				up = (p as Node3D).transform.basis * up
 				p = p.get_parent()
-			(h[0] as Node3D).position = (h[1] as Vector3) + up.inverse() * Vector3(-side * all, 0, 0)
+			(h[0] as Node3D).position = (h[1] as Vector3) + up.inverse() * Vector3(-side * maxf(all, 0.0), 0, 0)
 	var on: VehicleMount = self
 	while on:
 		on.call("_follow", all)
@@ -149,7 +157,7 @@ func _follow(all := -1.0) -> void:
 	var out := x.basis.x.normalized() * side
 	var hub := x.origin - out * all
 	var low := pile() - thick
-	transform = Transform3D(x.basis, hub + out * (FACE * big + low + thick * 0.5))
+	transform = Transform3D(x.basis, hub + out * (FACE * big + low + (thick * 0.5 if thick >= 0.0 else thick + THIN * 0.5)))
 	base = transform     # where the game looks for a free place when you hold one
 	if under:
 		return
@@ -168,7 +176,7 @@ func _process(_dt: float) -> void:
 static var _made := {}
 
 static func make_spacer(into: Node3D, what: String) -> void:
-	var mm := clampf(what.to_float(), LEAST, MOST)
+	var mm := maxf(limit(what.to_float()), THIN * 1000.0)
 	var k := 1.0
 	var flip := false
 	var on: Node = into
