@@ -5,6 +5,9 @@ var glovebox: Node
 var needs: Node
 var enabled := true
 var latched := false
+var draining := false
+var deployed: Dictionary[int, bool] = {}
+var net: Node
 var owner_id := 0
 var local := Hose.new()
 var others: Dictionary[int, Hose] = {}
@@ -14,8 +17,55 @@ func _ready() -> void:
 	# Run after HumanModel's pose update at priority 1001.
 	process_priority = 1010
 	add_child(local)
-	glovebox.add_switch("hose_mod", "Hose Mod", "Tap the pee key once to start and again to stop. Pause cancels it.", true, _toggle)
+	glovebox.add_switch("hose_mod", "Hose Mod", "Tap to show the hose and drain once. It stays visible when empty. Tap again to put it away.", true, _toggle)
 	get_tree().node_added.connect(_added)
+	net = get_node_or_null(^"/root/Net")
+	multiplayer.peer_connected.connect(_joined)
+	multiplayer.peer_disconnected.connect(_left)
+	if net and net.has_signal("session_ended"):
+		net.connect("session_ended", _ended)
+
+func _online() -> bool:
+	return is_inside_tree() and is_instance_valid(net) and net.has_method("is_online") and bool(net.call("is_online")) and multiplayer.has_multiplayer_peer() and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+
+func _joined(peer: int) -> void:
+	if latched and _online():
+		_hose_visible.rpc_id(peer, true)
+
+func _left(peer: int) -> void:
+	deployed.erase(peer)
+	if others.has(peer):
+		others[peer].hide()
+		others[peer].queue_free()
+		others.erase(peer)
+
+func _ended(_why: String) -> void:
+	deployed.clear()
+	_clear_others()
+	_stop()
+
+# Use the game's existing multiplayer session. Each sender controls only their own visual.
+@rpc("any_peer", "call_remote", "reliable")
+func _hose_visible(on: bool) -> void:
+	var sender := multiplayer.get_remote_sender_id()
+	if sender <= 0 or sender == multiplayer.get_unique_id():
+		return
+	if on:
+		deployed[sender] = true
+	else:
+		deployed.erase(sender)
+
+func _can_drain() -> bool:
+	if not "pee" in needs:
+		return true
+	var level := float(needs.get("pee"))
+	# The game allows an ongoing stream below 10%, but a new one needs more.
+	return level > 0.0 and (needs.get("_peeing") == true or level > 10.0)
+
+func _release_drain() -> void:
+	if draining and InputMap.has_action(ACTION):
+		Input.action_release(ACTION)
+	draining = false
 
 func _toggle(on: bool) -> void:
 	enabled = on
@@ -24,8 +74,9 @@ func _toggle(on: bool) -> void:
 		_clear_others()
 
 func _stop() -> void:
-	if latched and InputMap.has_action(ACTION):
-		Input.action_release(ACTION)
+	_release_drain()
+	if latched and _online():
+		_hose_visible.rpc(false)
 	latched = false
 	local.hide()
 
@@ -55,9 +106,15 @@ func _input(event: InputEvent) -> void:
 		elif is_instance_valid(player) and player.is_inside_tree():
 			owner_id = player.get_instance_id()
 			latched = true
-			Input.action_press(ACTION)
-	elif latched and event.is_action_released(ACTION):
-		# Physical key-up clears the action. Keep it down until the next tap.
+			draining = _can_drain()
+			if draining:
+				Input.action_press(ACTION)
+			else:
+				Input.action_release(ACTION)
+			if _online():
+				_hose_visible.rpc(true)
+	elif draining and event.is_action_released(ACTION):
+		# Physical key-up clears the action. Keep it down only during this drain.
 		Input.action_press(ACTION)
 
 func _clear_others() -> void:
@@ -81,13 +138,16 @@ func _process(dt: float) -> void:
 	if latched and (not _playing() or not is_instance_valid(player) or not player.is_inside_tree() or player.get_instance_id() != owner_id or not InputMap.has_action(ACTION)):
 		_stop()
 	if latched:
-		if not Input.is_action_pressed(ACTION):
+		if draining and not _can_drain():
+			_release_drain()
+		if draining and not Input.is_action_pressed(ACTION):
 			Input.action_press(ACTION)
 		var stream := needs.get("_stream") as GPUParticles3D
 		local.follow(player, stream if needs.get("_peeing") == true else null, dt)
 	else:
 		local.hide()
-	# The game already replicates active streams as [particles, sound, player].
+	# A stream still works for older senders. The separate toggle outlives it.
+	var seen := {}
 	var active: Dictionary = {}
 	if "_others" in needs and needs.get("_others") is Dictionary:
 		active = needs.get("_others")
@@ -101,16 +161,27 @@ func _process(dt: float) -> void:
 		var remote := entry[2] as Node3D
 		if not particles or not remote or remote == player or not remote.is_inside_tree() or not particles.emitting:
 			continue
-		if not others.has(peer):
-			others[peer] = Hose.new()
-			add_child(others[peer])
-		others[peer].follow(remote, particles, dt)
-		others[peer].frame = Engine.get_process_frames()
+		_show_other(peer, remote, particles, dt)
+		seen[peer] = true
+	if not deployed.is_empty() and _online() and net.has_method("player_node"):
+		for peer: int in deployed:
+			if seen.has(peer):
+				continue
+			var remote := net.call("player_node", peer) as Node3D
+			if is_instance_valid(remote) and remote != player and remote.is_inside_tree():
+				_show_other(peer, remote, null, dt)
+				seen[peer] = true
 	for peer: int in others.keys():
-		if not active.has(peer) or others[peer].frame != Engine.get_process_frames():
+		if not seen.has(peer):
 			others[peer].hide()
 			others[peer].queue_free()
 			others.erase(peer)
+
+func _show_other(peer: int, remote: Node3D, particles: GPUParticles3D, dt: float) -> void:
+	if not others.has(peer):
+		others[peer] = Hose.new()
+		add_child(others[peer])
+	others[peer].follow(remote, particles, dt)
 
 class Hose extends Node3D:
 	const LINKS := 14
@@ -124,9 +195,12 @@ class Hose extends Node3D:
 	var last := Transform3D.IDENTITY
 	var offset := Vector3.ZERO
 	var velocity := Vector3.ZERO
-	var frame := -1
 	var seated := false
 	var thighs := PackedVector3Array()
+	var fitting := MeshInstance3D.new()
+	var sleeve := MeshInstance3D.new()
+	var belt := Vector3.ZERO
+	var socket := Vector3.ZERO
 	var probe := PhysicsShapeQueryParameters3D.new()
 	var target := Vector3.ZERO
 	var wearer: Node3D
@@ -174,7 +248,7 @@ class Hose extends Node3D:
 		# HumanModel follows the seat even on slopes. Pelvis rotation alone can point into the cushion.
 		var basis := hip.basis
 		var pitch := 0.0
-		var height := 0.155
+		var height := 0.128
 		thighs.clear()
 		if pelvis >= 0 and is_instance_valid(body) and is_instance_valid(skeleton):
 			basis = body.global_basis.orthonormalized()
@@ -194,10 +268,20 @@ class Hose extends Node3D:
 				pitch += atan2(leg.y, -leg.z)
 				count += 1
 				var at_belt := start.y + leg.y * clampf((start.z - ANCHOR.z) / -leg.z, 0.0, 1.0)
-				height = maxf(height, at_belt + 0.15)
+				height = maxf(height, at_belt + 0.125)
 			if count > 0:
 				pitch /= count
-		var base := hip.origin + basis * Vector3(0, height, ANCHOR.z - 0.035)
+		# The socket follows the waist, independently of leg pitch and collision lift.
+		var waist := hip.origin + basis.y * 0.084
+		if pelvis >= 0 and is_instance_valid(skeleton):
+			var spine := skeleton.find_bone("spine_01")
+			if spine >= 0:
+				var up := skeleton.to_global(skeleton.get_bone_global_pose(spine).origin) - hip.origin
+				if up.length_squared() > 0.0001:
+					waist = hip.origin + up.normalized() * 0.084
+		belt = waist - basis.z * 0.035
+		socket = waist - basis.z * 0.113
+		var base := hip.origin + basis * Vector3(0, height, -0.13)
 		var level := basis * Basis(Vector3.RIGHT, clampf(pitch, -0.61, 0.61))
 		return Transform3D(level, base - level * ANCHOR)
 
@@ -237,6 +321,14 @@ class Hose extends Node3D:
 		if not ProjectSettings.get_setting("physics/3d/run_on_separate_thread", false):
 			_resolve()
 		var start := ANCHOR + Vector3.UP * lift
+		fitting.visible = seated
+		sleeve.visible = seated
+		if seated:
+			var mount := to_local(socket)
+			_span(fitting, to_local(belt), mount)
+			# Overlap the cuffs at both ends so turns cannot open a seam.
+			var join := mount.direction_to(start)
+			_span(sleeve, mount - join * 0.009, start + join * 0.009)
 		var corner := start + delta * reach
 		var tip := corner + deflection
 		var direction := delta.normalized().rotated(Vector3.RIGHT, deg_to_rad(8.0))
@@ -361,6 +453,16 @@ class Hose extends Node3D:
 		rubber.albedo_color = Color("#d2b48c")
 		rubber.roughness = 0.78
 		rubber.cull_mode = BaseMaterial3D.CULL_DISABLED
+		for piece: MeshInstance3D in [fitting, sleeve]:
+			var link := CylinderMesh.new()
+			link.height = 1.0
+			link.rings = 0
+			link.radial_segments = 6 if piece == fitting else 16
+			link.top_radius = 0.026 if piece == fitting else 0.017
+			link.bottom_radius = link.top_radius
+			link.material = rubber
+			piece.mesh = link
+			add_child(piece)
 		# Alternating diameters form the corrugations using one material.
 		for i in LINKS:
 			var mesh := CylinderMesh.new()
