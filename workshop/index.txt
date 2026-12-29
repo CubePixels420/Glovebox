@@ -46,11 +46,11 @@ file	driver-bot	pilot.gd	88b5c5ff8d60381f4d1b5ac5d7bacb9a19cf2625eed0fd9ab9c28d0
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	4121019d3657bf8b0a11423988c90eccdfd1262abc2f330657378f0cc9d38650	7232
-mod	fast-parts	2.0	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels in three looks that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
+mod	fast-parts	2.1	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels in three looks that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
 part	fast-parts
-file	fast-parts	mod.gd	39b046891b7fafce5557cc26a7f66e5fe44804e7b1c49f44b321176ab77e22e5	7666
-file	fast-parts	mod.txt	6d899e8ab94dc40b4023bc6b8f7251aa55ed389a601a23a159ae1e2c105686a5	417
-file	fast-parts	parts.gd	96c5bc07718b2de6268b51c19dc081abe3003c28e7559450dfe71d281c5e7ee2	23187
+file	fast-parts	mod.gd	180792f65b34a7e93175403a11957e44723701329c80b5b0da47881f77c3136b	7666
+file	fast-parts	mod.txt	ae307ef9bdaa943f1dc3deb956351886904405e48e81395bd5d857710fe94218	417
+file	fast-parts	parts.gd	26c29812c10f03538c9b6de04f5a8825d905d86442c77156036da8574fe0e1d9	23592
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	wheels.glb	ccb74b84f8f0ab9c71e4a8e94383ceb3eeca911ff5f35c7e8b4b230e0852a4c6	1261836
 file	fast-parts	pictures/big-rig-show-wheel.png	437951e0131d771d25b4f0bd5c2d1fffc99753d42a11b4c5470d0dceca66321a	113531
@@ -143,6 +143,14 @@ file	spoilers	mod.gd	3888a405ec486b6f9e36f90b7007ccc9c9607dcdcce23136ad1a94b4c53
 file	spoilers	mod.txt	455c623a9a02c9fa535a7126f5b19a203161585424543bcf615f9fa0cbc37709	295
 file	spoilers	place.gd	98f4a3d180e128ec97d0f8eadaf407d43831a06e99db9bf230936f39cb2775f2	7164
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
+mod	underglow	1.0	Underglow	CubePixels420	Neon tubes under the car and rock lights in the wheel arches, with a remote for the color. 24 colors and white, and they can stay on, breathe, flash or run through the rainbow. Fits everything with wheels.
+part	underglow
+file	underglow	glow.glb	2b098eb793593ab7b341bce8b4793e9961c8c1882575ac89a3510bb54ffa70d7	190172
+file	underglow	glow.png	964d122fc80012df30b2fb8f33b1890123b21efe3d460fa759f2d03e63df19bc	36608
+file	underglow	kit.gd	c11de32af13ccbfa86420baf7e2e372636fe2b0541274a727f95de2f72cc52e7	9887
+file	underglow	mod.gd	fee93b730f8b4cccf910e18ce95bca3ecbe78cdb8e6e3c3f2d481c102f20e438	2377
+file	underglow	mod.txt	54d33ac9bd8aae9fe7f1dc82282ff42fce4e4484b63665189b84b9399db4472f	269
+file	underglow	remote.gd	2e7e3c4539b2fcc92562ce4c61e81b222270366154ddde156b31e11b6ef7ab88	6862
 mod	window-hammer	1.0	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings.
 part	window-hammer
 file	window-hammer	hammer.gd	74b8e06139c8dace1fdf2680907cb816e0d7b920cee8bb7710d57e5e649bfaf6	4079
@@ -164,6 +172,8 @@ change	1.7, December 29, 2026	People without Glovebox get the link in chat a sec
 change	1.7, December 29, 2026	Spoilers: putting one on while the trunk is open no longer leaves it turned over when you close it.
 change	1.7, December 29, 2026	New: Peel P50, the smallest car ever made. One seat, one door, three wheels and a moped engine beside you. In the spawn list under Vehicles. (Model: "Peel P50 Low Poly" by alexabbbb, CC BY 4.0)
 change	1.7, December 29, 2026	Peel P50: its real size now, and you still fit. The engine sits next to the seat where you can reach it, the radio, key and light switch are on the dash, and the door opens wider. The single back wheel always stands straight, also with camber.
+change	1.7, December 29, 2026	New: underglow and rock lights with a color remote, for every car. 24 colors and white, steady, breathing, flashing or rainbow.
+change	1.7, December 29, 2026	Grip wheels: the size goes down to 10 percent, and they now fit the Peel P50 too.
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
