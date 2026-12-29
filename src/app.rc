@@ -1,8 +1,8 @@
 1 ICON "assets/app.ico"
 1 24 "src/app.manifest"
 1 VERSIONINFO
-FILEVERSION 1,6,0,0
-PRODUCTVERSION 1,6,0,0
+FILEVERSION 1,7,0,0
+PRODUCTVERSION 1,7,0,0
 FILEOS 0x4
 FILETYPE 0x1
 BEGIN
@@ -12,8 +12,8 @@ BEGIN
   BEGIN
    VALUE "FileDescription", "Glovebox, a mod loader for The Long Drive"
    VALUE "ProductName", "Glovebox"
-   VALUE "FileVersion", "1.6.0"
-   VALUE "ProductVersion", "1.6.0"
+   VALUE "FileVersion", "1.6.1"
+   VALUE "ProductVersion", "1.6.1"
    VALUE "OriginalFilename", "Glovebox.exe"
   END
  END

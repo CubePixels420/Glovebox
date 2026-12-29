@@ -6,7 +6,7 @@ MR=""; for f in BarlowMedium BarlowSemiBold; do MR="$MR -resource:assets/$f.ttf,
 mcs -target:library -optimize+ -out:menu/Glovebox.Menu.dll @out/refs.rsp menu/MenuCore.cs menu/MenuUnity.cs $MR
 cp $B/Mono.Cecil.dll out/ 2>/dev/null
 R="-r:out/Mono.Cecil.dll -r:System.IO.Compression.dll -r:System.IO.Compression.FileSystem.dll -r:System.Core.dll"
-if [ "$1" = test ]; then mcs -out:out/tests.exe src/Core.cs src/Updater.cs src/Shop.cs plugin/Tuneup.cs test/Tests.cs $R -r:$B/BepInEx.dll -r:$B/0Harmony.dll "-r:$M/UnityEngine.CoreModule.dll" "-r:$M/UnityEngine.dll" -r:/usr/lib/mono/4.5/Facades/netstandard.dll; exit; fi
+if [ "$1" = test ]; then mcs -debug -out:out/tests.exe src/Core.cs src/Updater.cs src/Shop.cs plugin/Tuneup.cs test/Tests.cs $R -r:$B/BepInEx.dll -r:$B/0Harmony.dll "-r:$M/UnityEngine.CoreModule.dll" "-r:$M/UnityEngine.dll" -r:/usr/lib/mono/4.5/Facades/netstandard.dll; exit; fi
 x86_64-w64-mingw32-windres src/app.rc -O res -o out/app.res 2>/dev/null || x86_64-w64-mingw32-windres --preprocessor=cat src/app.rc -O res -o out/app.res
 RES=""; for f in bepinex.zip LiberationSans-Bold.ttf app.ico; do RES="$RES -resource:assets/$f,$f"; done
 mcs -target:winexe -platform:anycpu -optimize+ -sdk:4.5 -out:out/Glovebox.exe -win32res:out/app.res $RES -resource:plugin/Glovebox.Tuneup.dll,Glovebox.Tuneup.dll -resource:menu/Glovebox.Menu.dll,Glovebox.Menu.dll -resource:out/Mono.Cecil.dll,Mono.Cecil.dll -resource:assets/NOTICES.txt,NOTICES.txt src/*.cs $R -r:System.Windows.Forms.dll -r:System.Drawing.dll

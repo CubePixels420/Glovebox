@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "2.5"
+const VERSION := "2.6"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -86,6 +86,7 @@ func _info(page: String, label: String, about: String) -> Dictionary:
 
 # A button on the Mods page. `what` is a scene, its path, { scene, data }, or a function that returns one of those.
 # `group` also puts it in one of the game's own groups: "Vehicle parts", "Vehicles", "Weapons" or "NPC". It's always under Modded.
+# Add `picture` to the item (a .png in your mod's folder) if you want one of your own in the list.
 # `settings` is the name of a panel: the thing gets a settings icon that opens it. `first` runs just before it opens.
 func add_item(label: String, what: Variant, about := "", group := "", settings := "", first := Callable()) -> void:
 	items.append({ label = label, what = what, about = about, group = group, settings = settings, first = first })

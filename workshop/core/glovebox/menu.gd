@@ -363,6 +363,11 @@ class Pictures extends Node:
 		if not s.has("own"):
 			return game.call("icon_for", s)
 		var k := key_of(s)
+		if not made.has(k) and s.own.has("picture") and FileAccess.file_exists(s.own.picture):
+			var img := Image.new()
+			if img.load_png_from_buffer(FileAccess.get_file_as_bytes(s.own.picture)) == OK:
+				img.generate_mipmaps()
+				made[k] = ImageTexture.create_from_image(img)
 		if not made.has(k) and not todo.any(func(e: Array) -> bool: return e[0] == k):
 			todo.append([k, s.own])
 		return made.get(k)

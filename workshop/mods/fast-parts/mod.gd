@@ -23,6 +23,7 @@ func _ready() -> void:
 # The part's data is worked out when it's spawned, with the numbers you picked last.
 func _add(label: String, data: Callable, about: String, settings: String, first := Callable()) -> void:
 	glovebox.add_item(label, func() -> Dictionary: return { scene = Parts.PART, data = data.call() }, about, "Vehicle parts", settings, first)
+	glovebox.items[-1]["picture"] = (get_script() as Script).resource_path.get_base_dir().path_join("pictures").path_join(label.to_lower().replace(",", "").replace(" ", "-") + ".png")
 
 func car_added(car: Node) -> void:
 	var x: Node = Parts.new()
