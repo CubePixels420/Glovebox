@@ -54,7 +54,7 @@ func _wheels() -> Control:
 	all.add_child(go)
 	_button(go, "Spawn 1", "", func() -> void: _spawn(Parts.wheel_data(SIZES[size][1], how), 1))
 	_button(go, "Spawn 4", "", func() -> void: _spawn(Parts.wheel_data(SIZES[size][1], how), 4))
-	_button(go, "Change the ones on the car I'm looking at", "Every high-grip wheel on that car gets these numbers.", _change)
+	_button(go, "Put on the car I'm looking at", "Puts high-grip wheels on that car. If it already has them, they get these numbers.", _change)
 	return all
 
 func _spacers() -> Control:
@@ -118,5 +118,6 @@ func _change() -> void:
 	var x := n.get_node_or_null(^"GloveboxFastParts") if n else null
 	if x == null:
 		get_node(^"/root/Core").call("toast", "Look at a car first.")
-	elif not bool(x.call("tune", how)):
-		get_node(^"/root/Core").call("toast", "That car has no high-grip wheels on it.")
+	else:
+		var k: int = x.call("tune", how, SIZES[size][1])
+		get_node(^"/root/Core").call("toast", "Changed." if k > 0 else ("High-grip wheels are on." if k < 0 else "That car has no wheels on it."))
