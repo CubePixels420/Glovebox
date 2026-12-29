@@ -6,8 +6,8 @@ extends RefCounted
 const STEP := 0.9            # metres of driving per bit
 const TURNS := 24.0          # directions it tells apart in a full circle
 const CELL := 0.7
-const MOST := 4500           # gives up after this many
-const PER_FRAME := 45
+const MOST := 2600           # gives up after this many
+const BUDGET := 1500         # millionths of a second for every picture the game draws
 const BACK := 1.35           # driving backwards counts this much more
 const SWITCH := 3.5          # changing direction counts as this many metres
 
@@ -24,6 +24,7 @@ var _out: Array[RID] = []
 var _open: Array = []        # heap of [cost, number]
 var _nodes: Array = []       # [x, z, heading, direction, steer, cost so far, came from, height]
 var _seen := {}
+var _frame := -1
 
 static func flat(v: Vector3) -> Vector2:
 	return Vector2(v.x, v.z)
@@ -127,8 +128,13 @@ func _pop() -> Array:
 func look() -> bool:
 	if state != 1:
 		return true
+	# Only a little at a time, and once per picture. When the game is slow it works out the physics several times for each one.
+	if _frame == Engine.get_process_frames():
+		return false
+	_frame = Engine.get_process_frames()
 	var space := car.get_world_3d().direct_space_state
-	for k in PER_FRAME:
+	var until := Time.get_ticks_usec() + BUDGET
+	while Time.get_ticks_usec() < until:
 		if _open.is_empty() or _nodes.size() > MOST:
 			state = -1
 			_done()
