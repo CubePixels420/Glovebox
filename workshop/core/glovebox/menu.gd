@@ -93,6 +93,15 @@ func page() -> Control:
 		b.tooltip_text = it.about
 		b.pressed.connect(spawn.bind(it))
 		row.add_child(b)
+	var more := HFlowContainer.new()
+	more.name = "Tools"
+	v.add_child(more)
+	for t: Dictionary in [{ label = "Delete tool", run = start_deleting, about = "Closes the menu. Click anything you look at to delete it." }] + glovebox.tools:
+		var b := Button.new()
+		b.text = t.label
+		b.tooltip_text = t.about
+		b.pressed.connect(t.run)
+		more.add_child(b)
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 	if tools and ResourceLoader.exists(PANEL):
 		v.add_child((load(PANEL) as GDScript).new(tools, state))
@@ -130,3 +139,91 @@ func spawn(it: Dictionary) -> Node3D:
 		what = load(what)
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 	return tools.call("spawn_thing", what) if tools and what != null and not what is bool else null
+
+# ---------- the delete tool ----------
+
+const REACH := 40.0
+var deleting := false
+var sign_: CanvasLayer
+var note: Label
+
+func start_deleting() -> void:
+	if not may_spawn():
+		return
+	deleting = true
+	if sign_ == null:
+		sign_ = CanvasLayer.new()
+		sign_.layer = 60
+		note = Label.new()
+		note.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		note.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		note.offset_top = -150.0
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.add_theme_font_size_override("font_size", 22)
+		note.add_theme_color_override("font_color", Color(1.0, 0.62, 0.12))
+		note.add_theme_color_override("font_outline_color", Color.BLACK)
+		note.add_theme_constant_override("outline_size", 6)
+		sign_.add_child(note)
+		add_child(sign_)
+	sign_.visible = true
+	get_node(^"/root/Menu").call("close")
+
+func stop_deleting() -> void:
+	deleting = false
+	if sign_:
+		sign_.visible = false
+
+# What a click would delete: a car, a part, an item or a creature. Never a player, or a car with someone in it.
+func aimed() -> Node:
+	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
+	var hit: Dictionary = tools.call("aim", REACH) if tools else {}
+	var n: Node = hit.get("collider")
+	while n and not n is RigidBody3D and not n is CharacterBody3D and not n.is_in_group(&"alapok_spawned"):
+		if n.get("vehicle") is RigidBody3D:
+			n = n.get("vehicle")
+			break
+		n = n.get_parent()
+	if n == null or n == get_tree().current_scene or n.is_queued_for_deletion() or n.is_in_group(&"player") or n.is_in_group(&"net_players"):
+		return null
+	return n
+
+static func taken(n: Node) -> bool:
+	var who: Variant = n.get("occupants")
+	return who is Array and (who as Array).any(func(p: Variant) -> bool: return is_instance_valid(p))
+
+static func name_of(n: Node) -> String:
+	var names := "res://addons/tld_items/tld_item_names.gd"
+	if n.is_in_group(&"vehicle"):
+		return "this car"
+	return str((load(names) as GDScript).call("of", n)).to_lower() if ResourceLoader.exists(names) else str(n.name)
+
+func _process(_dt: float) -> void:
+	if not deleting:
+		return
+	if not may_spawn():
+		stop_deleting()
+		return
+	var n := aimed()
+	var what := "Look at something to delete it"
+	if n:
+		what = "Someone is sitting in this car" if taken(n) else "Left-click: delete " + name_of(n)
+	note.text = what + "\nZ: bring the last one back     Right-click: put the tool away"
+
+func _input(event: InputEvent) -> void:
+	if not deleting or not get_node(^"/root/Core").call("mouse_should_be_captured"):
+		return
+	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
+	if event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+		get_viewport().set_input_as_handled()
+		if not event.pressed:
+			return
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			stop_deleting()
+			return
+		var n := aimed()
+		if n and not taken(n):
+			tools.call("_remember_delete", n)
+			tools.call("_remove", n)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_Z:
+		get_viewport().set_input_as_handled()
+		get_node(^"/root/Core").call("toast", str(tools.call("undo")))

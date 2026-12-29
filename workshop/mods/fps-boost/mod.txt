@@ -1,0 +1,4 @@
+name=FPS boost
+version=1.0
+author=CubePixels420
+about=Makes the most expensive drawing cheaper where you won't notice: mirrors, reflections, fog, shadows and tiny far-off parts. Has its own settings page.

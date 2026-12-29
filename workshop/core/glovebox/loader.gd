@@ -1,13 +1,14 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "2.1"
+const VERSION := "2.2"
 const CARS := ["tld_car.gd", "car01_vehicle.gd", "car01e_vehicle.gd"]
 const NEEDS := ["res://addons/alapok_vehicle/vehicle.gd", "res://addons/alapok_vehicle/vehicle_mount.gd", "res://addons/alapok_vehicle/vehicle_opening.gd", "res://addons/alapok_character/usable.gd", "res://addons/tld_items/tld_car.gd"]
 const PAGE := "Glovebox"
 
 var home := ""
 var items: Array[Dictionary] = []   # buttons on the Mods page: { label, what, about }
+var tools: Array[Dictionary] = []   # buttons on the Mods page that do something: { label, run, about }
 var mods: Array[Node] = []
 var told := {}
 var _order := 0
@@ -66,13 +67,27 @@ func _mods() -> void:
 func add_item(label: String, what: Variant, about := "") -> void:
 	items.append({ label = label, what = what, about = about })
 
+# A button on the Mods page that runs a function instead of spawning something.
+func add_tool(label: String, run: Callable, about := "") -> void:
+	tools.append({ label = label, run = run, about = about })
+
+# A setting with several choices. `changed` is called with the number of the chosen one. `page` is the settings tab.
+func add_choice(key: String, label: String, about: String, choices: Array, chosen: int, changed: Callable, page := PAGE) -> void:
+	var st := get_node_or_null(^"/root/Settings")
+	if st == null or not st.has_method("define") or not st.has_method("bind"):
+		changed.call(chosen)
+		return
+	st.call("define", "glovebox/" + key, chosen, { page = page, label = label, tooltip = about, options = choices, order = _order })
+	st.call("bind", "glovebox/" + key, func(v: Variant) -> void: changed.call(int(v)))
+	_order += 1
+
 # A switch on the Glovebox page of the game's settings. `changed` is called with true or false now and whenever it's flipped.
-func add_switch(key: String, label: String, about: String, on: bool, changed: Callable) -> void:
+func add_switch(key: String, label: String, about: String, on: bool, changed: Callable, page := PAGE) -> void:
 	var st := get_node_or_null(^"/root/Settings")
 	if st == null or not st.has_method("define") or not st.has_method("bind"):
 		changed.call(on)
 		return
-	st.call("define", "glovebox/" + key, on, { page = PAGE, label = label, tooltip = about, order = _order })
+	st.call("define", "glovebox/" + key, on, { page = page, label = label, tooltip = about, order = _order })
 	st.call("bind", "glovebox/" + key, func(v: Variant) -> void: changed.call(bool(v)))
 	_order += 1
 
