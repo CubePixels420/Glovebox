@@ -2,6 +2,7 @@
 
 ## Mods, December 29, 2026
 
+- Hose Mod 1.17 keeps the seated fitting attached to the waist when the hose rises over a cushion.
 - Hose Mod 1.16 releases the pee action when the bar empties so it can refill. Updated players can still see the hose until you put it away.
 - Hose Mod 1.15 moves the mount back 2 cm, keeps the hose visible in cars and bends it around obstacles for local and remote players.
 - Glovebox 2.7 adds My settings and a read-only mod catalog for guests. Hosts still control Spawn and Tools under Players.
