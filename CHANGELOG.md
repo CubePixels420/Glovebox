@@ -2,6 +2,7 @@
 
 ## 1.7, December 29, 2026
 
+- People without Glovebox see your things too now, as something of the game's own: ordinary wheels for grip wheels, the big V8 for the fast engine, a car for the RV. Before, those were invisible to them or not there.
 - Slam it: with the air lift at 0, keep the right mouse button down on the remote for two seconds and the car drops to just above the ground. It still drives. The left button brings it back up.
 - Camber: lean the front and back wheels in or out by up to 20 degrees, on any car. Glovebox > Tools > Air lift.
 - Negative offsets: the spacer slider goes down to -150 mm, which pulls the wheels in.
