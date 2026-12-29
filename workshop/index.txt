@@ -46,17 +46,20 @@ file	driver-bot	pilot.gd	30dd8a4be9f20afb08b2e55529b105e375282af3e7f24572d128fd7
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	b996076e758baa23c3b98bbc0f927d60f1d2c5cef09ed10298c7229138d6fe65	6867
-mod	fast-parts	1.9	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
+mod	fast-parts	2.0	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels in three looks that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
 part	fast-parts
-file	fast-parts	mod.gd	def86d42779c7ed1a01f6fcebc670922cdfc6bab7908183cb583478fd57e03d9	6762
-file	fast-parts	mod.txt	e29083bae6b74959b5d46c12eeb7ca13bbbd00389b034d747e8c73cc4e8b6f82	288
-file	fast-parts	parts.gd	fb6c7bef8b8a5dfa970f1b01ec8804622c330bb62aabf85b24fb986657eedd67	21405
+file	fast-parts	mod.gd	39b046891b7fafce5557cc26a7f66e5fe44804e7b1c49f44b321176ab77e22e5	7666
+file	fast-parts	mod.txt	6d899e8ab94dc40b4023bc6b8f7251aa55ed389a601a23a159ae1e2c105686a5	417
+file	fast-parts	parts.gd	96c5bc07718b2de6268b51c19dc081abe3003c28e7559450dfe71d281c5e7ee2	23187
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
+file	fast-parts	wheels.glb	ccb74b84f8f0ab9c71e4a8e94383ceb3eeca911ff5f35c7e8b4b230e0852a4c6	1261836
+file	fast-parts	pictures/big-rig-show-wheel.png	437951e0131d771d25b4f0bd5c2d1fffc99753d42a11b4c5470d0dceca66321a	113531
 file	fast-parts	pictures/fast-engine.png	dd91e95900709882fde77c9868a6a1a6efbaf1d90d7aa1baf9a330f3c4a319dd	28655
 file	fast-parts	pictures/high-grip-wheel-bicycle.png	e00bff8ec36797da25c87fa14fbaef03760465c56bafb53d7e05070c546e4472	62569
 file	fast-parts	pictures/high-grip-wheel-bus.png	c768c77e85f84610aee384409625b88355897f75f98aec5449a74bdfe46494df	45172
 file	fast-parts	pictures/high-grip-wheel-large.png	3e0778b661fc4b3840dde32a3b38468d1b3da467c2b2fa1bd20e1d08279b9156	42939
 file	fast-parts	pictures/high-grip-wheel.png	dacec2590a76523083184f6acfe60a8f7b8da87ef2b81a160091e2450fb89cba	42393
+file	fast-parts	pictures/nt03-wheel-semi-slick.png	4d68830a8606c52c453238c4058b04b1577bbcca24221679dc4163ab98fbe91c	106230
 file	fast-parts	pictures/wheel-spacer.png	403d0be5f5f16db9a3c3f64f469476b610d4fda6a456e7807e8e84b211da83b4	50480
 mod	fps-boost	1.3	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
 part	fps-boost
@@ -132,6 +135,7 @@ part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
