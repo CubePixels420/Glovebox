@@ -108,6 +108,7 @@ func _follow() -> void:
 	var x := wheel.transform
 	var out := x.basis.x.normalized() * side
 	transform = Transform3D(x.basis, x.origin - out * thick + out * (FACE * big + thick * 0.5))
+	base = transform     # where the game looks for a free place when you hold one
 	if is_instance_valid(_bare):
 		_bare.visible = mounted and not wheel.mounted
 		_bare.transform = Transform3D(x.basis, x.origin - out * thick)

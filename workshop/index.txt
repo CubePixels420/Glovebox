@@ -23,7 +23,7 @@ part	fast-parts
 file	fast-parts	mod.gd	e0773b81e1f02cd9d06e713b42809d128e69957cbaf826b7ea95926e08e722f1	5454
 file	fast-parts	mod.txt	5f13fa5419b8ff5c4d2ffc4e7720ba0c9c595b6f44ea5d30d5a630295c00e27c	266
 file	fast-parts	parts.gd	560616598fc6cde3d38da7e95170505f47dab439f633151767ab219e4fffcfd9	16542
-file	fast-parts	spacer.gd	4d033c2fd0ce73094b63d7ddbb85ea3cdcd560158b9b80d4dace654004d7456a	10667
+file	fast-parts	spacer.gd	4f37d8452acbf64758aecfc828a99ed2be691c7bcdff93179f5c35a2d43741b2	10747
 file	fast-parts	pictures/fast-engine.png	dd91e95900709882fde77c9868a6a1a6efbaf1d90d7aa1baf9a330f3c4a319dd	28655
 file	fast-parts	pictures/high-grip-wheel-bicycle.png	e00bff8ec36797da25c87fa14fbaef03760465c56bafb53d7e05070c546e4472	62569
 file	fast-parts	pictures/high-grip-wheel-bus.png	c768c77e85f84610aee384409625b88355897f75f98aec5449a74bdfe46494df	45172
@@ -35,9 +35,9 @@ part	fps-boost
 file	fps-boost	check.gd	32d9c087a17c412e0bbad3ea7a583f480379553ab8009d53521141cbfb93adc2	6608
 file	fps-boost	mod.gd	4d1513d4a3817022b37e42db5efe7d4bd05d2a67d1a7c33d4772c0eee43156fc	12762
 file	fps-boost	mod.txt	d4ff445ad75734a09d0bdc1d114c0a58f7f071a4d5867131a8f3416eebd9b99b	237
-mod	hose-mod	1.12	Hose Mod	CubePixels420 with Codex	The springy tan belt hose from v1.2, now shorter and bouncier with seven ribs. Hold the pee key to show it. Other players need the mod enabled to see it.
-file	hose-mod	mod.gd	92e88990b20d853b208ae4e4c98c6fbf2b2dc5c95fc38452493c4c2e0869c27d	6261
-file	hose-mod	mod.txt	c3478d18feef48089e55feaf6c8429277c55f4c88f499f15b896d95e8f2c1244	219
+mod	hose-mod	1.13	Hose Mod	CubePixels420 with Codex	A springy tan belt hose that lifts above your lap while seated. Hold the pee key to show it. Other players need the mod enabled to see it.
+file	hose-mod	mod.gd	1a307fe223b3bbc221a2acd2374a7feb2e186ef8480718456012438183cb5c4d	8217
+file	hose-mod	mod.txt	9d858f09b044a92cdaa3e7e5ca31143614ce4348b555ea989aafc598c972de76	204
 mod	interiors	1.3	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
@@ -76,6 +76,7 @@ file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd8
 change	1.6.2, December 29, 2026	Window handle is a little easier to miss: its reach is smaller
 change	1.6.2, December 29, 2026	Mirror doesn't swing edge-on at the far end of its turn; it still reaches the passenger
 change	1.6.2, December 29, 2026	Mod updates arrive the moment they're published. No more waiting five minutes
+change	1.6.2, December 29, 2026	Hose Mod 1.13 raises the hose about 35 degrees above the thighs in a seat and limits seated bounce to keep it clear of the lap.
 change	1.6.2, December 29, 2026	Hose Mod 1.12 brings back the v1.2 hose with 25% less length at rest, seven ribs instead of twelve and more bounce.
 change	1.6.2, December 29, 2026	Hose Mod 1.11 straightens the outlet and limits swivel movement to 3 degrees.
 change	1.6.2, December 29, 2026	Hose Mod 1.10 mounts the swivel at the narrow top of a tan teardrop plate, lengthens the hose by 10% and limits swing to 6 degrees.
