@@ -1,0 +1,24 @@
+extends Node
+# A robot you can carry. Put it in an empty driver seat and it drives along the road, as long as somebody is on board.
+
+const Seat := preload("seat.gd")
+const PART := "res://addons/tld_items/car01_part.tscn"
+
+var glovebox: Node
+var speed := 60.0      # km/h
+var wait := 60.0       # seconds at each building
+
+func _ready() -> void:
+	glovebox.add_slider("driver-bot/speed", "Driver bot speed", "How fast it likes to go on a straight road, in km/h. It slows down for bends by itself.", 20.0, 120.0, 5.0, speed, func(v: float) -> void: speed = v)
+	glovebox.add_slider("driver-bot/wait", "Driver bot stops", "How many seconds it waits at each building. 0: it drives past.", 0.0, 180.0, 5.0, wait, func(v: float) -> void: wait = v)
+	glovebox.add_item("Driver bot", func() -> Dictionary: return { scene = PART, data = Seat.data() }, "Put it in an empty driver seat, then get in.", "Vehicle parts")
+	var pic := (get_script() as Script).resource_path.get_base_dir().path_join("bot.png")
+	if FileAccess.file_exists(pic):
+		glovebox.items[-1]["picture"] = pic
+
+func car_added(car: Node) -> void:
+	if str(car.get("vclass")) in ["trailer", "bike"]:
+		return
+	await get_tree().process_frame
+	if is_instance_valid(car) and not (car.get("seats") as Array).is_empty():
+		Seat.fit(car, self)
