@@ -1,0 +1,4 @@
+name=Low gravity
+version=1.0
+author=CubePixels420
+about=A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.

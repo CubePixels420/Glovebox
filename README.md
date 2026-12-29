@@ -1,6 +1,19 @@
 # Glovebox
 
-A simple mod loader for the Unity versions of The Long Drive, made for Steam's `beta` branch.
+Mods for The Long Drive.
+
+## Play the new version with mods (`new-test`)
+
+1. In Steam, right-click The Long Drive, choose **Properties**, then **Game Versions & Betas**, and pick **new-test**.
+2. Download **[Glovebox-new-test.zip](https://github.com/CubePixels420/Glovebox/raw/main/download/Glovebox-new-test.zip)**.
+3. In Steam, right-click the game again and choose **Manage**, then **Browse local files**. Unzip everything into that folder, so `override.cfg` is next to `TheLongDrive.exe`.
+4. Start the game. There's a **Glovebox** page in the settings and a **Mods** page in the pause menu.
+
+Everyone you play with should have the same mods. To take them out, delete `override.cfg` and the `glovebox` folder.
+
+**[See all the mods](workshop/)** or **[make your own](AGENTS.md)**. [What's new](CHANGELOG.md)
+
+## The Glovebox app, for the older `beta` version
 
 ![The Play page](art/play.png)
 
@@ -11,7 +24,7 @@ A simple mod loader for the Unity versions of The Long Drive, made for Steam's `
 - Optional lag fixes
 - Updates itself
 
-## Install
+### Install
 
 1. In Steam, right-click The Long Drive, choose **Properties**, then **Game Versions & Betas**, and pick **beta**.
 2. Download `Glovebox.exe` from the [latest release](https://github.com/CubePixels420/Glovebox/releases/latest) and open it. It isn't signed, so Windows may warn you: choose **More info**, then **Run anyway**.
@@ -31,7 +44,7 @@ To rebuild it separately, use the same M and B paths as in build.sh and run this
 mcs -target:library -optimize+ -out:plugin/Glovebox.HotDog.dll plugin/HotDog.cs "-r:$B/BepInEx.dll" "-r:$M/UnityEngine.dll" "-r:$M/UnityEngine.CoreModule.dll" "-r:$M/UnityEngine.PhysicsModule.dll" -r:/usr/lib/mono/4.5/Facades/netstandard.dll
 ```
 
-## Playing with friends
+### Playing with friends
 
 Everyone needs the same Glovebox version, the same mods and the multiplayer fix from the Mods page. Press F11 in a world to host or join.
 
@@ -41,6 +54,8 @@ Everyone needs the same Glovebox version, the same mods and the multiplayer fix 
 - `menu/`: the in-game menu
 - `plugin/`: the lag fixes
 - `test/`: tests
+- `workshop/`: the mods for `new-test`
+- `tools/`: `publish.py` checks the mods and lists them; `peek/` reads the game's scripts from your own copy
 
 `build.sh` builds with Mono's `mcs`. Edit the paths at the top: `M` is the game's `TheLongDrive_Data/Managed` folder and `B` is BepInEx's `core` folder.
 

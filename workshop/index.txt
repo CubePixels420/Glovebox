@@ -1,0 +1,39 @@
+glovebox-workshop	1
+core	2.0
+corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
+corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
+corefile	core	glovebox/loader.gd	64acd8c27fd3f06833fef56cd7d368731b3fe3321e20ad55250b05646abaff7d	3944
+corefile	core	glovebox/menu.gd	7875d88edebadc6714e3a865c4316ca6ab42f45c593b5717abfb39deb7454763	1697
+mod	crash	1.0	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
+file	crash	mod.gd	9ae012724f35aa7906f2351794d38d632f3705d08c02a682a61cae97fe26c347	9369
+file	crash	mod.txt	73697b80434d085b6d0c6e2bcacd83b52abf9204029dcf4888c6aecf0bdbf58a	180
+mod	fast-parts	1.0	Fast engine and grip wheels	CubePixels420	A very fast engine that fits any car, and high-grip wheels. Spawn them from Mods in the pause menu.
+file	fast-parts	mod.gd	cd5e0883187a4cdc2ebd0aa51322e2bfece8f6b8386b5ae8ea2d4315fa929494	873
+file	fast-parts	mod.txt	889d291eb411557522debc00d1a42f30cd1abfc49364a78492cb6f95e9896434	172
+file	fast-parts	parts.gd	e146ec7cffa220839fed93980e00e3b0ef4f488ed258a60f1ac202d1ce1c43a4	7216
+mod	interiors	1.0	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
+file	interiors	mod.gd	d8a21f7e0c9b097b5472aefd324ad54fed96c3ca4fa336872d2e7697e148d9c3	1967
+file	interiors	mod.txt	b08f2f95c457424d593da2eacb703ae74fbc687898905e708eeb63cac0c29496	153
+file	interiors	parts.gd	7175dc4b61c5ff145602fe3402213d59800f82f5079d061c57fd3d28041fc0fb	16644
+file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
+file	interiors	winder.gd	4b3aa55deb73be7655797a85ea8073dde72007e37c4f588352fe132beda030bd	2988
+mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
+file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
+file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
+mod	mirrors	1.0	Mirrors and visors	CubePixels420	The rear-view mirror turns to the passenger, and sun visors stay where you put them.
+file	mirrors	mod.gd	a0de3bdc03d4e77e2a8a24aac2f2ea076e8413421825eaed7215f225647b062a	4299
+file	mirrors	mod.txt	9ff3f655aff39864e0798b2ec132858ae8a59bfc63a3abdf050f586d678f441d	148
+mod	punching	1.0	Punching switch	CubePixels420	A setting that turns punching off.
+file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
+file	punching	mod.txt	3c66ed6c178a57abf4782d2e172cf671298ef90124dd1b2418949aab8430049c	95
+change	Mods, December 28, 2026	Mods for the new Godot version (new-test), each in its own folder
+change	Mods, December 28, 2026	Gloveboxes open and hold things, even while you drive
+change	Mods, December 28, 2026	Car windows roll to any height: hold the handle and move the mouse
+change	Mods, December 28, 2026	Minivan rear seats come out again
+change	Mods, December 28, 2026	Crash damage from the old version: parts come off, and hard crashes are bloody
+change	Mods, December 28, 2026	A fast engine and high-grip wheels, from the new Mods page in the pause menu
+change	Mods, December 28, 2026	The rear-view mirror turns to the passenger, and sun visors stay where you put them
+change	Mods, December 28, 2026	Punching can be turned off in the settings
+change	1.3	Glovebox updates itself
+change	1.3	In-game menu for the beta branch

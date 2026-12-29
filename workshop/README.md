@@ -1,0 +1,18 @@
+# Workshop
+
+Every mod for the `new-test` branch. Glovebox installs them from here.
+
+| Mod | What it does |
+| --- | --- |
+| [Interiors](mods/interiors) | Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out. |
+| [Crash damage](mods/crash) | Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules. |
+| [Fast engine and grip wheels](mods/fast-parts) | A very fast engine that fits any car, and high-grip wheels. Spawn them from Mods in the pause menu. |
+| [Mirrors and visors](mods/mirrors) | The rear-view mirror turns to the passenger, and sun visors stay where you put them. |
+| [Punching switch](mods/punching) | A setting that turns punching off. |
+| [Low gravity](mods/low-gravity) | A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders. |
+
+## Add your own
+
+1. Fork this repo and make a folder in `mods/`. [AGENTS.md](../AGENTS.md) explains what goes in it, for you or for Codex.
+2. Run `python3 tools/publish.py`.
+3. Open a pull request.
