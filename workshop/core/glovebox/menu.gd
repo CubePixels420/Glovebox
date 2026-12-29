@@ -10,6 +10,14 @@ var state := {}
 var _drawn: Array = []
 var allowed := false                 # this player, in someone else's game
 
+# The game has a hidden dev mode with a spawn list, and a host makes whatever anyone in his game asks for.
+# While you host, only what these scenes are for goes through by itself. Everything else has to come from you or somebody you've ticked.
+const FREE := ["res://addons/tld_items/tld_turd.tscn", "res://addons/tld_items/tld_tumbleweed.tscn"]
+const PROP := "res://addons/alapok_menu/dev_prop.tscn"
+var guard := true
+var _taken := {}                     # what the game would have let everybody spawn
+var _look_t := 0.0
+
 func _ready() -> void:
 	var menu := get_node_or_null(^"/root/Menu")
 	if menu == null or not menu.has_method("add_page") or not menu.has_method("add_spawnable"):
@@ -19,11 +27,17 @@ func _ready() -> void:
 	var st := get_node_or_null(^"/root/Settings")
 	if st:
 		st.call("define", SAVED, "", { hidden = true })
+	glovebox.add_switch("guard_spawns", "Only people I allow can spawn", "The game has a hidden dev mode that lets anyone who joins spawn things. This stops that in your games. Tick the people who may on Glovebox > Players.", true, func(on: bool) -> void:
+		guard = on
+		_guard())
 	var net := _net()
 	if net:
+		net.connect(&"player_joined", func(_p: int) -> void: _guard())
+		net.connect(&"session_started", func(_h: bool) -> void: _guard())
 		net.connect(&"players_changed", _players_changed)
 		net.connect(&"session_ended", func(_why: String) -> void:
 			allowed = false
+			_guard()
 			_redraw())
 
 func _net() -> Node:
@@ -43,25 +57,70 @@ func _redraw() -> void:
 
 # ---------- who may use it ----------
 
+# Takes the spawn list away from the game's own door, and puts it back when it isn't needed. The game adds to it as the world loads.
+func _guard() -> void:
+	var net := _net()
+	if net == null or not net.get("_allowed_spawns") is Dictionary:
+		return
+	var open: Dictionary = net.get("_allowed_spawns")
+	var shut := guard and _online() and _host()
+	if shut:
+		# If everybody here may spawn, the game's own list can stay as it is.
+		var others: Array = (net.get("players") as Dictionary).keys().filter(func(p: int) -> bool: return p != 1)
+		shut = others.is_empty() or others.any(func(p: int) -> bool: return not may(p))
+	if not shut:
+		open.merge(_taken)
+		_taken.clear()
+		return
+	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
+	var listed := { PROP: true }
+	for t: Dictionary in tools.get("spawnables") if tools else []:
+		var what: Variant = t.get("what")
+		listed[(what as PackedScene).resource_path if what is PackedScene else str(what.get("scene", "")) if what is Dictionary else ""] = true
+	for path: String in open.keys():
+		if listed.has(path) and not FREE.has(path):
+			_taken[path] = true
+			open.erase(path)
+
+# Who's ticked: a name on every line, and on Steam the account behind it, so nobody gets in by taking a friend's name.
 func names() -> PackedStringArray:
 	return str(get_node(^"/root/Settings").call("get_value", SAVED, "")).split("\n", false)
 
+func _account(peer: int) -> String:
+	var by: Variant = _net().get("backend")
+	return str(by.call("peer_address", _net(), peer)) if by and str(by.get("id")) == "steam" else ""
+
+func may(peer: int) -> bool:
+	var who := str(_net().call("player_name_of", peer))
+	var id := _account(peer)
+	for l in names():
+		var has := l.get_slice("\t", 1) if l.contains("\t") else ""
+		if has != "" and id != "":
+			if has == id:
+				return true
+		elif l.get_slice("\t", 0) == who:
+			return true
+	return false
+
 func allow(peer: int, on: bool) -> void:
 	var who := str(_net().call("player_name_of", peer))
-	var list := names()
-	while list.has(who):
-		list.remove_at(list.find(who))
+	var id := _account(peer)
+	var list := PackedStringArray()
+	for l in names():
+		if l.get_slice("\t", 0) != who and (id == "" or l.get_slice("\t", 1) != id or not l.contains("\t")):
+			list.append(l)
 	if on:
-		list.append(who)
+		list.append(who + ("\t" + id if id != "" else ""))
 	get_node(^"/root/Settings").call("set_value", SAVED, "\n".join(list))
 	_allowed.rpc_id(peer, on)
+	_guard()
 
 func _players_changed() -> void:
 	if not _online() or not _host():
 		return
 	for peer: int in _net().get("players"):
 		if peer != 1:
-			_allowed.rpc_id(peer, names().has(str(_net().call("player_name_of", peer))))
+			_allowed.rpc_id(peer, may(peer))
 	# The game says "players changed" every two seconds, when it measures everyone's ping. Only draw again when somebody came or went.
 	var now: Array = (_net().get("players") as Dictionary).keys().map(func(p: int) -> String: return "%d %s" % [p, _net().call("player_name_of", p)])
 	if now != _drawn:
@@ -291,8 +350,8 @@ func _people(v: Control) -> void:
 		var who := str(_net().call("player_name_of", peer))
 		var b := CheckBox.new()
 		b.text = who
-		b.button_pressed = names().has(who)
-		b.tooltip_text = "Tick to let %s use this page. It's remembered by name." % who
+		b.button_pressed = may(peer)
+		b.tooltip_text = "Tick to let %s use this page. It's remembered." % who
 		b.toggled.connect(func(on: bool) -> void: allow(peer, on))
 		row.add_child(b)
 	if not some:
@@ -356,9 +415,40 @@ func spawn(it: Dictionary) -> Node3D:
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 	if tools == null or what == null or what is bool:
 		return null
-	var made: Node3D = tools.call("spawn_thing", what)
+	var made := make(what)
 	glovebox.spawned.emit(made)
 	return made
+
+# Spawns it where you look. In somebody else's game the host is asked to, and he checks that you may.
+func make(what: Variant) -> Node3D:
+	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
+	var path: String = what.resource_path if what is PackedScene else str(what.scene.resource_path if what.scene is PackedScene else what.scene) if what is Dictionary else ""
+	if _host() or path == "":
+		return tools.call("spawn_thing", what)
+	var data: Dictionary = (what.get("data", {}) as Dictionary).duplicate(true) if what is Dictionary else {}
+	var node := (load(path) as PackedScene).instantiate() as Node3D
+	if node.has_method("setup"):
+		node.call("setup", data)
+	if "wear_seed" in node:
+		data["wear_seed"] = randi() % 1000000
+	var cam := get_viewport().get_camera_3d()
+	var ahead := -cam.global_basis.z
+	var at := cam.global_position + ahead * 3.0
+	var hit: Dictionary = tools.call("aim")
+	if not hit.is_empty():
+		at = hit.position + hit.normal * (float(tools.call("_radius_of", node)) + 0.05)
+	node.free()
+	_ask.rpc_id(1, path, at, _net().call("origin_m"), Quaternion(Vector3.UP, atan2(-ahead.x, -ahead.z)), data)
+	return null
+
+@rpc("any_peer", "call_remote", "reliable")
+func _ask(path: String, at: Vector3, origin: Vector3i, turn: Quaternion, data: Dictionary) -> void:
+	var peer := multiplayer.get_remote_sender_id()
+	if not _online() or not _host() or not may(peer) or not path.begins_with("res://") or not ResourceLoader.exists(path) or not load(path) is PackedScene or not at.is_finite() or not turn.is_normalized():
+		return
+	var net := _net()
+	var hosts: Variant = net.get("_host_owned")
+	net.call("spawn", path, Transform3D(Basis(turn), net.call("from_net", at, origin)), 1 if hosts is Dictionary and hosts.has(path) else peer, data)
 
 static func resolve(what: Variant) -> Variant:
 	if what is Callable:
@@ -394,7 +484,7 @@ class Tap extends Node:
 				if it.label == what.glovebox:
 					return glovebox.get_node("ModMenu").call("spawn", it)
 			return null
-		var made: Node3D = tools.call("spawn_thing", what)
+		var made: Node3D = glovebox.get_node("ModMenu").call("make", what)
 		glovebox.spawned.emit(made)
 		return made
 
@@ -604,7 +694,12 @@ static func name_of(n: Node) -> String:
 		return "this car"
 	return str((load(names) as GDScript).call("of", n)).to_lower() if ResourceLoader.exists(names) else str(n.name)
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	_look_t -= dt
+	if _look_t <= 0.0:
+		_look_t = 0.5
+		if not _taken.is_empty() or _online():
+			_guard()
 	if not deleting:
 		return
 	if not may_spawn():

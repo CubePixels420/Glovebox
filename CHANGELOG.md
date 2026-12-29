@@ -2,6 +2,11 @@
 
 ## Mods, December 29, 2026
 
+- Glovebox 2.9: only people you've ticked can spawn things in your game. The game has a hidden dev mode, and until now anyone who joined could spawn with it, even without Glovebox.
+- Glovebox 2.9: friends you've ticked can spawn everything, also the RV and other mods. On Steam they're remembered by their account, so nobody gets in with a borrowed name.
+- New: air lift. Bags that lift a car by up to 50 cm and a remote for all wheels, the front, the back, a side or one wheel. Put it on from Glovebox > Tools > Air lift, or by hand on the bare hub.
+- Wheel spacers stack, up to four on a wheel.
+- The RV's drain plug no longer causes an error when you let go of E.
 - Glovebox 2.8: join a game with mods you don't have, like the RV, and Glovebox asks if you want them. It gets them from the Workshop and joins again by itself. A setting makes it stop asking.
 - Glovebox 2.8: the host is told when somebody in the game can't see the mods.
 - Glovebox 2.8: teleport to anyone in the game, on the Players tab. If they're driving, you land in a free seat.

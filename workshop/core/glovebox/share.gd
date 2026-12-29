@@ -41,14 +41,13 @@ func _toast(t: String) -> void:
 	glovebox.say(t)
 	get_node(^"/root/Core").call("toast", t)
 
-# { id: [name, version] } of the extra mods that run here. Glovebox's own features come with Glovebox.
+# { id: [name, version, whether it's an extra mod] } of what runs here. Glovebox's own features come with Glovebox.
 func mine() -> Dictionary:
 	var out := {}
 	for m: Node in glovebox.mods:
 		if is_instance_valid(m):
 			var t: Dictionary = glovebox.about(str(glovebox.home).path_join("mods").path_join(m.name))
-			if t.get("part", "") != "yes":
-				out[str(m.name)] = [str(t.get("name", m.name)), str(t.get("version", ""))]
+			out[str(m.name)] = [str(t.get("name", m.name)), str(t.get("version", "")), t.get("part", "") != "yes"]
 	return out
 
 # ---------- the host ----------
@@ -96,10 +95,13 @@ func _list(theirs: Dictionary) -> void:
 	for id: Variant in theirs:
 		if not id is String or need.size() >= 40 or not _fine(id) or not theirs[id] is Array or (theirs[id] as Array).size() < 2:
 			continue
-		if not have.has(id):
+		var extra: bool = (theirs[id] as Array).size() < 3 or theirs[id][2] == true
+		if not have.has(id) and extra:
 			need.append(id)
-		elif _less(have[id][1], str(theirs[id][1])):
-			older.append(str(have[id][0]))
+		elif not have.has(id) or _less(have[id][1], str(theirs[id][1])):
+			var n := str(have[id][0]) if extra else "Glovebox"
+			if not older.has(n):
+				older.append(n)
 	_answer.rpc_id(1, need.is_empty())
 	if not older.is_empty() and not _said.has("old"):
 		_said["old"] = true

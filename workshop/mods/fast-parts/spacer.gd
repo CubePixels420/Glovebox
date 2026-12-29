@@ -1,6 +1,6 @@
 extends "res://addons/alapok_vehicle/vehicle_mount.gd"
 # A wheel spacer: a turned metal ring that's bolted to the hub before the wheel, so the wheel stands further out.
-# One of these waits at every wheel. The game treats it like any other part, so it's saved and every player sees it.
+# They stack: every wheel has room for a few, one on top of the other. They wait at every wheel. The game treats it like any other part, so it's saved and every player sees it.
 
 const TYPE := "glovebox_spacer"
 const SELF := "res://glovebox/mods/fast-parts/spacer.gd"
@@ -8,12 +8,15 @@ const HUB := 0.1            # radius of a car's hub
 const FACE := 0.065         # how far out of the wheel's middle the rim sits on the hub
 const MOST := 200.0
 const LEAST := 10.0
+const STACK := 4           # how many fit on one hub
 
 var wheel: VehicleWheel
 var thick := 0.0            # metres, 0 when there's none
 var side := 1.0
 var big := 1.0              # hubs of buses are bigger
 var straight := Vector3.ZERO
+var under: VehicleMount     # the one it goes on top of. The first one goes on the hub
+var over: VehicleMount
 var _bare: Node3D
 var _hub: Array = []        # the hub's own pieces, which stay where they are when the wheel moves out
 
@@ -22,24 +25,31 @@ static func data(mm: float) -> Dictionary:
 	return { type = TYPE, title = "Wheel spacer, %d mm" % int(mm), mass = 0.6 + mm * 0.02, source = "maker:%s|make_spacer:%d" % [SELF, int(mm)],
 			boxes = [[Vector3(maxf(mm * 0.001, 0.03), HUB * 2.0, HUB * 2.0), Transform3D()]] }
 
-static func fit(car: Node, w: VehicleWheel) -> void:
+static func fit(car: Node, w: VehicleWheel, on: VehicleMount = null, n := 1) -> VehicleMount:
 	var m: VehicleMount = (load(SELF) as GDScript).new()
-	m.name = "Spacer_" + str(w.name)
+	m.name = "Spacer_" + str(w.name) + ("_%d" % n if n > 1 else "")
+	m.set("under", on)
+	if on:
+		on.set("over", m)
 	m.part_type = TYPE
 	m.title = "Wheel spacer"
 	m.part_mass = 2.0
 	m.set("wheel", w)
 	m.set("side", -1.0 if w.position.x < 0.0 else 1.0)
 	m.set("big", clampf(w.radius / 0.3, 0.8, 1.7) if w.radius > 0.42 or w.radius < 0.25 else 1.0)
-	m.set("straight", w.mount)
+	m.set("straight", w.mount if on == null else on.get("straight"))
 	m.vehicle = car
 	m.add_box(Vector3(0.06, HUB * 2.0, HUB * 2.0), Vector3.ZERO, false)
 	car.add_child(m)
 	(car.get("mounts") as Array).append(m)
 	m.set_mounted(false)
+	return m
 
 func _ready() -> void:
 	super()
+	set_process(mounted)
+	if under:
+		return
 	for c in wheel.find_children("*", "MeshInstance3D", true, false):
 		var n := str(c.name).to_lower()
 		if (n.contains("kerekagy") or n.begins_with("screw") or n.begins_with("cylinder")) and not str(wheel.get_path_to(c)).begins_with("Look"):
@@ -63,15 +73,19 @@ func _ready() -> void:
 		_bare.visible = false
 		get_parent().add_child.call_deferred(_bare)
 
-# It goes on the bare hub, and comes off only when the wheel is off.
+# It goes on the bare hub or on another one, and comes off only when the wheel is off.
 func fits(type: String, _is_engine := false) -> bool:
-	return type == TYPE and is_instance_valid(wheel) and not wheel.mounted
+	return type == TYPE and is_instance_valid(wheel) and not wheel.mounted and (under == null or under.mounted)
+
+# Only the outermost one can come off.
+func _shut() -> bool:
+	return is_instance_valid(wheel) and wheel.mounted or over != null and over.mounted
 
 func ray_hit(from: Vector3, dir: Vector3) -> float:
-	return INF if is_instance_valid(wheel) and wheel.mounted else super(from, dir)
+	return INF if _shut() else super(from, dir)
 
 func ray_mesh(from: Vector3, dir: Vector3) -> float:
-	return INF if is_instance_valid(wheel) and wheel.mounted else super(from, dir)
+	return INF if _shut() else super(from, dir)
 
 func set_look(src: String) -> void:
 	super(src)
@@ -81,17 +95,35 @@ func set_look(src: String) -> void:
 
 func set_mounted(on: bool) -> void:
 	super(on)
+	set_process(on)
 	_move()
 
 static func mm_of(src: String) -> float:
 	var t := src.get_slice("make_spacer:", 1) if src.contains("make_spacer:") else ""
 	return clampf(t.to_float(), LEAST, MOST) if t.is_valid_float() else 0.0
 
+# How thick the pile is up to and with this one.
+func pile() -> float:
+	return thick + (float(under.call("pile")) if under else 0.0)
+
 func _move() -> void:
 	if not is_instance_valid(wheel):
 		return
 	thick = mm_of(look_src) * 0.001 if mounted else 0.0
-	wheel.mount.x = straight.x + side * thick
+	if not _boxes.is_empty():
+		_boxes[0][0] = Vector3(maxf(thick, 0.03), HUB * 2.0 * big, HUB * 2.0 * big)
+	var first: VehicleMount = self
+	while first.get("under"):
+		first = first.get("under")
+	first.call("_settle")
+
+# The first one of the pile moves the wheel out by all of them together.
+func _settle() -> void:
+	var last: VehicleMount = self
+	while last.get("over"):
+		last = last.get("over")
+	var all: float = last.call("pile")
+	wheel.mount.x = straight.x + side * all
 	for h: Array in _hub:
 		if is_instance_valid(h[0]):
 			var up := Basis()
@@ -99,21 +131,31 @@ func _move() -> void:
 			while p and p != wheel:
 				up = (p as Node3D).transform.basis * up
 				p = p.get_parent()
-			(h[0] as Node3D).position = (h[1] as Vector3) + up.inverse() * Vector3(-side * thick, 0, 0)
-	if not _boxes.is_empty():
-		_boxes[0][0] = Vector3(maxf(thick, 0.03), HUB * 2.0 * big, HUB * 2.0 * big)
-	_follow()
+			(h[0] as Node3D).position = (h[1] as Vector3) + up.inverse() * Vector3(-side * all, 0, 0)
+	var on: VehicleMount = self
+	while on:
+		on.call("_follow", all)
+		on = on.get("over")
 
-func _follow() -> void:
+func _follow(all := -1.0) -> void:
+	if all < 0.0:
+		var last: VehicleMount = self
+		while last.get("over"):
+			last = last.get("over")
+		all = last.call("pile")
 	var x := wheel.transform
 	var out := x.basis.x.normalized() * side
-	transform = Transform3D(x.basis, x.origin - out * thick + out * (FACE * big + thick * 0.5))
+	var hub := x.origin - out * all
+	var low := pile() - thick
+	transform = Transform3D(x.basis, hub + out * (FACE * big + low + thick * 0.5))
 	base = transform     # where the game looks for a free place when you hold one
+	if under:
+		return
 	if is_instance_valid(_bare):
 		_bare.visible = mounted and not wheel.mounted
-		_bare.transform = Transform3D(x.basis, x.origin - out * thick)
+		_bare.transform = Transform3D(x.basis, hub)
 	if wheel.hub and is_instance_valid(wheel.hub):
-		wheel.hub.transform = Transform3D(x.basis, x.origin - out * thick)
+		wheel.hub.transform = Transform3D(x.basis, hub)
 
 func _process(_dt: float) -> void:
 	if mounted and is_instance_valid(wheel):

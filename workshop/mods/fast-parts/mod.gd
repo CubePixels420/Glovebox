@@ -18,7 +18,7 @@ func _ready() -> void:
 	for i in SIZES.size():
 		_add(["High-grip wheel", "High-grip wheel, large", "High-grip wheel, bicycle", "High-grip wheel, bus"][i], func() -> Dictionary: return Parts.wheel_data(SIZES[i][1], how),
 				["Takes the size of the car you put it on.", "Always large.", "For bikes.", "For buses and trucks."][i], "High-grip wheels", func() -> void: size = i)
-	_add("Wheel spacer", func() -> Dictionary: return Parts.spacer_data(mm), "Take the wheel off, put this on the hub, then put the wheel back.", "Wheel spacers")
+	_add("Wheel spacer", func() -> Dictionary: return Parts.spacer_data(mm), "Take the wheel off, put this on the hub, then put the wheel back. You can stack up to four.", "Wheel spacers")
 
 # The part's data is worked out when it's spawned, with the numbers you picked last.
 func _add(label: String, data: Callable, about: String, settings: String, first := Callable()) -> void:
@@ -64,7 +64,7 @@ func _spacers() -> Control:
 	_slide(_grid(all), "Thickness", mm, 10.0, 200.0, 5.0, func(v: float) -> String: return "%d mm" % int(v), func(v: float) -> void: mm = v)
 	var two := HFlowContainer.new()
 	all.add_child(two)
-	var tip := "Take the wheel off, put this on the hub, then put the wheel back."
+	var tip := "Take the wheel off, put this on the hub, then put the wheel back. You can stack up to four."
 	_button(two, "Spawn 1", tip, func() -> void: _spawn(Parts.spacer_data(mm), 1))
 	_button(two, "Spawn 4", tip, func() -> void: _spawn(Parts.spacer_data(mm), 4))
 	return all
