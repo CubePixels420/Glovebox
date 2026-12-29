@@ -1,0 +1,5 @@
+name=Weather
+version=1.0
+author=CubePixels420
+about=Rain and its splashes stay outside when you're in a closed car, and it sounds like rain on the roof.
+part=yes
