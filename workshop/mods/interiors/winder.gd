@@ -16,7 +16,7 @@ var _local_until := 0
 var vehicle: Node:      # what the player ends up aiming at
 	get: return self
 
-const REACH := 0.1      # how close to the handle you have to look
+const REACH := 0.07     # how close to the handle you have to look
 const SUNK := 0.45      # the door's own shape is thicker than it looks and covers the handle
 
 func _enter_tree() -> void:

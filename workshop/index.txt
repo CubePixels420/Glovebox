@@ -38,14 +38,14 @@ file	fps-boost	mod.txt	d4ff445ad75734a09d0bdc1d114c0a58f7f071a4d5867131a8f3416ee
 mod	hose-mod	1.12	Hose Mod	CubePixels420 with Codex	The springy tan belt hose from v1.2, now shorter and bouncier with seven ribs. Hold the pee key to show it. Other players need the mod enabled to see it.
 file	hose-mod	mod.gd	92e88990b20d853b208ae4e4c98c6fbf2b2dc5c95fc38452493c4c2e0869c27d	6261
 file	hose-mod	mod.txt	c3478d18feef48089e55feaf6c8429277c55f4c88f499f15b896d95e8f2c1244	219
-mod	interiors	1.2	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	1.3	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
 file	interiors	mod.gd	d8a21f7e0c9b097b5472aefd324ad54fed96c3ca4fa336872d2e7697e148d9c3	1967
-file	interiors	mod.txt	d2c0efadfcb7fcd1cdda80d741feba464ea52373ca3d7c2954b5eb7eebb146d2	162
-file	interiors	parts.gd	7175dc4b61c5ff145602fe3402213d59800f82f5079d061c57fd3d28041fc0fb	16644
+file	interiors	mod.txt	bfaa39d7473f82d2ece6ea7086cabfaf7078bb5788d496fc720b5a28d5028458	162
+file	interiors	parts.gd	24b27bf03ef0623cf70f20f66d98720a5750710acb41fd315eed6a4248a18cea	16645
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
-file	interiors	winder.gd	0406cb81f3a1840f9765c86d4eb8cf33ebc84b41e231f965289f43e89c976824	3704
+file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
 mod	loose-guns	1.1	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
@@ -56,10 +56,10 @@ file	loose-guns	mod.txt	a893f63ef05842c75ff8d84db923f98a8bb8ce5a89f1ba0fdf0e6ebb
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
-mod	mirrors	1.1	Mirrors and visors	CubePixels420	The rear-view mirror turns to the passenger, and sun visors stay where you put them.
+mod	mirrors	1.2	Mirrors and visors	CubePixels420	The rear-view mirror turns to the passenger, and sun visors stay where you put them.
 part	mirrors
-file	mirrors	mod.gd	a0de3bdc03d4e77e2a8a24aac2f2ea076e8413421825eaed7215f225647b062a	4299
-file	mirrors	mod.txt	3e319eae07458df41fb29c6916f1703a90b376143289995d1567c5fe61ceecd2	157
+file	mirrors	mod.gd	ea1a963f90219a6028243512841ea484317e4cdc6b343179809036348a9d2f16	4325
+file	mirrors	mod.txt	e9dd31cbb301794a0701f1225ab4468a0d7ed929675b83b036daa746e6c6d804	157
 mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off.
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
@@ -73,6 +73,8 @@ part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	1.6.2, December 29, 2026	Window handle is a little easier to miss: its reach is smaller
+change	1.6.2, December 29, 2026	Mirror doesn't swing edge-on at the far end of its turn; it still reaches the passenger
 change	1.6.2, December 29, 2026	Mod updates arrive the moment they're published. No more waiting five minutes
 change	1.6.2, December 29, 2026	Hose Mod 1.12 brings back the v1.2 hose with 25% less length at rest, seven ribs instead of twelve and more bounce.
 change	1.6.2, December 29, 2026	Hose Mod 1.11 straightens the outlet and limits swivel movement to 3 degrees.
