@@ -124,15 +124,15 @@ mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
 file	scorpion-snack	mod.txt	0ff5e4674dfbca58473f638fb5ff6a6c5b20371d926ccebc2f5de2c4fa7b40bb	141
-mod	spoilers	1.0	Spoilers	CubePixels420	Four spoilers that fit the back of every car: a lip, a ducktail, a GT wing and a double wing. Hold one near the trunk and put it on like any other part. It follows the lid when you open it. Paint it with the game's spray paint cans.
+mod	spoilers	1.1	Spoilers	CubePixels420	Four spoilers that fit the back of every car: a lip, a ducktail, a GT wing and a double wing. Hold one near the trunk and put it on like any other part. It follows the lid when you open it. Paint it with the game's spray paint cans.
 part	spoilers
 file	spoilers	double-wing.png	e3ae39ccdf3a9187d120469063414c267fe32f0afe19a44ce31d734f09faac0c	16519
 file	spoilers	ducktail.png	5a2215397b7d11973438aa5451a44e91bef8e5ba66719dc1963e3c45c88bd8c1	12783
 file	spoilers	gt-wing.png	e4cfdd0e3ed5800235e31d41b673c17b47e95f2c7bd841fdfd4ec05124f642e8	16649
 file	spoilers	lip.png	026d644d3b3e2eed1a33204e396f0d4a4a5a58fc1858a0b5954e6ee4a154fec4	9727
 file	spoilers	mod.gd	3888a405ec486b6f9e36f90b7007ccc9c9607dcdcce23136ad1a94b4c531db13	5037
-file	spoilers	mod.txt	36b6e1de67942bdf1e95bd757bfa1b05c4c59e2efc684fdb43bb536bb48fa5e8	295
-file	spoilers	place.gd	8edf34ffa3432a2cdcf2bfb4aa01974fa7cfa015435242f75da43e39db4ae014	6711
+file	spoilers	mod.txt	455c623a9a02c9fa535a7126f5b19a203161585424543bcf615f9fa0cbc37709	295
+file	spoilers	place.gd	98f4a3d180e128ec97d0f8eadaf407d43831a06e99db9bf230936f39cb2775f2	7164
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
 mod	window-hammer	1.0	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings.
 part	window-hammer
@@ -152,6 +152,7 @@ change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car st
 change	1.7, December 29, 2026	The pop-up and the chat message for people without Glovebox are shorter, the pop-up was cut off on both sides.
 change	1.7, December 29, 2026	FPS boost: cars and items more than 250 metres from everybody that keep moving for no reason are put to sleep, so stuff you left far away no longer costs FPS. The log also says what's awake, to find out what's slow.
 change	1.7, December 29, 2026	People without Glovebox get the link in chat a second time a minute after they join.
+change	1.7, December 29, 2026	Spoilers: putting one on while the trunk is open no longer leaves it turned over when you close it.
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
