@@ -12,7 +12,7 @@ namespace Glovebox {
     public Garage G; public Shop Shop; public Settings S; public Page Page = Page.Play; public Action<string> LaunchHook = null; public Func<string> PickFolder, PickFile2; public Func<string[]> PickFiles; public Func<string> Clock = () => DateTime.Now.ToString("HH:mm");
     readonly Func<string, Stream> res; readonly PrivateFontCollection fonts = new PrivateFontCollection(); readonly List<IntPtr> fontMem = new List<IntPtr>(); readonly Dictionary<float, Font> fontCache = new Dictionary<float, Font>();
     List<Hit> hits = new List<Hit>(); string hover, focus, down; bool showFocus; float k = 1; Card card; string toast; Tuple<string, Action> toastDo; DateTime toastEnd; string busy; bool dropping; float scroll, scrollMax; int tab; Bitmap wood, wall;
-    public List<Mod> Mods = new List<Mod>(); public List<ShopMod> Listed = new List<ShopMod>(); public Engine Eng; public LoaderState Loader; public string Branch = ""; public bool Out, Roadworthy; bool sawGame; DateTime launchAt = DateTime.MinValue;
+    public List<Mod> Mods = new List<Mod>(); public List<ShopMod> Listed = new List<ShopMod>(); public Engine Eng; public LoaderState Loader; public string Branch = ""; public bool Out, Waiting, Roadworthy; DateTime launchAt = DateTime.MinValue;
     readonly Timer frame = new Timer { Interval = 200 }, poll = new Timer { Interval = 1500 };
     bool New { get { return Eng == Engine.Godot && Shop != null; } }
 
@@ -37,9 +37,9 @@ namespace Glovebox {
     // ---- state ----
     public void Refresh2() { try { Eng = G == null ? Engine.Missing : G.Engine; Loader = Eng == Engine.Unity ? G.Loader : LoaderState.None; Branch = G == null ? "" : Steam.Branch(G.Game); Mods = Eng == Engine.Unity ? G.Mods() : new List<Mod>(); Roadworthy = Eng == Engine.Unity && G.HasRoadworthy; if (Shop != null) { Shop.Game = Eng == Engine.Godot ? G.Game : null; Listed = Shop.Mods(); } } catch (Exception e) { if (!(e is IOException || e is UnauthorizedAccessException)) throw; Say("Some mod files couldn't be read. Close anything using them and try again."); } Invalidate(); }
     void Poll() {
-      if (G == null) return; bool r = G.Running(); if (r) { sawGame = true; if (!Out) { Out = true; Invalidate(); } return; }
-      if (Out && !sawGame && (DateTime.Now - launchAt).TotalSeconds > 90) { Out = false; Say("The game didn't start. Check Steam for a message."); }
-      else if (Out && sawGame) { Out = false; sawGame = false; Refresh2(); int n = Loader == LoaderState.Ready && S.ModsOn ? G.LogProblems().Count : 0; if (n > 0) Say("Mods reported " + n + (n == 200 ? " or more" : "") + (n == 1 ? " error" : " errors") + " on that drive.", "Open log", OpenLog); }
+      if (G == null) return; bool r = G.Running(); if (r) { if (!Out) { Out = true; Waiting = false; Invalidate(); } return; }
+      if (Waiting && (DateTime.Now - launchAt).TotalSeconds > 60) { Waiting = false; Invalidate(); }
+      if (Out) { Out = false; Refresh2(); int n = Loader == LoaderState.Ready && S.ModsOn ? G.LogProblems().Count : 0; if (n > 0) Say("Mods reported " + n + (n == 200 ? " or more" : "") + (n == 1 ? " error" : " errors") + " on that drive.", "Open log", OpenLog); }
     }
     public void Say(string t, string act = null, Action a = null) { toast = t; toastDo = act == null ? null : Tuple.Create(act, a); toastEnd = DateTime.Now.AddSeconds(act == null ? 5 : 8); frame.Start(); Invalidate(); }
     public void Ask(string title, string body, params object[] b) { card = new Card { Title = title, Body = body }; for (int i = 0; i < b.Length; i += 2) card.Buttons.Add(Tuple.Create((string)b[i], (Action)b[i + 1])); if (b.Length == 0) card.Buttons.Add(Tuple.Create("Close", (Action)null)); focus = "card" + (card.Buttons.Count - 1); Invalidate(); }
@@ -56,8 +56,8 @@ namespace Glovebox {
     // ---- actions ----
     void Setup() { bool fix = Loader == LoaderState.Broken; Work(fix ? "Repairing" : "Installing", G.InstallLoader, () => { S.ModsOn = true; S.Save(); Say(fix ? "Mod loader repaired." : "Mod loader installed. You're ready to drive."); }); }
     void Play() {
-      if (Out) return; Work("Starting", () => G.Prepare(S), () => { try { if (LaunchHook != null) LaunchHook("steam"); else Steam.Launch(); } catch (Exception) { Ask("Steam didn't open", "Start Steam yourself, then press Play again."); return; }
-        Out = true; sawGame = false; launchAt = DateTime.Now; Invalidate(); });
+      if (Out || Waiting && (DateTime.Now - launchAt).TotalSeconds < 3) return; Work("Starting", () => G.Prepare(S), () => { try { if (LaunchHook != null) LaunchHook("steam"); else Steam.Launch(); } catch (Exception) { Ask("Steam didn't open", "Start Steam yourself, then press Play again."); return; }
+        Waiting = true; launchAt = DateTime.Now; if (G.BackupProblem) Say("Your saves couldn't be backed up this time. Starting anyway."); Invalidate(); }); // only the running game counts as playing: Steam's own window can be cancelled
     }
     void FindGame() { string p = PickFolder == null ? null : PickFolder(); if (p == null) return; var g = new Garage(p, res); if (g.Engine == Engine.Missing) { Ask("The game isn't in that folder", "Pick the folder that has TheLongDrive.exe in it. In Steam, right-click the game, then choose Manage and Browse local files."); return; } G = g; S.GamePath = p; S.Save(); Refresh2(); Say("Found the game."); }
     public void AddFiles(string[] files) {
@@ -141,7 +141,7 @@ namespace Glovebox {
     }
     void Go(Page p) { Page = Page == p ? Page.Play : p; scroll = 0; Refresh2(); }
     string PlayWord(out Action act, out bool need) { need = true; act = null; if (Eng == Engine.Missing) { act = FindGame; return "Find my game"; } if (Out) { need = false; return "Playing"; } if (New && !Shop.Ready) { act = InstallAll; return "Install mods"; } if (Eng == Engine.Unity && Loader != LoaderState.Ready) { act = Setup; return Loader == LoaderState.Broken ? "Repair mods" : "Set up mods"; } need = Eng == Engine.Unknown; act = Play; return "Play"; }
-    string Status() { if (Eng == Engine.Missing) return "Game not found"; if (Out) return "The game is running"; string b = Branch == "" || Branch == "public" ? "Main version" : Branch; int n = New ? Listed.Count(m => m.Installed && m.On) : Mods.Count(m => m.On && !m.BuiltIn); bool on = New ? Shop.ModsOn : S.ModsOn && Loader == LoaderState.Ready; return b + (on ? ", " + n + (n == 1 ? " mod on" : " mods on") : ", mods off"); }
+    string Status() { if (Eng == Engine.Missing) return "Game not found"; if (Out) return "The game is running"; if (Waiting) return "Waiting for Steam. If you cancelled, press Play again."; string b = Branch == "" || Branch == "public" ? "Main version" : Branch; int n = New ? Listed.Count(m => m.Installed && m.On) : Mods.Count(m => m.On && !m.BuiltIn); bool on = New ? Shop.ModsOn : S.ModsOn && Loader == LoaderState.Ready; return b + (on ? ", " + n + (n == 1 ? " mod on" : " mods on") : ", mods off"); }
 
     void DrawNeed(Graphics g) {
       string head, line, main; Action act, act2 = null; bool n; PlayWord(out act, out n); main = PlayWord(out act, out n); string second = null;

@@ -219,11 +219,16 @@ namespace Glovebox {
     // ---- saves, log, launch ----
     public string BackupSaves() {
       if (!Directory.Exists(Saves) || !Directory.EnumerateFiles(Saves, "*", SearchOption.AllDirectories).Any()) return null; Directory.CreateDirectory(Backups); string f = Path.Combine(Backups, "saves-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".zip"); if (File.Exists(f)) return f;
-      string tmp = f + ".part"; if (File.Exists(tmp)) File.Delete(tmp); ZipFile.CreateFromDirectory(Saves, tmp, CompressionLevel.Fastest, true); File.Move(tmp, f);
+      string tmp = f + ".part"; if (File.Exists(tmp)) File.Delete(tmp); 
+      using (var z = ZipFile.Open(tmp, ZipArchiveMode.Create)) foreach (var x in Directory.GetFiles(Saves, "*", SearchOption.AllDirectories)) using (var i = new FileStream(x, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) using (var o = z.CreateEntry("Saves/" + x.Substring(Saves.Length).TrimStart('\\', '/').Replace('\\', '/'), CompressionLevel.Fastest).Open()) i.CopyTo(o); // also reads files another program has open
+      File.Move(tmp, f);
       foreach (var old in Directory.GetFiles(Backups, "saves-*.zip").OrderByDescending(x => x).Skip(10)) File.Delete(old); return f;
     }
     public List<string> LogProblems() { var r = new List<string>(); try { using (var s = new FileStream(LogFile, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) using (var t = new StreamReader(s)) { string l; while ((l = t.ReadLine()) != null) if (l.StartsWith("[Error") || l.StartsWith("[Fatal")) { r.Add(l); if (r.Count >= 200) break; } } } catch (IOException) { } catch (UnauthorizedAccessException) { } return r; }
-    public void Prepare(Settings s) { if (Running()) throw new UserError("The game is already running."); if (s.BackupSaves) BackupSaves(); if (Engine == Glovebox.Engine.Unity && Loader == LoaderState.Ready) { SetModsOn(s.ModsOn); WriteTune(s.Tune, s.TuneOn); WriteMenu(s.MenuOn); } }
+    public bool BackupProblem;
+    // Only the old version keeps its worlds in this folder. A backup that fails never stops the game from starting.
+    public void Prepare(Settings s) { if (Running()) throw new UserError("The game is already running."); BackupProblem = false; if (s.BackupSaves && Engine == Glovebox.Engine.Unity) try { BackupSaves(); } catch (IOException) { BackupProblem = true; } catch (UnauthorizedAccessException) { BackupProblem = true; }
+      if (Engine == Glovebox.Engine.Unity && Loader == LoaderState.Ready) { SetModsOn(s.ModsOn); WriteTune(s.Tune, s.TuneOn); WriteMenu(s.MenuOn); } }
   }
   static class Ext { public static Dictionary<string, T> ToDictionary2<T>(this IEnumerable<T> s, Func<T, string> k) { var d = new Dictionary<string, T>(StringComparer.OrdinalIgnoreCase); foreach (var x in s) d[k(x)] = x; return d; } }
 }

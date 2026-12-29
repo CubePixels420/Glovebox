@@ -1,5 +1,10 @@
 # What's new
 
+## 1.4.1, December 28, 2026
+
+- Cancelling in Steam's window no longer leaves Glovebox saying you're playing
+- A save file that's in use no longer stops the game from starting
+
 ## 1.4, December 28, 2026
 
 - Glovebox now works with the new version of the game (`new-test`)
