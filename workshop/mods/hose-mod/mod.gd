@@ -87,6 +87,7 @@ class Hose extends Node3D:
 	var line := MeshInstance3D.new()
 	var elbow := Node3D.new()
 	var nozzle := Node3D.new()
+	const MAX_TILT := 0.174532925 # 10 degrees
 	const SPOUT_LENGTH := 0.032
 
 	func _part(parent: Node3D, mesh: PrimitiveMesh, at: Vector3, angles := Vector3.ZERO) -> MeshInstance3D:
@@ -174,11 +175,12 @@ class Hose extends Node3D:
 			var steps := ceili(dt * 120.0)
 			var h := dt / steps
 			for i in steps:
-				rate = (rate + force.slide(swing) * (h / drop)) * exp(-5.5 * h)
+				var restoring := Vector3.DOWN.slide(swing) * 165.0
+				rate = (rate + (force.slide(swing) / drop + restoring) * h) * exp(-19.0 * h)
 				swing = (swing + rate * h).normalized()
 				# Limit travel at the swivel to keep the valve below the belt.
-				if swing.y > -0.91:
-					swing = (Vector3.DOWN + swing.slide(Vector3.UP).normalized() * 0.45).normalized()
+				if swing.y > -cos(MAX_TILT):
+					swing = (Vector3.DOWN + swing.slide(Vector3.UP).normalized() * (sin(MAX_TILT) / cos(MAX_TILT))).normalized()
 					rate *= 0.25
 				rate = rate.slide(swing)
 		previous = pivot

@@ -3,6 +3,7 @@
 ## 1.6.2, December 29, 2026
 
 - Mod updates arrive the moment they're published. No more waiting five minutes
+- Hose Mod 1.9 stiffens the swivel, limits swing to 10 degrees and settles faster after movement.
 - Hose Mod 1.8 replaces the drain valve and lever with a small tan hex fitting.
 - Hose Mod 1.7 shortens the hose, limits its swing and angles the outlet 12 degrees back from vertical.
 - Hose Mod 1.6 uses one tan finish on the centered belt fitting, short gravity-driven hose and angled outlet. The stream follows the outlet.
