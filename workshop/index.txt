@@ -34,6 +34,11 @@ file	interiors	mod.txt	d4b0b210b555b393e96bd375e87c48cff5f7a90b23bd16a3d443efe25
 file	interiors	parts.gd	7175dc4b61c5ff145602fe3402213d59800f82f5079d061c57fd3d28041fc0fb	16644
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	0406cb81f3a1840f9765c86d4eb8cf33ebc84b41e231f965289f43e89c976824	3704
+mod	loose-guns	1.0	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
+file	loose-guns	airgun.gd	1cc936cad4a445cce8154926f8b8dde1356247fdd3a0e826484e0759d76f7527	1126
+file	loose-guns	firearm.gd	43b6c62fb02d611ab1127b813dc4fa91a3dc95b8ae16cf4df3f8d509fbe157a0	1471
+file	loose-guns	mod.gd	269d5ff57f4cace4484384a0911fa57952e62950891815a08e3d279e4c734479	922
+file	loose-guns	mod.txt	76d0582131a848805c291e045a0c8d05739c701474120c90a4fa2d32dd84c403	203
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -50,6 +55,8 @@ mod	world	1.0	World	CubePixels420	Choose how often buildings, towers and shacks 
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	faa96c353d4dd857966116aeee9b2b8d610de17ff07b690059c8f4b92e2b896c	223
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	1.5, December 29, 2026	Workshop and Mods are separate pages: get new mods in the Workshop, switch the ones you have on and off under Mods
+change	Mods, December 29, 2026	New mod: Loose guns. Shoot and reload a gun while you just carry it, without pressing Tab, like in the old versions
 change	Mods, December 29, 2026	High-grip wheels take the size of the car you put them on. Set their grip, stability, size and width on the Mods page, also for wheels that are already on a car
 change	Mods, December 29, 2026	Wheel spacers from 10 to 200 mm: take the wheel off, put the spacer on the hub, then put the wheel back
 change	Mods, December 29, 2026	High-grip wheels also keep the car upright and straight

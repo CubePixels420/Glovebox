@@ -1,7 +1,12 @@
 # What's new
 
+## 1.5, December 29, 2026
+
+- Workshop and Mods are separate pages: get new mods in the Workshop, switch the ones you have on and off under Mods
+
 ## Mods, December 29, 2026
 
+- New mod: Loose guns. Shoot and reload a gun while you just carry it, without pressing Tab, like in the old versions
 - High-grip wheels take the size of the car you put them on. Set their grip, stability, size and width on the Mods page, also for wheels that are already on a car
 - Wheel spacers from 10 to 200 mm: take the wheel off, put the spacer on the hub, then put the wheel back
 - High-grip wheels also keep the car upright and straight
