@@ -1,0 +1,5 @@
+name=Hornet spray
+version=1.0
+author=CubePixels420
+about=Any spray kills hornets. Point the spray paint or the Jizz-o-nit at one and spray.
+part=yes
