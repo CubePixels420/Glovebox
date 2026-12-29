@@ -3,8 +3,8 @@ core	1.7.3
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
-corefile	core	glovebox/lend.gd	c7c196fbe80637f9f4bbbfda4511bb2edb64fa285970061fabc9a1185f9f1945	5482
-corefile	core	glovebox/loader.gd	4110dbeaab728ca02815c1d747af0f8d4c482f9c44d7cb435b36ee9b3f3f4248	8638
+corefile	core	glovebox/lend.gd	87e71d5b4e69b154d549409e9e169e5f58c9733327ef9cc3de4860cc88d6d426	5640
+corefile	core	glovebox/loader.gd	502d0f856a17915480602ffbfbeb5eb32e973821e5cbaca370477a1c1c26b127	8638
 corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12bbf33de3b731420	23960
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
 corefile	core	glovebox/share.gd	4cc6d62512a2de1e69b40681e27a90235b11505199d91bdf3f7955fdd008428e	12431
@@ -123,6 +123,16 @@ mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
 file	scorpion-snack	mod.txt	0ff5e4674dfbca58473f638fb5ff6a6c5b20371d926ccebc2f5de2c4fa7b40bb	141
+mod	spoilers	1.0	Spoilers	CubePixels420	Four spoilers that fit the back of every car: a lip, a ducktail, a GT wing and a double wing. Hold one near the trunk and put it on like any other part. It follows the lid when you open it. Paint it with the game's spray paint cans.
+part	spoilers
+file	spoilers	double-wing.png	e3ae39ccdf3a9187d120469063414c267fe32f0afe19a44ce31d734f09faac0c	16519
+file	spoilers	ducktail.png	5a2215397b7d11973438aa5451a44e91bef8e5ba66719dc1963e3c45c88bd8c1	12783
+file	spoilers	gt-wing.png	e4cfdd0e3ed5800235e31d41b673c17b47e95f2c7bd841fdfd4ec05124f642e8	16649
+file	spoilers	lip.png	026d644d3b3e2eed1a33204e396f0d4a4a5a58fc1858a0b5954e6ee4a154fec4	9727
+file	spoilers	mod.gd	3888a405ec486b6f9e36f90b7007ccc9c9607dcdcce23136ad1a94b4c531db13	5037
+file	spoilers	mod.txt	36b6e1de67942bdf1e95bd757bfa1b05c4c59e2efc684fdb43bb536bb48fa5e8	295
+file	spoilers	place.gd	8edf34ffa3432a2cdcf2bfb4aa01974fa7cfa015435242f75da43e39db4ae014	6711
+file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
 mod	window-hammer	1.0	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings.
 part	window-hammer
 file	window-hammer	hammer.gd	74b8e06139c8dace1fdf2680907cb816e0d7b920cee8bb7710d57e5e649bfaf6	4079
@@ -136,6 +146,7 @@ file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95a
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
+change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
