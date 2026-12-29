@@ -19,13 +19,16 @@ part	doors
 file	doors	mod.gd	6cb5626e4b0d3182f04bbdd58e046616f213acaeaeade0820a00571b8e719dee	5171
 file	doors	mod.txt	3bb35e52dbd441a5f227e09e4442bd484009bfacc85380566538be338a5ba0bd	212
 file	doors	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
-mod	driver-bot	1.0	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. It follows the road, stops at every building for a minute, and only drives while someone is in the vehicle.
-file	driver-bot	bot.glb	357e2bec095db95e4bd2713f5946cb2055968b49d00cef6ac0928a65f0afb092	143188
+mod	driver-bot	1.1	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, stops at every building for a minute, and only drives while someone is in the vehicle. On his right shoulder are a red button to stop him and a dial for his speed.
+file	driver-bot	bot.glb	8efa948af3ab1a80ac3ce65f5409d899a074860abce0ca9d284f118d6dab85fe	246152
 file	driver-bot	bot.png	2a3e07dad29fbb03b4f35641f21767c7c5116c54f2bdfdec594979ae009b65f3	34716
-file	driver-bot	mod.gd	e1d9dc6b9fadf5608f1088c5fa324126b63151b3cac7f986ca9cc246454af53a	1288
-file	driver-bot	mod.txt	73cfc87de3f7e38c86644971af2c58e8f62d95995da4b188bbd9c375fc81115c	245
-file	driver-bot	pilot.gd	1481df212d6daf0cf884b9254cb3186942ee0bc87af25ac6ad6592a32b007df2	10533
+file	driver-bot	box.gd	605892bdb59f607eccffe24deb40b3277ec300b19d2fd358625c59e4de8dac33	4473
+file	driver-bot	mod.gd	6842db13b1fafec2a94003398a5465da67bd19f68444d49a91ab291cea27d688	1416
+file	driver-bot	mod.txt	3323fcae4125a2bce7e4d9d9f95839a97a0bad8f9f3c4e3b4a1e585736215b63	377
+file	driver-bot	pilot.gd	eea43f7ad2f466f3f4d32ee44458c9ea81b351342336d219c47757daa6c6e9a3	23321
+file	driver-bot	rig.gd	3e071bd2499b1ae4141cdb812b0555e1b756ce1a2373e11382c07e91b5aae924	8783
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
+file	driver-bot	yard.gd	b996076e758baa23c3b98bbc0f927d60f1d2c5cef09ed10298c7229138d6fe65	6867
 mod	fast-parts	1.5	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
 part	fast-parts
 file	fast-parts	mod.gd	9e556993cd3c1e97393a8aea81a846efa4216dd6938279363f7aa3a6ad26f2ca	5583
@@ -50,13 +53,13 @@ file	hornet-spray	mod.txt	bb11d01b98abb4500dfdde6bbb1701e03830ca8acb7286c1ab6c8c
 mod	hose-mod	1.17	Hose Mod	CubePixels420 with Codex	Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
 file	hose-mod	mod.gd	ea32949248e62e86459138bc0a403a43246abfe01c840b491b3b932c48a24885	17717
 file	hose-mod	mod.txt	e1ce83aa043f3537fc4e105c71ed4d8f561dbbbba7cc465f256f35f93156e41b	197
-mod	interiors	1.4	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	1.5	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
 file	interiors	mod.gd	ed97d2e166b3621f859800c20306b73d3105fb99fe862b724ae16bdb19d74db6	2184
-file	interiors	mod.txt	0ca2b25da1027a5106020ed34b51b844d1f3dd90522ae66f591ecd0efeba9347	162
+file	interiors	mod.txt	09f91923843e9841ca08b4bece7b958661f969b6f65b5373f2068873d7276726	162
 file	interiors	parts.gd	24b27bf03ef0623cf70f20f66d98720a5750710acb41fd315eed6a4248a18cea	16645
-file	interiors	steps.gd	0315ebe366763f7f65bd529eba9040edf14044cd15ce8ae96310902012f7c856	2569
+file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
 mod	loose-guns	1.1	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
@@ -77,17 +80,25 @@ mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
 file	punching	mod.txt	ac3d3ef9c33bffb4cfc2ec2a3dd0a28b4170f60f47f95a00555aa49fed7187a6	104
-mod	rv	1.0	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, bathroom, bed and a bunk over the cab. Every door, window, drawer and cupboard opens, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
-file	rv	body.gd	1169f5b6f1348e2b1484d471c187b263f33710674cb06128e0805ac8f62774e7	6990
-file	rv	car.gd	bca6262f7ebd0ded55c3945f8add695ba8e051167a39051d4f462daabea09658	9892
+mod	rv	1.1	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
+file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
+file	rv	car.gd	02963bf757883ab86bc14b9735329d22e5c3b029f79357d476ae0bace0849dce	12741
+file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
 file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
-file	rv	fit.gd	7fba9ec20583f9fc086013c25707d91977aa70a11043f1e11298c96aef3148a3	12133
-file	rv	mod.gd	d9269315a225ac86df8fa22a58fa6b16552ab1faa1333786d75fe9c96ef5cce9	676
-file	rv	mod.txt	9c74e0d1f437eb469fecadeb375fdf7014867882bdcb6811258a6957b5fd0011	293
+file	rv	extinguisher.gd	d30bd758e7399ef83c8c184cf01ca42b7a67a208c27fcb0dd5dd273f3e3adad7	8823
+file	rv	extinguisher.glb	4ef4e66bd0718850c0101b38f6d7c3fbfb607f6505e567b0ad7ff177c86812e7	400464
+file	rv	extinguisher.png	f8ae18031a08c5870fb2aa5927172b3cc072c888f8e9d4ba4b9294417c7ee52e	44316
+file	rv	fit.gd	bae259b721f350b7aeeed55fb55a15c27f00179dbe4f1207776700f77aef1f1d	19488
+file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
+file	rv	mod.gd	d345496ffb05f85a4128dbda1f641baa0226f17632d1d1ac67216b37ffa554dc	1305
+file	rv	mod.txt	6a185e5804401a4db62408ece27a01ec957c5c69ddb06478b045dee5753497c4	341
 file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
-file	rv	rv.glb	771db74dbd9ed194b3ad9088bc33207520d37969f904f1b8727a4dfe03bc5807	5428076
-file	rv	rv.json	49b45887ab00e3c01f43082c06fec9721cd64f8c799b35c49dc1c73a1b2ac433	9700
+file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
+file	rv	rv.glb	6e3e6f2b37a92772ad3effeaeaa3d8d430b7d7c38c612390844d6007a777cc5d	6729572
+file	rv	rv.json	f5435800d9b30642ff43db3a4bcc349a1a163392e00001eebcf976788f94d931	9464
 file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	72326
+file	rv	toilet.gd	e76416706f261b25d1051e422c628c7326ef434006ce05fe18d910bcff83cb83	7407
 mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
@@ -97,6 +108,13 @@ part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	Mods, December 29, 2026	RV 1.1: lie down in the back bed (room for two) and in the bunk over the cab, and sleep there. You can sit on the toilet too.
+change	Mods, December 29, 2026	RV 1.1: the toilet fills a 20 litre tank. When it's full, take the red plug off the pipe under the right side.
+change	Mods, December 29, 2026	RV 1.1: the fire extinguisher comes off its holder by the door and sprays with the left mouse button. It cools a hot engine and kills hornets. Hang it back with F.
+change	Mods, December 29, 2026	RV 1.1: mirrors and sun visors, "Get out" and "Stand up" on E, a higher driver's seat, thinner cab doors, smoother lamps, a flat dash crack, curtains that hang right, and the game's own sounds on everything. Cupboards no longer snap shut at 12 percent, and grabbing a door no longer grabs its window.
+change	Mods, December 29, 2026	Driver bot 1.1: he sits in the seat with his hands on the wheel and his feet on the pedals. A red button on his shoulder stops the car, a dial sets his speed from 10 km/h to flat out, and flat out goes by what your tyres can hold.
+change	Mods, December 29, 2026	Driver bot 1.1: finds his own way out of the garage and down the dirt track, backing up where he has to. No more brake squeal downhill. He rides motorcycles too: on one without a second seat, press his red button.
+change	Mods, December 29, 2026	Interiors 1.5: the steps on the army-style bus are gone. Walk or jump at the open back and you're in.
 change	Mods, December 29, 2026	A door you hold stops hard at its limit now. With a second player in the game it swung back and forth there. It leaves the limit again when you really pull the other way.
 change	Mods, December 29, 2026	Pulling doors by hand no longer snaps back. Whichever way you pull a closed door, hood, trunk or fridge, it opens and keeps following your hand until you let go.
 change	Mods, December 29, 2026	Any spray kills hornets now: point the spray paint or the Jizz-o-nit at one and spray. There's a switch for it in the settings.
