@@ -2,6 +2,7 @@
 
 ## 1.5, December 29, 2026
 
+- Removed Hot Dog from the Workshop, standalone download and Unity plugins.
 - Workshop and Mods are separate pages: get new mods in the Workshop, switch the ones you have on and off under Mods
 
 ## Mods, December 29, 2026
@@ -19,7 +20,6 @@
 - FPS boost is fully adjustable, and car shadows can be turned off completely
 - Multiplayer: a friend's car that starts bouncing and flipping on your screen is put right again straight away
 - The host can let friends use the Mods page: open it and tick their name
-- New mod: Hot dog
 - New mod: FPS boost. The game drew every small car part again for each layer of shadow, about 500 extra drawings for each car. This cuts a nearby car's drawing work by about 40% and a far one's by about 70%
 - Delete tool on the Mods page: click things to delete them, Z brings the last one back
 

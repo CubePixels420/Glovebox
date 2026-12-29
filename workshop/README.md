@@ -5,7 +5,6 @@ Every mod for the `new-test` branch. Glovebox installs them from here.
 | Mod | What it does |
 | --- | --- |
 | [FPS boost](mods/fps-boost) | Makes the most expensive drawing cheaper where you won't notice, with its own settings page. |
-| [Hot dog](mods/hot-dog) | A mustard hot dog bounces around on your screen while you pee. Made with Codex. |
 | [Interiors](mods/interiors) | Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out. |
 | [Crash damage](mods/crash) | Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules. |
 | [Fast engine and grip wheels](mods/fast-parts) | A very fast engine that fits any car, and high-grip wheels. Spawn them from Mods in the pause menu. |

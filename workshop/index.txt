@@ -24,9 +24,6 @@ mod	fps-boost	1.2	FPS boost	CubePixels420	Makes the most expensive drawing cheap
 file	fps-boost	check.gd	32d9c087a17c412e0bbad3ea7a583f480379553ab8009d53521141cbfb93adc2	6608
 file	fps-boost	mod.gd	4d1513d4a3817022b37e42db5efe7d4bd05d2a67d1a7c33d4772c0eee43156fc	12762
 file	fps-boost	mod.txt	b1294af059c9e080762dbe8c081860e1476a01e70bdad0678833a343b3ca951f	209
-mod	hot-dog	1.0	Hot dog	CubePixels420 with Codex	A mustard hot dog bounces around on your screen while you pee. Only you see it.
-file	hot-dog	mod.gd	16cf778c7d9e4fba1fe3cd72eb1f0e72697688be90a6b9aafe876dff22231466	2856
-file	hot-dog	mod.txt	fa5b15443b02f5f7b7595760647a70bd43891e33f8bf8b2940cf8dca11a11c81	143
 mod	interiors	1.1	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
 file	interiors	mod.gd	d8a21f7e0c9b097b5472aefd324ad54fed96c3ca4fa336872d2e7697e148d9c3	1967
@@ -55,6 +52,7 @@ mod	world	1.0	World	CubePixels420	Choose how often buildings, towers and shacks 
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	faa96c353d4dd857966116aeee9b2b8d610de17ff07b690059c8f4b92e2b896c	223
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	1.5, December 29, 2026	Removed Hot Dog from the Workshop, standalone download and Unity plugins.
 change	1.5, December 29, 2026	Workshop and Mods are separate pages: get new mods in the Workshop, switch the ones you have on and off under Mods
 change	Mods, December 29, 2026	New mod: Loose guns. Shoot and reload a gun while you just carry it, without pressing Tab, like in the old versions
 change	Mods, December 29, 2026	High-grip wheels take the size of the car you put them on. Set their grip, stability, size and width on the Mods page, also for wheels that are already on a car
@@ -69,7 +67,6 @@ change	Mods, December 29, 2026	Window rollers work every time you sit in the car
 change	Mods, December 29, 2026	FPS boost is fully adjustable, and car shadows can be turned off completely
 change	Mods, December 29, 2026	Multiplayer: a friend's car that starts bouncing and flipping on your screen is put right again straight away
 change	Mods, December 29, 2026	The host can let friends use the Mods page: open it and tick their name
-change	Mods, December 29, 2026	New mod: Hot dog
 change	Mods, December 29, 2026	New mod: FPS boost. The game drew every small car part again for each layer of shadow, about 500 extra drawings for each car. This cuts a nearby car's drawing work by about 40% and a far one's by about 70%
 change	Mods, December 29, 2026	Delete tool on the Mods page: click things to delete them, Z brings the last one back
 change	1.4.1, December 28, 2026	Cancelling in Steam's window no longer leaves Glovebox saying you're playing

@@ -1,4 +1,0 @@
-name=Hot dog
-version=1.0
-author=CubePixels420 with Codex
-about=A mustard hot dog bounces around on your screen while you pee. Only you see it.
