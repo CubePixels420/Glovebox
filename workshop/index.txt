@@ -36,14 +36,14 @@ part	doors
 file	doors	mod.gd	6cb5626e4b0d3182f04bbdd58e046616f213acaeaeade0820a00571b8e719dee	5171
 file	doors	mod.txt	3bb35e52dbd441a5f227e09e4442bd484009bfacc85380566538be338a5ba0bd	212
 file	doors	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
-mod	driver-bot	1.1	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, stops at every building for a minute, and only drives while someone is in the vehicle. On his right shoulder are a red button to stop him and a dial for his speed.
-file	driver-bot	bot.glb	8efa948af3ab1a80ac3ce65f5409d899a074860abce0ca9d284f118d6dab85fe	246152
-file	driver-bot	bot.png	2a3e07dad29fbb03b4f35641f21767c7c5116c54f2bdfdec594979ae009b65f3	34716
-file	driver-bot	box.gd	605892bdb59f607eccffe24deb40b3277ec300b19d2fd358625c59e4de8dac33	4473
-file	driver-bot	mod.gd	6842db13b1fafec2a94003398a5465da67bd19f68444d49a91ab291cea27d688	1416
-file	driver-bot	mod.txt	3323fcae4125a2bce7e4d9d9f95839a97a0bad8f9f3c4e3b4a1e585736215b63	377
-file	driver-bot	pilot.gd	eea43f7ad2f466f3f4d32ee44458c9ea81b351342336d219c47757daa6c6e9a3	23321
-file	driver-bot	rig.gd	3e071bd2499b1ae4141cdb812b0555e1b756ce1a2373e11382c07e91b5aae924	8783
+mod	driver-bot	1.2	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed and a button to turn around. On a motorbike the panel is on the tail.
+file	driver-bot	bot.glb	3baf7410ae479dc1764a00d6f27022ea9ffb229140ecab44f0f0592e78b5eae2	274712
+file	driver-bot	bot.png	451fb1dcc7bfa2855ca786e0879fdbf3073507df40011a92c118e6ef75ea9887	38946
+file	driver-bot	box.gd	cc66018c774cb308b9e687884c4a8c2c03b37cd3786e374d235dffd45a48a064	4751
+file	driver-bot	mod.gd	96b86758b4b39c8e46732da600ed07d18ad1af4d5c42183121df9783e7513652	1400
+file	driver-bot	mod.txt	7b48470134cc2a46af49b0b40fe756d495f4b18454e9a21f3db8a2e40ab5d75f	453
+file	driver-bot	pilot.gd	30dd8a4be9f20afb08b2e55529b105e375282af3e7f24572d128fd7e6414b8db	24272
+file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	b996076e758baa23c3b98bbc0f927d60f1d2c5cef09ed10298c7229138d6fe65	6867
 mod	fast-parts	1.9	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
@@ -139,6 +139,8 @@ change	1.7, December 29, 2026	A truck stuffed full of dolls no longer shoots int
 change	1.7, December 29, 2026	People without Glovebox see your things too now, as something of the game's own: ordinary wheels for grip wheels, the big V8 for the fast engine, a car for the RV. Before, those were invisible to them or not there.
 change	1.7, December 29, 2026	Slam it: with the air lift at 0, keep the right mouse button down on the remote for two seconds and the car drops to just above the ground. It still drives. The left button brings it back up.
 change	1.7, December 29, 2026	Camber: lean the front and back wheels in or out by up to 20 degrees, on any car. Glovebox > Tools > Air lift.
+change	1.7, December 29, 2026	Driver bot: a button on his panel to turn around and go the other way. On a motorbike the panel is on the tail, behind you.
+change	1.7, December 29, 2026	Driver bot: his arms no longer come apart after he's been taken out or the car was loaded again.
 change	1.7, December 29, 2026	Leaning wheels change how high the car sits now. With wide spacers the tyres used to hang above the ground.
 change	1.7, December 29, 2026	Negative offsets: the spacer slider goes down to -150 mm, which pulls the wheels in.
 change	1.7, December 29, 2026	You decide what other people may do in your game: spawn, delete, god mode, flying, teleport, game speed, weather and the other developer tools. For everyone, or for one person. It's on Glovebox > Players, with a kick button.
