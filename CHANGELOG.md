@@ -2,6 +2,11 @@
 
 ## Mods, December 29, 2026
 
+- High-grip wheels take the size of the car you put them on. Set their grip, stability, size and width on the Mods page, also for wheels that are already on a car
+- Wheel spacers from 10 to 200 mm: take the wheel off, put the spacer on the hub, then put the wheel back
+- High-grip wheels also keep the car upright and straight
+- A Weapons tab on the Mods page
+- New mod: Scorpion snack. Dead scorpions can be eaten
 - New mod: Hand doors. Hold a door, hood or trunk and pull it with the mouse, like in the old versions. A click no longer opens it, and it stays where you let go
 - New mod: World. Choose how often buildings, towers and shacks turn up. Set it before you start a new world; friends who join get the host's
 - New mod: Car paint. Pick a color and finish for the cars you spawn, or repaint the car you look at

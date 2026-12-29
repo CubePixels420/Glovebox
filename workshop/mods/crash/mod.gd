@@ -123,7 +123,7 @@ func break_off(car: Node3D, kmh: float) -> int:
 	var mounts: Array = car.get("mounts")
 	var can: Array = []
 	for i: int in wreck.call("parts_left", car):
-		if holds(str(mounts[i].part_type)) * float(WORN[wear]) < hard:
+		if str(mounts[i].part_type) != "glovebox_spacer" and holds(str(mounts[i].part_type)) * float(WORN[wear]) < hard:
 			can.append(i)
 	can.shuffle()
 	var off := 0

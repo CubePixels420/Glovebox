@@ -2,6 +2,7 @@ extends Node
 # The fast engine and the high-grip wheels.
 # This script builds their looks, and one copy of it sits on every car and does the boosting while they are fitted.
 
+const Spacer := preload("spacer.gd")
 const SELF := "res://glovebox/mods/fast-parts/parts.gd"
 const FOUND := "res://addons/tld_items/tld_found_parts.gd"
 const ENGINES := "res://addons/tld_items/tld_engines.gd"
@@ -19,7 +20,17 @@ const MODEL := "engine.glb"
 
 const GRIP := 1.7         # times the car's own grip with four of them
 const GRIP_SOFT := 1.0    # and sand counts as good ground
-const WHEELS := { small = "wheel/wheel.tscn", big = "car07felnitire/car07felnitire.tscn", bus = "bus01_wheel_full/bus01_wheel_full.tscn" }
+const WHEELS := { small = "wheel/wheel.tscn", big = "car07felnitire/car07felnitire.tscn", bike = "bike01_wheel/bike01_wheel.tscn", bus = "bus01_wheel_full/bus01_wheel_full.tscn" }
+const RADIUS := { small = 0.3, big = 0.347, bike = 0.314, bus = 0.514 }
+const WIDTH := { small = 0.17, big = 0.197, bike = 0.095, bus = 0.29 }
+const MASS := { small = 17.0, big = 20.0, bike = 7.0, bus = 60.0 }
+const CAR_SIZES := Vector2(0.2, 0.42)     # wheels the "fits any car" kind changes its size for
+
+# How a wheel is set up. It's written into the wheel's own name for its looks, so it's saved and every player gets the same.
+# f: takes the car's own wheel size. g: grip. b: stability. s: size. w: width.
+const PLAIN := { f = 0.0, g = GRIP, b = 0.5, s = 1.0, w = 1.0 }
+const LIMITS := { f = Vector2(0, 1), g = Vector2(1, 3), b = Vector2(0, 1), s = Vector2(0.7, 1.5), w = Vector2(0.6, 2.5) }
+const MARK := "|make_wheel"
 
 static var _model: Node3D
 static var _tried := false
@@ -34,10 +45,30 @@ static func engine_data() -> Dictionary:
 			engine_load = { oil = float(E.call("oil_cap_of", FAST)), caps = {} }, source = "maker:%s|make_engine:fast" % SELF,
 			boxes = [[b.size, Transform3D(Basis(), b.get_center())]] }
 
-static func wheel_data(size: String) -> Dictionary:
-	var r: float = { small = 0.3, big = 0.347, bus = 0.514 }[size]
-	return { type = "wheel", title = "High-grip wheel", mass = 60.0 if size == "bus" else 17.0, tyre = true,
-			source = "maker:%s|make_wheel:L~%s%s" % [SELF, DIR, WHEELS[size]], boxes = [[Vector3(0.2, r * 2.0, r * 2.0), Transform3D()]] }
+static func wheel_data(size: String, how := {}) -> Dictionary:
+	var h := PLAIN.duplicate()
+	h.f = 1.0 if size == "small" else 0.0
+	h.merge(how, true)
+	var r: float = RADIUS[size] * h.s
+	return { type = "wheel", title = "High-grip wheel", mass = MASS[size], tyre = true,
+			source = "maker:%s%s:L~%s%s#%s" % [SELF, MARK, DIR, WHEELS[size], write(h)], boxes = [[Vector3(WIDTH[size] * h.w, r * 2.0, r * 2.0), Transform3D()]] }
+
+static func write(h: Dictionary) -> String:
+	return ",".join(PLAIN.keys().map(func(k: String) -> String: return "%s=%.3f" % [k, h[k]]))
+
+static func read(src: String) -> Dictionary:
+	var out := PLAIN.duplicate()
+	for e in src.get_slice("#", 1).split(",") if src.contains("#") else PackedStringArray():
+		var k := e.get_slice("=", 0)
+		if out.has(k) and e.get_slice("=", 1).is_valid_float():
+			out[k] = clampf(e.get_slice("=", 1).to_float(), LIMITS[k].x, LIMITS[k].y)
+	return out
+
+static func is_grip(src: String) -> bool:
+	return src.begins_with("maker:" + SELF + MARK)
+
+static func spacer_data(mm: float) -> Dictionary:
+	return Spacer.data(mm)
 
 # --- looks ---
 
@@ -63,10 +94,46 @@ static func make_engine(into: Node3D, _what: String) -> void:
 		c.material_override = _paint()
 
 static func make_wheel(into: Node3D, what: String) -> void:
-	(load(FOUND) as GDScript).call("make_wheel", into, what)
+	var h := read(what)
+	(load(FOUND) as GDScript).call("make_wheel", into, what.get_slice("#", 0))
 	for c: Node in into.get_children():
 		if c is MeshInstance3D and not VehiclePart.is_tyre(c):
 			(c as MeshInstance3D).material_override = _paint()
+	var k := Vector3(h.w, h.s, h.s)
+	var across := 0.0
+	var on := _wheel_of(into)
+	if on and h.f > 0.5:
+		var own := own_size(on)
+		var mine := _tyre_box(into, into)
+		if own.radius >= CAR_SIZES.x and own.radius <= CAR_SIZES.y and mine.size.y > 0.1:
+			k.y *= own.radius * 2.0 / mine.size.y
+			k.z = k.y
+			k.x *= own.width / maxf(mine.size.x, 0.05)
+			across = own.middle - mine.get_center().x * k.x
+	into.transform = Transform3D(Basis.from_scale(k), Vector3(across, 0, 0)) * into.transform
+
+static func _wheel_of(n: Node) -> VehicleWheel:
+	for i in 3:
+		n = n.get_parent()
+		if n is VehicleWheel:
+			return n
+	return null
+
+static func _tyre_box(n: Node, frame: Node3D) -> AABB:
+	var tyres := n.find_children("*", "MeshInstance3D", true, false).filter(func(m: Node) -> bool: return VehiclePart.is_tyre(m) and not str(frame.get_path_to(m)).begins_with("Look"))
+	return VehicleMount._bounds_in(n, frame, tyres) if not tyres.is_empty() else AABB()
+
+# The wheel this car came with.
+static func own_size(w: VehicleWheel) -> Dictionary:
+	if not w.has_meta(&"glovebox_own"):
+		var b := _tyre_box(w, w)
+		var r := float(w.get_meta(&"own_radius", w.radius))
+		var ok := b.size.y > 0.1
+		w.set_meta(&"glovebox_own", { radius = b.size.y * 0.5 if ok else r, width = b.size.x if ok else r * 0.57, middle = b.get_center().x if ok else 0.0 })
+	return w.get_meta(&"glovebox_own")
+
+static func paint() -> StandardMaterial3D:
+	return _paint()
 
 static func _paint() -> StandardMaterial3D:
 	if _rim == null:
@@ -120,7 +187,11 @@ var own_side := 1.0
 var own_power := 0.0
 var tip := 9.0            # sideways grip at which the car would roll over
 var fast := false
+var stable := 0.0         # 0 to 1, how much the wheels hold the car straight and upright
 var _t := 0.0
+var _kind := ""
+var _own_com := 0.0
+var _low := -INF
 
 func _ready() -> void:
 	car = get_parent()
@@ -128,6 +199,11 @@ func _ready() -> void:
 	own_ground = float(car.get("min_ground_grip"))
 	own_side = float(car.get("side_grip"))
 	own_power = float(car.get("engine_power"))
+	_kind = str(car.get("vclass"))
+	if _kind != "bike":
+		for w: Node in (car.get("mounts") as Array).duplicate():
+			if w is VehicleWheel and (w as VehicleWheel).radius > 0.15:
+				Spacer.fit(car, w)
 	engine_changed()
 
 func _mount() -> Node:
@@ -158,25 +234,47 @@ func engine_changed() -> void:
 func _physics_process(dt: float) -> void:
 	if fast and "engine_temp" in car and float(car.get("engine_temp")) > COOL:
 		car.set("engine_temp", COOL)
+	if stable > 0.0:
+		_steady(dt)
 	_t -= dt
 	if _t > 0.0:
 		return
 	_t = 0.25
 	var on := 0
 	var good := 0
+	var grips := 0.0
+	var calm := 0.0
 	for m: Node in car.get("mounts"):
 		if m is VehicleWheel and m.mounted:
 			on += 1
-			if m.look_src.begins_with("maker:%s|make_wheel" % SELF) and not m.has_meta(&"no_tyre"):
+			if is_grip(m.look_src) and not m.has_meta(&"no_tyre"):
 				good += 1
+				var h := read(m.look_src)
+				grips += h.g
+				calm += h.b
 	var k := float(good) / float(maxi(on, 1))
-	var g := own_grip * lerpf(1.0, GRIP, k)
+	stable = calm / float(maxi(on, 1))
+	var g := own_grip * (1.0 + (grips - good) / float(maxi(on, 1)))
 	car.set("grip", g)
+	_balance()
 	# Tall cars would roll over with this much grip, so theirs stops short of that sideways.
 	if good > 0:
 		_measure()
 	car.set("side_grip", clampf(minf(tip * 0.7, 1.5) / g, minf(own_side, own_grip * own_side / g), own_side) if good > 0 else own_side)
 	car.set("min_ground_grip", lerpf(own_ground, maxf(own_ground, GRIP_SOFT), k))
+
+# Stable wheels also bring the car's balance point closer to the road.
+func _balance() -> void:
+	var body := car as RigidBody3D
+	if not is_equal_approx(body.center_of_mass.y, _low):
+		_own_com = body.center_of_mass.y        # the game's own, or it worked it out again
+	var ground := 0.0
+	for m: Node in car.get("mounts"):
+		if m is VehicleWheel and m.mounted:
+			ground = minf(ground, (m as Node3D).position.y - float(m.get("radius")))
+	_low = lerpf(_own_com, minf(_own_com, ground + 0.12), stable * 0.75) if _kind != "bike" else _own_com
+	if not is_equal_approx(body.center_of_mass.y, _low):
+		body.center_of_mass.y = _low
 
 func _measure() -> void:
 	var half := 0.0
@@ -187,3 +285,65 @@ func _measure() -> void:
 			ground = minf(ground, (m as Node3D).position.y - float(m.get("radius")))
 	var high: float = (car as RigidBody3D).center_of_mass.y - ground
 	tip = half / high if half > 0.2 and high > 0.05 else 9.0
+
+# Keeps the car upright and pointed where it's going. It only works against the road, so jumps and handbrake turns still feel right.
+func _steady(dt: float) -> void:
+	if car.get("_remote") == true or (car as RigidBody3D).freeze or _kind == "bike":
+		return
+	var body := car as RigidBody3D
+	var up := Vector3.ZERO
+	var on := 0
+	for m: Node in car.get("mounts"):
+		if m is VehicleWheel and m.mounted and m.contact:
+			up += m.ground_normal
+			on += 1
+	if on < 2:
+		return
+	up = up.normalized()
+	var b := body.global_basis.orthonormalized()
+	var ahead := -b.z
+	var turn := body.angular_velocity
+	# Rolling: pull the top back over the wheels, harder the more it leans, and slow the roll itself.
+	var lean := up.cross(b.y).dot(ahead)
+	if absf(lean) > 0.02 and b.y.dot(up) > 0.2:
+		var roll := turn.dot(ahead)
+		var push := -(lean * 45.0 + roll * 8.0) * stable
+		if signf(push) != signf(lean):
+			turn += ahead * push * dt
+	# Spinning out: when the car slides at an angle, turn the nose back towards where it's going.
+	var v := body.linear_velocity
+	v -= up * v.dot(up)
+	var going := v.dot(ahead)
+	if v.length() > 6.0 and going > 0.0 and car.get("handbrake_on") != true and car.get("handbrake_input") != true:
+		var slide := ahead.cross(v.normalized()).dot(up)
+		var extra := clampf((absf(slide) - 0.04) * 10.0, 0.0, 1.0)
+		turn += up * (slide * 26.0 - turn.dot(up) * 6.0) * stable * extra * dt
+	body.angular_velocity = turn
+
+# New numbers for the grip wheels that are on this car. Whoever the car belongs to makes the change, and the game tells everyone.
+func tune(how: Dictionary) -> bool:
+	var some := false
+	for m: Node in car.get("mounts"):
+		some = some or (m is VehicleWheel and m.mounted and is_grip(m.look_src))
+	if some:
+		if car.get("_remote") == true:
+			_tune.rpc_id(int(car.call("_owner_id")) if car.has_method("_owner_id") else 1, how)
+		else:
+			_tune(how)
+	return some
+
+@rpc("any_peer", "call_remote", "reliable")
+func _tune(how: Dictionary) -> void:
+	if car.get("_remote") == true:
+		return
+	var list: Array = car.get("mounts")
+	for i in list.size():
+		var m: Node = list[i]
+		if not (m is VehicleWheel and m.mounted and is_grip(m.look_src)):
+			continue
+		var h := read(m.look_src)
+		for k: String in ["g", "b", "s", "w"]:
+			if how.get(k) is float and is_finite(how[k]):
+				h[k] = clampf(how[k], LIMITS[k].x, LIMITS[k].y)
+		car.call("_change_mount", i, true, m.part_color, m.look_src.get_slice("#", 0) + "#" + write(h), str(m.get_meta(&"engine_kind", "")), not m.has_meta(&"no_tyre"), int(m.get_meta(&"fez_state", -1)))
+	_t = 0.0

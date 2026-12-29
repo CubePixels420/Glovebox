@@ -114,8 +114,37 @@ func page() -> Control:
 		tap.glovebox = glovebox
 		var list: Control = (load(PANEL) as GDScript).new(tap, state)
 		list.add_child(tap)
+		list.ready.connect(_weapons_tab.bind(list, tap))
 		v.add_child(list)
 	return v
+
+# A Weapons button beside the game's own All, NPC, Vehicles...
+func _weapons_tab(list: Control, tap: Tap) -> void:
+	var row: Variant = list.get("_filters")
+	if not row is Container or (row as Container).get_child_count() == 0 or not list.has_method("_fill"):
+		return
+	var first := (row as Container).get_child(0) as Button
+	var b := first.duplicate(0) as Button
+	b.name = "Weapons"
+	b.text = "Weapons"
+	b.tooltip_text = "Guns, ammo and things to hit with"
+	b.button_group = first.button_group
+	for other: Node in (row as Container).get_children():
+		(other as Button).pressed.connect(func() -> void:
+			if tap.only != "":
+				tap.only = ""
+				state.erase("weapons")
+				list.call("_fill"))
+	var show_them := func() -> void:
+		tap.only = "weapon"
+		state["weapons"] = true
+		list.set("_category", "")
+		list.call("_fill")
+	b.pressed.connect(show_them)
+	(row as Container).add_child(b)
+	if state.has("weapons"):
+		b.set_pressed_no_signal(true)
+		show_them.call()
 
 func _people(v: Control) -> void:
 	var row := HFlowContainer.new()
@@ -159,9 +188,11 @@ class Tap extends Node:
 	var tools: Node
 	var icons: Node
 	var glovebox: Node
+	var only := ""       # show just the things whose group has this in its name
 
 	func all_spawnables() -> Array:
-		return tools.call("all_spawnables")
+		var all: Array = tools.call("all_spawnables")
+		return all if only == "" else all.filter(func(s: Dictionary) -> bool: return str(s.category).to_lower().contains(only))
 
 	func spawn_thing(what: Variant) -> Node3D:
 		var made: Node3D = tools.call("spawn_thing", what)
