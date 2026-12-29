@@ -1,14 +1,14 @@
 glovebox-workshop	1
-core	1.7.1
+core	1.7.2
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lend.gd	8701f739baeeda92065c0c4411b7475ba5ae8561f9d824a123082212d4714183	5429
-corefile	core	glovebox/loader.gd	c36fe9947d06ea21d39be9bfb6835c6380834e8d580cbe914dc8c5352806c171	8638
+corefile	core	glovebox/loader.gd	3f5c61718025e435889d6fac71d48ad46089c0d1e01b3c3c755a1a6229ac6e7e	8638
 corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12bbf33de3b731420	23960
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
 corefile	core	glovebox/share.gd	4cc6d62512a2de1e69b40681e27a90235b11505199d91bdf3f7955fdd008428e	12431
-corefile	core	glovebox/steady.gd	ef795f150e3d64de2076551ab07c84824e1f8a105de2c44254fa8c985e1f6126	2509
+corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.2	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part	air-lift
 file	air-lift	bag.gd	750c3db1567cd145778ce84fa14457a0effdbf0a51c7ac1709c7fdc0122b7619	7663
@@ -46,11 +46,11 @@ file	driver-bot	pilot.gd	eea43f7ad2f466f3f4d32ee44458c9ea81b351342336d219c47757d
 file	driver-bot	rig.gd	3e071bd2499b1ae4141cdb812b0555e1b756ce1a2373e11382c07e91b5aae924	8783
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	b996076e758baa23c3b98bbc0f927d60f1d2c5cef09ed10298c7229138d6fe65	6867
-mod	fast-parts	1.8	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
+mod	fast-parts	1.9	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine that runs on any fuel, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness with the settings icon in the spawn list.
 part	fast-parts
-file	fast-parts	mod.gd	fadde957fca838483555713ac2e94ad3b617b9432d65dc148f10feb68d846113	6465
-file	fast-parts	mod.txt	d9e14be81557146f851946fc19c8431e579fdcb0b462ee0eec7dc952a4d71847	288
-file	fast-parts	parts.gd	e019e9a6e34ecba7c752a62f419d4621614fa6127fe2f1c8671ba48aa4d3351f	20423
+file	fast-parts	mod.gd	def86d42779c7ed1a01f6fcebc670922cdfc6bab7908183cb583478fd57e03d9	6762
+file	fast-parts	mod.txt	e29083bae6b74959b5d46c12eeb7ca13bbbd00389b034d747e8c73cc4e8b6f82	288
+file	fast-parts	parts.gd	fb6c7bef8b8a5dfa970f1b01ec8804622c330bb62aabf85b24fb986657eedd67	21405
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	pictures/fast-engine.png	dd91e95900709882fde77c9868a6a1a6efbaf1d90d7aa1baf9a330f3c4a319dd	28655
 file	fast-parts	pictures/high-grip-wheel-bicycle.png	e00bff8ec36797da25c87fa14fbaef03760465c56bafb53d7e05070c546e4472	62569
@@ -97,19 +97,19 @@ mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
 file	punching	mod.txt	ac3d3ef9c33bffb4cfc2ec2a3dd0a28b4170f60f47f95a00555aa49fed7187a6	104
-mod	rv	1.1	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.2	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
 file	rv	car.gd	02963bf757883ab86bc14b9735329d22e5c3b029f79357d476ae0bace0849dce	12741
 file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
 file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
-file	rv	extinguisher.gd	d30bd758e7399ef83c8c184cf01ca42b7a67a208c27fcb0dd5dd273f3e3adad7	8823
-file	rv	extinguisher.glb	4ef4e66bd0718850c0101b38f6d7c3fbfb607f6505e567b0ad7ff177c86812e7	400464
-file	rv	extinguisher.png	f8ae18031a08c5870fb2aa5927172b3cc072c888f8e9d4ba4b9294417c7ee52e	44316
+file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
+file	rv	extinguisher.glb	4338caf75f6686232b55ad2e6114b348539526353dbe62c7cc693422d9ada5aa	366732
+file	rv	extinguisher.png	02f56941dd10717d8b6e69d9231144caf99aa6d8361eaa231c371d91c092550a	43518
 file	rv	fit.gd	bae259b721f350b7aeeed55fb55a15c27f00179dbe4f1207776700f77aef1f1d	19488
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	mod.gd	d345496ffb05f85a4128dbda1f641baa0226f17632d1d1ac67216b37ffa554dc	1305
-file	rv	mod.txt	6a185e5804401a4db62408ece27a01ec957c5c69ddb06478b045dee5753497c4	341
+file	rv	mod.txt	d27422ce2e9ea4be0f380941b442c353c56817de17d016f39d0ccf7a452dffef	341
 file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	6e3e6f2b37a92772ad3effeaeaa3d8d430b7d7c38c612390844d6007a777cc5d	6729572
@@ -125,6 +125,8 @@ part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
+change	1.7, December 29, 2026	A truck stuffed full of dolls no longer shoots into the air like a rocket.
 change	1.7, December 29, 2026	People without Glovebox see your things too now, as something of the game's own: ordinary wheels for grip wheels, the big V8 for the fast engine, a car for the RV. Before, those were invisible to them or not there.
 change	1.7, December 29, 2026	Slam it: with the air lift at 0, keep the right mouse button down on the remote for two seconds and the car drops to just above the ground. It still drives. The left button brings it back up.
 change	1.7, December 29, 2026	Camber: lean the front and back wheels in or out by up to 20 degrees, on any car. Glovebox > Tools > Air lift.
@@ -134,7 +136,7 @@ change	1.7, December 29, 2026	The limits also hold for people without Glovebox w
 change	1.7, December 29, 2026	New Dev tab on the Glovebox page with everything from the game's hidden dev menu: god mode, flying, game speed, going to places and cars, weather and events, and all the other developer tools.
 change	1.7, December 29, 2026	People with Glovebox have [G] in front of their name, and everybody can see it. The Players tab says how many there are.
 change	1.7, December 29, 2026	People without Glovebox get a message with the link when they join. You can also have them sent off with a pop-up, or say nothing.
-change	1.7, December 29, 2026	Put spacers on every wheel of a car with one button, up to four on each. Another one takes them off.
+change	1.7, December 29, 2026	Wheel spacers: Add 1 set and Remove 1 set put one more on every wheel of the car you look at, or take one off, up to four. Every set can have its own offset.
 change	1.7, December 29, 2026	Spacers no longer slide into each other on a car that stands still, and the air lift stays where it is behind them.
 change	1.7, December 29, 2026	The air lift bag is easier to put on by hand on big trucks and buses.
 change	Mods, December 29, 2026	Glovebox 2.9: only people you've ticked can spawn things in your game. The game has a hidden dev mode, and until now anyone who joined could spawn with it, even without Glovebox.
