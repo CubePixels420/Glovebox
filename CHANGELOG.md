@@ -2,7 +2,7 @@
 
 ## 1.5, December 29, 2026
 
-- Hose Mod adds a springy belt hose that appears while you hold the pee key.
+- Hose Mod 1.1 centers the hose on the belt and follows the animated hips while you crouch or sit. Hold the pee key to show it.
 - Removed Hot Dog from the Workshop, standalone download and Unity plugins.
 - Workshop and Mods are separate pages: get new mods in the Workshop, switch the ones you have on and off under Mods
 
