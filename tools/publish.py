@@ -66,6 +66,8 @@ def main():
         if not re.fullmatch(r"\d+(\.\d+){1,2}", i["version"]):
             fail("%s: write the version like 1.0" % m)
         out.append("\t".join(["mod", m, i["version"], i["name"], i["author"], i["about"]]))
+        if i.get("part") == "yes":
+            out.append("part\t" + m)
         for rel, p in files(folder):
             out.append(row("file", m, rel, p)); packed.append(("glovebox/mods/%s/%s" % (m, rel), p))
     with open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") as f:

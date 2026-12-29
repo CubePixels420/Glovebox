@@ -1,4 +1,5 @@
 name=Loose guns
-version=1.0
+version=1.1
 author=CubePixels420
 about=Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
+part=yes

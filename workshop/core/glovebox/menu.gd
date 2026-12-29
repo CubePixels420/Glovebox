@@ -1,5 +1,5 @@
 extends Node
-# The Mods page in the pause menu. The host can use it, and so can anyone the host allows.
+# The Glovebox page in the pause menu. The host can use it, and so can anyone the host allows.
 
 const PANEL := "res://addons/alapok_menu/spawn_panel.gd"
 const ID := "glovebox_mods"
@@ -7,6 +7,7 @@ const SAVED := "glovebox/spawners"   # names the host has allowed, kept for next
 
 var glovebox: Node
 var state := {}
+var _drawn: Array = []
 var allowed := false                 # this player, in someone else's game
 
 func _ready() -> void:
@@ -14,7 +15,7 @@ func _ready() -> void:
 	if menu == null or not menu.has_method("add_page") or not menu.has_method("add_spawnable"):
 		glovebox.say("The game's menu has changed, so there is no Mods page.")
 		return
-	menu.call("add_page", ID, "Mods", page, 16, 1)
+	menu.call("add_page", ID, "Glovebox", page, 16, 1)
 	var st := get_node_or_null(^"/root/Settings")
 	if st:
 		st.call("define", SAVED, "", { hidden = true })
@@ -61,7 +62,11 @@ func _players_changed() -> void:
 	for peer: int in _net().get("players"):
 		if peer != 1:
 			_allowed.rpc_id(peer, names().has(str(_net().call("player_name_of", peer))))
-	_redraw()
+	# The game says "players changed" every two seconds, when it measures everyone's ping. Only draw again when somebody came or went.
+	var now: Array = (_net().get("players") as Dictionary).keys().map(func(p: int) -> String: return "%d %s" % [p, _net().call("player_name_of", p)])
+	if now != _drawn:
+		_drawn = now
+		_redraw()
 
 # From the host only.
 @rpc("authority", "call_remote", "reliable")
@@ -82,69 +87,133 @@ func page() -> Control:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(l)
 		return v
+	# One tab at a time, so the list of things to spawn gets the whole page.
+	var tabs := ["Spawn", "Tools"]
 	if _online() and _host():
-		_people(v)
-	var row := HFlowContainer.new()
-	row.name = "Items"
+		tabs.append("Players")
+	var now := str(state.get("tab", "Spawn"))
+	if not tabs.has(now):
+		now = "Spawn"
+	var row := HBoxContainer.new()
+	row.name = "Tabs"
 	v.add_child(row)
-	for it: Dictionary in glovebox.items:
+	var body := VBoxContainer.new()
+	body.name = "Body"
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(body)
+	var group := ButtonGroup.new()
+	for t: String in tabs:
 		var b := Button.new()
-		b.text = it.label
-		b.tooltip_text = it.about
-		b.pressed.connect(spawn.bind(it))
+		b.text = t
+		b.toggle_mode = true
+		b.button_group = group
+		b.button_pressed = t == now
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void:
+			state["tab"] = t
+			_show_tab(body, t))
 		row.add_child(b)
-	var more := HFlowContainer.new()
-	more.name = "Tools"
-	v.add_child(more)
-	for t: Dictionary in [{ label = "Delete tool", run = start_deleting, about = "Closes the menu. Click anything you look at to delete it." }] + glovebox.tools:
+	_show_tab(body, now)
+	return v
+
+func _empty(body: Control) -> void:
+	for c in body.get_children():
+		if c.has_method("remember"):
+			c.call("remember")
+		body.remove_child(c)
+		c.queue_free()
+
+func _show_tab(body: Control, tab: String) -> void:
+	_empty(body)
+	match tab:
+		"Spawn":
+			_spawn_list(body)
+		"Players":
+			_people(body)
+		"Tools":
+			var list: Array = [{ label = "Delete tool", run = start_deleting, about = "Closes the menu. Click anything you look at to delete it." }] + glovebox.tools
+			for p: Dictionary in glovebox.panels:
+				list.append({ label = p.tab + "...", run = open_panel.bind(body, str(p.tab), "Tools"), about = "" })
+			_buttons(body, "Tools", list)
+
+# The settings of something, with a way back to where you were.
+func open_panel(body: Control, title: String, from: String) -> void:
+	_empty(body)
+	var top := HBoxContainer.new()
+	var back := Button.new()
+	back.text = "< Back"
+	back.pressed.connect(_show_tab.bind(body, from))
+	top.add_child(back)
+	var l := Label.new()
+	l.text = title
+	top.add_child(l)
+	body.add_child(top)
+	for p: Dictionary in glovebox.panels:
+		if p.tab == title:
+			var extra: Variant = (p.make as Callable).call()
+			if extra is Control:
+				body.add_child(extra)
+
+func _buttons(to: Control, name_: String, list: Array) -> void:
+	var row := HFlowContainer.new()
+	row.name = name_
+	to.add_child(row)
+	for t: Dictionary in list:
 		var b := Button.new()
 		b.text = t.label
 		b.tooltip_text = t.about
-		b.pressed.connect(t.run)
-		more.add_child(b)
-	for make: Callable in glovebox.panels:
-		var extra: Variant = make.call()
-		if extra is Control:
-			v.add_child(extra)
+		b.pressed.connect(t.run if t.has("run") else spawn.bind(t))
+		row.add_child(b)
+
+func _spawn_list(v: Control) -> void:
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 	if tools and ResourceLoader.exists(PANEL):
 		var tap := Tap.new()
 		tap.tools = tools
-		tap.icons = tools.get("icons")
 		tap.glovebox = glovebox
+		tap.icons = Pictures.new()
+		tap.icons.set("game", tools.get("icons"))
+		tap.add_child(tap.icons)
+		tap.open = func(item: Dictionary) -> void:
+			if (item.first as Callable).is_valid():
+				(item.first as Callable).call()
+			open_panel(v, item.settings, "Spawn")
 		var list: Control = (load(PANEL) as GDScript).new(tap, state)
 		list.add_child(tap)
-		list.ready.connect(_weapons_tab.bind(list, tap))
+		tap.list = list
+		list.ready.connect(_more_filters.bind(list, tap))
 		v.add_child(list)
-	return v
 
-# A Weapons button beside the game's own All, NPC, Vehicles...
-func _weapons_tab(list: Control, tap: Tap) -> void:
+# Weapons and Modded, beside the game's own All, NPC, Vehicles...
+func _more_filters(list: Control, tap: Tap) -> void:
 	var row: Variant = list.get("_filters")
 	if not row is Container or (row as Container).get_child_count() == 0 or not list.has_method("_fill"):
 		return
 	var first := (row as Container).get_child(0) as Button
-	var b := first.duplicate(0) as Button
-	b.name = "Weapons"
-	b.text = "Weapons"
-	b.tooltip_text = "Guns, ammo and things to hit with"
-	b.button_group = first.button_group
 	for other: Node in (row as Container).get_children():
 		(other as Button).pressed.connect(func() -> void:
+			state.erase("only")
 			if tap.only != "":
 				tap.only = ""
-				state.erase("weapons")
 				list.call("_fill"))
-	var show_them := func() -> void:
-		tap.only = "weapon"
-		state["weapons"] = true
-		list.set("_category", "")
-		list.call("_fill")
-	b.pressed.connect(show_them)
-	(row as Container).add_child(b)
-	if state.has("weapons"):
-		b.set_pressed_no_signal(true)
-		show_them.call()
+	for e: Array in [["Weapons", "weapon", "Guns, ammo and things to hit with"], ["Modded", "modded", "What Glovebox and your mods add"]]:
+		var b := first.duplicate(0) as Button
+		b.name = e[0]
+		b.text = e[0]
+		b.tooltip_text = e[2]
+		b.button_pressed = false       # the copy comes with the first one's state
+		b.button_group = first.button_group
+		var show_them := func() -> void:
+			tap.only = e[1]
+			state["only"] = e[1]
+			list.set("_category", "")
+			list.call("_fill")
+		b.pressed.connect(show_them)
+		(row as Container).add_child(b)
+		if state.get("only", "") == e[1]:
+			b.button_pressed = true
+			show_them.call()
 
 func _people(v: Control) -> void:
 	var row := HFlowContainer.new()
@@ -171,11 +240,7 @@ func _people(v: Control) -> void:
 func spawn(it: Dictionary) -> Node3D:
 	if not may_spawn():
 		return null
-	var what: Variant = it.what
-	if what is Callable:
-		what = (what as Callable).call()
-	if what is String:
-		what = load(what)
+	var what: Variant = resolve(it.what)
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 	if tools == null or what == null or what is bool:
 		return null
@@ -183,21 +248,70 @@ func spawn(it: Dictionary) -> Node3D:
 	glovebox.spawned.emit(made)
 	return made
 
-# Stands between the game's list and its tools, so that mods hear about what gets spawned.
+static func resolve(what: Variant) -> Variant:
+	if what is Callable:
+		what = (what as Callable).call()
+	return load(what) if what is String else what
+
+# Stands between the game's list and its tools: adds our own things, the settings icons, and tells mods what gets spawned.
 class Tap extends Node:
+	const PLACES := { "Vehicle parts": "car parts", "Vehicles": "vehicles", "Weapons": "weapons", "NPC": "creatures" }
 	var tools: Node
 	var icons: Node
 	var glovebox: Node
-	var only := ""       # show just the things whose group has this in its name
+	var list: Control
+	var open: Callable
+	var only := ""       # show just the things whose category has this in it
+	var ours := {}       # what the list shows under a button -> our item
+	var _done := {}
 
 	func all_spawnables() -> Array:
-		var all: Array = tools.call("all_spawnables")
+		ours.clear()
+		var all: Array = (tools.call("all_spawnables") as Array).duplicate()
+		var mine := []
+		for it: Dictionary in glovebox.items:
+			var cat := "Modded " + str(PLACES.get(it.group, "")) if it.group != "" else "Modded"
+			mine.append({ label = it.label, what = { glovebox = it.label }, category = cat, words = it.about, own = it })
+			ours["%s (%s)" % [it.label, cat]] = it
+		all = mine + all
 		return all if only == "" else all.filter(func(s: Dictionary) -> bool: return str(s.category).to_lower().contains(only))
 
 	func spawn_thing(what: Variant) -> Node3D:
+		if what is Dictionary and what.has("glovebox"):
+			for it: Dictionary in glovebox.items:
+				if it.label == what.glovebox:
+					return glovebox.get_node("ModMenu").call("spawn", it)
+			return null
 		var made: Node3D = tools.call("spawn_thing", what)
 		glovebox.spawned.emit(made)
 		return made
+
+	# The list makes its buttons a few at a time. Each one that has settings gets an icon in its corner.
+	func _process(_dt: float) -> void:
+		var grid: Variant = list.get("_grid") if is_instance_valid(list) else null
+		if not grid is Control:
+			return
+		for b in (grid as Control).get_children():
+			if b is Button and not b.has_meta(&"glovebox"):
+				b.set_meta(&"glovebox", true)
+				var it: Dictionary = ours.get(b.tooltip_text, {})
+				if it.is_empty() and b.tooltip_text.contains("ehicles") and str(list.get_script().call("group_of", { label = b.text, category = b.tooltip_text.get_slice("(", b.tooltip_text.get_slice_count("(") - 1) })) == "Vehicles":
+					it = glovebox.get_meta(&"for_vehicles", {})
+				elif not it.is_empty() and it.about != "":
+					b.tooltip_text = it.about
+				if str(it.get("settings", "")) != "":
+					_gear(b, it)
+
+	func _gear(b: Button, it: Dictionary) -> void:
+		var g := Gear.new()
+		g.tooltip_text = "Settings: " + str(it.settings)
+		g.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		g.offset_left = -34
+		g.offset_top = -34
+		g.offset_right = -4
+		g.offset_bottom = -4
+		g.pressed.connect(func() -> void: open.call(it))
+		b.add_child(g)
 
 	func undo() -> String:
 		return tools.call("undo")
@@ -210,6 +324,111 @@ class Tap extends Node:
 
 	func remove_all() -> int:
 		return tools.call("remove_all")
+
+# A cog. Drawn, so it's sharp at any size.
+class Gear extends Button:
+	func _init() -> void:
+		flat = true
+		focus_mode = Control.FOCUS_NONE
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+	func _draw() -> void:
+		var c := size * 0.5
+		var r := minf(size.x, size.y) * 0.5
+		var hot := is_hovered()
+		draw_circle(c, r, Color(0.1, 0.12, 0.16, 0.92))
+		var pts := PackedVector2Array()
+		for i in 48:
+			var k := fmod(i, 6.0)
+			pts.append(c + Vector2.from_angle(TAU * i / 48.0) * r * (0.76 if k >= 1.0 and k <= 3.0 else 0.56))
+		draw_colored_polygon(pts, Color(1.0, 0.62, 0.12) if hot else Color(0.93, 0.92, 0.88))
+		draw_circle(c, r * 0.25, Color(0.1, 0.12, 0.16))
+
+# Pictures of our own things for the list. The game only has pictures of its own.
+class Pictures extends Node:
+	signal icon_ready(key: String, texture: Texture2D)
+	static var made := {}
+	var game: Node
+	var todo: Array = []
+	var busy := false
+
+	func _ready() -> void:
+		if is_instance_valid(game) and game.has_signal(&"icon_ready"):
+			game.connect(&"icon_ready", func(k: String, t: Texture2D) -> void: icon_ready.emit(k, t))
+
+	func key_of(s: Dictionary) -> String:
+		return "glovebox " + str(s.label) if s.has("own") else str(game.call("key_of", s))
+
+	func icon_for(s: Dictionary) -> Texture2D:
+		if not s.has("own"):
+			return game.call("icon_for", s)
+		var k := key_of(s)
+		if not made.has(k) and not todo.any(func(e: Array) -> bool: return e[0] == k):
+			todo.append([k, s.own])
+		return made.get(k)
+
+	func _process(_dt: float) -> void:
+		if busy or todo.is_empty() or DisplayServer.get_name() == "headless":
+			return
+		busy = true
+		var e: Array = todo.pop_front()
+		var t := await _picture(e[1])
+		if t:
+			made[e[0]] = t
+			icon_ready.emit(e[0], t)
+		busy = false
+
+	func _picture(it: Dictionary) -> Texture2D:
+		var what: Variant = get_script_menu().resolve(it.what)
+		var thing := Node3D.new()
+		if what is Dictionary and what.get("data") is Dictionary and str(what.data.get("source", "")).begins_with("maker:"):
+			VehicleMount.dress_maker(thing, what.data.source, AABB())
+		elif what is PackedScene:
+			thing.free()
+			var n: Node = (what as PackedScene).instantiate()
+			if not n is Node3D or n is PhysicsBody3D:
+				n.free()       # a real car or creature would start living in the picture
+				return null
+			thing = n
+		var box := VehicleMount._bounds_in(thing, thing, [])
+		if box.size.length() < 0.001:
+			thing.free()
+			return null
+		var vp := SubViewport.new()
+		vp.size = Vector2i(192, 192)
+		vp.own_world_3d = true
+		vp.transparent_bg = true
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		add_child(vp)
+		vp.add_child(thing)
+		var env := Environment.new()
+		env.background_mode = Environment.BG_COLOR
+		env.background_color = Color(0, 0, 0, 0)
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(0.85, 0.88, 0.95)
+		env.ambient_light_energy = 0.9
+		var sun := DirectionalLight3D.new()
+		sun.rotation_degrees = Vector3(-45, 40, 0)
+		sun.light_energy = 1.6
+		vp.add_child(sun)
+		var cam := Camera3D.new()
+		cam.environment = env
+		cam.fov = 28
+		vp.add_child(cam)
+		var from := Vector3(1.0, 0.55, 0.8).normalized()
+		cam.position = box.get_center() + from * box.size.length() * 0.5 / sin(deg_to_rad(14.0)) * 1.02
+		cam.look_at(box.get_center())
+		cam.current = true
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		if not is_instance_valid(vp) or not vp.is_inside_tree():
+			return null
+		var img := vp.get_texture().get_image()
+		vp.queue_free()
+		return ImageTexture.create_from_image(img) if img and not img.is_empty() else null
+
+	static func get_script_menu() -> GDScript:
+		return load("res://glovebox/menu.gd")
 
 # ---------- the delete tool ----------
 

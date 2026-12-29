@@ -10,18 +10,19 @@ var how := { g = 1.7, b = 0.5, s = 1.0, w = 1.0 }
 var mm := 40.0
 
 func _ready() -> void:
-	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast.")
-	for s: Array in [["High-grip wheel", "small", "Takes the size of the car you put it on."], ["High-grip wheel, large", "big", "Always large."],
-			["High-grip wheel, bicycle", "bike", "For bikes."], ["High-grip wheel, bus", "bus", "For buses and trucks."]]:
-		_add(s[0], Parts.wheel_data.bind(s[1]), s[2])
-	for t: int in [20, 40, 70, 120]:
-		_add("Wheel spacer, %d mm" % t, Parts.spacer_data.bind(float(t)), "Take the wheel off, put this on the hub, then put the wheel back.")
-	if glovebox.has_method("add_panel"):
-		glovebox.add_panel(_panel)
+	how.merge(glovebox.kept("wheels", {}), true)
+	mm = glovebox.kept("spacer", mm)
+	glovebox.add_panel(_wheels, "High-grip wheels")
+	glovebox.add_panel(_spacers, "Wheel spacers")
+	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast.", "")
+	for i in SIZES.size():
+		_add(["High-grip wheel", "High-grip wheel, large", "High-grip wheel, bicycle", "High-grip wheel, bus"][i], func() -> Dictionary: return Parts.wheel_data(SIZES[i][1], how),
+				["Takes the size of the car you put it on.", "Always large.", "For bikes.", "For buses and trucks."][i], "High-grip wheels", func() -> void: size = i)
+	_add("Wheel spacer", func() -> Dictionary: return Parts.spacer_data(mm), "Take the wheel off, put this on the hub, then put the wheel back.", "Wheel spacers")
 
-# The part's data is only worked out when it's spawned.
-func _add(label: String, data: Callable, about: String) -> void:
-	glovebox.add_item(label, func() -> Dictionary: return { scene = Parts.PART, data = data.call() }, about)
+# The part's data is worked out when it's spawned, with the numbers you picked last.
+func _add(label: String, data: Callable, about: String, settings: String, first := Callable()) -> void:
+	glovebox.add_item(label, func() -> Dictionary: return { scene = Parts.PART, data = data.call() }, about, "Vehicle parts", settings, first)
 
 func car_added(car: Node) -> void:
 	var x: Node = Parts.new()
@@ -30,11 +31,11 @@ func car_added(car: Node) -> void:
 
 # ---------- your own wheels and spacers ----------
 
-func _panel() -> Control:
+func _wheels() -> Control:
 	var all := VBoxContainer.new()
 	all.name = "Wheels"
-	var row := HFlowContainer.new()
-	all.add_child(row)
+	all.add_theme_constant_override("separation", 14)
+	var row := _grid(all)
 	var kind := OptionButton.new()
 	for s: Array in SIZES:
 		kind.add_item(s[0])
@@ -43,20 +44,36 @@ func _panel() -> Control:
 	kind.tooltip_text = "The first one takes the size of the car's own wheels."
 	row.add_child(_label("High-grip wheel"))
 	row.add_child(kind)
+	var percent := func(v: float) -> String: return "%d%%" % roundi(v * 100)
 	_slide(row, "Grip", how.g, 1.0, 3.0, 0.1, func(v: float) -> String: return "x%.1f" % v, func(v: float) -> void: how.g = v)
-	_slide(row, "Stability", how.b, 0.0, 1.0, 0.05, func(v: float) -> String: return "%d%%" % roundi(v * 100), func(v: float) -> void: how.b = v)
-	_slide(row, "Size", how.s, 0.7, 1.5, 0.05, func(v: float) -> String: return "%d%%" % roundi(v * 100), func(v: float) -> void: how.s = v)
-	_slide(row, "Width", how.w, 0.6, 2.5, 0.05, func(v: float) -> String: return "%d%%" % roundi(v * 100), func(v: float) -> void: how.w = v)
-	_button(row, "Spawn", "", func() -> void: _spawn(Parts.wheel_data(SIZES[size][1], how), 1))
-	_button(row, "Spawn 4", "", func() -> void: _spawn(Parts.wheel_data(SIZES[size][1], how), 4))
-	_button(row, "Change the ones on the car I'm looking at", "Every high-grip wheel on that car gets these numbers.", _change)
+	_slide(row, "Stability", how.b, 0.0, 1.0, 0.05, percent, func(v: float) -> void: how.b = v)
+	_slide(row, "Size", how.s, 0.7, 1.5, 0.05, percent, func(v: float) -> void: how.s = v)
+	_slide(row, "Width", how.w, 0.6, 2.5, 0.05, percent, func(v: float) -> void: how.w = v)
+	var go := HFlowContainer.new()
+	all.add_child(go)
+	_button(go, "Spawn 1", "", func() -> void: _spawn(Parts.wheel_data(SIZES[size][1], how), 1))
+	_button(go, "Spawn 4", "", func() -> void: _spawn(Parts.wheel_data(SIZES[size][1], how), 4))
+	_button(go, "Change the ones on the car I'm looking at", "Every high-grip wheel on that car gets these numbers.", _change)
+	return all
+
+func _spacers() -> Control:
+	var all := VBoxContainer.new()
+	all.name = "Spacers"
+	all.add_theme_constant_override("separation", 14)
+	_slide(_grid(all), "Thickness", mm, 10.0, 200.0, 5.0, func(v: float) -> String: return "%d mm" % int(v), func(v: float) -> void: mm = v)
 	var two := HFlowContainer.new()
 	all.add_child(two)
-	two.add_child(_label("Wheel spacer"))
-	_slide(two, "Thickness", mm, 10.0, 200.0, 5.0, func(v: float) -> String: return "%d mm" % int(v), func(v: float) -> void: mm = v)
-	_button(two, "Spawn", "Take the wheel off, put this on the hub, then put the wheel back.", func() -> void: _spawn(Parts.spacer_data(mm), 1))
-	_button(two, "Spawn 4", "", func() -> void: _spawn(Parts.spacer_data(mm), 4))
+	var tip := "Take the wheel off, put this on the hub, then put the wheel back."
+	_button(two, "Spawn 1", tip, func() -> void: _spawn(Parts.spacer_data(mm), 1))
+	_button(two, "Spawn 4", tip, func() -> void: _spawn(Parts.spacer_data(mm), 4))
 	return all
+
+func _grid(to: Control) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 20)
+	to.add_child(g)
+	return g
 
 func _label(t: String) -> Label:
 	var l := Label.new()
@@ -72,21 +89,21 @@ func _button(to: Control, t: String, tip: String, f: Callable) -> void:
 
 func _slide(to: Control, t: String, now: float, low: float, high: float, step: float, says: Callable, set_: Callable) -> void:
 	var l := _label("%s %s" % [t, says.call(now)])
-	l.custom_minimum_size.x = 130
+	l.custom_minimum_size.x = 230
 	var s := HSlider.new()
 	s.min_value = low
 	s.max_value = high
 	s.step = step
 	s.value = now
-	s.custom_minimum_size = Vector2(110, 0)
+	s.custom_minimum_size = Vector2(260, 30)
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	s.value_changed.connect(func(v: float) -> void:
 		set_.call(v)
+		glovebox.keep("wheels", how)
+		glovebox.keep("spacer", mm)
 		l.text = "%s %s" % [t, says.call(v)])
-	var box := HBoxContainer.new()
-	box.add_child(l)
-	box.add_child(s)
-	to.add_child(box)
+	to.add_child(l)
+	to.add_child(s)
 
 func _spawn(data: Dictionary, n: int) -> void:
 	for i in n:

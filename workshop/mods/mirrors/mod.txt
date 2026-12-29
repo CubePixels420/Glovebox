@@ -1,4 +1,5 @@
 name=Mirrors and visors
-version=1.0
+version=1.1
 author=CubePixels420
 about=The rear-view mirror turns to the passenger, and sun visors stay where you put them.
+part=yes

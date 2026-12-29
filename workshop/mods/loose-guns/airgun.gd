@@ -1,6 +1,8 @@
 extends "res://addons/tld_items/tld_airgun.gd"
 # The game's air rifle, also while it's carried loosely.
 
+const Hold := preload("hold.gd")
+
 static var loose_on := true
 var _eye: Camera3D
 
@@ -21,6 +23,9 @@ func _process(dt: float) -> void:
 	_flush_state(dt)
 	if _r_down and is_instance_valid(player):
 		player.set("look_locked", true)
+	var b := _loose()
+	if Hold.can(self, b):
+		_hands(b, _grip(b, "RHPos", Vector3(0, -0.03, 0.2)))
 
 # The game shoots from the middle of the view, so for this one moment the view is the barrel.
 func fire() -> void:

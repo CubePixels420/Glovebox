@@ -10,7 +10,10 @@ var spawning := false          # paint cars as they're spawned
 var _wait := 0.0               # a guest's car arrives a moment after they ask for it
 
 func _ready() -> void:
-	glovebox.add_panel(_panel)
+	color = glovebox.kept("paint", color)
+	finish = clampi(glovebox.kept("finish", finish), 0, Coat.FINISHES.size() - 1)
+	glovebox.add_panel(_panel, "Car paint")
+	glovebox.set_meta(&"for_vehicles", { settings = "Car paint", first = Callable(), about = "" })
 	glovebox.connect(&"spawned", _spawned)
 	var net := get_node_or_null(^"/root/Net")
 	if net:
@@ -41,14 +44,14 @@ func _panel() -> Control:
 	pick.edit_alpha = false
 	pick.custom_minimum_size = Vector2(90, 34)
 	pick.tooltip_text = "Color"
-	pick.color_changed.connect(func(c: Color) -> void: color = c)
+	pick.color_changed.connect(func(c: Color) -> void: _keep(c, finish))
 	row.add_child(pick)
 	var fin := OptionButton.new()
 	for f: Array in Coat.FINISHES:
 		fin.add_item(f[0])
 	fin.selected = finish
 	fin.tooltip_text = "Finish"
-	fin.item_selected.connect(func(i: int) -> void: finish = i)
+	fin.item_selected.connect(func(i: int) -> void: _keep(color, i))
 	row.add_child(fin)
 	var now := Button.new()
 	now.text = "Paint the car I'm looking at"
@@ -83,3 +86,9 @@ func paint(car: Node) -> void:
 	var c := car.get_node_or_null(^"GloveboxCoat")
 	if c:
 		c.call("choose", color, finish)
+
+func _keep(c: Color, f: int) -> void:
+	color = c
+	finish = f
+	glovebox.keep("paint", c)
+	glovebox.keep("finish", f)

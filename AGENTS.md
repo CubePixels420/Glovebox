@@ -10,7 +10,7 @@ Mods for The Long Drive on Steam's `new-test` branch. The game runs on Godot 4.8
 
 ```
 workshop/mods/my-mod/
-  mod.txt     name=, version=, author=, about=   (all four are needed)
+  mod.txt     name=, version=, author=, about=   (all four are needed; `part=yes` is only for Glovebox's own features)
   mod.gd      extends Node
 ```
 
@@ -28,9 +28,10 @@ func car_added(car: Node) -> void:   # every car, once it's ready
 ```
 
 - `glovebox.add_switch(key, label, about, default, changed)`: a switch on the Glovebox page of the game's settings. `changed` runs at the start and on every flip.
-- `glovebox.add_item(label, what, about)`: a button on the Mods page in the pause menu (host only). `what` is a scene, a scene path, `{ scene, data }`, or a function that returns one of those.
-- `glovebox.add_choice(key, label, about, ["Off", "Low", "High"], default, changed, page)`: a setting with several choices. `changed` gets the number. `page` is optional and makes a settings tab of its own.
-- `glovebox.add_tool(label, function, about)`: a button on the Mods page that runs a function.
+- `glovebox.add_item(label, what, about, group, settings, first)`: something to spawn from the Glovebox page in the pause menu. It's always under Modded; `group` (`"Vehicle parts"`, `"Vehicles"`, `"Weapons"`, `"NPC"`) also puts it there. `settings` names a panel and gives the item a settings icon that opens it. `what` is a scene, a scene path, `{ scene, data }`, or a function that returns one of those. Only `label` and `what` are needed.
+- `glovebox.add_panel(make, title)`: a panel of your own controls. `make` returns a new Control. `glovebox.keep(key, value)` and `glovebox.kept(key, default)` remember things between games.
+- `glovebox.add_choice(key, label, about, ["Off", "Low", "High"], default, changed, page)`: a setting with several choices. `changed` gets the number. `page` is optional and makes a heading of its own.
+- `glovebox.add_tool(label, function, about)`: a button on the Tools tab of the Glovebox page that runs a function.
 - `glovebox.say(text)`: writes to `glovebox/log.txt` in the game folder. `glovebox.once(key, text)` writes it only the first time.
 - `workshop/mods/low-gravity` is the smallest working example. `fast-parts` adds spawnable parts.
 

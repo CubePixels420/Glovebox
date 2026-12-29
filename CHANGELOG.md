@@ -1,5 +1,15 @@
 # What's new
 
+## 1.6, December 29, 2026
+
+- What Glovebox does is part of Glovebox now: it installs itself when you press Play, and you switch it on and off in Settings. The Workshop and Mods pages are for extra mods, like Hose and Low gravity
+- Close the game from Glovebox: the Play button turns into Close game while you're playing. If it's frozen, you can force it to close
+- In the game, the spawn list gets the whole page, with new Weapons and Modded groups. Things you can adjust have a settings icon in the corner
+- The list no longer jumps back while you scroll in multiplayer
+- All Glovebox settings are on one page in the game's settings
+- Guns you carry loosely are held by the grip with both hands
+- Your wheel, spacer and paint choices are remembered
+
 ## 1.5, December 29, 2026
 
 - Hose Mod 1.2 adds multiplayer visibility, more bounce and a plain tan corrugated hose without a mounting block or nozzle. Each viewer needs the mod enabled.
