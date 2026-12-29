@@ -45,6 +45,7 @@ func _process(dt: float) -> void:
 		for k: String in _sum:
 			_sum[k] /= _n
 		boost.glovebox.say("FPS, boost %s: %s. %s, %s, %s, %.0f MB of video memory" % [["off", "balanced", "most", "custom"][boost.level], _line(_sum), get_viewport().get_visible_rect().size, RenderingServer.get_video_adapter_name(), RenderingServer.get_current_rendering_method(), Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0])
+		boost.glovebox.say("  " + str(boost.rest.words()))
 		_sum = {}
 		_n = 0
 
