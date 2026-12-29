@@ -67,6 +67,12 @@ file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f
 file	fps-boost	mod.gd	dab05f0e9ad9185fe6975ded1f50f53337dbf68d2680edc1951c4f8cb4e1b0e1	13181
 file	fps-boost	mod.txt	3dbf331378467408a3d7220af7ef71f87f2eaa101b199a7c7b3ffde8a159df33	237
 file	fps-boost	rest.gd	649191a4b7b2488af7e4cecdc2b2c24e566dd62e6c8acc037213bc4741cc2ed9	3311
+mod	gas-bladder	1.0	Gas bladder	CubePixels420	Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back.
+part	gas-bladder
+file	gas-bladder	fluids.gd	d3cf143db12b3d62254b98bd6e576f1f0b9d3f3066ee3ff5c6c9a7839654bf5e	3035
+file	gas-bladder	mod.gd	5c846ca44e0aa42ead53017e9ff4ece2ade6e4a0f67e53e86b303aa9bd5c9bfb	1053
+file	gas-bladder	mod.txt	a8ecdb920ddfb6b204b2fa0f13942572ace74642c4c27e768b8c72172827419b	175
+file	gas-bladder	needs.gd	039509ec2f96882299928e1a3391567a032e4366c6a758d686801175c890a365	4715
 mod	hornet-spray	1.0	Hornet spray	CubePixels420	Any spray kills hornets. Point the spray paint or the Jizz-o-nit at one and spray.
 part	hornet-spray
 file	hornet-spray	mod.gd	3b77864bad0c5f3e8e5d8b884f0f717887613a9057a37ef56710633c67fd11e1	3789
@@ -190,6 +196,7 @@ change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
 change	1.8, December 29, 2026	Peel P50: the hitch is invisible. Trailers and the tow rope still go on it.
 change	1.8, December 29, 2026	Fixed: changes to the mod loader since 1.7.3 never reached you. Far away things rest, the shorter pop-up and what people without Glovebox see all come with this.
 change	1.8, December 29, 2026	New: rain and its splashes stay out of closed cars. Inside you hear the rain on the roof and the storm is muffled, and an open door or window lets the noise in.
+change	1.8, December 29, 2026	New: gas and diesel you drink go into your pee bar (the green part) instead of hurting you. Aim at an open fuel tank or a can and pee to put it back. Two litres at most.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
