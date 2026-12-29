@@ -166,6 +166,12 @@ file	underglow	kit.gd	c11de32af13ccbfa86420baf7e2e372636fe2b0541274a727f95de2f72
 file	underglow	mod.gd	9ac8466ae3814865039db01de1ea003cb60e3e26255cffea0a60a3f3d7c6280f	2424
 file	underglow	mod.txt	96659336f8589ad035d250ac41bd7e1a7501eb044e8c534f64f4afdc030b2d23	269
 file	underglow	remote.gd	2e7e3c4539b2fcc92562ce4c61e81b222270366154ddde156b31e11b6ef7ab88	6862
+mod	weather	1.0	Weather	CubePixels420	Rain and its splashes stay outside when you're in a closed car, and it sounds like rain on the roof.
+part	weather
+file	weather	cabin.gd	a6e273053effe287f661b3d2de03f84e3eb370a56a424487e8c98946c52169f2	2924
+file	weather	mod.gd	a7ca04fb000b0abe7d1227dc6b8ff864595e8666e254aa1b69570f4aa79abf75	7044
+file	weather	mod.txt	1a55010c98a61d00dfe47ccea2f3736335bbbd06258181b799928736eb4c23c6	162
+file	weather	roof.ogg	045a9050b9a4815e44f59df3edfa2b2ef973ed1e535aa0960c8509c9d83ef916	164544
 mod	window-hammer	1.0	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings.
 part	window-hammer
 file	window-hammer	hammer.gd	74b8e06139c8dace1fdf2680907cb816e0d7b920cee8bb7710d57e5e649bfaf6	4079
@@ -183,6 +189,7 @@ change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. 
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
 change	1.8, December 29, 2026	Peel P50: the hitch is invisible. Trailers and the tow rope still go on it.
 change	1.8, December 29, 2026	Fixed: changes to the mod loader since 1.7.3 never reached you. Far away things rest, the shorter pop-up and what people without Glovebox see all come with this.
+change	1.8, December 29, 2026	New: rain and its splashes stay out of closed cars. Inside you hear the rain on the roof and the storm is muffled, and an open door or window lets the noise in.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
