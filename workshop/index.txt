@@ -4,10 +4,10 @@ corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dd
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lend.gd	87e71d5b4e69b154d549409e9e169e5f58c9733327ef9cc3de4860cc88d6d426	5640
-corefile	core	glovebox/loader.gd	234ac61be308872bf0ccf1dfd6697d372160903758d80ba65918ddf48b8cd67a	8638
+corefile	core	glovebox/loader.gd	7e43a7a748c07b2451fc0fecf98cfa411fcc4bce0b8c5225b865d66896f2e59c	8638
 corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12bbf33de3b731420	23960
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
-corefile	core	glovebox/share.gd	c320f0ca5b2b5837261d23ad0ea1cae7ee9d08f84d7f184c5eb309c632f1a8eb	12373
+corefile	core	glovebox/share.gd	4188ca75b37d55c8ee3b76520886910ca82e92ceda19355474ba8906f95c7d89	12663
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.5	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part	air-lift
@@ -61,11 +61,12 @@ file	fast-parts	pictures/high-grip-wheel-large.png	3e0778b661fc4b3840dde32a3b384
 file	fast-parts	pictures/high-grip-wheel.png	dacec2590a76523083184f6acfe60a8f7b8da87ef2b81a160091e2450fb89cba	42393
 file	fast-parts	pictures/nt03-wheel-semi-slick.png	4d68830a8606c52c453238c4058b04b1577bbcca24221679dc4163ab98fbe91c	106230
 file	fast-parts	pictures/wheel-spacer.png	403d0be5f5f16db9a3c3f64f469476b610d4fda6a456e7807e8e84b211da83b4	50480
-mod	fps-boost	1.3	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
+mod	fps-boost	1.4	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
 part	fps-boost
-file	fps-boost	check.gd	32d9c087a17c412e0bbad3ea7a583f480379553ab8009d53521141cbfb93adc2	6608
-file	fps-boost	mod.gd	4d1513d4a3817022b37e42db5efe7d4bd05d2a67d1a7c33d4772c0eee43156fc	12762
-file	fps-boost	mod.txt	d4ff445ad75734a09d0bdc1d114c0a58f7f071a4d5867131a8f3416eebd9b99b	237
+file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f69a2ebde	6661
+file	fps-boost	mod.gd	dab05f0e9ad9185fe6975ded1f50f53337dbf68d2680edc1951c4f8cb4e1b0e1	13181
+file	fps-boost	mod.txt	3dbf331378467408a3d7220af7ef71f87f2eaa101b199a7c7b3ffde8a159df33	237
+file	fps-boost	rest.gd	649191a4b7b2488af7e4cecdc2b2c24e566dd62e6c8acc037213bc4741cc2ed9	3311
 mod	hornet-spray	1.0	Hornet spray	CubePixels420	Any spray kills hornets. Point the spray paint or the Jizz-o-nit at one and spray.
 part	hornet-spray
 file	hornet-spray	mod.gd	3b77864bad0c5f3e8e5d8b884f0f717887613a9057a37ef56710633c67fd11e1	3789
@@ -149,6 +150,8 @@ change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and p
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
 change	1.7, December 29, 2026	The pop-up and the chat message for people without Glovebox are shorter, the pop-up was cut off on both sides.
+change	1.7, December 29, 2026	FPS boost: cars and items more than 250 metres from everybody that keep moving for no reason are put to sleep, so stuff you left far away no longer costs FPS. The log also says what's awake, to find out what's slow.
+change	1.7, December 29, 2026	People without Glovebox get the link in chat a second time a minute after they join.
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
