@@ -82,7 +82,7 @@ func page() -> Control:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var tabs := ["Spawn", "Tools", "My settings"] if may_spawn() else ["My settings", "Catalog"]
-	if _online() and _host():
+	if _online() and may_spawn():
 		tabs.append("Players")
 	var now := str(state.get("tab", "Spawn"))
 	if not tabs.has(now):
@@ -274,6 +274,9 @@ func _more_filters(list: Control, tap: Tap) -> void:
 			show_them.call()
 
 func _people(v: Control) -> void:
+	_go_list(v)
+	if not _host():
+		return
 	var row := HFlowContainer.new()
 	row.name = "People"
 	v.add_child(row)
@@ -294,6 +297,57 @@ func _people(v: Control) -> void:
 		row.add_child(b)
 	if not some:
 		l.text = "When friends join, you can let them use this page here."
+
+# A button for everybody else in the game that takes you to them.
+func _go_list(v: Control) -> void:
+	var row := HFlowContainer.new()
+	row.name = "GoTo"
+	v.add_child(row)
+	var l := Label.new()
+	l.text = "Teleport to:"
+	row.add_child(l)
+	var me := int(_net().call("my_id"))
+	for peer: int in _net().get("players"):
+		if peer == me:
+			continue
+		var b := Button.new()
+		b.text = str(_net().call("player_name_of", peer))
+		b.tooltip_text = "Takes you to them. If they're driving, you get in when there's a free seat."
+		b.pressed.connect(go_to.bind(peer))
+		row.add_child(b)
+	row.visible = row.get_child_count() > 1
+
+func go_to(peer: int) -> void:
+	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
+	var places: Node = tools.get("places") if tools else null
+	var who: Variant = _net().call("player_node", peer) if _online() and may_spawn() else null
+	var me: Variant = tools.call("find_player") if tools else null
+	if places == null or not is_instance_valid(who) or not is_instance_valid(me) or who == me:
+		get_node(^"/root/Core").call("toast", "Couldn't find them.")
+		return
+	get_node(^"/root/Menu").call("close")
+	await places.call("go_to_player", who)
+	if not is_instance_valid(who) or not is_instance_valid(me):
+		return
+	# Somebody who's driving would be gone before you could get in.
+	var car: Variant = who.get("seat")
+	while car is Node and not (car as Node).has_method("request_seat"):
+		car = (car as Node).get_parent()
+	if is_instance_valid(car) and car is RigidBody3D and (car as RigidBody3D).linear_velocity.length() > 1.5:
+		await get_tree().physics_frame
+		if bool(places.call("go_inside", car)):
+			return
+	# Far away the ground may not be there yet. You stay up until it is.
+	var at := FloatingOrigin.to_world_of(me, (me as Node3D).global_position)
+	for i in 300:
+		await get_tree().physics_frame
+		if not is_instance_valid(me) or is_instance_valid(me.get("seat")):
+			return
+		var on := FloatingOrigin.to_local_of(me, at)
+		var q := PhysicsRayQueryParameters3D.create(on + Vector3.UP * 1.5, on + Vector3.DOWN * 4.0, Layers.WORLD | Layers.VEHICLES)
+		if not (me as Node3D).get_world_3d().direct_space_state.intersect_ray(q).is_empty():
+			return
+		me.call("teleport", on)
 
 func spawn(it: Dictionary) -> Node3D:
 	if not may_spawn():

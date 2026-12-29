@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "2.7"
+const VERSION := "2.8"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -31,12 +31,12 @@ func _ready() -> void:
 			say("This game version is missing %s, so Glovebox stays off." % p)
 			return
 	_mods()
-	for part: String in ["menu.gd", "steady.gd"]:
+	for part: String in ["menu.gd", "steady.gd", "share.gd"]:
 		var scr := load(home.path_join(part)) as GDScript
 		if scr and scr.can_instantiate():
 			var n: Node = scr.new()
 			n.set("glovebox", self)
-			n.name = "ModMenu" if part == "menu.gd" else "Steady"
+			n.name = { "menu.gd": "ModMenu", "steady.gd": "Steady", "share.gd": "Share" }[part]
 			add_child(n)
 		else:
 			say("%s didn't load. Everything else still works." % part)
@@ -55,23 +55,37 @@ func _mods() -> void:
 	var list := names.keys()
 	list.sort()
 	for n: String in list:
-		var path := home.path_join("mods").path_join(n).path_join("mod.gd")
-		if not FileAccess.file_exists(path):
-			say("Mod %s has no mod.gd, so it was skipped." % n)
-			continue
-		var scr := load(path) as GDScript
-		var m: Variant = scr.new() if scr and scr.can_instantiate() else null
-		if not m is Node:
-			say("Mod %s has a mistake in it and didn't load." % n)
-			continue
-		m.name = n
-		if "glovebox" in m:
-			m.set("glovebox", self)
-		mods.append(m)
-		_loading = "" if _part(home.path_join("mods").path_join(n)) else "Mods"
-		add_child(m)
-		_loading = ""
-		say("Mod %s loaded." % n)
+		add_mod(n)
+
+# Loads one mod. Also used while playing, when a game you join has a mod you didn't have yet.
+func add_mod(n: String) -> bool:
+	var folder := home.path_join("mods").path_join(n)
+	var path := folder.path_join("mod.gd")
+	if not FileAccess.file_exists(path):
+		say("Mod %s has no mod.gd, so it was skipped." % n)
+		return false
+	var scr := load(path) as GDScript
+	var m: Variant = scr.new() if scr and scr.can_instantiate() else null
+	if not m is Node:
+		say("Mod %s has a mistake in it and didn't load." % n)
+		return false
+	m.name = n
+	if "glovebox" in m:
+		m.set("glovebox", self)
+	mods.append(m)
+	_loading = "" if _part(folder) else "Mods"
+	add_child(m)
+	_loading = ""
+	say("Mod %s loaded." % n)
+	return true
+
+# What a mod.txt says: name, version, part and so on.
+static func about(folder: String) -> Dictionary:
+	var out := {}
+	for l in FileAccess.get_file_as_string(folder.path_join("mod.txt")).split("\n"):
+		if l.contains("="):
+			out[l.get_slice("=", 0).strip_edges()] = l.substr(l.find("=") + 1).strip_edges()
+	return out
 
 # Glovebox's own features say part=yes in their mod.txt. Everything else is an extra mod.
 static func _part(folder: String) -> bool:
