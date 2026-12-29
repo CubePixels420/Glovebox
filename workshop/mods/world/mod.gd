@@ -20,6 +20,8 @@ func _ready() -> void:
 	var tip := " 1 is the game's own, 2 is twice as often, 0 is none. For new worlds: set it, then start one. Saved worlds keep theirs."
 	glovebox.add_slider("world/buildings", "Buildings", "Gas stations, houses, garages, shops and bus stops along the road." + tip, 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: chosen.Buildings = v, PAGE)
 	glovebox.add_slider("world/others", "Towers and shacks", "Water towers, antennas, cabins, ships and shacks." + tip, 0.0, 3.0, 0.25, 1.0, func(v: float) -> void: chosen.Others = v, PAGE)
+	glovebox.add_slider("world/modded", "Modded cars and items", "The RV, the Peel and things from the mods turn up at buildings, garages and gas stations. 1 is about as often as the game's own, 0 is never. The high-grip wheels and the fast engine only come from this menu.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: sets.set("amount", v), PAGE)
+	_gather.call_deferred()
 	var saves := get_node_or_null(^"/root/Saves")
 	if saves:
 		saves.connect(&"collecting", func(extra: Dictionary) -> void: extra[KEY] = sets.get("often").duplicate())
@@ -28,6 +30,35 @@ func _ready() -> void:
 	if net:
 		net.connect(&"big_message", _heard)
 	get_tree().node_added.connect(_added)
+
+# Everything the mods put in the menu can be found in the world too. A mod says how in items[-1]["found"]:
+# { chance = 1.0, garage = true, big = true, with = ["Another item", ...] }. A chance of 0 keeps it in the menu.
+func _gather() -> void:
+	await get_tree().process_frame
+	var cars := []
+	var finds := []
+	var keep := []
+	var by := {}
+	for it: Dictionary in glovebox.items:
+		by[it.label] = it
+	for it: Dictionary in glovebox.items:
+		var f: Dictionary = it.get("found", {})
+		var chance := float(f.get("chance", 1.0))
+		if chance <= 0.0:
+			continue
+		if it.group == "Vehicles":
+			if it.what is String and ResourceLoader.exists(it.what):
+				cars.append([it.what, bool(f.get("garage", true))])
+				keep.append(load(it.what))
+			continue
+		var all := [it.what]
+		for l: String in f.get("with", []):
+			if by.has(l):
+				all.append(by[l].what)
+		finds.append([chance, all, bool(f.get("big", it.group == "Vehicle parts"))])
+	sets.set("cars", cars)
+	sets.set("finds", finds)
+	sets.set("keep", keep)
 
 # A friend asks the host for the world's seed before loading it. Our numbers go out just ahead of the answer.
 func _heard(sender: int, kind: String, value: Variant) -> void:

@@ -26,8 +26,10 @@ func _ready() -> void:
 	glovebox.add_panel(_panel, "Air lift")
 	glovebox.add_item("Air lift bag", func() -> Dictionary: return { scene = PART, data = Bag.data() }, "Take the wheel off, put this on the hub, then put the wheel back. One for every wheel.", "Vehicle parts", "Air lift")
 	glovebox.items[-1]["picture"] = DIR + "bag.png"
+	glovebox.items[-1]["found"] = { chance = 1.0, with = ["Air lift bag", "Air lift bag", "Air lift bag", "Air lift remote"] }
 	glovebox.add_item("Air lift remote", REMOTE, "Hold it. Scroll picks the wheels, the left mouse button lifts and the right one lowers.", "Vehicle parts", "Air lift")
 	glovebox.items[-1]["picture"] = DIR + "remote.png"
+	glovebox.items[-1]["found"] = { chance = 0.0 }   # lies next to the bags
 
 func car_added(car: Node) -> void:
 	if str(car.get("vclass")) == "bike":
