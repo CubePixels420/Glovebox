@@ -27,10 +27,10 @@ part	car-paint
 file	car-paint	coat.gd	82dffbeceee0336ad130b17cc26c223d5c3a9ed6a485365eb05f6d321d98b495	3526
 file	car-paint	mod.gd	072473df0b4648c761196fe92d29b73fc0a08ad3e4f294ce84eaaed133e45bc5	2846
 file	car-paint	mod.txt	18ca35795a3780aad762093b3eba3ddebcc62bbedb3f46ff97ebd94a476be707	178
-mod	crash	1.2	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
+mod	crash	1.3	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
 part	crash
-file	crash	mod.gd	8e0a401c566796e5dc3623b89a560d7e429faea8b994de209c2574f79667a5c2	9419
-file	crash	mod.txt	39aecf1dcc08035d2c96e0dc1de4965b2dc2b2f3bc0b84241c312be9e25e093d	189
+file	crash	mod.gd	88fd82a94e1dbd2a16f770bfebde02d6b332b797c4916f74a27fdb130dff319c	9453
+file	crash	mod.txt	fd026aafcfd31cca5ea281113e485072d5f80a561cba83ecb1320ea00b4935eb	189
 mod	doors	1.3	Hand doors	CubePixels420	Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.
 part	doors
 file	doors	mod.gd	6cb5626e4b0d3182f04bbdd58e046616f213acaeaeade0820a00571b8e719dee	5171
@@ -97,12 +97,12 @@ mod	mirrors	1.3	Mirrors and visors	CubePixels420	The rear-view mirror turns to t
 part	mirrors
 file	mirrors	mod.gd	a06f249bd0f9a98c82d7a43615b60d7fbbf61611983ab339e0330b42f93a2d77	6230
 file	mirrors	mod.txt	791865a545c35161e462ea52fe4fc567f2c01ef20fa204d1bab9b00406b44919	157
-mod	peel	1.2	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
-file	peel	body.gd	138a92d749529f974b8a50e4d8ebd17541f3dc435d888c195b07ee5d658f4fb0	5804
-file	peel	car.gd	93c44f05cc095827714958e17e2e8e785b6d6e8211a0653f52e9daaa96c43661	8351
+mod	peel	1.3	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
+file	peel	body.gd	fa832ee2415b2028b45b71407ced991e17c2d232f27b730749e16457cdf841bf	5890
+file	peel	car.gd	f10353058fbf6d99302156efda2009ad03449ea9e3ea38c636dafb993e502256	10361
 file	peel	dial.png	7b4d83edc2033769c1841263e1771a161e3f928baec6ba3417035658107ace7f	14442
 file	peel	mod.gd	33cb00e9513ca6b7b60656855e4a5c9f231ec6c0242e6b9d7f3873c35dacc9b5	694
-file	peel	mod.txt	54a11071ad66467fa0a2e1d7584f1cb2cb952f755dfb7fb154519ab74d0e29ff	284
+file	peel	mod.txt	b1b5070d11f6df5e12aad2324c23c9516445bb3ee83e5bcb7453d43257129431	284
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
@@ -110,6 +110,10 @@ mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
 file	punching	mod.txt	ac3d3ef9c33bffb4cfc2ec2a3dd0a28b4170f60f47f95a00555aa49fed7187a6	104
+mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in the normal game. There's a switch for it in the settings.
+part	running
+file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
+file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
 mod	rv	1.3	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
@@ -176,6 +180,8 @@ change	1.7, December 29, 2026	New: underglow and rock lights with a color remote
 change	1.7, December 29, 2026	Grip wheels: the size goes down to 10 percent, and they now fit the Peel P50 too.
 change	1.7, December 29, 2026	Peel P50: look at the body where there's nothing else to use and press F, and you carry the whole car. It also has a tow ball now, so trailers hook onto it.
 change	1.7, December 29, 2026	RV: the steering wheel doesn't wobble anymore when you turn it.
+change	1.7, December 29, 2026	New: you run one and a half times as fast. There's a switch for it in the settings.
+change	1.7, December 29, 2026	Peel P50: swinging it around doesn't break it or kill you anymore, it stays put on trailers and trucks, the suspension is calmer, and it has an inside mirror. Air fresheners hang on that.
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
