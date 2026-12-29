@@ -1,0 +1,4 @@
+name=Driver bot
+version=1.0
+author=CubePixels420
+about=A robot that drives for you. Spawn it, put it in an empty driver seat and get in. It follows the road, stops at every building for a minute, and only drives while someone is in the vehicle.

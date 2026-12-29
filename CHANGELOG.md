@@ -2,6 +2,7 @@
 
 ## Mods, December 29, 2026
 
+- New mod: Driver bot. Spawn the robot, put it in an empty driver seat and ride along. It follows the road, waits a minute at every building and only drives with someone on board. Its speed and its waiting time are in the mod settings.
 - Hose Mod 1.15 moves the mount back 2 cm, keeps the hose visible in cars and bends it around obstacles for local and remote players.
 - Glovebox 2.7 adds My settings and a read-only mod catalog for guests. Hosts still control Spawn and Tools under Players.
 - Hose Mod 1.14 toggles on a tap, reduces flex and checks the raised hose against thighs and solid obstacles.
