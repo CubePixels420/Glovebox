@@ -3,20 +3,12 @@ extends Node
 
 const PANEL := "res://addons/alapok_menu/spawn_panel.gd"
 const ID := "glovebox_mods"
-const SAVED := "glovebox/spawners"   # names the host has allowed, kept for next time
 
 var glovebox: Node
 var state := {}
 var _drawn: Array = []
-var allowed := false                 # this player, in someone else's game
 
-# The game has a hidden dev mode with a spawn list, and a host makes whatever anyone in his game asks for.
-# While you host, only what these scenes are for goes through by itself. Everything else has to come from you or somebody you've ticked.
-const FREE := ["res://addons/tld_items/tld_turd.tscn", "res://addons/tld_items/tld_tumbleweed.tscn"]
-const PROP := "res://addons/alapok_menu/dev_prop.tscn"
-var guard := true
-var _taken := {}                     # what the game would have let everybody spawn
-var _look_t := 0.0
+var rights: Node                     # who may do what, see rights.gd
 
 func _ready() -> void:
 	var menu := get_node_or_null(^"/root/Menu")
@@ -24,20 +16,10 @@ func _ready() -> void:
 		glovebox.say("The game's menu has changed, so there is no Mods page.")
 		return
 	menu.call("add_page", ID, "Glovebox", page, 16, 1)
-	var st := get_node_or_null(^"/root/Settings")
-	if st:
-		st.call("define", SAVED, "", { hidden = true })
-	glovebox.add_switch("guard_spawns", "Only people I allow can spawn", "The game has a hidden dev mode that lets anyone who joins spawn things. This stops that in your games. Tick the people who may on Glovebox > Players.", true, func(on: bool) -> void:
-		guard = on
-		_guard())
 	var net := _net()
 	if net:
-		net.connect(&"player_joined", func(_p: int) -> void: _guard())
-		net.connect(&"session_started", func(_h: bool) -> void: _guard())
 		net.connect(&"players_changed", _players_changed)
 		net.connect(&"session_ended", func(_why: String) -> void:
-			allowed = false
-			_guard()
 			_redraw())
 
 func _net() -> Node:
@@ -50,88 +32,23 @@ func _host() -> bool:
 	return not _online() or bool(_net().call("is_server"))
 
 func may_spawn() -> bool:
-	return _host() or allowed
+	return rights == null and _host() or rights != null and bool(rights.call("may", "spawn"))
+
+func _lets(right: String) -> bool:
+	return rights == null and _host() or rights != null and bool(rights.call("may", right))
 
 func _redraw() -> void:
 	get_node(^"/root/Menu").call("refresh_page", ID)
 
 # ---------- who may use it ----------
 
-# Takes the spawn list away from the game's own door, and puts it back when it isn't needed. The game adds to it as the world loads.
-func _guard() -> void:
-	var net := _net()
-	if net == null or not net.get("_allowed_spawns") is Dictionary:
-		return
-	var open: Dictionary = net.get("_allowed_spawns")
-	var shut := guard and _online() and _host()
-	if shut:
-		# If everybody here may spawn, the game's own list can stay as it is.
-		var others: Array = (net.get("players") as Dictionary).keys().filter(func(p: int) -> bool: return p != 1)
-		shut = others.is_empty() or others.any(func(p: int) -> bool: return not may(p))
-	if not shut:
-		open.merge(_taken)
-		_taken.clear()
-		return
-	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
-	var listed := { PROP: true }
-	for t: Dictionary in tools.get("spawnables") if tools else []:
-		var what: Variant = t.get("what")
-		listed[(what as PackedScene).resource_path if what is PackedScene else str(what.get("scene", "")) if what is Dictionary else ""] = true
-	for path: String in open.keys():
-		if listed.has(path) and not FREE.has(path):
-			_taken[path] = true
-			open.erase(path)
-
-# Who's ticked: a name on every line, and on Steam the account behind it, so nobody gets in by taking a friend's name.
-func names() -> PackedStringArray:
-	return str(get_node(^"/root/Settings").call("get_value", SAVED, "")).split("\n", false)
-
-func _account(peer: int) -> String:
-	var by: Variant = _net().get("backend")
-	return str(by.call("peer_address", _net(), peer)) if by and str(by.get("id")) == "steam" else ""
-
-func may(peer: int) -> bool:
-	var who := str(_net().call("player_name_of", peer))
-	var id := _account(peer)
-	for l in names():
-		var has := l.get_slice("\t", 1) if l.contains("\t") else ""
-		if has != "" and id != "":
-			if has == id:
-				return true
-		elif l.get_slice("\t", 0) == who:
-			return true
-	return false
-
-func allow(peer: int, on: bool) -> void:
-	var who := str(_net().call("player_name_of", peer))
-	var id := _account(peer)
-	var list := PackedStringArray()
-	for l in names():
-		if l.get_slice("\t", 0) != who and (id == "" or l.get_slice("\t", 1) != id or not l.contains("\t")):
-			list.append(l)
-	if on:
-		list.append(who + ("\t" + id if id != "" else ""))
-	get_node(^"/root/Settings").call("set_value", SAVED, "\n".join(list))
-	_allowed.rpc_id(peer, on)
-	_guard()
-
 func _players_changed() -> void:
 	if not _online() or not _host():
 		return
-	for peer: int in _net().get("players"):
-		if peer != 1:
-			_allowed.rpc_id(peer, may(peer))
 	# The game says "players changed" every two seconds, when it measures everyone's ping. Only draw again when somebody came or went.
-	var now: Array = (_net().get("players") as Dictionary).keys().map(func(p: int) -> String: return "%d %s" % [p, _net().call("player_name_of", p)])
+	var now: Array = (_net().get("players") as Dictionary).keys().map(func(p: int) -> String: return "%d %s %s" % [p, _net().call("player_name_of", p), rights != null and glovebox.has_node("Share") and glovebox.get_node("Share").without.has(p)])
 	if now != _drawn:
 		_drawn = now
-		_redraw()
-
-# From the host only.
-@rpc("authority", "call_remote", "reliable")
-func _allowed(on: bool) -> void:
-	if on != allowed:
-		allowed = on
 		_redraw()
 
 # ---------- the page ----------
@@ -141,7 +58,11 @@ func page() -> Control:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var tabs := ["Spawn", "Tools", "My settings"] if may_spawn() else ["My settings", "Catalog"]
-	if _online() and may_spawn():
+	if _lets("delete") and not may_spawn():
+		tabs.insert(0, "Tools")
+	if rights and bool(rights.call("any_dev")):
+		tabs.insert(tabs.find("My settings"), "Dev")
+	if _host() or _lets("teleport"):
 		tabs.append("Players")
 	var now := str(state.get("tab", "Spawn"))
 	if not tabs.has(now):
@@ -181,7 +102,10 @@ func _show_tab(body: Control, tab: String) -> void:
 	if tab == "My settings" or tab == "Catalog":
 		_guest_content(body, tab == "Catalog")
 		return
-	if not may_spawn():
+	if tab == "Dev":
+		rights.call("dev_tab", body)
+		return
+	if tab != "Players" and not may_spawn() and not (tab == "Tools" and _lets("delete")):
 		_guest_content(body, false)
 		return
 	match tab:
@@ -190,8 +114,10 @@ func _show_tab(body: Control, tab: String) -> void:
 		"Players":
 			_people(body)
 		"Tools":
-			var list: Array = [{ label = "Delete tool", run = start_deleting, about = "Closes the menu. Click anything you look at to delete it." }] + glovebox.tools
-			for p: Dictionary in glovebox.panels:
+			var list: Array = [{ label = "Delete tool", run = start_deleting, about = "Closes the menu. Click anything you look at to delete it." }] if _lets("delete") else []
+			if may_spawn():
+				list += glovebox.tools
+			for p: Dictionary in glovebox.panels if may_spawn() else []:
 				list.append({ label = p.tab + "...", run = open_panel.bind(body, str(p.tab), "Tools"), about = "" })
 			_buttons(body, "Tools", list)
 
@@ -203,7 +129,7 @@ func _note(box: Control, text: String) -> void:
 
 func _guest_content(body: Control, catalog: bool) -> void:
 	if not may_spawn():
-		_note(body, "Your settings are available here. For Spawn and Tools, ask the host to select your name under Glovebox > Players.")
+		_note(body, "Your settings are available here. To spawn things and use tools, ask the host to tick them for you on Glovebox > Players.")
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -232,7 +158,7 @@ func _guest_content(body: Control, catalog: bool) -> void:
 	var row_script := load(path) as GDScript
 	var heading := ""
 	for def: Variant in settings.call("get_page_defs", "Glovebox", false):
-		if not def is Object or not "key" in def or str(def.key) == SAVED:
+		if not def is Object or not "key" in def or str(def.key).begins_with("glovebox/kept"):
 			continue
 		if "group" in def and str(def.group) != heading:
 			heading = str(def.group)
@@ -333,29 +259,20 @@ func _more_filters(list: Control, tap: Tap) -> void:
 			show_them.call()
 
 func _people(v: Control) -> void:
-	_go_list(v)
-	if not _host():
+	if _online() and _lets("teleport"):
+		_go_list(v)
+	if not _host() or rights == null:
 		return
-	var row := HFlowContainer.new()
-	row.name = "People"
-	v.add_child(row)
-	var l := Label.new()
-	l.text = "Who can spawn:"
-	row.add_child(l)
-	var some := false
-	for peer: int in _net().get("players"):
-		if peer == 1:
-			continue
-		some = true
-		var who := str(_net().call("player_name_of", peer))
-		var b := CheckBox.new()
-		b.text = who
-		b.button_pressed = may(peer)
-		b.tooltip_text = "Tick to let %s use this page. It's remembered." % who
-		b.toggled.connect(func(on: bool) -> void: allow(peer, on))
-		row.add_child(b)
-	if not some:
-		l.text = "When friends join, you can let them use this page here."
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	v.add_child(scroll)
+	var all := VBoxContainer.new()
+	all.name = "People"
+	all.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(all)
+	rights.call("people", all)
 
 # A button for everybody else in the game that takes you to them.
 func _go_list(v: Control) -> void:
@@ -379,7 +296,7 @@ func _go_list(v: Control) -> void:
 func go_to(peer: int) -> void:
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 	var places: Node = tools.get("places") if tools else null
-	var who: Variant = _net().call("player_node", peer) if _online() and may_spawn() else null
+	var who: Variant = _net().call("player_node", peer) if _online() and _lets("teleport") else null
 	var me: Variant = tools.call("find_player") if tools else null
 	if places == null or not is_instance_valid(who) or not is_instance_valid(me) or who == me:
 		get_node(^"/root/Core").call("toast", "Couldn't find them.")
@@ -444,7 +361,7 @@ func make(what: Variant) -> Node3D:
 @rpc("any_peer", "call_remote", "reliable")
 func _ask(path: String, at: Vector3, origin: Vector3i, turn: Quaternion, data: Dictionary) -> void:
 	var peer := multiplayer.get_remote_sender_id()
-	if not _online() or not _host() or not may(peer) or not path.begins_with("res://") or not ResourceLoader.exists(path) or not load(path) is PackedScene or not at.is_finite() or not turn.is_normalized():
+	if not _online() or not _host() or not bool(rights.call("lets", peer, "spawn")) or not path.begins_with("res://") or not ResourceLoader.exists(path) or not load(path) is PackedScene or not at.is_finite() or not turn.is_normalized():
 		return
 	var net := _net()
 	var hosts: Variant = net.get("_host_owned")
@@ -645,7 +562,7 @@ var sign_: CanvasLayer
 var note: Label
 
 func start_deleting() -> void:
-	if not may_spawn():
+	if not _lets("delete"):
 		return
 	deleting = true
 	if sign_ == null:
@@ -694,15 +611,10 @@ static func name_of(n: Node) -> String:
 		return "this car"
 	return str((load(names) as GDScript).call("of", n)).to_lower() if ResourceLoader.exists(names) else str(n.name)
 
-func _process(dt: float) -> void:
-	_look_t -= dt
-	if _look_t <= 0.0:
-		_look_t = 0.5
-		if not _taken.is_empty() or _online():
-			_guard()
+func _process(_dt: float) -> void:
 	if not deleting:
 		return
-	if not may_spawn():
+	if not _lets("delete"):
 		stop_deleting()
 		return
 	var n := aimed()

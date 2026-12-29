@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "2.9"
+const VERSION := "1.7"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -31,12 +31,14 @@ func _ready() -> void:
 			say("This game version is missing %s, so Glovebox stays off." % p)
 			return
 	_mods()
-	for part: String in ["menu.gd", "steady.gd", "share.gd"]:
+	for part: String in ["rights.gd", "menu.gd", "steady.gd", "share.gd"]:
 		var scr := load(home.path_join(part)) as GDScript
 		if scr and scr.can_instantiate():
 			var n: Node = scr.new()
 			n.set("glovebox", self)
-			n.name = { "menu.gd": "ModMenu", "steady.gd": "Steady", "share.gd": "Share" }[part]
+			if part == "menu.gd":
+				n.set("rights", get_node_or_null(^"Rights"))
+			n.name = { "menu.gd": "ModMenu", "steady.gd": "Steady", "share.gd": "Share", "rights.gd": "Rights" }[part]
 			add_child(n)
 		else:
 			say("%s didn't load. Everything else still works." % part)
