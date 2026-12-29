@@ -8,6 +8,7 @@
 - Peel P50: the hitch is invisible. Trailers and the tow rope still go on it.
 - Fixed: changes to the mod loader since 1.7.3 never reached you. Far away things rest, the shorter pop-up and what people without Glovebox see all come with this.
 - New: rain and its splashes stay out of closed cars. Inside you hear the rain on the roof and the storm is muffled, and an open door or window lets the noise in.
+- New: gas and diesel you drink go into your pee bar (the green part) instead of hurting you. Aim at an open fuel tank or a can and pee to put it back. Two litres at most.
 
 ## 1.7, December 29, 2026
 
