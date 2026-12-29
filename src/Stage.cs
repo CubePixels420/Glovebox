@@ -1,7 +1,7 @@
 // Glovebox interface, drawn to look like the game's own menu: cream keys on the left, a dark wood panel on the right.
 using System; using System.Collections.Generic; using System.Diagnostics; using System.Drawing; using System.Drawing.Drawing2D; using System.Drawing.Imaging; using System.Drawing.Text; using System.IO; using System.Linq; using System.Runtime.InteropServices; using System.Threading; using System.Windows.Forms; using Timer = System.Windows.Forms.Timer;
 namespace Glovebox {
-  public enum Page { Play, Mods, Settings }
+  public enum Page { Play, Shop, Mods, Settings }
   public class Stage : Control {
     public const int W = 960, H = 600;
     static readonly Color Ink = C("3b3a32"), White = C("f3f1ea"), Grey = C("b3b0a8"), Green = C("258f17"), Red = C("a51e1e"), Orange = C("ff9d1e"), Title = C("f1720e"), Blue = C("386b9e"), Head = C("6fb0ff"), Navy = C("222a36"), Tab = C("2e333d");
@@ -68,7 +68,7 @@ namespace Glovebox {
       Work("Adding", () => { foreach (var f in files) try { ok.Add(G.Add(f)); } catch (Exception e) { no.Add(Path.GetFileName(f) + "\n" + Friendly(e)); } }, () => { Page = Page.Mods; if (no.Count > 0) Ask(ok.Count > 0 ? "Some mods weren't added" : "That mod wasn't added", string.Join("\n\n", no.ToArray())); else Say(ok.Count == 1 ? ok[0] + " added." : ok.Count + " mods added."); });
     }
     string SwitchHelp() { return "Point Glovebox at your game in Settings first."; }
-    void InstallAll() { Work("Installing", () => Shop.InstallAll(), () => { Page = Page.Mods; Say("All the mods are in. Press Play."); }); }
+    void InstallAll() { Work("Installing", () => Shop.InstallAll(), () => { Page = Page.Shop; Say("All the mods are in. Press Play."); }); }
     void InstallOne(ShopMod m) { Work("Installing", () => Shop.Install(m.Id), () => Say(m.Name + (m.Installed ? " updated." : " installed."))); }
     void RemoveOne(ShopMod m) { Try(() => { string slot = Shop.Remove(m); Say(m.Name + " removed.", "Undo", () => Try(() => Shop.Undo(m, slot))); }); }
     void Versions() { Ask("Change the game version", "Steam keeps the versions of the game:\n\nnew-test is the new game. The Workshop mods are for this one.\nbeta is the old multiplayer version. It has its own mods.\n\nIn the window that opens, choose Game Versions & Betas and pick one. Worlds don't carry over between them.", "Open in Steam", (Action)(() => Try(() => Process.Start(new ProcessStartInfo("steam://gameproperties/" + Steam.AppId) { UseShellExecute = true }))), "Close", null); }
@@ -129,10 +129,10 @@ namespace Glovebox {
       if (wood == null) { wood = MakeWood(); wall = MakeWall(); } k = width / (float)W; hits = new List<Hit>(); g.SmoothingMode = SmoothingMode.AntiAlias; g.TextRenderingHint = TextRenderingHint.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.HighQuality; g.InterpolationMode = InterpolationMode.HighQualityBilinear; g.Clear(Color.Black); g.ScaleTransform(k, k); g.DrawImage(wall, new RectangleF(0, 0, W, H), new RectangleF(0, 0, W, H), GraphicsUnit.Pixel);
       string now = Clock(); float cw = Wd(g, now, F(22)) + 16; Fill(g, new RectangleF(7, 5, cw, 27), 2, Color.FromArgb(235, Navy)); Tx(g, now, F(22), Orange, 15, 5); float tw = Wd(g, "Glovebox", F(28)); Tx(g, "Glovebox", F(28), Title, W - 16 - tw, 6, 0, Color.FromArgb(230, 40, 16, 4), 1.6f);
       bool need; Action play; string word = PlayWord(out play, out need); KeyAt(g, "play", word, new RectangleF(22, 135, 180, 33), busy == null ? play : null, false, Green); bool news = Page == Page.Play && !need && !S.NewsHidden;
-      KeyAt(g, "nav1", Eng == Engine.Unity ? "Mods" : "Workshop", new RectangleF(22, 185, 180, 33), () => Go(Page.Mods), Page == Page.Mods); KeyAt(g, "nav2", "Settings", new RectangleF(22, 227, 180, 33), () => Go(Page.Settings), Page == Page.Settings);
-      KeyAt(g, "news", "What's new", new RectangleF(22, 269, 180, 33), () => { bool open = news; Page = Page.Play; scroll = 0; S.NewsHidden = open; S.Save(); Refresh2(); }, news); KeyAt(g, "ver", "Game version", new RectangleF(22, 311, 180, 33), Versions);
-      if (newer) KeyAt(g, "update", "Update to " + Updater.Tag(Up.Next), new RectangleF(22, 405, 180, 33), DoUpdate, false, C("b3560a")); KeyAt(g, "quit", "Quit", new RectangleF(22, 447, 180, 33), () => { if (Quit != null) Quit(); }, false, Red);
-      if (Page == Page.Mods) { if (Eng == Engine.Unity) DrawMods(g); else DrawShop(g); } else if (Page == Page.Settings) DrawSettings(g); else if (need) DrawNeed(g); else if (news) DrawNews(g);
+      KeyAt(g, "nav0", "Workshop", new RectangleF(22, 185, 180, 33), () => Go(Page.Shop), Page == Page.Shop); KeyAt(g, "nav1", "Mods", new RectangleF(22, 227, 180, 33), () => Go(Page.Mods), Page == Page.Mods); KeyAt(g, "nav2", "Settings", new RectangleF(22, 269, 180, 33), () => Go(Page.Settings), Page == Page.Settings);
+      KeyAt(g, "news", "What's new", new RectangleF(22, 311, 180, 33), () => { bool open = news; Page = Page.Play; scroll = 0; S.NewsHidden = open; S.Save(); Refresh2(); }, news); KeyAt(g, "ver", "Game version", new RectangleF(22, 353, 180, 33), Versions);
+      if (newer) KeyAt(g, "update", "Update to " + Updater.Tag(Up.Next), new RectangleF(22, 437, 180, 33), DoUpdate, false, C("b3560a")); KeyAt(g, "quit", "Quit", new RectangleF(22, 479, 180, 33), () => { if (Quit != null) Quit(); }, false, Red);
+      if (Page == Page.Shop) DrawShop(g); else if (Page == Page.Mods) { if (Eng == Engine.Unity) DrawMods(g); else DrawMine(g); } else if (Page == Page.Settings) DrawSettings(g); else if (need) DrawNeed(g); else if (news) DrawNews(g);
       if (toast == null && busy == null) { string h = Status(); float w = Wd(g, h, F(14)); Tx(g, h, F(14), Grey, W - 18 - w, 573); }
       if (dropping) { using (var b = new SolidBrush(Color.FromArgb(200, 10, 8, 6))) g.FillRectangle(b, 0, 0, W, H); Mid(g, "Drop to add mods", F(30), White, new RectangleF(0, 0, W, H)); }
       if (card != null) DrawCard(g);
@@ -157,15 +157,24 @@ namespace Glovebox {
       var st = g.Save(); g.SetClip(new RectangleF(232, top, 691, bot - top)); float y = top + 6 - scroll, y0 = y; foreach (var c in list) { Tx(g, c.Title, F(18), Head, 250, y); y += 30; foreach (var l in c.Lines) { Fill(g, new RectangleF(256, y + 6, 6, 6), 1, Orange); y += Wrap(g, l, F(15), White, 274, y, 610) + 7; } y += 14; } g.Restore(st); scrollMax = Math.Max(0, y - y0 - (bot - top) + 6); scroll = Math.Min(scroll, scrollMax); Bar(g, top, bot); }
     void Bar(Graphics g, float top, float bot) { if (scrollMax <= 0) return; float vh = bot - top, th = Math.Max(30, vh * vh / (vh + scrollMax)); Fill(g, new RectangleF(902, top + 2, 15, vh - 4), 6, Color.FromArgb(120, 0, 0, 0)); Fill(g, new RectangleF(902, top + 2 + (vh - 4 - th) * scroll / scrollMax, 15, th), 6, C("6d6a66")); }
 
+    // The Workshop is for getting mods. Switching them on and off is on the Mods page.
     void DrawShop(Graphics g) {
-      Panel(g, "Workshop", () => Go(Page.Mods)); if (Eng != Engine.Godot) { Wrap(g, SwitchHelp(), F(16), White, 262, 130, 600); return; }
-      if (Listed.Count == 0) { float h = Wrap(g, "Glovebox couldn't reach the Workshop. Check your internet connection, then try again.", F(16), White, 262, 130, 600); Btn(g, "again", "Try again", 262 + Wd(g, "Try again", F(15)) + 30, 150 + h, () => Work("Checking", () => { if (!Shop.Refresh()) throw new UserError("Couldn't reach the Workshop. Check your internet connection and try again."); }, null)); return; }
-      const float top = 112, bot = 508, rh = 72; Well(g, top - 4, bot - top + 8); scrollMax = Math.Max(0, Listed.Count * rh - (bot - top)); scroll = Math.Max(0, Math.Min(scroll, scrollMax)); var clip = g.Save(); g.SetClip(new RectangleF(232, top, 691, bot - top));
-      for (int i = 0; i < Listed.Count; i++) { var m = Listed[i]; float y = top + i * rh - scroll; if (y > bot || y + rh < top) continue; int before = hits.Count; float right = scrollMax > 0 ? 890 : 910, w; 
-        if (!m.Installed) w = Btn(g, "get" + m.Id, "Install", right, y + 16, () => InstallOne(m), false, Green); else { OnOff(g, "sw" + m.Id, m.Name, right, y + 16, m.On, v => { Try(() => Shop.Toggle(m, v)); }); w = right - Wd(g, "Off", F(15)) - Wd(g, "On", F(15)) - 72; w = Btn(g, "rm" + m.Id, "Remove", w, y + 16, () => RemoveOne(m)); if (m.Old) w = Btn(g, "get" + m.Id, "Update", w, y + 16, () => InstallOne(m), false, C("b3560a")); }
-        Tx(g, m.Name, F(16), m.Installed && !m.On ? Grey : White, 250, y + 6, w - 256); string a = m.About; g.SetClip(new RectangleF(232, Math.Max(top, y), w - 232, Math.Min(bot, y + rh) - Math.Max(top, y))); Wrap(g, a, F(12.5f), Grey, 250, y + 27, w - 262); g.SetClip(new RectangleF(232, top, 691, bot - top));
+      Panel(g, "Workshop", () => Go(Page.Shop)); if (Eng != Engine.Godot) { float h = Wrap(g, Eng == Engine.Unity ? "These mods are for new-test, the new version of the game. You have beta right now. Its own mods are on the Mods page." : SwitchHelp(), F(16), White, 262, 130, 600); if (Eng == Engine.Unity) KeyAt(g, "ver2", "Game version", new RectangleF(262, 150 + h, 150, 33), Versions); return; }
+      var all = Listed.Where(m => m.Listed).ToList(); if (all.Count == 0) { float h = Wrap(g, "Glovebox couldn't reach the Workshop. Check your internet connection, then try again.", F(16), White, 262, 130, 600); Btn(g, "again", "Try again", 262 + Wd(g, "Try again", F(15)) + 30, 150 + h, () => Work("Checking", () => { if (!Shop.Refresh()) throw new UserError("Couldn't reach the Workshop. Check your internet connection and try again."); }, null)); return; }
+      ModRows(g, all, (m, right, y) => { if (m.Installed && !m.Old) { float t = Wd(g, "Installed", F(15)); Tx(g, "Installed", F(15), C("8fc27e"), right - t - 6, y + 23); return right - t - 20; } return Btn(g, "get" + m.Id, m.Old ? "Update" : "Install", right, y + 16, () => InstallOne(m), false, m.Old ? C("b3560a") : Green); });
+      if (all.Any(m => !m.Installed || m.Old)) KeyAt(g, "all", "Install all", new RectangleF(232, 521, 128, 33), InstallAll, false, Green); else Tx(g, "You have everything.", F(14), Grey, 234, 529); Btn(g, "make", "Make a mod", 923, 521, () => Web("blob/main/AGENTS.md")); }
+    void DrawMine(Graphics g) {
+      Panel(g, "Mods", () => Go(Page.Mods)); if (Eng != Engine.Godot) { Wrap(g, SwitchHelp(), F(16), White, 262, 130, 600); return; } var mine = Listed.Where(m => m.Installed).ToList();
+      if (mine.Count == 0) { scrollMax = 0; float h = Wrap(g, "You don't have any mods yet. Get them in the Workshop.", F(16), White, 262, 130, 600); KeyAt(g, "toshop", "Open the Workshop", new RectangleF(262, 150 + h, 180, 33), () => Go(Page.Shop), false, Green); }
+      else ModRows(g, mine, (m, right, y) => { OnOff(g, "sw" + m.Id, m.Name, right, y + 16, m.On, v => Try(() => Shop.Toggle(m, v))); return Btn(g, "rm" + m.Id, "Remove", right - Wd(g, "Off", F(15)) - Wd(g, "On", F(15)) - 72, y + 16, () => RemoveOne(m)); });
+      if (mine.Count > 1) { bool any = mine.Any(m => m.On); KeyAt(g, "flip", any ? "All off" : "All on", new RectangleF(232, 521, 100, 33), () => Try(() => { foreach (var m in mine) Shop.Toggle(m, !any); })); } float q = Btn(g, "own", "Add your own", 923, 521, () => AddFiles(PickFiles == null ? null : PickFiles())); if (Shop.Ready) Btn(g, "folder", "Open folder", q, 521, () => Open(Path.Combine(G.Game, "glovebox", "mods"))); }
+    // The list both pages share. `keys` draws a row's buttons and says where they start.
+    void ModRows(Graphics g, List<ShopMod> list, Func<ShopMod, float, float, float> keys) {
+      const float top = 112, bot = 508, rh = 72; Well(g, top - 4, bot - top + 8); scrollMax = Math.Max(0, list.Count * rh - (bot - top)); scroll = Math.Max(0, Math.Min(scroll, scrollMax)); var clip = g.Save(); g.SetClip(new RectangleF(232, top, 691, bot - top));
+      for (int i = 0; i < list.Count; i++) { var m = list[i]; float y = top + i * rh - scroll; if (y > bot || y + rh < top) continue; int before = hits.Count; float w = keys(m, scrollMax > 0 ? 890 : 910, y); bool dim = m.Installed && !m.On;
+        Tx(g, m.Name, F(16), dim ? Grey : White, 250, y + 6, w - 256); g.SetClip(new RectangleF(232, Math.Max(top, y), w - 232, Math.Min(bot, y + rh) - Math.Max(top, y))); Wrap(g, m.About, F(12.5f), Grey, 250, y + 27, w - 262); g.SetClip(new RectangleF(232, top, 691, bot - top));
         if (y + 16 < top || y + 49 > bot) hits.RemoveRange(before, hits.Count - before); }
-      g.Restore(clip); Bar(g, top, bot); int left = Listed.Count(m => m.Listed && (!m.Installed || m.Old)); if (left > 0) KeyAt(g, "all", "Install all", new RectangleF(232, 521, 128, 33), InstallAll, false, Green); else Tx(g, "You have everything.", F(14), Grey, 234, 529); float q = Btn(g, "own", "Add your own", 923, 521, () => AddFiles(PickFiles == null ? null : PickFiles())); Btn(g, "make", "Make a mod", q, 521, () => Web("blob/main/AGENTS.md")); }
+      g.Restore(clip); Bar(g, top, bot); }
     void Web(string page) { Try(() => Process.Start(new ProcessStartInfo("https://github.com/" + Updater.Repo + "/" + page) { UseShellExecute = true })); }
 
     void DrawMods(Graphics g) {
@@ -218,6 +227,7 @@ namespace Glovebox {
     protected override void OnDragLeave(EventArgs e) { dropping = false; Invalidate(); }
     protected override void OnDragDrop(DragEventArgs e) { dropping = false; Invalidate(); AddFiles(e.Data.GetData(DataFormats.FileDrop) as string[]); }
     public void Press(string id) { var h = hits.FirstOrDefault(x => x.Id == id); if (h == null) throw new Exception("no control " + id + " in " + string.Join(",", hits.Select(x => x.Id).ToArray())); h.Do(); }
+    public void ScrollTo(float y) { scroll = Math.Max(0, y); }
     public IEnumerable<string> Ids { get { return hits.Select(h => h.Id); } } public void Finish() { toast = null; }
     public void ShowFocus(string id) { focus = id; showFocus = true; }
   }
