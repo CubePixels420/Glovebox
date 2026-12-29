@@ -1,7 +1,8 @@
 extends Node
 # The rear-view mirror turns far enough for the passenger, and a sun visor stays where a passenger puts it.
 
-const REACH := 0.7       # radians either way; the game stops mirrors at 0.4. 1.0 let it swing edge-on
+const REACH := 0.85      # radians sideways, enough for the passenger; the game stops at 0.4
+const TILT := 0.4        # up and down stays as it is
 
 var glovebox: Node
 
@@ -9,16 +10,65 @@ func car_added(car: Node) -> void:
 	_mirrors(car)
 	_visors(car)
 
-# The game makes the mirrors a moment after the car.
+# The game makes the mirrors a moment after the car. Only the one in the middle turns further: side mirrors would swing off their mounts.
 func _mirrors(car: Node) -> void:
-	for i in 20:
-		await get_tree().create_timer(0.25).timeout
+	for i in 40:
+		await get_tree().create_timer(0.1).timeout
 		if not is_instance_valid(car):
 			return
-		for m: Node in car.get("mirrors"):
-			m.set("turn_range", maxf(float(m.get("turn_range")), REACH))
-		if i > 2 and not (car.get("mirrors") as Array).is_empty():
+		for m: Node3D in car.get("mirrors"):
+			if not m.has_meta(&"glovebox_wide"):
+				m.set_meta(&"glovebox_wide", true)
+				if absf(((car as Node3D).global_transform.affine_inverse() * m.global_position).x) < 0.3:
+					_widen(m)
+		if i > 10 and not (car.get("mirrors") as Array).is_empty():
 			return
+
+func _widen(m: Node3D) -> void:
+	m.set("turn_range", maxf(float(m.get("turn_range")), REACH))
+	if m.get("_hinged") != true:
+		var stem: Variant = _stem(m)
+		if stem != null:
+			m.call("set_hinge", stem)
+	# The game has one limit for both ways. This keeps the tilt where it was, before the car tells the other players.
+	var others := m.get_signal_connection_list(&"turned")
+	for c: Dictionary in others:
+		m.disconnect(&"turned", c.callable)
+	m.connect(&"turned", func() -> void:
+		var base := float(m.get("base_pitch"))
+		var to := clampf(float(m.get("pitch")), base - TILT, base + TILT)
+		if not is_equal_approx(to, float(m.get("pitch"))):
+			m.call("set_angles", m.get("yaw"), to))
+	for c: Dictionary in others:
+		m.connect(&"turned", c.callable)
+
+# Where the mirror's arm ends: the point of its housing furthest from the glass, near the middle.
+func _stem(m: Node3D) -> Variant:
+	var inv := m.global_transform.affine_inverse()
+	var size: Vector2 = m.get("size")
+	var far := size.y * 0.5 + 0.02
+	var ends := PackedVector3Array()
+	for part: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false):
+		if part.name == "Glass" or part.mesh == null:
+			continue
+		var x := inv * part.global_transform
+		for k in part.mesh.get_surface_count():
+			for v: Vector3 in part.mesh.surface_get_arrays(k)[Mesh.ARRAY_VERTEX]:
+				var p := x * v
+				var d := Vector2(p.y, p.z).length()
+				if absf(p.x) > 0.06 or d > 0.25:
+					continue
+				if d > far + 0.004:
+					far = d
+					ends.clear()
+				if d > far - 0.004:
+					ends.append(p)
+	if ends.is_empty():
+		return null
+	var mid := Vector3.ZERO
+	for p in ends:
+		mid += p
+	return mid / ends.size()
 
 # The game never tells the car's owner that a passenger swung a visor to the side, so the owner's next update puts it back.
 func _visors(car: Node) -> void:

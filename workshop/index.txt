@@ -38,12 +38,13 @@ file	fps-boost	mod.txt	d4ff445ad75734a09d0bdc1d114c0a58f7f071a4d5867131a8f3416ee
 mod	hose-mod	1.13	Hose Mod	CubePixels420 with Codex	A springy tan belt hose that lifts above your lap while seated. Hold the pee key to show it. Other players need the mod enabled to see it.
 file	hose-mod	mod.gd	1a307fe223b3bbc221a2acd2374a7feb2e186ef8480718456012438183cb5c4d	8217
 file	hose-mod	mod.txt	9d858f09b044a92cdaa3e7e5ca31143614ce4348b555ea989aafc598c972de76	204
-mod	interiors	1.3	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	1.4	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
-file	interiors	mod.gd	d8a21f7e0c9b097b5472aefd324ad54fed96c3ca4fa336872d2e7697e148d9c3	1967
-file	interiors	mod.txt	bfaa39d7473f82d2ece6ea7086cabfaf7078bb5788d496fc720b5a28d5028458	162
+file	interiors	mod.gd	ed97d2e166b3621f859800c20306b73d3105fb99fe862b724ae16bdb19d74db6	2184
+file	interiors	mod.txt	0ca2b25da1027a5106020ed34b51b844d1f3dd90522ae66f591ecd0efeba9347	162
 file	interiors	parts.gd	24b27bf03ef0623cf70f20f66d98720a5750710acb41fd315eed6a4248a18cea	16645
+file	interiors	steps.gd	0315ebe366763f7f65bd529eba9040edf14044cd15ce8ae96310902012f7c856	2569
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
 mod	loose-guns	1.1	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
@@ -56,10 +57,10 @@ file	loose-guns	mod.txt	a893f63ef05842c75ff8d84db923f98a8bb8ce5a89f1ba0fdf0e6ebb
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
-mod	mirrors	1.2	Mirrors and visors	CubePixels420	The rear-view mirror turns to the passenger, and sun visors stay where you put them.
+mod	mirrors	1.3	Mirrors and visors	CubePixels420	The rear-view mirror turns to the passenger, and sun visors stay where you put them.
 part	mirrors
-file	mirrors	mod.gd	ea1a963f90219a6028243512841ea484317e4cdc6b343179809036348a9d2f16	4325
-file	mirrors	mod.txt	e9dd31cbb301794a0701f1225ab4468a0d7ed929675b83b036daa746e6c6d804	157
+file	mirrors	mod.gd	a06f249bd0f9a98c82d7a43615b60d7fbbf61611983ab339e0330b42f93a2d77	6230
+file	mirrors	mod.txt	791865a545c35161e462ea52fe4fc567f2c01ef20fa204d1bab9b00406b44919	157
 mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off.
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
@@ -77,6 +78,8 @@ change	Mods, December 29, 2026	Big slowdown fixed: cars with high-grip wheels or
 change	Mods, December 29, 2026	Wheel spacers snap onto the bare hub again when you hold one near it
 change	Mods, December 29, 2026	Put high-grip wheels on the car you look at with one button, also when it has ordinary wheels
 change	Mods, December 29, 2026	The spot you grab to roll a window is smaller
+change	Mods, December 29, 2026	The middle mirror turns on its stem and doesn't swing loose any more. Side mirrors are back to normal
+change	Mods, December 29, 2026	A ladder at the back of the army-style bus, so you can get in. It works while the back is open
 change	1.6.2, December 29, 2026	Mod updates arrive the moment they're published. No more waiting five minutes
 change	1.6.2, December 29, 2026	Hose Mod 1.13 raises the hose about 35 degrees above the thighs in a seat and limits seated bounce to keep it clear of the lap.
 change	1.6.2, December 29, 2026	Hose Mod 1.12 brings back the v1.2 hose with 25% less length at rest, seven ribs instead of twelve and more bounce.
