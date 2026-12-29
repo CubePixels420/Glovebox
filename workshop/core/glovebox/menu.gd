@@ -102,9 +102,19 @@ func page() -> Control:
 		b.tooltip_text = t.about
 		b.pressed.connect(t.run)
 		more.add_child(b)
+	for make: Callable in glovebox.panels:
+		var extra: Variant = make.call()
+		if extra is Control:
+			v.add_child(extra)
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 	if tools and ResourceLoader.exists(PANEL):
-		v.add_child((load(PANEL) as GDScript).new(tools, state))
+		var tap := Tap.new()
+		tap.tools = tools
+		tap.icons = tools.get("icons")
+		tap.glovebox = glovebox
+		var list: Control = (load(PANEL) as GDScript).new(tap, state)
+		list.add_child(tap)
+		v.add_child(list)
 	return v
 
 func _people(v: Control) -> void:
@@ -138,7 +148,37 @@ func spawn(it: Dictionary) -> Node3D:
 	if what is String:
 		what = load(what)
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
-	return tools.call("spawn_thing", what) if tools and what != null and not what is bool else null
+	if tools == null or what == null or what is bool:
+		return null
+	var made: Node3D = tools.call("spawn_thing", what)
+	glovebox.spawned.emit(made)
+	return made
+
+# Stands between the game's list and its tools, so that mods hear about what gets spawned.
+class Tap extends Node:
+	var tools: Node
+	var icons: Node
+	var glovebox: Node
+
+	func all_spawnables() -> Array:
+		return tools.call("all_spawnables")
+
+	func spawn_thing(what: Variant) -> Node3D:
+		var made: Node3D = tools.call("spawn_thing", what)
+		glovebox.spawned.emit(made)
+		return made
+
+	func undo() -> String:
+		return tools.call("undo")
+
+	func delete_aimed(quiet := false) -> bool:
+		return tools.call("delete_aimed", quiet)
+
+	func clear_spawned() -> int:
+		return tools.call("clear_spawned")
+
+	func remove_all() -> int:
+		return tools.call("remove_all")
 
 # ---------- the delete tool ----------
 

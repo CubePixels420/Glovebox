@@ -1,4 +1,4 @@
 name=FPS boost
-version=1.1
+version=1.2
 author=CubePixels420
 about=Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Has its own settings page.

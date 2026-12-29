@@ -2,6 +2,11 @@
 
 ## Mods, December 29, 2026
 
+- New mod: Hand doors. Hold a door, hood or trunk and pull it with the mouse, like in the old versions. A click no longer opens it, and it stays where you let go
+- New mod: World. Choose how often buildings, towers and shacks turn up. Set it before you start a new world; friends who join get the host's
+- New mod: Car paint. Pick a color and finish for the cars you spawn, or repaint the car you look at
+- Window rollers work every time you sit in the car, also in the Lamborghini. The door used to block most of the handle
+- FPS boost is fully adjustable, and car shadows can be turned off completely
 - Multiplayer: a friend's car that starts bouncing and flipping on your screen is put right again straight away
 - The host can let friends use the Mods page: open it and tick their name
 - New mod: Hot dog

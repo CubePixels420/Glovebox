@@ -1,0 +1,4 @@
+name=World
+version=1.0
+author=CubePixels420
+about=Choose how often buildings, towers and shacks turn up along the road. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.

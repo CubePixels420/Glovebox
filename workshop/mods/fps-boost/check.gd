@@ -44,7 +44,7 @@ func _process(dt: float) -> void:
 		_t = 60.0
 		for k: String in _sum:
 			_sum[k] /= _n
-		boost.glovebox.say("FPS, boost %s: %s. %s, %s, %s, %.0f MB of video memory" % [["off", "balanced", "most"][boost.level], _line(_sum), get_viewport().get_visible_rect().size, RenderingServer.get_video_adapter_name(), RenderingServer.get_current_rendering_method(), Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0])
+		boost.glovebox.say("FPS, boost %s: %s. %s, %s, %s, %.0f MB of video memory" % [["off", "balanced", "most", "custom"][boost.level], _line(_sum), get_viewport().get_visible_rect().size, RenderingServer.get_video_adapter_name(), RenderingServer.get_current_rendering_method(), Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0])
 		_sum = {}
 		_n = 0
 
@@ -73,7 +73,7 @@ func start() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	var base := await _measure()
-	boost.glovebox.say("--- FPS check, boost %s ---" % ["off", "balanced", "most"][boost.level])
+	boost.glovebox.say("--- FPS check, boost %s ---" % ["off", "balanced", "most", "custom"][boost.level])
 	boost.glovebox.say("Everything on: " + _line(base))
 	var found := []
 	for s: Array in _steps():
