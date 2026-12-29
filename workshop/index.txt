@@ -9,14 +9,14 @@ corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
 corefile	core	glovebox/share.gd	4cc6d62512a2de1e69b40681e27a90235b11505199d91bdf3f7955fdd008428e	12431
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
-mod	air-lift	1.3	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
+mod	air-lift	1.4	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part	air-lift
-file	air-lift	bag.gd	750c3db1567cd145778ce84fa14457a0effdbf0a51c7ac1709c7fdc0122b7619	7663
+file	air-lift	bag.gd	5c9a61779fa4bcd8b4ca1cbd15ee32577b4688ba04c6af8c78437d5cdb73c0fa	7812
 file	air-lift	bag.png	b8141327a24bcacf4ca17a592cd03848ac2ea7c917085ea974c7be63dc728b46	23056
 file	air-lift	hiss.wav	6346d553b567c54746ce840758aeac9ecb18d28b9327eedcfcc2fd5b3a7c1b6f	44144
-file	air-lift	lift.gd	d0c6a83ee752c1888d0e72afb44807ff7d072d39029eddf3593ff2c2920f81c1	9918
+file	air-lift	lift.gd	e2e39b64f4580257e77962199bd4c6b49941150aec869e74584835b80d7fb165	11598
 file	air-lift	mod.gd	7a3a51eef0c1d7363cf7b3b569751e202240e753a31d3a6e97fdd1cb9c6b68f7	4210
-file	air-lift	mod.txt	cc2d81dfd50dac801c71dd03e48b59fadd3f88fccbdf44096ed697e9cc7014bc	362
+file	air-lift	mod.txt	0d2f2159d39bbdc69428fd9e4c69f3b6425cece73fed924b4861a740fec24f80	362
 file	air-lift	pump.wav	9b3c2ea99f2fbf25828620ca85e89674ff42294972b688b58e5d6e06516f0a22	44144
 file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d7441235208779937d	7084
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
@@ -139,6 +139,7 @@ change	1.7, December 29, 2026	A truck stuffed full of dolls no longer shoots int
 change	1.7, December 29, 2026	People without Glovebox see your things too now, as something of the game's own: ordinary wheels for grip wheels, the big V8 for the fast engine, a car for the RV. Before, those were invisible to them or not there.
 change	1.7, December 29, 2026	Slam it: with the air lift at 0, keep the right mouse button down on the remote for two seconds and the car drops to just above the ground. It still drives. The left button brings it back up.
 change	1.7, December 29, 2026	Camber: lean the front and back wheels in or out by up to 20 degrees, on any car. Glovebox > Tools > Air lift.
+change	1.7, December 29, 2026	Leaning wheels change how high the car sits now. With wide spacers the tyres used to hang above the ground.
 change	1.7, December 29, 2026	Negative offsets: the spacer slider goes down to -150 mm, which pulls the wheels in.
 change	1.7, December 29, 2026	You decide what other people may do in your game: spawn, delete, god mode, flying, teleport, game speed, weather and the other developer tools. For everyone, or for one person. It's on Glovebox > Players, with a kick button.
 change	1.7, December 29, 2026	The limits also hold for people without Glovebox where your game has a say: they can't spawn or delete. When one of them flies you're told, or they get kicked, your choice in the settings.
