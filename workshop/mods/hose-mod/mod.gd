@@ -2,11 +2,14 @@ extends Node
 
 const ACTION := &"tld_pee"
 const LINKS := 16
-const CLIP := Vector3(0.19, 0.93, -0.11)
-const OUTLET := Vector3(0.23, 0.85, -0.52)
+const CLIP := Vector3(0, 0.045, -0.135)
+const OUTLET := Vector3(0, -0.065, -0.51)
 const JET := Vector3(0, 0.35, -1)
 var glovebox: Node
 var needs: Node
+var body: Node3D
+var skeleton: Skeleton3D
+var pelvis := -1
 var rig := Node3D.new()
 var hose: Array[MeshInstance3D] = []
 var socket: MeshInstance3D
@@ -20,7 +23,8 @@ var enabled := true
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	process_priority = 100
+	# HumanModel finishes seating and crouch animation at priority 1001.
+	process_priority = 1010
 	rig.visible = false
 	rig.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(rig)
@@ -37,6 +41,31 @@ func _added(n: Node) -> void:
 	if "_peeing" in n and "_stream" in n and "player" in n:
 		needs = n
 
+func _hip_pose(player: Node3D) -> Transform3D:
+	if not is_instance_valid(body) or body.get_parent() != player or not is_instance_valid(skeleton) or not skeleton.is_inside_tree():
+		pelvis = -1
+		for child: Node in player.get_children():
+			if child is Node3D and "skel" in child and child.get("skel") is Skeleton3D:
+				var candidate := child.get("skel") as Skeleton3D
+				var index := candidate.find_bone("pelvis")
+				if index >= 0 and candidate.is_inside_tree():
+					body = child
+					skeleton = candidate
+					pelvis = index
+					break
+	if pelvis >= 0 and pelvis < skeleton.get_bone_count():
+		var world := skeleton.global_transform
+		var joint := skeleton.get_bone_global_pose(pelvis)
+		# Remove the imported bone axes so the buckle faces forward at rest.
+		var rest := world.basis * skeleton.get_bone_global_rest(pelvis).basis
+		var turn := (world.basis * joint.basis) * rest.inverse()
+		return Transform3D((turn * body.global_basis).orthonormalized(), world * joint.origin)
+	# Some character replacements have no visible skeleton.
+	var height := 0.9
+	if "crouched" in player and player.get("crouched") == true:
+		height = 0.5
+	return player.global_transform.orthonormalized().translated_local(Vector3.UP * height)
+
 func _process(dt: float) -> void:
 	if not enabled or get_tree().paused or not is_instance_valid(needs) or not InputMap.has_action(ACTION) or not Input.is_action_pressed(ACTION):
 		rig.hide()
@@ -45,7 +74,7 @@ func _process(dt: float) -> void:
 	if not is_instance_valid(player) or not player.is_inside_tree():
 		rig.hide()
 		return
-	var pose := player.global_transform.orthonormalized()
+	var pose := _hip_pose(player)
 	if not rig.visible or last.origin.distance_to(pose.origin) > 2.0:
 		offset = Vector3.ZERO
 		velocity = Vector3(0.18, 0.92, 0.0)
@@ -67,7 +96,7 @@ func _process(dt: float) -> void:
 	# The game owns emission, consumption and sound. Move only the active local effect.
 	var stream := needs.get("_stream") as GPUParticles3D
 	if needs.get("_peeing") == true and is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
-		stream.global_position = pose * tip
+		stream.global_transform = Transform3D(pose.basis, pose * tip)
 
 func _build() -> void:
 	var rubber := StandardMaterial3D.new()
@@ -80,7 +109,7 @@ func _build() -> void:
 	var black := StandardMaterial3D.new()
 	black.albedo_color = Color("#192127")
 	var box := BoxMesh.new()
-	box.size = Vector3(0.052, 0.082, 0.044)
+	box.size = Vector3(0.112, 0.073, 0.05)
 	box.material = black
 	var clip := MeshInstance3D.new()
 	clip.mesh = box
@@ -116,7 +145,7 @@ func _bend(tip: Vector3) -> void:
 	var end := tip - dir * 0.085
 	var a := CLIP
 	for i in LINKS:
-		var b := CLIP.bezier_interpolate(Vector3(0.38, 0.68, -0.15), end - dir * 0.25, end, float(i + 1) / LINKS)
+		var b := CLIP.bezier_interpolate(Vector3(0, -0.31, -0.19), end - dir * 0.18 + Vector3.DOWN * 0.09, end, float(i + 1) / LINKS)
 		var pad := (b - a).normalized() * 0.003
 		_span(hose[i], a - pad, b + pad)
 		if i == 0:
