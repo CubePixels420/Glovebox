@@ -124,6 +124,8 @@ func _settle() -> void:
 		last = last.get("over")
 	var all: float = last.call("pile")
 	wheel.mount.x = straight.x + side * all
+	# A car that has come to rest doesn't move its wheels by itself.
+	wheel.position.x = wheel.mount.x
 	for h: Array in _hub:
 		if is_instance_valid(h[0]):
 			var up := Basis()

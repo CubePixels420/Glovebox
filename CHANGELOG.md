@@ -1,5 +1,16 @@
 # What's new
 
+## 1.7, December 29, 2026
+
+- You decide what other people may do in your game: spawn, delete, god mode, flying, teleport, game speed, weather and the other developer tools. For everyone, or for one person. It's on Glovebox > Players, with a kick button.
+- The limits also hold for people without Glovebox where your game has a say: they can't spawn or delete. When one of them flies you're told, or they get kicked, your choice in the settings.
+- New Dev tab on the Glovebox page with everything from the game's hidden dev menu: god mode, flying, game speed, going to places and cars, weather and events, and all the other developer tools.
+- People with Glovebox have [G] in front of their name, and everybody can see it. The Players tab says how many there are.
+- People without Glovebox get a message with the link when they join. You can also have them sent off with a pop-up, or say nothing.
+- Put spacers on every wheel of a car with one button, up to four on each. Another one takes them off.
+- Spacers no longer slide into each other on a car that stands still, and the air lift stays where it is behind them.
+- The air lift bag is easier to put on by hand on big trucks and buses.
+
 ## Mods, December 29, 2026
 
 - Glovebox 2.9: only people you've ticked can spawn things in your game. The game has a hidden dev mode, and until now anyone who joined could spawn with it, even without Glovebox.

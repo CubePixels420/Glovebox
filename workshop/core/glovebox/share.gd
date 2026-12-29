@@ -7,7 +7,8 @@ const REPO := "CubePixels420/Glovebox"
 const SETTING := "get_mods"
 const KINDS := ["gd", "txt", "cfg", "md", "glb", "png", "jpg", "ogg", "wav", "json"]
 const MOST := 60 * 1024 * 1024
-const PATIENCE := 20.0       # seconds before the host hears that somebody has no Glovebox
+const PATIENCE := 10.0       # seconds in the world before somebody counts as not having Glovebox
+const TAG := "[G] "          # in front of the name of everybody who has it, for everyone to see
 
 var glovebox: Node
 var raw := "https://raw.githubusercontent.com/%s/" % REPO
@@ -17,11 +18,15 @@ var _told := {}              # players who have had the list, and when. Zero onc
 var _said := {}              # players the host has heard about
 var _refused := {}           # what you said no to, until you leave
 var _busy := false
+var has := {}                # players who have Glovebox
+var without := {}            # and players who turned out not to
+var _policy := 0
 var _ask: CanvasLayer
 var _note: Label
 
 func _ready() -> void:
 	glovebox.add_switch(SETTING, "Get a game's mods when I join it", "When you join a game with mods you don't have, Glovebox downloads them from its Workshop without asking first.", false, func(on: bool) -> void: _always = on)
+	glovebox.add_choice("without", "People without Glovebox", "They can play along, but they don't see the mods. Tell them: they get a chat message with the link. Keep them out: they get a pop-up with the link instead.", ["Tell them", "Say nothing", "Keep them out"], 0, func(i: int) -> void: _policy = i)
 	var net := _net()
 	if net == null:
 		return
@@ -29,6 +34,8 @@ func _ready() -> void:
 	net.connect(&"session_ended", func(_why: String) -> void:
 		_told.clear()
 		_said.clear()
+		has.clear()
+		without.clear()
 		_close())
 
 func _net() -> Node:
@@ -55,33 +62,71 @@ func mine() -> Dictionary:
 func _players() -> void:
 	if not _hosting():
 		return
-	var here: Dictionary = _net().get("players")
+	var net := _net()
+	var here: Dictionary = net.get("players")
 	for p: int in _told.keys():
 		if not here.has(p):
-			_told.erase(p)
-			_said.erase(p)
+			for d: Dictionary in [_told, _said, has, without]:
+				d.erase(p)
+	has[1] = true
+	var ready: Dictionary = net.get("_ready_peers")
 	for p: int in here:
-		if p == 1:
+		if p == 1 or has.has(p) or without.has(p):
 			continue
-		if not _told.has(p):
+		if not _told.has(p) and ready.has(p):
 			_told[p] = Time.get_ticks_msec()
-		if _told[p] > 0:
-			# Again and again until he answers, because he may still be loading the world.
-			_list.rpc_id(p, mine())
-			if not _said.has(p) and Time.get_ticks_msec() - int(_told[p]) > PATIENCE * 1000.0:
-				_said[p] = true
-				_told[p] = 0
-				if not mine().is_empty():
-					_toast("%s can't see your mods. They need the newest Glovebox: github.com/%s" % [_net().call("player_name_of", p), REPO])
+		# Again and again until he answers, because he may still be loading the world.
+		_list.rpc_id(p, mine())
+		if _told.has(p) and Time.get_ticks_msec() - int(_told[p]) > PATIENCE * 1000.0:
+			without[p] = true
+			_tell(p)
+	_tags()
+
+# Somebody without Glovebox: his game can't get the mods, so he hears where they are.
+func _tell(p: int) -> void:
+	var net := _net()
+	var who := bare(str(net.call("player_name_of", p)))
+	if _policy == 2:
+		_toast("%s doesn't have Glovebox and was sent to get it." % who)
+		net.call("kick", p, "This game needs Glovebox, a free mod loader. Get it at github.com/%s, then join again." % REPO)
+		return
+	_toast("%s doesn't have Glovebox, so they can't see your mods." % who)
+	var chat := get_node_or_null(^"/root/Chat")
+	if _policy == 0 and chat and chat.has_method("_line"):
+		chat.rpc_id(p, &"_line", "This game has mods you can't see yet. To see them, get Glovebox (free): github.com/%s" % REPO)
+
+static func bare(n: String) -> String:
+	while n.begins_with(TAG.strip_edges()):
+		n = n.trim_prefix(TAG.strip_edges()).strip_edges()
+	return n
+
+# The names come from the host, so a tag he puts in front of one is there for everybody, with or without Glovebox.
+func _tags() -> void:
+	var net := _net()
+	var here: Dictionary = net.get("players")
+	var new := false
+	for p: int in here:
+		var now := str(here[p].get("name", ""))
+		var want := (TAG if has.has(p) else "") + bare(now)
+		if want != now and bare(now) != "":
+			here[p]["name"] = want
+			new = true
+	if new:
+		net.call("_send_players")
+		glovebox.get_node("ModMenu").call("_redraw")
 
 @rpc("any_peer", "call_remote", "reliable")
-func _answer(has: bool) -> void:
+func _answer(all: bool) -> void:
 	var p := multiplayer.get_remote_sender_id()
-	if _hosting() and _told.has(p):
-		_told[p] = 0
-		if not has and not _said.has(p):
-			_said[p] = true
-			_toast("%s doesn't have all of your mods yet. Their game is asking them to get the rest." % _net().call("player_name_of", p))
+	if not _hosting() or not (_net().get("players") as Dictionary).has(p):
+		return
+	without.erase(p)
+	if not has.has(p):
+		has[p] = true
+		_tags()
+	if not all and not _said.has(p):
+		_said[p] = true
+		_toast("%s doesn't have all of your mods yet. Their game is asking them to get the rest." % bare(str(_net().call("player_name_of", p))))
 
 # ---------- the one who joins ----------
 

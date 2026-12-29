@@ -459,6 +459,31 @@ func _tune(how: Dictionary, size := "small") -> void:
 		car.call("_change_mount", i, true, m.part_color, look + "#" + write(h), str(m.get_meta(&"engine_kind", "")), true if none else not m.has_meta(&"no_tyre"), int(m.get_meta(&"fez_state", -1)))
 	_t = 0.0
 
+# Spacers on every wheel in one go, or none. The wheels stay on.
+func put_spacers(mm: float, each: int) -> void:
+	if car.get("_remote") == true:
+		_put_spacers.rpc_id(int(car.call("_owner_id")) if car.has_method("_owner_id") else 1, mm, each)
+	else:
+		_put_spacers(mm, each)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _put_spacers(mm: float, each: int) -> void:
+	if car.get("_remote") == true or not is_finite(mm):
+		return
+	var list: Array = car.get("mounts")
+	var src: String = Spacer.data(mm).source
+	for i in list.size():
+		var m: Node = list[i]
+		if str(m.get("part_type")) != Spacer.TYPE:
+			continue
+		var n := 1
+		var u: Node = m.get("under")
+		while u:
+			n += 1
+			u = u.get("under")
+		if n <= each and (not m.mounted or m.look_src != src) or n > each and m.mounted:
+			car.call("_change_mount", i, n <= each, Color.WHITE, src)
+
 # Which wheel to use on this hub. "Fits the car" only stretches so far, so bikes and buses get their own kind in the right size.
 func _suited(m: VehicleWheel, size: String) -> Dictionary:
 	var h := PLAIN.duplicate()

@@ -12,6 +12,7 @@ var wheel: VehicleWheel
 var side := 1.0
 var big := 1.0
 var own := 0.0               # where the wheel hangs without it
+var place := Vector3.ZERO    # and where the hub is, without spacers
 var up := 0.0                # how far it's lifted now
 var gone := Callable()       # tells the lift that this one came off
 var _parts := {}
@@ -30,6 +31,7 @@ static func fit(car: Node, w: VehicleWheel) -> VehicleMount:
 	m.set("side", -1.0 if w.position.x < 0.0 else 1.0)
 	m.set("big", clampf(w.radius / 0.3, 0.8, 1.6))
 	m.set("own", w.mount.y)
+	m.set("place", w.mount)
 	m.vehicle = car
 	m.add_box(Vector3(0.24, 0.24, 0.24), Vector3(0, 0.08, 0), false)
 	car.add_child(m)
@@ -79,8 +81,9 @@ func _follow() -> void:
 	var hub := wheel.position
 	if not wheel.mounted:
 		hub = wheel.mount - Vector3(0, float(wheel.distance), 0)
-	transform = Transform3D(Basis(), Vector3(wheel.mount.x - side * IN * big, hub.y, wheel.mount.z))
-	base = transform         # where the game looks for a free place when you hold one
+	transform = Transform3D(Basis(), Vector3(place.x - side * IN * big, hub.y, place.z))
+	# Where the game looks for a free place when you hold one: out at the hub, so you can reach it on big trucks too.
+	base = Transform3D(Basis(), Vector3(place.x + side * 0.12 * big, hub.y, place.z))
 	if not mounted or not is_instance_valid(_look):
 		return
 	if _parts.is_empty():

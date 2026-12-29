@@ -8,10 +8,12 @@ var glovebox: Node
 var size := 0
 var how := { g = 1.7, b = 0.5, s = 1.0, w = 1.0 }
 var mm := 40.0
+var each := 1.0
 
 func _ready() -> void:
 	how.merge(glovebox.kept("wheels", {}), true)
 	mm = glovebox.kept("spacer", mm)
+	each = glovebox.kept("spacers", each)
 	glovebox.add_panel(_wheels, "High-grip wheels")
 	glovebox.add_panel(_spacers, "Wheel spacers")
 	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast. Runs on petrol, diesel or a mix.", "")
@@ -61,12 +63,16 @@ func _spacers() -> Control:
 	var all := VBoxContainer.new()
 	all.name = "Spacers"
 	all.add_theme_constant_override("separation", 14)
-	_slide(_grid(all), "Thickness", mm, 10.0, 200.0, 5.0, func(v: float) -> String: return "%d mm" % int(v), func(v: float) -> void: mm = v)
+	var grid := _grid(all)
+	_slide(grid, "Thickness", mm, 10.0, 200.0, 5.0, func(v: float) -> String: return "%d mm" % int(v), func(v: float) -> void: mm = v)
+	_slide(grid, "On every wheel", each, 1.0, 4.0, 1.0, func(v: float) -> String: return str(int(v)), func(v: float) -> void: each = v)
 	var two := HFlowContainer.new()
 	all.add_child(two)
 	var tip := "Take the wheel off, put this on the hub, then put the wheel back. You can stack up to four."
 	_button(two, "Spawn 1", tip, func() -> void: _spawn(Parts.spacer_data(mm), 1))
 	_button(two, "Spawn 4", tip, func() -> void: _spawn(Parts.spacer_data(mm), 4))
+	_button(two, "Put on the car I'm looking at", "Spacers on every wheel, as many as you picked. The wheels stay on.", func() -> void: _put(int(each)))
+	_button(two, "Take them off that car", "", func() -> void: _put(0))
 	return all
 
 func _grid(to: Control) -> GridContainer:
@@ -102,6 +108,7 @@ func _slide(to: Control, t: String, now: float, low: float, high: float, step: f
 		set_.call(v)
 		glovebox.keep("wheels", how)
 		glovebox.keep("spacer", mm)
+		glovebox.keep("spacers", each)
 		l.text = "%s %s" % [t, says.call(v)])
 	to.add_child(l)
 	to.add_child(s)
@@ -110,12 +117,21 @@ func _spawn(data: Dictionary, n: int) -> void:
 	for i in n:
 		glovebox.get_node("ModMenu").call("spawn", { what = { scene = Parts.PART, data = data.duplicate(true) } })
 
-func _change() -> void:
+func _put(n: int) -> void:
+	var x := _looked_at()
+	if x:
+		x.call("put_spacers", mm, n)
+	get_node(^"/root/Core").call("toast", "Look at a car first." if x == null else "The spacers are on." if n > 0 else "The spacers are off.")
+
+func _looked_at() -> Node:
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 	var n: Node = (tools.call("aim", 60.0) as Dictionary).get("collider") if tools else null
 	while n and not n.is_in_group(&"vehicle"):
 		n = n.get("vehicle") if n.get("vehicle") is Node else n.get_parent()
-	var x := n.get_node_or_null(^"GloveboxFastParts") if n else null
+	return n.get_node_or_null(^"GloveboxFastParts") if n else null
+
+func _change() -> void:
+	var x := _looked_at()
 	if x == null:
 		get_node(^"/root/Core").call("toast", "Look at a car first.")
 	else:
