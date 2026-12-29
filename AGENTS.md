@@ -29,6 +29,7 @@ func car_added(car: Node) -> void:   # every car, once it's ready
 
 - `glovebox.add_switch(key, label, about, default, changed)`: a switch on the Glovebox page of the game's settings. `changed` runs at the start and on every flip.
 - `glovebox.add_item(label, what, about, group, settings, first)`: something to spawn from the Glovebox page in the pause menu. It's always under Modded; `group` (`"Vehicle parts"`, `"Vehicles"`, `"Weapons"`, `"NPC"`) also puts it there. `settings` names a panel and gives the item a settings icon that opens it. `what` is a scene, a scene path, `{ scene, data }`, or a function that returns one of those. Only `label` and `what` are needed.
+- Everything added with `add_item` can also be found out in the world. `glovebox.items[-1]["found"] = { chance = 1.0, big = false, garage = true, with = ["Another item"] }` right after it says how: `chance = 0.0` keeps it in the menu, `big` puts it outside a building instead of on a shelf, `garage` is for cars, `with` lays more things next to it.
 - `glovebox.add_panel(make, title)`: a panel of your own controls. `make` returns a new Control. `glovebox.keep(key, value)` and `glovebox.kept(key, default)` remember things between games.
 - `glovebox.add_choice(key, label, about, ["Off", "Low", "High"], default, changed, page)`: a setting with several choices. `changed` gets the number. `page` is optional and makes a heading of its own.
 - `glovebox.add_tool(label, function, about)`: a button on the Tools tab of the Glovebox page that runs a function.
