@@ -3,7 +3,7 @@
 ## 1.7, December 29, 2026
 
 - New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
-- Things lying in a car feel the air lift now. They slide when it squats and get tossed about when it slams, instead of being stuck to one spot.
+- Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 - The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
 - A truck stuffed full of dolls no longer shoots into the air like a rocket.
 - People without Glovebox see your things too now, as something of the game's own: ordinary wheels for grip wheels, the big V8 for the fast engine, a car for the RV. Before, those were invisible to them or not there.

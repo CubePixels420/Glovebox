@@ -16,10 +16,7 @@ var camber := PackedFloat32Array()  # degrees for every wheel, below zero: the t
 var _tilt := PackedFloat32Array()   # how far they lean right now, on the way to that
 var _wide := {}              # [which wheel is on, its left edge, its right edge]
 var _drawn := {}
-var _loose := {}             # things lying in the car that are free to slide: how long they've been still
-var _shake := 0.0
-var _slams := false          # on its way down in a slam
-static var _slick: PhysicsMaterial
+var _hold_t := 0.0
 var _until := 0
 var _pump: AudioStreamPlayer3D
 var _hiss: AudioStreamPlayer3D
@@ -176,68 +173,48 @@ func _physics_process(dt: float) -> void:
 		if _tilt[i] != 0.0 or b.sag != 0.0:
 			b.sink(move_toward(b.sag, _rise(i, _tilt[i]), 0.4 * dt))
 		if absf(b.up - to) > 0.0005:
-			_slams = _slams or to < 0.0 and to < b.up
 			goes += to - b.up
 			b.lift(move_toward(b.up, to, (DROP if to < 0.0 and to < b.up else RATE * 1.3) * dt))
 	if goes != 0.0 and car.sleeping and car.get("_remote") != true:
 		car.sleeping = false
-	if goes != 0.0:
-		_shake = 0.6
-	var jolt := _slams and goes == 0.0
-	_slams = _slams and not jolt
-	if _shake > 0.0 or not _loose.is_empty():
-		_cargo(dt, jolt)
+	_hold_t -= dt
+	if goes != 0.0 and _hold_t <= 0.0:
+		_hold_t = 0.15
+		_hold_all()
 	_noise(goes)
 	if _off and goes == 0.0:
 		_off = false
 		_change(false)
 
-# The game freezes what lies in a car to its spot, so nothing in there would notice the floor moving or tilting.
-# While the lift works those things are let go. They slide, drop and tumble, and once they lie still the game holds them again.
-func _cargo(dt: float, jolt := false) -> void:
-	_shake -= dt
-	if _slick == null:
-		_slick = PhysicsMaterial.new()
-		_slick.friction = 0.1
-		_slick.bounce = 0.25
+# What lies in or on the car stays on its spot in the car. The game holds most of it already, but not what's asleep where it was
+# spawned or lies outside of the usual places: that stayed in the air while the car went down under it.
+func _hold_all() -> void:
 	var hold: Node = null
 	for c in car.get_children():
 		if c is VehicleCargo:
 			hold = c
 	if hold == null:
 		return
-	if _shake > 0.0:
-		for b: Variant in (hold.get("riding") as Dictionary).keys():
-			if is_instance_valid(b) and bool(hold.call("_ours", b)) and not (b as Node).has_meta(&"carried_by") and not (b as Node).has_meta(&"attached_to") and not (b as Node).has_meta(&"never_parked"):
-				hold.call("_unpark", b)
-				(b as Node).set_meta(&"never_parked", true)
-				(b as Node).set_meta(&"lift_rubber", (b as RigidBody3D).physics_material_override)
-				(b as RigidBody3D).physics_material_override = _slick
-				_loose[b] = 0.0
-	for b: Variant in _loose.keys():
-		if not is_instance_valid(b):
-			_loose.erase(b)
+	var box: AABB = car.get("_body_box")
+	box.end.y += 0.5
+	var q := PhysicsShapeQueryParameters3D.new()
+	var s := BoxShape3D.new()
+	s.size = box.size
+	q.shape = s
+	q.transform = car.global_transform * Transform3D(Basis(), box.get_center())
+	q.collision_mask = Layers.PROPS
+	var space := car.get_world_3d().direct_space_state
+	var riding: Dictionary = hold.get("riding")
+	var on := {}
+	for h: Dictionary in space.intersect_shape(q, 64):
+		var b := h.collider as RigidBody3D
+		if b == null or b is Vehicle or b.freeze or riding.has(b) or b.has_meta(&"carried_by") or b.has_meta(&"attached_to") or b.has_meta(&"never_parked") or b.has_meta(&"limp") or not bool(hold.call("_ours", b)):
 			continue
-		var body := b as RigidBody3D
-		if jolt:
-			body.linear_velocity += car.global_basis * Vector3(randf_range(-0.7, 0.7), randf_range(1.2, 2.0), randf_range(-0.7, 0.7))
-			body.angular_velocity += Vector3(randf_range(-4, 4), randf_range(-3, 3), randf_range(-4, 4))
-		var still := _shake <= 0.0 and (body.linear_velocity - car.linear_velocity).length() < 0.12 and body.angular_velocity.length() < 0.6
-		_loose[b] = float(_loose[b]) + dt if still else 0.0
-		if float(_loose[b]) > 0.6 or not car.get("_body_box").grow(0.5).has_point(car.to_local(body.global_position)):
-			_settled(body)
-			_loose.erase(b)
-
-func _exit_tree() -> void:
-	for b: Variant in _loose:
-		if is_instance_valid(b):
-			_settled(b)
-
-static func _settled(b: RigidBody3D) -> void:
-	b.remove_meta(&"never_parked")
-	if b.has_meta(&"lift_rubber"):
-		b.physics_material_override = b.get_meta(&"lift_rubber")
-		b.remove_meta(&"lift_rubber")
+		if (b.linear_velocity - car.linear_velocity).length() < 1.5 and bool(hold.call("_on_vehicle", b, space)):
+			on[b] = true
+	for b: RigidBody3D in on:
+		b.remove_meta(&"cargo_home")
+		hold.call("park", b)
 
 func _noise(goes: float) -> void:
 	if goes == 0.0 and not _on:
