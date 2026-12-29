@@ -1,4 +1,4 @@
 name=Peel P50
-version=1.2
+version=1.3
 author=CubePixels420
 about=The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.

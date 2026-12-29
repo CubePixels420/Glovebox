@@ -15,6 +15,8 @@
 - Grip wheels: the size goes down to 10 percent, and they now fit the Peel P50 too.
 - Peel P50: look at the body where there's nothing else to use and press F, and you carry the whole car. It also has a tow ball now, so trailers hook onto it.
 - RV: the steering wheel doesn't wobble anymore when you turn it.
+- New: you run one and a half times as fast. There's a switch for it in the settings.
+- Peel P50: swinging it around doesn't break it or kill you anymore, it stays put on trailers and trucks, the suspension is calmer, and it has an inside mirror. Air fresheners hang on that.
 - New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 - Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 - The fire extinguisher has its nozzle on top now, and that's where the powder comes out.

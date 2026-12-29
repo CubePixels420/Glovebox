@@ -13,6 +13,12 @@ static var _shell: PackedScene
 var _needle: Node3D
 var _shown := 0.0
 var _door: VehicleOpening
+var _soft_spring := 0.0
+var _soft_damping := 0.0
+var _in_hand := false
+var _safe := 0.0            # how much longer it's nobody's accident
+var _look := 0.0
+var _still := 0.0
 
 static func at(x: float, y: float, z: float) -> Vector3:
 	return Body.at(x, y, z)
@@ -81,11 +87,12 @@ func _tune(n: int, com: Node3D) -> void:
 	base_mass = KILOS
 	brake_force = KILOS * 8.0
 	var each := KILOS / 3.0
-	# Stiff enough to carry the nose of a trailer.
-	suspension_length = 0.12
-	suspension_rest = 0.098
+	suspension_length = 0.16
+	suspension_rest = 0.112
 	spring = each * 9.8 / (suspension_length - suspension_rest)
-	damping = 0.7 * 2.0 * sqrt(spring * each) * 0.6
+	damping = 0.9 * 2.0 * sqrt(spring * each)
+	_soft_spring = spring
+	_soft_damping = damping
 	third_person_distance = 3.0
 	third_person_height = 0.9
 
@@ -215,3 +222,48 @@ func _apply_mounts(states: Array, sound := false) -> void:
 		if not m.mounted and not str(m.part_type).begins_with("glovebox_"):
 			gone += m.part_mass
 	mass = maxf(base_mass - gone, base_mass * 0.3)
+
+func _physics_process(dt: float) -> void:
+	var held := has_meta(&"carried_by") or _held_by_other()
+	if _in_hand and not has_meta(&"carried_by") and not _remote:
+		# Out of your hands it doesn't fly across the desert.
+		linear_velocity = linear_velocity.limit_length(5.0)
+		angular_velocity = angular_velocity.limit_length(2.0)
+	_in_hand = has_meta(&"carried_by")
+	# Swinging it around isn't a car running somebody over, and putting it down isn't a crash.
+	_safe = 2.5 if held else maxf(_safe - dt, 0.0)
+	if (_safe > 0.0) == is_in_group(&"tld_cars"):
+		if _safe > 0.0:
+			remove_from_group(&"tld_cars")
+			set_meta(&"glovebox_soft", true)
+		else:
+			add_to_group(&"tld_cars")
+			remove_meta(&"glovebox_soft")
+	_look -= dt
+	if _look <= 0.0:
+		_look = 0.1
+		# Harder springs while there's the nose of a trailer on the back.
+		var k := 2.4 if _pulls() else 1.0
+		spring = _soft_spring * k
+		damping = _soft_damping * sqrt(k)
+		_ride()
+	super(dt)
+
+# Standing on a trailer or a truck, it stays where it is, like everything else you put there.
+func _ride() -> void:
+	if _remote or freeze or has_meta(&"on_deck") or has_meta(&"carried_by") or driver() != null or absf(throttle_input) > 0.05:
+		_still = 0.0
+		return
+	var com := global_transform * center_of_mass
+	var q := PhysicsRayQueryParameters3D.create(com, com + Vector3.DOWN * 1.2, Layers.WORLD | Layers.VEHICLES)
+	q.exclude = [get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	var on: Variant = hit.get("collider")
+	if not on is Vehicle or (on as Vehicle).freeze or on.has_meta(&"carried_by"):
+		_still = 0.0
+		return
+	var calm := (linear_velocity - (on as Vehicle).point_velocity(com)).length() < 0.6 and (angular_velocity - (on as Vehicle).angular_velocity).length() < 0.6
+	_still = _still + 0.1 if calm else 0.0
+	if _still >= 0.3:
+		_still = 0.0
+		enter_deck(on)
