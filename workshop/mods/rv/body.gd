@@ -6,7 +6,10 @@ const Model := preload("model.gd")
 const UP := 0.55              # how far the ground is below the middle of the car
 const PARTS := "res://assets/items/pickupable/parts/"
 
+const VAN := "res://assets/items/cars/full/bus02_full/bus02_full.tscn"   # its mirrors are the size an RV needs
+
 static var donor: PackedScene
+static var _mirrors := {}
 
 var used := {}
 
@@ -72,6 +75,10 @@ func _make() -> void:
 	_borrow(d, "Slots/RadioSlot", at(0.0, 2.249, 1.259) + tilt * Vector3(0.0, 0.0, -0.035), tilt)
 	var smoke := _borrow(d, "CarStuff/particles/Smoke", at(-0.72, -3.76, 0.36), Basis(Vector3.UP, PI))
 	smoke.name = "Smoke"
+	# The mirror over the windscreen and the sun visors.
+	_borrow(d, "Slots/FrontMirrorCraft", at(0.0, 1.905, 1.965), Basis(Vector3.UP, PI))
+	for s: String in ["Left", "Right"]:
+		_borrow(d, "Slots/Napellenzo%sSlot" % s, at(-0.665 if s == "Left" else 0.665, 1.905, 1.957), Basis(Vector3.UP, PI))
 	d.free()
 	_mk("centerofmass", at(0.0, 0.15, 0.72))
 	_mk("Seats/FrontSeat/Seat/SitPos", at(-0.5, 1.60, 1.20))
@@ -93,11 +100,7 @@ func _make() -> void:
 		slot.scene_file_path = PARTS + "rv/rv_f%sdoor.tscn" % s.to_lower()
 		for q: String in ["Door", "Window", "VentWindow", "WindowCrank_"]:
 			put(q + s, slot)
-		var side := "left" if s == "L" else "right"
-		var mir := _mk("Slots/F%sDoorSlot/F%sDoor/Mirror" % [s, s], at(k * 1.27, 2.22, 1.47))
-		put("MirrorGlass" + s, mir, side + " mirror cam")
-		put("MirrorHousing" + s, mir, side + " mirror")
-		put("Mirror" + s, mir, side + " mirror holder")
+	_door_mirrors()
 	var hood := _mk("Slots/HoodSlot/Hood", at(0, 2.608, 1.396))
 	hood.scene_file_path = PARTS + "rv/rv_hood.tscn"
 	put("Hood", hood)
@@ -144,11 +147,6 @@ func _make() -> void:
 		put("LensBrake" + s, self, "brake light " + s)
 		_mk("FLamp" + s, at(k * 0.95, -3.56, 0.94))
 		_mk("RLamp" + s, at(k * 0.95, -3.56, 0.77))
-	var mm := _mk("CenterMirror", at(0, 1.94, 1.867))
-	put("MirrorGlass_Inner", mm, "front mirror cam")
-	put("RearMirror", mm, "front mirror")
-	put("MirrorMount", mm, "front mirror holder")
-
 	# The fuel cap.
 	var tc := _mk("CarStuff/TankCap", at(-0.932, 1.225, 0.72))
 	put("FuelCap", _mk("CarStuff/TankCap/Cap", at(-0.932, 1.225, 0.72)), "cap")
@@ -163,3 +161,27 @@ func _make() -> void:
 	for m: Node in Model.root().get_children():
 		if m is MeshInstance3D and not used.has(str(m.name)):
 			put(str(m.name), rest)
+
+# Whole mirrors from the van: glass, housing and arm, bolted to the front of the doors.
+func _door_mirrors() -> void:
+	if _mirrors.is_empty():
+		var d := (load(VAN) as PackedScene).instantiate() as Node3D
+		for s: String in ["l", "r"]:
+			var from: Vector3 = (d.get_node("f%s mirror bot" % s) as Node3D).position
+			for part: String in [" cam", "", " bot"]:
+				var m := d.get_node("f%s mirror%s" % [s, part]) as MeshInstance3D
+				_mirrors[s + part] = [m.mesh, range(m.get_surface_override_material_count()).map(func(i: int) -> Material: return m.get_surface_override_material(i)), m.position - from]
+		d.free()
+	var turn := Basis(Vector3.UP, PI).scaled(Vector3.ONE * 1.25)
+	for s: String in ["L", "R"]:
+		var foot := at((-1.0 if s == "L" else 1.0) * 0.985, 2.17, 1.06)
+		var into := _mk("Slots/F%sDoorSlot/F%sDoor/Mirror" % [s, s], foot)
+		for part: String in [" cam", "", " bot"]:
+			var e: Array = _mirrors[s.to_lower() + part]
+			var m := MeshInstance3D.new()
+			m.mesh = e[0]
+			for i in (e[1] as Array).size():
+				m.set_surface_override_material(i, e[1][i])
+			m.name = ("left" if s == "L" else "right") + " mirror" + (" holder" if part == " bot" else part)
+			into.add_child(m)
+			m.transform = _over(m).affine_inverse() * Transform3D(turn, foot + turn * (e[2] as Vector3))
