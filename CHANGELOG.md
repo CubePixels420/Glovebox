@@ -11,6 +11,8 @@
 - Spoilers: putting one on while the trunk is open no longer leaves it turned over when you close it.
 - New: Peel P50, the smallest car ever made. One seat, one door, three wheels and a moped engine beside you. In the spawn list under Vehicles. (Model: "Peel P50 Low Poly" by alexabbbb, CC BY 4.0)
 - Peel P50: its real size now, and you still fit. The engine sits next to the seat where you can reach it, the radio, key and light switch are on the dash, and the door opens wider. The single back wheel always stands straight, also with camber.
+- New: underglow and rock lights with a color remote, for every car. 24 colors and white, steady, breathing, flashing or rainbow.
+- Grip wheels: the size goes down to 10 percent, and they now fit the Peel P50 too.
 - New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 - Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 - The fire extinguisher has its nozzle on top now, and that's where the powder comes out.

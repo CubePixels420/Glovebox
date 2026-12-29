@@ -26,12 +26,12 @@ const WHEELS := { small = "wheel/wheel.tscn", big = "car07felnitire/car07felniti
 const RADIUS := { small = 0.3, big = 0.347, bike = 0.314, bus = 0.514 }
 const WIDTH := { small = 0.17, big = 0.197, bike = 0.095, bus = 0.29 }
 const MASS := { small = 17.0, big = 20.0, bike = 7.0, bus = 60.0 }
-const CAR_SIZES := Vector2(0.2, 0.42)     # wheels the "fits any car" kind changes its size for
+const CAR_SIZES := Vector2(0.1, 0.42)     # wheels the "fits any car" kind changes its size for
 
 # How a wheel is set up. It's written into the wheel's own name for its looks, so it's saved and every player gets the same.
 # f: takes the car's own wheel size. n: which look, see LOOKS. g: grip. b: stability. s: size. w: width.
 const PLAIN := { f = 0.0, n = 0.0, g = GRIP, b = 0.5, s = 1.0, w = 1.0 }
-const LIMITS := { f = Vector2(0, 1), n = Vector2(0, 2), g = Vector2(1, 3), b = Vector2(0, 1), s = Vector2(0.7, 1.5), w = Vector2(0.6, 2.5) }
+const LIMITS := { f = Vector2(0, 1), n = Vector2(0, 2), g = Vector2(1, 3), b = Vector2(0, 1), s = Vector2(0.1, 1.5), w = Vector2(0.6, 2.5) }
 const MARK := "|make_wheel"
 # The looks: name, what it's called in wheels.glb, how much wider than the car's own tyre.
 const LOOKS := [["Red", "", 1.0], ["NT03, semi slick", "NT", 1.18], ["Big rig show wheel", "Show", 1.25]]
@@ -57,7 +57,7 @@ static func wheel_data(size: String, how := {}) -> Dictionary:
 	h.merge(how, true)
 	var r: float = RADIUS[size] * h.s
 	return { type = "wheel", title = "High-grip wheel", mass = MASS[size], tyre = true,
-			source = "maker:%s%s:L~%s%s#%s" % [SELF, MARK, DIR, WHEELS[size], write(h)], boxes = [[Vector3(WIDTH[size] * h.w, r * 2.0, r * 2.0), Transform3D()]] }
+			source = "maker:%s%s:L~%s%s#%s" % [SELF, MARK, DIR, WHEELS[size], write(h)], boxes = [[Vector3(WIDTH[size] * h.w * minf(1.0, h.s / 0.7), r * 2.0, r * 2.0), Transform3D()]] }
 
 static func write(h: Dictionary) -> String:
 	return ",".join(PLAIN.keys().map(func(k: String) -> String: return "%s=%.3f" % [k, h[k]]))
@@ -110,7 +110,8 @@ static func make_wheel(into: Node3D, what: String) -> void:
 			if c is MeshInstance3D and not VehiclePart.is_tyre(c):
 				(c as MeshInstance3D).material_override = _paint()
 		_letters(into, what.begins_with("R"), what.contains("bike"))
-	var k := Vector3(h.w, h.s, h.s)
+	# Small ones get narrower too, or they would look like rollers.
+	var k := Vector3(h.w * minf(1.0, h.s / 0.7), h.s, h.s)
 	var across := 0.0
 	var on := _wheel_of(into)
 	if on and h.f > 0.5:
@@ -339,6 +340,12 @@ func _physics_process(dt: float) -> void:
 				var h := read(m.look_src)
 				grips += h.g
 				calm += h.b
+				# The game doesn't believe in wheels under 10 cm and would keep the old height for them.
+				var look: Variant = m.get("_look")
+				if is_instance_valid(look):
+					var b: AABB = m.call("_bounds_in", look, m, [])
+					if b.size.y > 0.01 and b.size.y <= 0.1:
+						m.radius = b.size.y * 0.5
 	var k := float(good) / float(maxi(on, 1))
 	stable = calm / float(maxi(on, 1))
 	var g := own_grip * (1.0 + (grips - good) / float(maxi(on, 1)))
