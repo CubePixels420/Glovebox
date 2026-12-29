@@ -151,6 +151,13 @@ file	spoilers	mod.gd	6928a34937bcd11381c0a1776fb81402676e223ccc232ee60281f4be253
 file	spoilers	mod.txt	8c612cad0e1ac1a567f873ed40a637e30a02c221ff013dd5445b60821abb3d4d	295
 file	spoilers	place.gd	98f4a3d180e128ec97d0f8eadaf407d43831a06e99db9bf230936f39cb2775f2	7164
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
+mod	tow-rope	1.0	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
+file	tow-rope	line.gd	498f44838995deb6f617aab478410f2125c6467d50498d476ffb1a73da0599a9	12220
+file	tow-rope	mod.gd	3d7ce4669de736fab0e836e7c768b48912552e15c1ffc6a05801ad647743320a	838
+file	tow-rope	mod.txt	06c896fd971849f0278b5075871953775c463e5b1abff42862e0a9426113eb64	229
+file	tow-rope	rope.gd	8d075487b8209364357176a91d10c878dd443165861b0cd24fb98fb298b46801	7789
+file	tow-rope	rope.glb	0a332c3d516e2d139d9aa91ab855060b4df1c3b70665e1c436d2bfe4133a335d	310080
+file	tow-rope	rope.png	3c5787b510adee47a17924c9eb86b1666ca750072d91aecae9a81d2950c1daaa	58616
 mod	underglow	1.1	Underglow	CubePixels420	Neon tubes under the car and rock lights in the wheel arches, with a remote for the color. 24 colors and white, and they can stay on, breathe, flash or run through the rainbow. Fits everything with wheels.
 part	underglow
 file	underglow	glow.glb	2b098eb793593ab7b341bce8b4793e9961c8c1882575ac89a3510bb54ffa70d7	190172
@@ -188,6 +195,7 @@ change	1.7, December 29, 2026	New: you run one and a half times as fast. There's
 change	1.7, December 29, 2026	Peel P50: swinging it around doesn't break it or kill you anymore, it stays put on trailers and trucks, the suspension is calmer, and it has an inside mirror. Air fresheners hang on that.
 change	1.7, December 29, 2026	RV: put things in the cupboards, drawers, fridge and hatches and take them out again. Climb the ladder and crawl around in the top bunk. The yellow switch by the door rolls the awning out. Nobody gets stuck inside the furniture anymore.
 change	1.7, December 29, 2026	The RV, the Peel and the modded items now turn up out in the world: cars at buildings, garages and gas stations, items lying around them. Only the host needs to have it on. World page, "Modded cars and items". The high-grip wheels and the fast engine still only come from the menu.
+change	1.7, December 29, 2026	New: tow rope. Hold it, click the front of a car, then the hitch of another car, and drive. An empty car steers after you and brakes by itself, or a friend sits in it. Pick the rope up to take it off.
 change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 change	1.7, December 29, 2026	Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
