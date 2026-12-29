@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "2.3"
+const VERSION := "2.4"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 

@@ -1,4 +1,4 @@
-name=Fast engine and grip wheels
-version=1.0
+name=Fast engine, grip wheels and spacers
+version=1.1
 author=CubePixels420
-about=A very fast engine that fits any car, and high-grip wheels. Spawn them from Mods in the pause menu.
+about=A very fast engine, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness on the Mods page.

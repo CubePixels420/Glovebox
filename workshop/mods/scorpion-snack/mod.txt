@@ -1,0 +1,4 @@
+name=Scorpion snack
+version=1.0
+author=CubePixels420
+about=Dead scorpions can be eaten. Pick one up and click, like any other food.

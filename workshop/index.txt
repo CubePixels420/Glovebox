@@ -1,24 +1,25 @@
 glovebox-workshop	1
-core	2.3
+core	2.4
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
-corefile	core	glovebox/loader.gd	8ea64f61c2e697649522f723acb91557e551557c81df1689472992f4e8cc3195	6040
-corefile	core	glovebox/menu.gd	df61bd2ebc3c67bdcb383c2f68c46174af62e714085d856e4761902f0e694d5d	8480
+corefile	core	glovebox/loader.gd	aa7e0bdb16c197bd4e8d348b091a67c7251a0fa1c13ed6f42578fbee9c5ce297	6040
+corefile	core	glovebox/menu.gd	7efd009cd989d23f02ecb0256d4ad974a4338516d0804f807e9e41f93cf059f0	9705
 corefile	core	glovebox/steady.gd	ef795f150e3d64de2076551ab07c84824e1f8a105de2c44254fa8c985e1f6126	2509
 mod	car-paint	1.0	Car paint	CubePixels420	Pick the color and finish of cars you spawn, or repaint any car. It is on the Mods page in the pause menu.
 file	car-paint	coat.gd	82dffbeceee0336ad130b17cc26c223d5c3a9ed6a485365eb05f6d321d98b495	3526
 file	car-paint	mod.gd	88df871efe3ba292c535730662488fa29166c3427469a32f0cf97e110f2a0a8c	2490
 file	car-paint	mod.txt	2030b5981439cd932c6b4bd353e1d9b4299fa3c91f41d4078bf87fb49275c73d	161
-mod	crash	1.0	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
-file	crash	mod.gd	9ae012724f35aa7906f2351794d38d632f3705d08c02a682a61cae97fe26c347	9369
-file	crash	mod.txt	73697b80434d085b6d0c6e2bcacd83b52abf9204029dcf4888c6aecf0bdbf58a	180
+mod	crash	1.1	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
+file	crash	mod.gd	8e0a401c566796e5dc3623b89a560d7e429faea8b994de209c2574f79667a5c2	9419
+file	crash	mod.txt	48daa32b2309f0d82732b3074762b15486e8ce509fe92a1470d1ba7fd268017c	180
 mod	doors	1.0	Hand doors	CubePixels420	Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.
 file	doors	mod.gd	0e1ffd5961381dd9383de9fff3f04998f7236ad8e22ec744db39fd4137e4db76	3148
 file	doors	mod.txt	1cefa1516182120b4249a99e66a73871e2967de5afb81fd8d92b1e168a20bc34	203
-mod	fast-parts	1.0	Fast engine and grip wheels	CubePixels420	A very fast engine that fits any car, and high-grip wheels. Spawn them from Mods in the pause menu.
-file	fast-parts	mod.gd	cd5e0883187a4cdc2ebd0aa51322e2bfece8f6b8386b5ae8ea2d4315fa929494	873
-file	fast-parts	mod.txt	889d291eb411557522debc00d1a42f30cd1abfc49364a78492cb6f95e9896434	172
-file	fast-parts	parts.gd	e146ec7cffa220839fed93980e00e3b0ef4f488ed258a60f1ac202d1ce1c43a4	7216
+mod	fast-parts	1.1	Fast engine, grip wheels and spacers	CubePixels420	A very fast engine, high-grip wheels that take the size of any car, and wheel spacers. Set grip, stability, size, width and thickness on the Mods page.
+file	fast-parts	mod.gd	148f5ca7a0bdc42a0af2871bf4a31499cec295246aada05a5952e758094c0863	4718
+file	fast-parts	mod.txt	60dfd749bdcce427d2b333d4fda258907c3b6ab70d5846a30b3d3163e0173d52	233
+file	fast-parts	parts.gd	3424faf88d8765efa3bac1f388b0d19211accffe013b76a02d9521e65a51b921	13881
+file	fast-parts	spacer.gd	4d033c2fd0ce73094b63d7ddbb85ea3cdcd560158b9b80d4dace654004d7456a	10667
 mod	fps-boost	1.2	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Has its own settings page.
 file	fps-boost	check.gd	32d9c087a17c412e0bbad3ea7a583f480379553ab8009d53521141cbfb93adc2	6608
 file	fps-boost	mod.gd	4d1513d4a3817022b37e42db5efe7d4bd05d2a67d1a7c33d4772c0eee43156fc	12762
@@ -42,10 +43,18 @@ file	mirrors	mod.txt	9ff3f655aff39864e0798b2ec132858ae8a59bfc63a3abdf050f586d678
 mod	punching	1.0	Punching switch	CubePixels420	A setting that turns punching off.
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
 file	punching	mod.txt	3c66ed6c178a57abf4782d2e172cf671298ef90124dd1b2418949aab8430049c	95
+mod	scorpion-snack	1.0	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
+file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
+file	scorpion-snack	mod.txt	8a9895384f7b03217f58bdf9b1a5fcbbf2f7d537bc4da6a374ff1cae51f39fbb	132
 mod	world	1.0	World	CubePixels420	Choose how often buildings, towers and shacks turn up along the road. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	faa96c353d4dd857966116aeee9b2b8d610de17ff07b690059c8f4b92e2b896c	223
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	Mods, December 29, 2026	High-grip wheels take the size of the car you put them on. Set their grip, stability, size and width on the Mods page, also for wheels that are already on a car
+change	Mods, December 29, 2026	Wheel spacers from 10 to 200 mm: take the wheel off, put the spacer on the hub, then put the wheel back
+change	Mods, December 29, 2026	High-grip wheels also keep the car upright and straight
+change	Mods, December 29, 2026	A Weapons tab on the Mods page
+change	Mods, December 29, 2026	New mod: Scorpion snack. Dead scorpions can be eaten
 change	Mods, December 29, 2026	New mod: Hand doors. Hold a door, hood or trunk and pull it with the mouse, like in the old versions. A click no longer opens it, and it stays where you let go
 change	Mods, December 29, 2026	New mod: World. Choose how often buildings, towers and shacks turn up. Set it before you start a new world; friends who join get the host's
 change	Mods, December 29, 2026	New mod: Car paint. Pick a color and finish for the cars you spawn, or repaint the car you look at
