@@ -4,7 +4,7 @@ extends "res://addons/tld_items/tld_car.gd"
 
 const Body := preload("body.gd")
 const DONOR := "res://assets/items/cars/full/targonca_full/targonca_full.tscn"
-const KILOS := 170.0
+const KILOS := 150.0
 const TOP := 65.0          # km/h
 const POWER := 7500.0
 const GEARS := [[21.0, "", ""], [12.0, "", ""], [7.2, "", ""]]
@@ -42,7 +42,7 @@ func _after() -> void:
 	power_oversteer = false
 	var door := get_node_or_null(^"Fldoor") as VehicleOpening
 	if door:
-		door.open_angle = 1.25
+		door.open_angle = 1.85
 		door.exact_aim = false
 		_door = door
 	_needle = get_node_or_null(^"Body/Needle")
@@ -78,12 +78,12 @@ func _tune(n: int, com: Node3D) -> void:
 	base_mass = KILOS
 	brake_force = KILOS * 8.0
 	var each := KILOS / 3.0
-	suspension_length = 0.16
-	suspension_rest = 0.10
+	suspension_length = 0.12
+	suspension_rest = 0.075
 	spring = each * 9.8 / (suspension_length - suspension_rest)
 	damping = 0.7 * 2.0 * sqrt(spring * each) * 0.6
-	third_person_distance = 3.6
-	third_person_height = 1.1
+	third_person_distance = 3.0
+	third_person_height = 0.9
 
 func _engine() -> void:
 	super()
@@ -108,13 +108,13 @@ func _add_battery() -> void:
 	var P := preload("res://addons/tld_items/car01_parts.gd")
 	var box: AABB = P.box_of(b)
 	b.basis = Basis()
-	b.position = at(0.352, 0.20, -0.375) - box.get_center()
+	b.position = Body.real(0.213, 0.340, -0.306) - box.get_center()
 	b.base = b.transform
 	b.update_shapes()
 
 # What you bump into and stand on: [left, right, back, front, bottom, top], and "s" for what you can look and reach through.
 const WALLS := [
-	[-0.60, 0.60, -0.64, 0.64, -0.55, -0.465], [-0.34, 0.34, 0.60, 0.98, -0.46, -0.05], [-0.60, 0.60, 0.95, 1.05, -0.46, -0.10],
+	[-0.36, 0.60, -0.64, 0.64, -0.56, -0.508], [-0.60, -0.36, -0.64, 0.64, -0.55, -0.465], [-0.34, 0.34, 0.60, 0.98, -0.46, -0.05], [-0.60, 0.60, 0.95, 1.05, -0.46, -0.10],
 	[-0.55, -0.34, 0.64, 0.95, -0.36, -0.10], [0.34, 0.55, 0.64, 0.95, -0.36, -0.10],
 	[0.45, 0.63, -0.60, 0.64, -0.47, 0.10], [0.42, 0.47, -0.55, 0.45, 0.10, 0.64, "s"],
 	[-0.60, 0.60, -0.72, -0.60, -0.47, 0.05], [-0.42, 0.42, -0.62, -0.555, 0.05, 0.13], [-0.42, 0.42, -0.62, -0.555, 0.13, 0.45, "s"], [-0.42, 0.42, -0.62, -0.555, 0.45, 0.66],
@@ -138,7 +138,7 @@ func _take_shapes(body: Node3D, _doors: Array = []) -> void:
 	var lo := at(0, 0.64, 0.10)
 	var hi := at(0, 0.36, 0.64)
 	var d := hi - lo
-	_shape(i, Vector3(0.74, d.length(), 0.04), Transform3D(Basis(Vector3.RIGHT, atan2(d.z, d.y)), (lo + hi) * 0.5), true)
+	_shape(i, Vector3(0.58, d.length(), 0.03), Transform3D(Basis(Vector3.RIGHT, atan2(d.z, d.y)), (lo + hi) * 0.5), true)
 
 func _shape(i: int, size: Vector3, where: Transform3D, see: bool) -> void:
 	var c := CollisionShape3D.new()
@@ -152,7 +152,7 @@ func _shape(i: int, size: Vector3, where: Transform3D, see: bool) -> void:
 	add_child(c)
 
 func _look_box(_body: Node3D) -> AABB:
-	return AABB(at(-0.67, 1.05, -0.58), Vector3(1.34, 1.29, 1.82))
+	return AABB(at(-0.67, 1.05, -0.58), Vector3(1.34, 1.29, 1.82) * Body.S)
 
 func _process(dt: float) -> void:
 	super(dt)
@@ -166,8 +166,22 @@ func _process(dt: float) -> void:
 		_needle.basis = Basis(Vector3.RIGHT, 0.0997) * Basis(Vector3.UP, deg_to_rad(130.0 - 2.6 * _shown))
 
 # Sitting down with the door open, E is for getting out and not for the mirror on that door.
+# From outside the seat would be in the way of the engine, the battery and the radio, they're that close together.
 func aim_of(by: Node3D) -> Dictionary:
 	var a := super(by)
 	if a.get("kind", "") == "mirror" and _door and _door.amount > 0.3 and seat_of(by) >= 0 and _door.is_ancestor_of(mirrors[int(a.index)]):
 		return {}
+	if a.get("kind", "") == "seat" and seat_of(by) < 0 and by.has_method("aim_ray"):
+		var ray: Array = by.call("aim_ray")
+		var inv := global_transform.affine_inverse()
+		var from: Vector3 = inv * (ray[0] as Vector3)
+		var dir := (inv.basis * (ray[1] as Vector3)).normalized()
+		var near := 2.5
+		for i in mounts.size():
+			var m := mounts[i]
+			if m.mounted and m.removable and str(m.name) in ["Part_EngineSlot", "Battery", "Part_RadioSlot"] and m.ray_hit(from, dir) < near:
+				var t := m.ray_mesh(from, dir)
+				if t >= 0.0 and t < near:
+					near = t
+					a = { kind = "part", index = i }
 	return a
