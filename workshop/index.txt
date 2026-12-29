@@ -74,10 +74,10 @@ file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f
 file	fps-boost	mod.gd	dab05f0e9ad9185fe6975ded1f50f53337dbf68d2680edc1951c4f8cb4e1b0e1	13181
 file	fps-boost	mod.txt	3dbf331378467408a3d7220af7ef71f87f2eaa101b199a7c7b3ffde8a159df33	237
 file	fps-boost	rest.gd	649191a4b7b2488af7e4cecdc2b2c24e566dd62e6c8acc037213bc4741cc2ed9	3311
-mod	garage	1.0	Saved cars	CubePixels420	Save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Glovebox page, Tools, Saved cars.
+mod	garage	1.0	Saved cars	CubePixels420	Save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars.
 part	garage
 file	garage	mod.gd	bc36bbe6a9c0bd7824733ff7e97c206b965804b3f56ed59db3b2b87791b94ebd	9377
-file	garage	mod.txt	30ff969c0b858a4b52c3c8e0be1c6d78d210d6e90011fbe338bb9d1cb932071f	201
+file	garage	mod.txt	a9926251be60b695b7d12e6bc866ab3891ffe3356a3527dc6b8d25950f99ccb3	196
 mod	gas-bladder	1.0	Gas bladder	CubePixels420	Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back.
 part	gas-bladder
 file	gas-bladder	fluids.gd	d3cf143db12b3d62254b98bd6e576f1f0b9d3f3066ee3ff5c6c9a7839654bf5e	3035
@@ -223,7 +223,7 @@ change	1.8, December 29, 2026	Fixed: a siphon hose lying in a car or truck no lo
 change	1.8, December 29, 2026	Wheels: the menu has one high-grip wheel. Its settings icon picks what it's for (car, large, bicycle, bus or truck) and the rim. The NT03 and big rig wheels have normal grip now, and you can find them in the world too.
 change	1.8, December 29, 2026	New look for the fast engine: a big V8 with red valve covers, a round red air cleaner, headers, belts and pulleys that turn.
 change	1.8, December 29, 2026	New: supercharger and turbocharger for every engine. Take the engine out, hold the part, look at the engine and click. One supercharger and two turbos fit on one engine. R takes them off again. The supercharger whines, the turbo whistles, and its valve blows off when you let go of the gas.
-change	1.8, December 29, 2026	New: save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Settings, Saved cars.
+change	1.8, December 29, 2026	New: save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
