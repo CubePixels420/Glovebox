@@ -4,7 +4,20 @@ extends Node3D
 # Tap to open or close. Hold and move the mouse, or scroll, to put something exactly where you want it.
 
 const Model := preload("model.gd")
-const SOUND := "res://assets/items/cars/_shared/loff02.ogg"
+const Pull := preload("pull.gd")
+const SND := "res://assets/shared/sounds/"
+const PARTS := "res://assets/items/pickupable/parts/"
+const FRIDGE := "res://assets/items/pickupable/bigger/fridge/fridge_door_"
+const CLICK := "res://assets/items/cars/_shared/loff02.ogg"
+# What it sounds like: opening, closing, pitch, loudness. All of them are the game's own.
+const SOUNDS := {
+	"cupboard": [SND + "wood_door_open.ogg", SND + "wood_door_close.ogg", 1.35, -9.0], "drawer": [SND + "wood_door_open.ogg", SND + "wood_door_close.ogg", 1.7, -10.0], "seat": [SND + "wood_door_open.ogg", SND + "wood_door_close.ogg", 0.9, -8.0],
+	"bathroom door": [SND + "wood_door_open.ogg", SND + "wood_door_close.ogg", 1.0, -4.0], "fridge": [FRIDGE + "open.ogg", FRIDGE + "close.ogg", 1.0, -3.0], "freezer": [FRIDGE + "open.ogg", FRIDGE + "close.ogg", 1.2, -5.0],
+	"oven": [PARTS + "_shared/open_trunk.ogg", SND + "close_trunk.ogg", 1.5, -11.0], "engine cover": [PARTS + "_shared/open_trunk.ogg", SND + "close_trunk.ogg", 1.0, -8.0], "roof hatch": [PARTS + "_shared/open_trunk.ogg", SND + "close_trunk.ogg", 1.3, -9.0],
+	"mirror cabinet": [CLICK, PARTS + "car06/car06_sun_roof/glassClose.ogg", 1.2, -8.0], "window": [PARTS + "car06/car06_sun_roof/glassMetalSliding.ogg", PARTS + "car06/car06_sun_roof/glassClose.ogg", 1.0, -6.0], "small window": [PARTS + "car06/car06_sun_roof/glassMetalSliding.ogg", PARTS + "car06/car06_sun_roof/glassClose.ogg", 1.25, -9.0],
+	"curtain": [SND + "leathersound.ogg", SND + "leathersound.ogg", 1.15, -8.0], "armrest": [SND + "leathersound.ogg", CLICK, 1.0, -9.0], "toilet lid": ["res://assets/items/pickupable/bigger/coffin/lid_close.ogg", "res://assets/items/pickupable/bigger/coffin/lid_close.ogg", 1.6, -12.0], "toilet seat": [CLICK, CLICK, 0.8, -8.0],
+	"power flap": [SND + "open_can.ogg", SND + "close_can.ogg", 1.0, -8.0], "water cap": [SND + "open_can.ogg", SND + "close_can.ogg", 1.0, -8.0], "fuel flap": [SND + "open_can.ogg", SND + "close_can.ogg", 1.0, -8.0], "glovebox": [CLICK, CLICK, 1.0, -5.0], "ashtray": [CLICK, CLICK, 1.4, -8.0] }
+const SWITCH := "res://Audio/lightswitch1.ogg"
 const SPEED := 3.2
 const NEAR := 2.4
 
@@ -22,9 +35,14 @@ const SWITCHES := { "SwitchLiving": "living room light", "SwitchKitchen": "kitch
 const FREE := ["SinkTap", "CookerKnob", "HeaterKnob"]
 # Lifting a seat works at its edge, the rest of it is for sitting on.
 const EDGE := { "DinetteSeatFront": 1.0, "DinetteSeatRear": 1.0, "SofaSeatA": -1.0, "SofaSeatB": -1.0 }
+# Cab windows go by their cranks, so that looking at a door gets you the door. The toilet seat is for sitting on.
+const NO_AIM := ["WindowL", "WindowR", "ToiletSeat"]
+const FROM_INSIDE := ["WindowCrank_", "VentWindow"]
 const NOT_WITH := { "BathDoor": "OvenDoor", "OvenDoor": "BathDoor" }
 
 signal changed(what: String, amount: float)
+
+var notes := {}              # what else to say about something: its name -> a function that gives the text
 
 var car: RigidBody3D
 var vehicle: Node:           # what the player ends up aiming at
@@ -34,7 +52,8 @@ var by_name := {}
 var _aimed := -1
 var _busy := {}
 var _wall: CollisionShape3D
-var _sound: AudioStreamPlayer3D
+var _pull := Pull.new()
+var _leaving := false        # nothing useful in view while seated: offers to get out
 
 func _enter_tree() -> void:
 	add_to_group(&"aim_mesh")
@@ -62,19 +81,18 @@ func _ready() -> void:
 				box.position.x = box.end.x - keep
 			box.size.x = keep
 		var e := { name = n, node = node, rest = node.transform, type = str(m.type), axis = Vector3(a[0], a[1], a[2]).normalized(), open = float(m.open), box = box,
-			amount = 0.0, shown = 0.0, until = 0, switch = SWITCHES.has(n), after = str(m.get("after", "")), title = _title(n), window = "" }
+			amount = 0.0, shown = 0.0, until = 0, curtain = n.contains("Curtain"), noaim = n in NO_AIM, inside = FROM_INSIDE.any(func(k: String) -> bool: return n.begins_with(k)), side = -1.0 if n.ends_with("L") else 1.0, full = 1.0, wide = 0.0, switch = SWITCHES.has(n), after = str(m.get("after", "")), title = _title(n), window = "" }
 		if float(e.open) == 0.0 and e.type == "spin":
 			e.open = PI
+		if e.curtain:
+			# How wide it is gathered up, and how much wider when it's drawn.
+			e.wide = absf((e.rest.basis * node.get_aabb().size).dot(e.axis))
+			e.full = 1.0 + absf(e.open) / maxf(e.wide, 0.05)
 		if n.begins_with("WindowCrank_"):
 			e.window = "Window" + n.right(1)
 			e.open = -absf(e.open)
 		by_name[n] = list.size()
 		list.append(e)
-	_sound = AudioStreamPlayer3D.new()
-	_sound.stream = load(SOUND) if ResourceLoader.exists(SOUND) else null
-	_sound.max_distance = 18.0
-	_sound.volume_db = -6.0
-	add_child(_sound)
 	# The bathroom door is one you can't walk through.
 	_wall = CollisionShape3D.new()
 	_wall.name = "BodyShapeBathDoor"
@@ -112,41 +130,62 @@ func _to_car(e: Dictionary) -> Transform3D:
 
 func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
 	_aimed = -1
+	_leaving = false
 	if not is_inside_tree():
 		return INF
+	var me: Node3D = car.call("_local_occupant")
+	var near := NEAR
+	if me != null and car.call("in_the_back", car.call("seat_of", me)):
+		near = 1.25
 	var inv := car.global_transform.affine_inverse()
 	var f := inv * from
 	if absf(f.x) > 1.15 + NEAR or f.z > 3.6 + NEAR or f.z < -3.4 - NEAR or f.y > 2.6 + NEAR:
 		return INF
 	var d := (inv.basis * dir).normalized()
-	var best := minf(most + 0.025, NEAR)
+	var best := minf(most + 0.025, near)
 	for i in list.size():
 		var e: Dictionary = list[i]
 		var node: Node3D = e.node
-		if not is_instance_valid(node) or not node.is_visible_in_tree():
+		if e.noaim or not is_instance_valid(node) or not node.is_visible_in_tree():
 			continue
 		if not e.has("inv"):
-			e.inv = _to_car(e).affine_inverse()
-			e.mid = (e.inv as Transform3D).affine_inverse() * (e.box as AABB).get_center()
-			e.far = (e.box as AABB).size.length() * 0.5
+			e.fwd = _to_car(e)
+			e.inv = (e.fwd as Transform3D).affine_inverse()
+			e.mid = (e.fwd as Transform3D) * (e.box as AABB).get_center()
+			e.far = ((e.fwd as Transform3D).basis * (e.box as AABB).size).length() * 0.5
 		var to: Vector3 = (e.mid as Vector3) - f
 		var along := to.dot(d)
 		if along < -float(e.far) or along - float(e.far) > best or (to - d * along).length_squared() > float(e.far) * float(e.far):
 			continue
+		if e.inside:
+			var door := node.get_parent() as Node3D
+			if (door.global_transform.affine_inverse() * from).x * float(e.side) > 0.0:
+				continue
 		var t: Transform3D = e.inv
 		var lf := t * f
 		if (e.box as AABB).has_point(lf):
 			continue
 		var hit: Variant = (e.box as AABB).intersects_ray(lf, t.basis * d)
 		if hit is Vector3:
-			var at := lf.distance_to(hit)
+			var at := f.distance_to((e.fwd as Transform3D) * (hit as Vector3))
 			if at < best:
 				best = at
 				_aimed = i
-	return best if _aimed >= 0 else INF
+	if _aimed >= 0:
+		return best
+	if me != null and car.call("exit_looking", me) and (car.call("aim_of", me) as Dictionary).is_empty() and not _thing_ahead(from, dir, minf(most, 2.2) + 0.05):
+		_leaving = true
+		return 0.5
+	return INF
+
+# A cup on the table comes before getting up.
+func _thing_ahead(from: Vector3, dir: Vector3, far: float) -> bool:
+	var q := PhysicsRayQueryParameters3D.create(from, from + dir * far, Layers.PROPS | Layers.INTERACT, [car.get_rid()])
+	q.collide_with_areas = true
+	return not car.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 func can_interact(_by: Node) -> bool:
-	return _aimed >= 0
+	return _aimed >= 0 or _leaving
 
 func _it() -> Dictionary:
 	if _aimed < 0:
@@ -155,9 +194,13 @@ func _it() -> Dictionary:
 	return list[by_name[e.window]] if e.window != "" and by_name.has(e.window) else e
 
 func get_interact_text() -> String:
+	if _leaving:
+		return "Get out" if not car.call("in_the_back", car.call("seat_of", car.call("_local_occupant"))) else "Stand up"
 	var e := _it()
 	if e.is_empty():
 		return ""
+	if e.curtain:
+		return "Open the curtain" if e.amount > 0.5 else "Close the curtain"
 	if e.switch:
 		return "Turn %s the %s" % ["off" if e.amount > 0.5 else "on", e.title]
 	if _free(e.name):
@@ -168,6 +211,10 @@ func get_interact_text() -> String:
 
 func get_aim_value() -> String:
 	var e := _it()
+	if not e.is_empty() and notes.has(e.name):
+		return str((notes[e.name] as Callable).call())
+	if not e.is_empty() and e.curtain:
+		return ""
 	return "" if e.is_empty() or e.switch or e.amount < 0.02 or e.amount > 0.98 else "%d%%" % roundi(float(e.amount) * 100.0)
 
 static func _free(n: String) -> bool:
@@ -177,34 +224,43 @@ static func _free(n: String) -> bool:
 	return false
 
 func wants_drag() -> bool:
-	return true
+	return not _leaving
 
 func takes_wheel() -> bool:
 	return true
 
 var _held := -1
 
-func use_press(_by: Node) -> void:
+func use_press(by: Node) -> void:
+	_held = -1
+	if _leaving:
+		_leaving = false
+		car.call("request_seat", by, -1)
+		return
 	_held = by_name[_it().name] if _aimed >= 0 else -1
+	_pull.begin()
 	_claim(_held)
 
-func use_drag(delta: Vector2, _by: Node) -> void:
+func use_drag(delta: Vector2, by: Node) -> void:
 	if _held < 0 or list[_held].switch:
 		return
 	var e := list[_held]
-	var step := delta.y
-	var cam := get_viewport().get_camera_3d()
-	if cam and not _free(e.name):
-		# Which way its middle goes on the screen when it opens a little more.
-		var t: Transform3D = (e.node as Node3D).get_parent().global_transform
-		var mid: Vector3 = (e.node.get_aabb() as AABB).get_center()
-		var a := t * (_pose(e, e.amount) * mid)
-		var b := t * (_pose(e, e.amount + 0.02) * mid)
-		var w := (b - a) / 0.02
-		var s := Vector2(w.dot(cam.global_basis.x), -w.dot(cam.global_basis.y))
-		if s.length() > 0.12:
-			step = delta.dot(s) / s.length_squared() * maxf(cam.global_position.distance_to(a), 0.3)
-	_move(_held, float(e.amount) + step)
+	if _free(e.name):
+		_move(_held, float(e.amount) + delta.y)
+		return
+	var view: Basis = by.call("look_basis")
+	var eye: Vector3 = by.call("eye_position")
+	var on: Transform3D = ((e.node as Node3D).get_parent() as Node3D).global_transform
+	var grip := _grip(e)
+	_move(_held, _pull.move(get_instance_id() + _held, delta, float(e.amount), func(a: float) -> Vector3: return on * (_pose(e, a) * grip), view, eye, 0.0 if e.type == "slide" else absf(e.open)))
+
+# The end of it that your hand has: away from the hinge.
+func _grip(e: Dictionary) -> Vector3:
+	var b: AABB = (e.node as MeshInstance3D).get_aabb()
+	if not e.curtain:
+		return b.get_center() * 2.0 if e.type != "slide" else b.get_center()
+	var way: Vector3 = (e.rest as Transform3D).basis.inverse() * (e.axis as Vector3)
+	return b.get_center() + way * float(e.wide) * 0.5
 
 func use_release(_by: Node, tap: bool) -> void:
 	if tap and _held >= 0:
@@ -219,10 +275,39 @@ func hand_target(_by: Node) -> Array:
 
 func flip(i: int) -> void:
 	_move(i, 0.0 if float(list[i].amount) > 0.5 else 1.0)
-	if _sound.stream:
-		_sound.global_position = (list[i].node as Node3D).global_position
-		_sound.pitch_scale = 1.7 if list[i].switch else randf_range(0.85, 1.1)
-		_sound.play()
+
+func _play(path: String, at: Vector3, pitch: float, db: float) -> void:
+	if not ResourceLoader.exists(path) or not is_inside_tree():
+		return
+	var p := AudioStreamPlayer3D.new()
+	p.stream = load(path)
+	p.max_distance = 22.0
+	p.unit_size = 4.0
+	p.pitch_scale = pitch * randf_range(0.95, 1.05)
+	p.volume_db = db
+	p.bus = &"Effects" if AudioServer.get_bus_index(&"Effects") >= 0 else &"Master"
+	add_child(p)
+	p.position = at
+	p.finished.connect(p.queue_free)
+	p.play()
+
+# Everybody hears it: it goes by what moved, not by who moved it.
+func _heard(e: Dictionary, was: float) -> void:
+	var now := float(e.shown)
+	var at := _to_car(e) * (e.box as AABB).get_center()
+	if e.switch:
+		if (was < 0.5) != (now < 0.5):
+			_play(SWITCH, at, 1.0, -6.0)
+		return
+	if _free(e.name):
+		if was <= 0.001 or now <= 0.001:
+			_play(CLICK, at, 1.5, -10.0)
+		return
+	var k: Array = SOUNDS.get(e.title, [CLICK, CLICK, 1.0, -6.0])
+	if was <= 0.001 and now > 0.001 or e.curtain and was >= 0.999 and now < 0.999:
+		_play(k[0], at, k[2], k[3])
+	elif was > 0.001 and now <= 0.001 and not e.curtain:
+		_play(k[1], at, k[2], k[3])
 
 func _move(i: int, to: float) -> void:
 	var e := list[i]
@@ -267,6 +352,10 @@ func _looked_at() -> bool:
 
 func _pose(e: Dictionary, t: float) -> Transform3D:
 	var r: Transform3D = e.rest
+	if e.curtain:
+		# It hangs from its outer end and gets wider towards the middle of the window.
+		var a := (e.axis as Vector3).abs()
+		return Transform3D(Basis.from_scale(Vector3.ONE + a * (float(e.full) - 1.0) * t) * r.basis, r.origin)
 	match str(e.type):
 		"slide":
 			return Transform3D(r.basis, r.origin + (e.axis as Vector3) * float(e.open) * t)
@@ -279,7 +368,9 @@ func _process(dt: float) -> void:
 		return
 	for i: int in _busy.keys():
 		var e := list[i]
+		var was := float(e.shown)
 		e.shown = move_toward(e.shown, e.amount, dt * SPEED * (1.0 if _held != i else 6.0))
+		_heard(e, was)
 		_show(i)
 		if e.shown == e.amount:
 			_busy.erase(i)
@@ -287,6 +378,8 @@ func _process(dt: float) -> void:
 func _show(i: int) -> void:
 	var e := list[i]
 	if is_instance_valid(e.node):
+		if e.curtain:
+			_cloth(e)
 		(e.node as Node3D).transform = _pose(e, e.shown)
 	e.erase("inv")
 	if e.name.begins_with("Window"):
@@ -297,6 +390,58 @@ func _show(i: int) -> void:
 	if e.name == "BathDoor" and _wall:
 		_wall.disabled = e.shown > 0.25
 	changed.emit(e.name, e.shown)
+
+static var _drawn := {}      # curtain -> its shape without the tie
+
+# Gathered up it's tied to the side. As soon as it's pulled it hangs straight, and its pattern stays the right size.
+func _cloth(e: Dictionary) -> void:
+	var m := e.node as MeshInstance3D
+	if not e.has("tied"):
+		e.tied = m.mesh
+	if float(e.shown) < 0.02:
+		m.mesh = e.tied
+		return
+	if not _drawn.has(e.name):
+		_drawn[e.name] = _untie(e.tied, (e.rest as Transform3D).basis.inverse() * (e.axis as Vector3), e.wide, e.full)
+	m.mesh = _drawn[e.name]
+
+static func _untie(from: Mesh, way: Vector3, wide: float, full: float) -> Mesh:
+	var out := ArrayMesh.new()
+	for s in from.get_surface_count():
+		var mat := from.surface_get_material(s)
+		if mat == null or not mat.resource_name.begins_with("curtain"):
+			continue
+		var a := from.surface_get_arrays(s)
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var uv: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]
+		# How wide it is at each height.
+		var rows := {}
+		for p in v:
+			var k := roundi(p.y / 0.06)
+			rows[k] = maxf(rows.get(k, 0.0), p.dot(way))
+		var i0 := 0
+		var i1 := 0
+		for i in v.size():
+			if absf(v[i].y - v[0].y) < 0.02:
+				if v[i].dot(way) < v[i0].dot(way):
+					i0 = i
+				if v[i].dot(way) > v[i1].dot(way):
+					i1 = i
+		var per := (uv[i1] - uv[i0]) / maxf(v[i1].dot(way) - v[i0].dot(way), 0.01)
+		for i in v.size():
+			var x := v[i].dot(way)
+			var y := roundi(v[i].y / 0.06)
+			var w := float(rows[y])
+			for n: int in [y - 1, y + 1]:
+				w = maxf(w, float(rows.get(n, 0.0)))
+			var to := x * wide / maxf(w, 0.02)
+			v[i] += way * (to - x)
+			uv[i] += per * (to * full - x)
+		a[Mesh.ARRAY_VERTEX] = v
+		a[Mesh.ARRAY_TEX_UV] = uv
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		out.surface_set_material(out.get_surface_count() - 1, mat)
+	return out if out.get_surface_count() > 0 else from
 
 # Doors carry their windows along, so where those are has to be looked up again.
 func doors_moved() -> void:

@@ -5,6 +5,9 @@ extends "res://addons/tld_items/tld_car.gd"
 const Body := preload("body.gd")
 const Fit := preload("fit.gd")
 const Dash := preload("dash.gd")
+const Toilet := preload("toilet.gd")
+const Kit := preload("kit.gd")
+const Beds := preload("beds.gd")
 const DONOR := "res://assets/items/cars/full/car07_full/car07_full.tscn"
 const KILOS := 2700.0
 const INSIDE := AABB(Vector3(-1.12, 0.05, -2.5), Vector3(2.24, 2.4, 6.0))
@@ -59,6 +62,20 @@ func _after() -> void:
 	dash.car = self
 	dash.fit = fit
 	add_child(dash)
+	var wc := Toilet.new()
+	wc.name = "Toilet"
+	wc.car = self
+	wc.fit = fit
+	add_child(wc)
+	var kit := Kit.new()
+	kit.name = "Kit"
+	kit.car = self
+	add_child(kit)
+	var beds := Beds.new()
+	beds.name = "Beds"
+	beds.car = self
+	beds.first = BED
+	add_child(beds)
 	# The ladder at the back goes up to the roof.
 	var climb := Ladder.new()
 	climb.name = "RoofLadder"
@@ -182,8 +199,13 @@ func _add_battery() -> void:
 	b.base = b.transform
 	b.update_shapes()
 
-# Where people sit, besides the driver: next to the driver, at the table and on the sofa.
-const SITS := [[0.5, 1.60, 1.20, 0.0], [-0.92, 0.84, 1.27, 0.0, "back"], [-0.60, 0.84, 1.27, 0.0, "back"], [-0.92, -0.14, 1.27, 0.0], [-0.60, -0.14, 1.27, 0.0], [0.72, 0.33, 1.28, 1.0], [0.72, 0.81, 1.28, 1.0]]
+# Where people sit, besides the driver: next to the driver, at the table, on the sofa and on the toilet.
+const THRONE := 8
+const SITS := [[0.5, 1.60, 1.20, 0.0], [-0.92, 0.84, 1.27, 0.0, "back"], [-0.60, 0.84, 1.27, 0.0, "back"], [-0.92, -0.14, 1.27, 0.0], [-0.60, -0.14, 1.27, 0.0], [0.72, 0.33, 1.28, 1.0], [0.72, 0.81, 1.28, 1.0], [0.875, -1.94, 1.47, 0.0]]
+
+# Where the eyes are of somebody lying down, his head on the left side of the RV: two in the back, one over the cab.
+const BED := 9
+const LIES := [[-0.70, -3.10, 1.66], [-0.70, -2.69, 1.66], [-0.68, 1.70, 2.375]]
 
 func _add_seats(_sits: Array[Vector3], steer_node: Node3D) -> void:
 	var all: Array[Vector3] = [at(-0.5, 1.60, 1.20)]
@@ -196,19 +218,69 @@ func _add_seats(_sits: Array[Vector3], steer_node: Node3D) -> void:
 		if s[3] != 0.0:
 			side[p] = PI * 0.5
 	super(all, steer_node)
-	for i in 8:
+	for i in 9:
 		var sp := get_node_or_null("SitPoint%d" % i) as Node3D
 		var st := get_node_or_null("Seat%d" % i) as Node3D
 		if sp and st and side.has(sp.position):
 			sp.rotation.y = side[sp.position]
 			st.rotation.y = side[sp.position]
 			st.position = sp.position + Vector3(0, 0.66, 0)
+	var wc := get_node_or_null("Seat%d" % THRONE)
+	if wc:
+		wc.set("title", "Toilet")
+	for i in LIES.size():
+		var p: Array = LIES[i]
+		var bed := VehicleSeat.new()
+		bed.index = BED + i
+		bed.name = "Seat%d" % bed.index
+		bed.title = "Bed"
+		bed.position = at(p[0], p[1], p[2])
+		bed.basis = Basis(Vector3.BACK, Vector3.LEFT, Vector3.DOWN)
+		bed.exits = PackedVector3Array([Vector3(1.7, 0.0, bed.position.z)])
+		bed.head_min = Vector3(-0.1, -0.1, -0.12)
+		bed.head_max = Vector3(0.1, 0.05, 0.0)
+		bed.enter_look = Vector2(0.0, -0.95)
+		bed.cushion_offset = Vector3(0.0, -0.72, 0.21)
+		bed.cushion_size = Vector3(1.7, 0.1, 0.40 if i < 2 else 0.9)  # as the RV measures it
+		bed.has_backrest = false
+		add_child(bed)
+
+func get_interact_text() -> String:
+	if _last_aim.get("kind", "") == "seat" and int(_last_aim.index) >= BED:
+		return "Lie down" if is_free(int(_last_aim.index)) else "Somebody is lying here"
+	return super()
+
+func in_the_back(seat: int) -> bool:
+	return seat >= 2
+
+# While you sit, E is for getting up. Other seats would only be in the way of that; next to the driver you can still slide over.
+func aim_of(by: Node3D) -> Dictionary:
+	var a := super(by)
+	var mine := seat_of(by)
+	if mine >= 0 and a.get("kind", "") == "seat" and (in_the_back(mine) or in_the_back(int(a.index))):
+		return {}
+	# The rail of the bunk would be in the way of the bed behind it.
+	if mine < 0 and a.is_empty() and by.has_method("aim_ray"):
+		var ray: Array = by.call("aim_ray")
+		var inv := global_transform.affine_inverse()
+		var from: Vector3 = inv * (ray[0] as Vector3)
+		if INSIDE.has_point(from) and VehicleMount.ray_box(from, inv.basis * (ray[1] as Vector3).normalized(), Transform3D(Basis(), at(0.0, 1.70, 2.27)), Vector3(2.0, 0.32, 1.0)) < 2.2:
+			return { kind = "seat", index = BED + 2 }
+	return a
+
+# From the table, the sofa and the toilet you get up whichever way you look. In the cab, looking to the back works as well.
+func exit_looking(ch: Node3D) -> bool:
+	if in_the_back(seat_of(ch)) or super(ch):
+		return true
+	return ch.has_method("look_basis") and (global_basis.inverse() * -(ch.call("look_basis") as Basis).z).z > 0.2
 
 # You get up into the RV, not out through its wall. In the cab, looking back does that too.
 func exit_position(seat: int) -> Vector3:
 	if seat < 0 or seat >= seats.size() or global_basis.y.normalized().y < 0.5:
 		return super(seat)
 	var p := seats[seat].position
+	if seat >= BED:
+		return global_transform * at(0.0, -2.0 if p.z > 0.0 else 0.80, 0.86)
 	var cab := p.z < at(0, 1.15, 0).z
 	if cab:
 		var ch: Node = _leaving.get(seat)

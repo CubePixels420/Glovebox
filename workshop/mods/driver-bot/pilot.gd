@@ -1,11 +1,16 @@
 extends Node3D
 # Sits in the driver seat for the robot and works the pedals and the wheel. Only the player whose game moves the car runs this.
 
+const Rig := preload("rig.gd")
+const Box := preload("box.gd")
+const Yard := preload("yard.gd")
 const LANE := 1.8            # metres right of the middle of the road
 const STOP_NEAR := 70.0      # a building this close to the road is one to stop at
 const HARD := 2.6            # m/s2 it brakes with
 const SIDEWAYS := 2.4        # m/s2 in bends
 const SEG := 100.0
+const TRACKS: Array[StringName] = [&"tld_house_road", &"tld_lake_road"]     # the dirt tracks to houses and lakes
+const ON_TRACK := 22.0       # this close to one he takes it
 
 var car: RigidBody3D
 var place: Node
@@ -25,10 +30,26 @@ var stops: Array = []        # [how far along the road, the building]
 var done := {}
 var waiting := -1.0
 var at_stop: Object
+var rig: RefCounted          # his moving parts
+var box: Node3D              # the button and the dial
+var track := PackedVector2Array()     # the dirt track he's on, from the house to the road
+var _run := PackedFloat32Array()      # how far along each of its points is
+var yard: RefCounted         # works out how to get out of a tight spot
+var _at := 0                 # how far along its path he is
+var _wait := 0.0
+var _axle := 1.2             # where the back wheels are
+var _high := 0.6
+var _slowing := false
+var _pedal := 0.0
 var _look_t := 0.0
+var _scan_t := 0.0
+var _bend := 99.0            # what the bends ahead allow, m/s
+var _holds := Vector2(2.4, 2.6)      # m/s2 his tyres hold sideways, and when braking
+var _holds_t := 0.0
 var _key_t := 0.0
 var _still := 0.0
-var _back := 0.0
+var _clear := false
+var _no_way := 0
 var _side := 1.0
 var _side_t := 0.0
 var _told := ""
@@ -39,9 +60,30 @@ var _nose := 0.6
 func _ready() -> void:
 	position = place.position + Vector3(0, 0.66, 0.05)
 	process_physics_priority = -10     # before the car reads its driver
+	box = Box.new()
+	box.name = "Box"
+	box.pilot = self
+	add_child(box)
 
 func _exit_tree() -> void:
 	_leave()
+
+func _process(dt: float) -> void:
+	if not place.mounted:
+		rig = null
+		return
+	if rig == null or not rig.fine():
+		rig = Rig.of(place, car)
+		if rig == null:
+			return
+		if _alone() and not box.touched:
+			box.halted = true
+			say("Press the red button on his shoulder and he rides off.")
+	var cam := get_viewport().get_camera_3d()
+	if cam and cam.global_position.distance_squared_to(car.global_position) < 1600.0:
+		var push := float(car.get("throttle_input"))
+		var v: float = car.call("forward_speed")
+		rig.step(dt, push * v < -0.05 or car.get("handbrake_on") == true and absf(v) < 0.5, push * v >= 0.0 and absf(push) > 0.1)
 
 func _seated() -> bool:
 	var who: Array = car.get("occupants")
@@ -53,16 +95,22 @@ func _leave() -> void:
 	intent.move = Vector2.ZERO
 	going = false
 
+# A motorbike with one saddle has no room for you, so he rides that on his own, while you're around.
+func _alone() -> bool:
+	return (car.get("seats") as Array).size() == 1
+
 func _aboard() -> bool:
+	if _alone():
+		return not box.halted and _near(250.0)
 	var who: Array = car.get("occupants")
 	for i in range(1, who.size()):
 		if is_instance_valid(who[i]):
 			return true
 	return int(car.get("_riders")) > 0
 
-func _near() -> bool:
+func _near(far := 30.0) -> bool:
 	for p: Node3D in get_tree().get_nodes_in_group(&"player"):
-		if p.global_position.distance_squared_to(car.global_position) < 900.0:
+		if p.global_position.distance_squared_to(car.global_position) < far * far:
 			return true
 	return false
 
@@ -95,15 +143,15 @@ func _physics_process(dt: float) -> void:
 	if who[0] == null:
 		who[0] = self
 	intent.jump = false
-	if not on:
+	if not on or box.halted:
 		if going:
-			say("Waiting. It only drives with someone inside.")
+			say("Waiting. It only drives with someone inside." if not on and not _alone() else "Stopped. The red button on his shoulder makes him drive on.")
 		going = false
 		waiting = -1.0
-		_stop(dt)
+		_stop()
 		return
 	if not going and not _begin():
-		_stop(dt)
+		_stop()
 		return
 	_drive(dt)
 
@@ -111,13 +159,17 @@ func _hold() -> void:
 	if "handbrake_on" in car:
 		car.set("handbrake_on", true)
 
-func _stop(_dt: float) -> void:
+func _drop_brake() -> void:
+	if "handbrake_on" in car:
+		car.set("handbrake_on", false)
+
+func _stop() -> void:
 	var v: float = car.call("forward_speed")
 	if absf(v) < 0.8:
 		intent.move = Vector2.ZERO
 		_hold()
 	else:
-		intent.move = Vector2(0, -0.7 * signf(v))
+		intent.move = Vector2(0, -clampf(absf(v) * 0.12, 0.25, 0.7) * signf(v))
 
 func say(t: String) -> void:
 	if t != _told:
@@ -135,15 +187,23 @@ func _begin() -> bool:
 	for w: Node3D in car.get("wheels"):
 		z0 = minf(z0, w.position.z)
 		z1 = maxf(z1, w.position.z)
-	_long = clampf(z1 - z0, 1.5, 8.0) if z1 > z0 else 2.5
-	var box: AABB = car.get("_body_box")
-	_front = -box.position.z
-	_nose = box.position.y + minf(box.size.y * 0.35, 0.8)
+	_long = clampf(z1 - z0, 1.2, 8.0) if z1 > z0 else 2.5
+	_axle = z1 if z1 > z0 else 1.2
+	var b: AABB = car.get("_body_box")
+	_front = -b.position.z
+	_nose = b.position.y + minf(b.size.y * 0.35, 0.8)
+	yard = null
+	_wait = 0.0
+	_still = 0.0
+	_pedal = 0.0
+	_slowing = false
 	var s := _along()
-	var d: Vector3 = _line(s)[1]
-	way = 1.0 if d.dot(-car.global_basis.z) >= 0.0 else -1.0
+	_find_track(s)
+	_pick_way(s)
 	going = true
 	_told = ""
+	_clear = false           # looks before he sets off
+	_no_way = 0
 	_find_stops(s)
 	# The building you start at doesn't count.
 	for e: Array in stops:
@@ -151,8 +211,22 @@ func _begin() -> bool:
 			done[(e[1] as Object).get_instance_id()] = true
 	return true
 
+# ---- where the road is
+
+func _here() -> Vector3:
+	return FloatingOrigin.to_world_of(car, car.global_position)
+
+# Which way along the road: the way the car looks, or forward if it looks across.
+func _pick_way(s: float) -> void:
+	way = 1.0 if (_line(s)[1] as Vector3).dot(-car.global_basis.z) > -0.3 else -1.0
+
+func _off_road(s: float) -> float:
+	var w := _here()
+	var m: Vector3 = _line(s)[0]
+	return Vector2(m.x - w.x, m.z - w.z).length()
+
 func _along() -> float:
-	var w := FloatingOrigin.to_world_of(car, car.global_position)
+	var w := _here()
 	var k: int = road.call("_nearest", 777000 + int(car.get_instance_id() % 1000), w)
 	var a: Vector3 = (road.call("_frame", k) as Array)[0]
 	var b: Vector3 = (road.call("_frame", k + 1) as Array)[0]
@@ -169,6 +243,62 @@ func _line(s: float) -> Array:
 	var i := floori(s / SEG)
 	var l: Array = road.call("_line", i, s / SEG - float(i))
 	return [l[0], ((l[1] as Vector3) * Vector3(1, 0, 1)).normalized()]
+
+# At a house or a lake the dirt track leads to the road. Anywhere else off the road he heads straight for it.
+func _find_track(s: float) -> void:
+	track = PackedVector2Array()
+	_run = PackedFloat32Array()
+	var off := _off_road(s)
+	if off < 9.0:
+		return
+	var w := _here()
+	var at := Vector2(w.x, w.z)
+	var best := minf(ON_TRACK, off)
+	for g in TRACKS:
+		for t: Node in get_tree().get_nodes_in_group(g):
+			var line: PackedVector2Array = t.get("_xz")
+			for i in line.size() - 1:
+				var d := Geometry2D.get_closest_point_to_segment(at, line[i], line[i + 1]).distance_to(at)
+				if d < best:
+					best = d
+					track = line.duplicate()
+	if track.is_empty():
+		var m: Vector3 = _line(s)[0]
+		track = PackedVector2Array([at, Vector2(m.x, m.z)])
+	elif _road_gap(track[0]) < _road_gap(track[track.size() - 1]):
+		track.reverse()
+	var n := 0.0
+	for i in track.size():
+		if i > 0:
+			n += track[i].distance_to(track[i - 1])
+		_run.append(n)
+
+func _road_gap(p: Vector2) -> float:
+	var k: int = road.call("_nearest", 778000 + int(car.get_instance_id() % 1000), Vector3(p.x, 0, p.y))
+	var best := INF
+	for i in range(k - 1, k + 2):
+		var a: Vector3 = (road.call("_frame", i) as Array)[0]
+		best = minf(best, Vector2(a.x, a.z).distance_to(p))
+	return best
+
+func _track_at(q: float) -> Array:
+	for i in track.size() - 1:
+		if q <= _run[i + 1] or i == track.size() - 2:
+			var d := (track[i + 1] - track[i]).normalized()
+			return [track[i] + d * (maxf(q, 0.0) - _run[i]), d]
+	return [track[0], Vector2.RIGHT]
+
+func _track_pos() -> float:
+	var w := _here()
+	var at := Vector2(w.x, w.z)
+	var best := INF
+	var q := 0.0
+	for i in track.size() - 1:
+		var c := Geometry2D.get_closest_point_to_segment(at, track[i], track[i + 1])
+		if c.distance_to(at) < best:
+			best = c.distance_to(at)
+			q = _run[i] + track[i].distance_to(c)
+	return q
 
 func _find_stops(s: float) -> void:
 	stops.clear()
@@ -194,6 +324,13 @@ func _find_stops(s: float) -> void:
 			if best < STOP_NEAR:
 				stops.append([at, b])
 
+# ---- driving
+
+# The spot on the right-hand lane this far along the road.
+func _lane(s: float, side := 1.0) -> Vector3:
+	var l := _line(s)
+	return (l[0] as Vector3) + ((l[1] as Vector3) * way).cross(Vector3.UP).normalized() * LANE * side
+
 func _drive(dt: float) -> void:
 	var v: float = car.call("forward_speed")
 	if car.get("engine_on") != true:
@@ -205,20 +342,47 @@ func _drive(dt: float) -> void:
 				say("It won't start. Check the battery.")
 			elif float(car.get("fuel")) < 0.05:
 				say("The tank is empty.")
-		_stop(dt)
+		_stop()
 		return
 	var s := _along()
 	_look_t -= dt
 	if _look_t <= 0.0:
 		_look_t = 2.0
 		_find_stops(s)
-	var want: float = float(mod.speed) / 3.6
-	# Bends: as fast as the sideways push allows.
-	var here: Vector3 = _line(s)[1]
-	for ahead: float in [12.0, 25.0, 45.0, 75.0]:
-		var turn := here.angle_to(_line(s + way * ahead)[1])
-		if turn > 0.02:
-			want = minf(want, sqrt(SIDEWAYS * ahead / turn) + ahead * 0.04)
+	var want: float = box.aim() / 3.6
+	var far := clampf(5.0 + absf(v) * 0.75 + _long * 0.6, 8.0, 60.0)
+	_side_t = maxf(_side_t - dt, 0.0)
+	if _side_t <= 0.0:
+		_side = 1.0
+	if not track.is_empty() and _off_road(s) < 4.5:
+		track = PackedVector2Array()
+		_pick_way(s)
+	var spot: Vector3        # where he steers to, in world space
+	if track.is_empty():
+		_scan_t -= dt
+		if _scan_t <= 0.0:
+			_scan_t = 0.08
+			_bend = _bends(s, v)
+		want = minf(want, _bend)
+		# Off his lane in a fast bend: a little slower until he's back on it.
+		var off := absf(((_here() - _lane(s, _side)) * Vector3(1, 0, 1)).dot((_line(s)[1] as Vector3).cross(Vector3.UP)))
+		if off > 1.0 and v > 15.0:
+			want = minf(want, v * lerpf(1.0, 0.8, clampf(off - 1.0, 0.0, 1.0)))
+		spot = _lane(s + way * far, _side)
+	else:
+		want = minf(want, 9.5)
+		far = clampf(4.0 + absf(v) * 0.8 + _long * 0.5, 6.0, 14.0)
+		var q := _track_pos()
+		var bend := absf((_track_at(q)[1] as Vector2).angle_to(_track_at(q + 14.0)[1]))
+		if bend > 0.1:
+			want = minf(want, sqrt(SIDEWAYS * 14.0 / bend))
+		var left := _run[_run.size() - 1] - q
+		if left < far:
+			want = minf(want, 4.5)     # onto the road
+			spot = _lane(s + way * maxf(far - left, 3.0))
+		else:
+			var p: Vector2 = _track_at(q + far)[0]
+			spot = Vector3(p.x, 0.0, p.y)
 	# The next building.
 	if waiting >= 0.0:
 		waiting -= dt
@@ -230,7 +394,7 @@ func _drive(dt: float) -> void:
 			if is_instance_valid(at_stop):
 				done[at_stop.get_instance_id()] = true
 			say("Here we go.")
-	elif float(mod.wait) > 0.0:
+	elif float(mod.wait) > 0.0 and track.is_empty():
 		for e: Array in stops:
 			if not is_instance_valid(e[1]) or done.has((e[1] as Object).get_instance_id()):
 				continue
@@ -242,75 +406,252 @@ func _drive(dt: float) -> void:
 				waiting = float(mod.wait)
 				at_stop = e[1]
 				say("A building. Stopping for %d seconds." % int(waiting))
+	# Steering: at that spot.
+	spot.y = _here().y
+	var goal := car.to_local(FloatingOrigin.to_local_of(car, spot))
+	var ang := atan2(goal.x, -goal.z)
+	if yard == null and waiting < 0.0 and absf(v) < 1.5 and Time.get_ticks_msec() > _no_way and (absf(ang) > 1.0 or not _clear):
+		_plan(s)
+	if yard != null:
+		_manoeuvre(dt, v)
+		return
+	var lim: float = float(car.get("max_steer")) * clampf(1.0 - absf(v) / float(car.get("steer_fade_speed")), 0.35, 1.0)
+	var turn := clampf(atan(2.0 * _long * sin(ang) / maxf(Vector2(goal.x, goal.z).length(), 3.0)) / maxf(lim, 0.05), -1.0, 1.0)
+	if absf(ang) > 1.4:
+		turn = signf(ang)
+		want = minf(want, 4.0)
 	# Anything in the way.
 	var free := _free(v)
-	want = minf(want, sqrt(2.0 * HARD * maxf(free - 3.0, 0.0)))
-	_side_t = maxf(_side_t - dt, 0.0)
-	if _side_t <= 0.0:
-		_side = 1.0
-	# Steering: at a point on the right lane, further away the faster it goes.
-	var far := clampf(5.0 + absf(v) * 0.9 + _long * 0.6, 8.0, 38.0)
-	var l := _line(s + way * far)
-	var dir: Vector3 = (l[1] as Vector3) * way
-	var right := dir.cross(Vector3.UP).normalized()
-	var goal := car.to_local(FloatingOrigin.to_local_of(car, (l[0] as Vector3) + right * LANE * _side))
-	var ang := atan2(goal.x, -goal.z)
-	var lim: float = float(car.get("max_steer")) * clampf(1.0 - absf(v) / float(car.get("steer_fade_speed")), 0.35, 1.0)
-	var turn_ := clampf(atan(2.0 * _long * sin(ang) / maxf(Vector2(goal.x, goal.z).length(), 3.0)) / maxf(lim, 0.05), -1.0, 1.0)
-	if absf(ang) > 1.4:
-		turn_ = signf(ang)
-		want = minf(want, 4.0)
-	if _back > 0.0:
-		# Stuck: a little back, the other way round.
-		_back -= dt
-		_drop_brake()
-		intent.move = Vector2(-turn_, -0.7)
-		return
+	if free < INF:
+		want = minf(want, sqrt(2.0 * maxf(HARD, _holds.y * 0.5 * box.eager()) * maxf(free - 3.0, 0.0)))
 	if want < 0.3:
+		_pedal = 0.0
 		if absf(v) < 0.8:
 			intent.move = Vector2.ZERO
 			_hold()
 		else:
-			intent.move = Vector2(turn_, -clampf(absf(v) * 0.25, 0.25, 0.8))
-		# Blocked by something that doesn't move: hoot, then go round it.
+			intent.move = Vector2(turn, -clampf(absf(v) * 0.25, 0.25, 0.8))
+		# Blocked by something that doesn't move: a little back, then round it.
 		if waiting < 0.0 and free < 6.0:
 			_still += dt
 			if _still > 4.0:
 				_still = 0.0
 				_side = -_side
-				_side_t = 7.0
-				_back = 1.6
+				_side_t = 9.0
+				_plan(s)
 		return
 	_drop_brake()
-	var err := want - v
-	var pedal := clampf(err * 0.35, 0.0, 1.0) if err > -0.6 else -clampf(-err * 0.22, 0.0, 0.9)
-	if pedal < 0.0 and v < 1.2:
-		pedal = 0.0
-	intent.move = Vector2(turn_, pedal)
-	if pedal > 0.3 and absf(v) < 0.4:
+	intent.move = Vector2(turn, _foot(want - v, want, v, dt))
+	if _pedal > 0.3 and absf(v) < 0.4:
 		_still += dt
-		if _still > 5.0:
+		if _still > 4.0:
 			_still = 0.0
-			_back = 2.2
+			_plan(s)
 	else:
 		_still = maxf(_still - dt, 0.0)
 
-func _drop_brake() -> void:
-	if "handbrake_on" in car:
-		car.set("handbrake_on", false)
+# How hard the tyres that are on right now can push the car sideways and hold it back, on this ground, in this weather. High-grip
+# wheels, worn tyres, a wheel that's missing: it's all in there. A tall car is limited by where it would tip over.
+func _grip() -> Vector2:
+	var hold := 0.0
+	var side := 0.0
+	var wide := 0.0
+	var n := 0
+	for w: Node3D in car.get("wheels"):
+		wide = maxf(wide, absf(w.position.x))
+		if w.get("mounted") != true:
+			continue
+		var ground := VehicleSurfaces.info(w.get("surface"))
+		var g := maxf(float(ground.grip), float(car.get("min_ground_grip"))) * Vehicle.tyre_grip(w) * Vehicle.wet_grip(w.global_position)
+		hold += g
+		side += g * float(ground.side) * float(w.get_meta(&"side_k", 1.0))
+		n += 1
+	if n == 0:
+		return _holds
+	var k := float(car.get("grip")) * 9.81 / float(n)
+	var most := side * k * float(car.get("side_grip"))
+	if str(car.get("vclass")) != "bike":
+		var tall := maxf(_height() + car.center_of_mass.y, 0.3)
+		most = minf(most, 9.81 * wide / tall * 0.85)
+	var stop := minf(hold * k, float(car.get("brake_force")) / maxf(car.mass, 1.0))
+	return Vector2(clampf(most, 1.5, 40.0), clampf(stop, 1.5, 40.0))
 
-# How many metres are free in front of the car, looking along where it steers.
-func _free(v: float) -> float:
-	var reach := clampf(v * v / (2.0 * HARD) + 9.0, 9.0, 60.0)
+# How fast he may be now so that he's slow enough for every bend he can reach. With the dial low he drives gently; the further it's
+# turned the more of the grip he uses, and flat out nearly all of it.
+func _bends(s: float, v: float) -> float:
+	if Time.get_ticks_msec() / 1000.0 > _holds_t:
+		_holds_t = Time.get_ticks_msec() / 1000.0 + 0.6
+		_holds = _grip()
+	var eager: float = box.eager()
+	var side := lerpf(minf(SIDEWAYS, _holds.x * 0.6), _holds.x * 0.86, eager)
+	var hard := lerpf(minf(HARD, _holds.y * 0.6), _holds.y * 0.72, eager)
+	var reach := clampf(v * v / (2.0 * hard) + 35.0, 60.0, 420.0)
+	var out := 999.0
+	var step := 9.0
+	var was: Vector3 = _line(s - way * step * 0.5)[1]
+	var d := 0.0
+	while d < reach:
+		var now: Vector3 = _line(s + way * (d + step * 0.5))[1]
+		var turn := was.angle_to(now)
+		if turn > 0.004:
+			out = minf(out, sqrt(side * step / turn + 2.0 * hard * maxf(d - 5.0, 0.0)))
+		was = now
+		d += step
+		if d > 120.0:
+			step = 14.0
+	return out
+
+# Gas and brake. Downhill he lets it roll a little over his speed, then brakes once, gently, until it's back under it. Never on and off.
+func _foot(err: float, want: float, v: float, dt: float) -> float:
+	var eager: float = box.eager()
+	if err < -lerpf(maxf(1.4, want * 0.09), 0.8, eager):
+		_slowing = true
+	elif err > -0.2:
+		_slowing = false
+	var to := clampf(err * lerpf(0.35, 0.7, eager), 0.0, 1.0)
+	if _slowing:
+		to = -clampf(0.10 - err * 0.10, 0.12, 0.35) if err > -4.0 else -clampf(-err * 0.16, 0.35, 0.9)
+		if eager > 0.2:
+			to = minf(to, -clampf(-err * 0.35 * eager, 0.12, 1.0))
+	if to > 0.0:
+		# What the bend uses of the grip isn't there for the engine. And a wheel that spins gets less gas.
+		var used := clampf(v * absf(car.angular_velocity.y) / maxf(_holds.x, 1.0), 0.0, 1.0)
+		to = minf(to, maxf(sqrt(1.0 - used * used), 0.2))
+		if car.has_method("wheel_spin"):
+			to *= 1.0 - minf(used * 1.6, 1.0) * clampf(float(car.call("wheel_spin")), 0.0, 1.0) * 0.8
+		# The tail comes round: off the gas until it follows again.
+		var slides := absf(atan2(car.linear_velocity.dot(car.global_basis.x), maxf(v, 3.0)))
+		to *= clampf(1.0 - (slides - 0.07) * 9.0, 0.0, 1.0)
+	if to < 0.0 and _pedal > 0.0 or to > 0.0 and _pedal < 0.0:
+		_pedal = 0.0
+	_pedal = move_toward(_pedal, to, dt * (5.0 if to < -0.35 else 1.0 if to < 0.0 else lerpf(2.5, 5.0, eager)))
+	return 0.0 if _pedal < 0.0 and v < 1.2 else _pedal
+
+# ---- getting out of tight spots: a yard, a garage, facing the wrong way
+
+func _plan(s: float) -> void:
+	_clear = true
+	var line := PackedVector2Array()
+	if track.is_empty():
+		for i in 14:
+			var p := _lane(s + way * (4.0 + i * 5.0), _side)
+			line.append(Vector2(p.x, p.z))
+	else:
+		var q := _track_pos()
+		var end := _run[_run.size() - 1]
+		for i in 14:
+			if q + 3.0 + i * 4.0 < end:
+				line.append(_track_at(q + 3.0 + i * 4.0)[0])
+	if line.size() < 2:
+		return
+	yard = Yard.new()
+	yard._stand = _height()
+	yard.start(car, line, _long, _axle, float(car.get("max_steer")), _not_these())
+	_at = 0
+	_wait = 0.0
+
+func _height() -> float:
+	var at := car.global_position
+	var hit := car.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP, at + Vector3.DOWN * 3.0, Layers.WORLD, _not_these()))
+	return at.y - (hit.position as Vector3).y if not hit.is_empty() else 0.6
+
+func _manoeuvre(dt: float, v: float) -> void:
+	if yard.state == 1:
+		_stop()
+		yard.look()
+		return
+	if yard.state < 0:
+		# No way out, or nothing to go round. He just tries it, and thinks again in a while.
+		_no_way = Time.get_ticks_msec() + 15000
+		yard = null
+		say("I don't see a way out of here. Please drive me to a clear spot.")
+		return
+	var path: Array = yard.path
+	var here := Yard.flat(FloatingOrigin.to_world_of(car, car.global_transform * Vector3(0, 0, _axle)))
+	# The bit of the path up to where it changes direction.
+	var dir: float = path[mini(_at + 1, path.size() - 1)][1]
+	var last := _at
+	while last + 1 < path.size() and float(path[last + 1][1]) == dir:
+		last += 1
+	while _at < last and here.distance_squared_to(path[_at + 1][0]) <= here.distance_squared_to(path[_at][0]):
+		_at += 1
+	var left := here.distance_to(path[last][0])
+	for i in range(_at, last):
+		left = maxf(left, 0.0)
+	if last > _at + 1:
+		left = 0.0
+		for i in range(_at, last):
+			left += (path[i][0] as Vector2).distance_to(path[i + 1][0])
+	if last == path.size() - 1 and left < 0.7:
+		yard = null
+		_pedal = 0.0
+		return
+	if _at >= last or left < 0.35:
+		# Stands still, then the other way.
+		if absf(v) > 0.4:
+			intent.move = Vector2(0, -0.5 * signf(v))
+			return
+		_at = last
+		_wait = 0.0
+		if last >= path.size() - 1:
+			yard = null
+			return
+		_at += 1
+		path[_at - 1][1] = path[_at][1]
+		_at -= 1
+		return
+	if here.distance_to(path[_at][0]) > 2.2:
+		yard = null
+		_clear = false
+		return
+	# A point a little further on, driven to on a circle, forwards or backwards.
+	var aim := _at
+	var ahead := clampf(_long * 0.8, 1.6, 3.4)
+	while aim < last and here.distance_to(path[aim][0]) < ahead:
+		aim += 1
+	var g2: Vector2 = path[aim][0]
+	if here.distance_to(g2) < 1.2:
+		g2 += ((path[last][0] as Vector2) - (path[maxi(last - 1, 0)][0] as Vector2)).normalized() * 1.5
+	var goal := car.to_local(FloatingOrigin.to_local_of(car, Vector3(g2.x, _here().y, g2.y))) - Vector3(0, 0, _axle)
+	var a := atan2(goal.x, -goal.z * dir)
+	var turn := clampf(atan(2.0 * _long * sin(a) / maxf(Vector2(goal.x, goal.z).length(), 1.0)) / maxf(float(car.get("max_steer")), 0.05), -1.0, 1.0)
+	_drop_brake()
+	var want := clampf(sqrt(1.6 * left), 0.7, 2.6)
+	# The wheels first, then the pedal.
+	var turned: bool = absf(float(car.get("steer")) / maxf(float(car.get("max_steer")), 0.05) + turn) < 0.35 or absf(v) > 0.6
+	var push := 0.0
+	if turned:
+		push = clampf((want - v * dir) * 0.45, -0.35, 0.55)
+		if push < 0.0 and v * dir < 0.5:
+			push = 0.0
+	intent.move = Vector2(turn, push * dir)
+	_wait = _wait + dt if absf(v) < 0.15 else 0.0
+	if _wait > 5.0:
+		_wait = 0.0
+		yard = null
+		_clear = false
+
+# ---- what's around
+
+func _not_these() -> Array[RID]:
 	var out: Array[RID] = [car.get_rid()]
 	for k: StringName in [&"ghost", &"cargo"]:
-		var b: Variant = car.get(k)
-		if is_instance_valid(b) and b is CollisionObject3D:
-			out.append((b as CollisionObject3D).get_rid())
+		var g: Variant = car.get(k)
+		if is_instance_valid(g) and g is CollisionObject3D:
+			out.append((g as CollisionObject3D).get_rid())
+	for p: Node in get_tree().get_nodes_in_group(&"player"):
+		if p is CollisionObject3D and (p.get("seat") != null or car.to_local((p as Node3D).global_position).length() < 2.0):
+			out.append((p as CollisionObject3D).get_rid())
+	return out
+
+# How far it is to something in front of the car, looking along where it steers. INF when the way is clear.
+func _free(v: float) -> float:
+	var reach := clampf(v * v / (2.0 * maxf(HARD, _holds.y * 0.5 * box.eager())) + 9.0, 9.0, 120.0)
+	var out := _not_these()
 	for p: Node in get_tree().get_nodes_in_group(&"player"):
 		if p is CollisionObject3D and (p.get("seat") != null or car.to_local((p as Node3D).global_position).z > -_front):
 			out.append((p as CollisionObject3D).get_rid())
-	var best := reach
+	var best := INF
 	var space := car.get_world_3d().direct_space_state
 	var dir := (-car.global_basis.z).rotated(car.global_basis.y.normalized(), float(car.get("steer")) * 0.5)
 	for x: float in [-0.8, 0.0, 0.8]:

@@ -2,6 +2,13 @@
 
 ## Mods, December 29, 2026
 
+- RV 1.1: lie down in the back bed (room for two) and in the bunk over the cab, and sleep there. You can sit on the toilet too.
+- RV 1.1: the toilet fills a 20 litre tank. When it's full, take the red plug off the pipe under the right side.
+- RV 1.1: the fire extinguisher comes off its holder by the door and sprays with the left mouse button. It cools a hot engine and kills hornets. Hang it back with F.
+- RV 1.1: mirrors and sun visors, "Get out" and "Stand up" on E, a higher driver's seat, thinner cab doors, smoother lamps, a flat dash crack, curtains that hang right, and the game's own sounds on everything. Cupboards no longer snap shut at 12 percent, and grabbing a door no longer grabs its window.
+- Driver bot 1.1: he sits in the seat with his hands on the wheel and his feet on the pedals. A red button on his shoulder stops the car, a dial sets his speed from 10 km/h to flat out, and flat out goes by what your tyres can hold.
+- Driver bot 1.1: finds his own way out of the garage and down the dirt track, backing up where he has to. No more brake squeal downhill. He rides motorcycles too: on one without a second seat, press his red button.
+- Interiors 1.5: the steps on the army-style bus are gone. Walk or jump at the open back and you're in.
 - A door you hold stops hard at its limit now. With a second player in the game it swung back and forth there. It leaves the limit again when you really pull the other way.
 - Pulling doors by hand no longer snaps back. Whichever way you pull a closed door, hood, trunk or fridge, it opens and keeps following your hand until you let go.
 - Any spray kills hornets now: point the spray paint or the Jizz-o-nit at one and spray. There's a switch for it in the settings.
