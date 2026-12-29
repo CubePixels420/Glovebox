@@ -8,12 +8,10 @@ var glovebox: Node
 var size := 0
 var how := { g = 1.7, b = 0.5, s = 1.0, w = 1.0 }
 var mm := 40.0
-var each := 1.0
 
 func _ready() -> void:
 	how.merge(glovebox.kept("wheels", {}), true)
 	mm = glovebox.kept("spacer", mm)
-	each = glovebox.kept("spacers", each)
 	glovebox.add_panel(_wheels, "High-grip wheels")
 	glovebox.add_panel(_spacers, "Wheel spacers")
 	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast. Runs on petrol, diesel or a mix.", "")
@@ -65,14 +63,19 @@ func _spacers() -> Control:
 	all.add_theme_constant_override("separation", 14)
 	var grid := _grid(all)
 	_slide(grid, "Offset", mm, -150.0, 200.0, 5.0, func(v: float) -> String: return "%d mm%s" % [int(v), "" if v > 5.0 else " (wheel goes in)" if v < -5.0 else " (none)"], func(v: float) -> void: mm = v)
-	_slide(grid, "On every wheel", each, 1.0, 4.0, 1.0, func(v: float) -> String: return str(int(v)), func(v: float) -> void: each = v)
 	var two := HFlowContainer.new()
 	all.add_child(two)
 	var tip := "Take the wheel off, put this on the hub, then put the wheel back. You can stack up to four."
 	_button(two, "Spawn 1", tip, func() -> void: _spawn(Parts.spacer_data(mm), 1))
 	_button(two, "Spawn 4", tip, func() -> void: _spawn(Parts.spacer_data(mm), 4))
-	_button(two, "Put on the car I'm looking at", "Spacers on every wheel, as many as you picked. The wheels stay on.", func() -> void: _put(int(each) if absf(mm) > 5.0 else 0))
-	_button(two, "Take them off that car", "", func() -> void: _put(0))
+	var set_ := HFlowContainer.new()
+	all.add_child(set_)
+	_button(set_, "Add 1 set", "One more on every wheel of the car you're looking at, up to four. The wheels stay on.", func() -> void: _put(1))
+	_button(set_, "Remove 1 set", "Takes the outermost one off every wheel of the car you're looking at.", func() -> void: _put(-1))
+	_button(set_, "Remove all", "Takes all of them off that car.", func() -> void: _put(0))
+	var tip2 := _label("Add and Remove work on the car you're looking at. Every set can have its own offset.")
+	tip2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	all.add_child(tip2)
 	return all
 
 func _grid(to: Control) -> GridContainer:
@@ -108,7 +111,6 @@ func _slide(to: Control, t: String, now: float, low: float, high: float, step: f
 		set_.call(v)
 		glovebox.keep("wheels", how)
 		glovebox.keep("spacer", mm)
-		glovebox.keep("spacers", each)
 		l.text = "%s %s" % [t, says.call(v)])
 	to.add_child(l)
 	to.add_child(s)
@@ -117,11 +119,15 @@ func _spawn(data: Dictionary, n: int) -> void:
 	for i in n:
 		glovebox.get_node("ModMenu").call("spawn", { what = { scene = Parts.PART, data = data.duplicate(true) } })
 
-func _put(n: int) -> void:
+func _put(what: int) -> void:
 	var x := _looked_at()
-	if x:
-		x.call("put_spacers", mm, n)
-	get_node(^"/root/Core").call("toast", "Look at a car first." if x == null else "The spacers are on." if n > 0 else "The spacers are off.")
+	var say := "Look at a car first."
+	if x and what > 0 and absf(mm) < 10.0:
+		say = "Pick an offset first."
+	elif x:
+		var n: int = x.call("spacer_set", mm, what)
+		say = "That car has four on every wheel already." if n < 0 else "All spacers are off." if n == 0 else "%d on every wheel now." % n
+	get_node(^"/root/Core").call("toast", say)
 
 func _looked_at() -> Node:
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
