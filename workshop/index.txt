@@ -14,10 +14,11 @@ mod	crash	1.2	Crash damage	CubePixels420	Hit something hard and doors, bumpers a
 part	crash
 file	crash	mod.gd	8e0a401c566796e5dc3623b89a560d7e429faea8b994de209c2574f79667a5c2	9419
 file	crash	mod.txt	39aecf1dcc08035d2c96e0dc1de4965b2dc2b2f3bc0b84241c312be9e25e093d	189
-mod	doors	1.1	Hand doors	CubePixels420	Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.
+mod	doors	1.2	Hand doors	CubePixels420	Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.
 part	doors
-file	doors	mod.gd	0e1ffd5961381dd9383de9fff3f04998f7236ad8e22ec744db39fd4137e4db76	3148
-file	doors	mod.txt	036e944eca02c89ab869e09efadded8c0ac119e157ce15406bed83dd1852d478	212
+file	doors	mod.gd	b6e76d0035ed986bdb11d2918a60d0bdf21898b4a1c9ec18d78f3abea95b9f09	4209
+file	doors	mod.txt	a47f1194984781e5d923c56b48cb66be34c8df1d5daf306cde5a62be5b88b032	212
+file	doors	pull.gd	53b73acc646c32d22da08fa68395a5b35bf38d9c728e4b5d788bc55fac729991	2501
 mod	driver-bot	1.0	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. It follows the road, stops at every building for a minute, and only drives while someone is in the vehicle.
 file	driver-bot	bot.glb	357e2bec095db95e4bd2713f5946cb2055968b49d00cef6ac0928a65f0afb092	143188
 file	driver-bot	bot.png	2a3e07dad29fbb03b4f35641f21767c7c5116c54f2bdfdec594979ae009b65f3	34716
@@ -96,6 +97,7 @@ part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	Mods, December 29, 2026	Pulling doors by hand no longer snaps back. Whichever way you pull a closed door, hood, trunk or fridge, it opens and keeps following your hand until you let go.
 change	Mods, December 29, 2026	Any spray kills hornets now: point the spray paint or the Jizz-o-nit at one and spray. There's a switch for it in the settings.
 change	Mods, December 29, 2026	New mod: RV. A 1970s camper to drive and live in: dinette, sofa, kitchen, bathroom, bed and a bunk over the cab. About a hundred drawers, cupboards, windows, curtains and switches work, eight people can sit down, and you can walk around inside while it drives. The engine, radiator, headlights, radio, battery, bumpers, doors and wheels come off like on any other car.
 change	Mods, December 29, 2026	New mod: Driver bot. Spawn the robot, put it in an empty driver seat and ride along. It follows the road, waits a minute at every building and only drives with someone on board. Its speed and its waiting time are in the mod settings.
