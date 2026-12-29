@@ -20,13 +20,14 @@ namespace Glovebox {
     public bool ModsOn { get { return Ours(Cfg); } }
     public bool Known { get { return listed.Count > 0; } }
     string HaveCore { get { return Value(P("glovebox", "core.txt"), "version"); } }
+    public bool Behind { get { return coreVersion != "" && HaveCore != coreVersion || Mods().Any(m => m.Old || m.Part && !m.Installed); } }
     public string CoreVersion { get { return HaveCore; } }
     static string Value(string file, string key) { try { foreach (var l in File.ReadAllLines(file)) if (l.StartsWith(key + "=")) return l.Substring(key.Length + 1).Trim(); } catch (IOException) { } catch (UnauthorizedAccessException) { } return ""; }
     void Parked() { if (Running()) throw new UserError("The game is running. Close it first, then try again."); }
 
     // ---- the list ----
-    public bool Refresh() {
-      byte[] b; try { b = Get(Base + "index.txt"); } catch (Exception e) { if (!(e is WebException || e is IOException)) throw; return false; }
+    public bool Refresh() { // a new address each time, or GitHub may answer with a list that's minutes old
+      byte[] b; try { b = Get(Base + "index.txt?" + DateTime.UtcNow.Ticks); } catch (Exception e) { if (!(e is WebException || e is IOException)) throw; return false; }
       string t = Encoding.UTF8.GetString(b); Read(t); try { Directory.CreateDirectory(Path.GetDirectoryName(cache)); File.WriteAllText(cache, t); } catch (IOException) { } catch (UnauthorizedAccessException) { } return true;
     }
     void Read(string t) {

@@ -1,9 +1,17 @@
 # What's new
 
+## 1.6.1, December 29, 2026
+
+- Space no longer spins the car round at speed with high-grip wheels or the fast engine. Slow handbrake turns still work
+- The fast engine doesn't swing the back out in turns
+- High-grip wheels, spacers and the fast engine have pictures in the spawn list, and high-grip tyres say HG
+- Play always gets the newest version first, and Check for updates also updates what's in the game
+- Glovebox doesn't say Close game when the game has already closed
+- Force close is stronger: it ends everything the game started, and can try again as administrator
+- Hose Mod 1.5: aims with your view, sways as you move and leaves the arms free
+
 ## 1.6, December 29, 2026
 
-- Hose Mod 1.5 leaves the arms free while retaining view-based aiming and hose sway.
-- Hose Mod 1.4 adds a right-hand grip, look-based stream aiming and movement sway to a thicker tan hose.
 - Hose Mod 1.3 moves the hose back slightly and replaces the spring and ribs with a shorter, smooth tube that hangs down.
 - What Glovebox does is part of Glovebox now: it installs itself when you press Play, and you switch it on and off in Settings. The Workshop and Mods pages are for extra mods, like Hose and Low gravity
 - Close the game from Glovebox: the Play button turns into Close game while you're playing. If it's frozen, you can force it to close

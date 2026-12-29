@@ -15,6 +15,8 @@ const V8 := "car07engine1"
 const PULL := 12.0        # m/s2 at full throttle, before the tyres give up
 const POWER := 380.0      # watts for every kilogram, about 500 hp per tonne
 const TOP := 90.0         # m/s, 324 km/h
+const CALM := 0.6         # how much a car with it is held straight, whatever the tyres
+const TURNS := Vector2(11.0, 17.0)   # m/s: the handbrake still swings the car round below the first, and never above the second
 const COOL := 100.0       # it never overheats
 const MODEL := "engine.glb"
 
@@ -35,6 +37,7 @@ const MARK := "|make_wheel"
 static var _model: Node3D
 static var _tried := false
 static var _rim: StandardMaterial3D
+static var _hg: TextMesh
 
 # --- what gets spawned ---
 
@@ -99,6 +102,7 @@ static func make_wheel(into: Node3D, what: String) -> void:
 	for c: Node in into.get_children():
 		if c is MeshInstance3D and not VehiclePart.is_tyre(c):
 			(c as MeshInstance3D).material_override = _paint()
+	_letters(into, what.begins_with("R"), what.contains("bike"))
 	var k := Vector3(h.w, h.s, h.s)
 	var across := 0.0
 	var on := _wheel_of(into)
@@ -111,6 +115,34 @@ static func make_wheel(into: Node3D, what: String) -> void:
 			k.x *= own.width / maxf(mine.size.x, 0.05)
 			across = own.middle - mine.get_center().x * k.x
 	into.transform = Transform3D(Basis.from_scale(k), Vector3(across, 0, 0)) * into.transform
+
+# White HG on the side of the tyre, twice.
+static func _letters(into: Node3D, right: bool, thin: bool) -> void:
+	var tyre := _tyre_box(into, into)
+	if tyre.size.y < 0.1:
+		return
+	if _hg == null:
+		_hg = TextMesh.new()
+		_hg.text = "HG"
+		_hg.font_size = 64
+		_hg.pixel_size = 0.0016
+		_hg.depth = 0.003
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(0.95, 0.95, 0.92)
+		m.roughness = 0.8
+		_hg.material = m
+	var out := 1.0 if right else -1.0
+	var r := tyre.size.y * 0.5
+	var at := 0.91 if thin else 0.83
+	for turn: float in [0.0, PI]:
+		var l := MeshInstance3D.new()
+		l.name = "HG"
+		l.mesh = _hg
+		l.set_meta(&"glovebox_letters", true)
+		var up := Vector3(0, cos(turn), sin(turn))
+		var z := Vector3(out, 0, 0)
+		l.transform = Transform3D(Basis(up.cross(z), up, z).scaled(Vector3.ONE * (0.55 if thin else r / 0.3)), Vector3(tyre.get_center().x + out * (tyre.size.x * 0.5 + 0.001), up.y * r * at, up.z * r * at))
+		into.add_child(l)
 
 static func _wheel_of(n: Node) -> VehicleWheel:
 	for i in 3:
@@ -187,6 +219,8 @@ var own_side := 1.0
 var own_power := 0.0
 var tip := 9.0            # sideways grip at which the car would roll over
 var fast := false
+var _pulled := 0.0
+var _full := 0.0          # the fast engine's whole push on this car
 var stable := 0.0         # 0 to 1, how much the wheels hold the car straight and upright
 var _t := 0.0
 var _kind := ""
@@ -223,7 +257,8 @@ func engine_changed() -> void:
 	var weight := float(car.get("base_mass"))
 	if weight <= 0.0:
 		weight = float(car.get("mass"))
-	car.set("engine_force", maxf(float(car.get("engine_force")), weight * PULL))
+	_full = maxf(float(car.get("engine_force")), weight * PULL)
+	car.set("engine_force", _full)
 	car.set("max_speed", TOP)
 	car.set("top_speed", TOP * 3.5)
 	if "_base_force" in car:
@@ -234,8 +269,10 @@ func engine_changed() -> void:
 func _physics_process(dt: float) -> void:
 	if fast and "engine_temp" in car and float(car.get("engine_temp")) > COOL:
 		car.set("engine_temp", COOL)
-	if stable > 0.0:
-		_steady(dt)
+	if fast:
+		_ease()
+	if stable > 0.0 or fast:
+		_steady(dt, maxf(stable, CALM if fast else 0.0))
 	_t -= dt
 	if _t > 0.0:
 		return
@@ -286,8 +323,24 @@ func _measure() -> void:
 	var high: float = (car as RigidBody3D).center_of_mass.y - ground
 	tip = half / high if half > 0.2 and high > 0.05 else 9.0
 
-# Keeps the car upright and pointed where it's going. It only works against the road, so jumps and handbrake turns still feel right.
-func _steady(dt: float) -> void:
+# In a turn or a slide the fast engine only pushes as hard as the tyres can take, or the back would swing round.
+func _ease() -> void:
+	var body := car as RigidBody3D
+	if car.get("_remote") == true or body.freeze or _full <= 0.0:
+		return
+	var v := body.linear_velocity
+	var side := absf(v.dot(body.global_basis.x.normalized())) / maxf(v.length(), 4.0)
+	var bend := clampf(absf(float(car.get("steer"))) / maxf(float(car.get("max_steer")), 0.01) * 3.0 + side * 6.0, 0.0, 1.0)
+	var hold := 0.0
+	for m: Node in car.get("mounts"):
+		if m is VehicleWheel and m.mounted and m.contact and m.driven:
+			hold += maxf(float(car.get("spring")) * float(m.compression), 0.0) * maxf(float(VehicleSurfaces.info(m.surface).grip), float(car.get("min_ground_grip")))
+	hold *= float(car.get("grip"))
+	var f := lerpf(_full, minf(_full, hold * 0.55), bend) if hold > 0.0 else _full
+	car.set("_base_force" if "_base_force" in car else "engine_force", f)
+
+# Keeps the car upright and pointed where it's going. It only works against the road, so jumps and slow handbrake turns still feel right.
+func _steady(dt: float, much: float) -> void:
 	if car.get("_remote") == true or (car as RigidBody3D).freeze or _kind == "bike":
 		return
 	var body := car as RigidBody3D
@@ -307,17 +360,20 @@ func _steady(dt: float) -> void:
 	var lean := up.cross(b.y).dot(ahead)
 	if absf(lean) > 0.02 and b.y.dot(up) > 0.2:
 		var roll := turn.dot(ahead)
-		var push := -(lean * 45.0 + roll * 8.0) * stable
+		var push := -(lean * 45.0 + roll * 8.0) * much
 		if signf(push) != signf(lean):
 			turn += ahead * push * dt
 	# Spinning out: when the car slides at an angle, turn the nose back towards where it's going.
 	var v := body.linear_velocity
 	v -= up * v.dot(up)
 	var going := v.dot(ahead)
-	if v.length() > 6.0 and going > 0.0 and car.get("handbrake_on") != true and car.get("handbrake_input") != true:
+	var braked: bool = car.get("handbrake_on") == true or car.get("handbrake_input") == true
+	_pulled = maxf(_pulled, v.length()) if braked else 0.0     # goes by the speed when it was pulled, so it doesn't let go halfway
+	var share := smoothstep(TURNS.x, TURNS.y, _pulled) * 2.0 if braked else 1.0
+	if v.length() > (3.0 if braked else 6.0) and going > 0.0 and share > 0.0:
 		var slide := ahead.cross(v.normalized()).dot(up)
 		var extra := clampf((absf(slide) - 0.04) * 10.0, 0.0, 1.0)
-		turn += up * (slide * 26.0 - turn.dot(up) * 6.0) * stable * extra * dt
+		turn += up * (slide * 26.0 - turn.dot(up) * 6.0) * minf(much * share, 1.2) * extra * dt
 	body.angular_velocity = turn
 
 # New numbers for the grip wheels that are on this car. Whoever the car belongs to makes the change, and the game tells everyone.

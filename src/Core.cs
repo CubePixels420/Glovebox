@@ -1,5 +1,5 @@
 // Glovebox core: everything that touches files. No user interface code in here.
-using System; using System.Collections.Generic; using System.Diagnostics; using System.Globalization; using System.IO; using System.IO.Compression;
+using System; using System.Threading; using System.Collections.Generic; using System.Diagnostics; using System.Globalization; using System.IO; using System.IO.Compression;
 using System.Linq; using System.Net; using System.Reflection; using System.Security.Cryptography; using System.Text; using System.Text.RegularExpressions; using Microsoft.Win32; using Mono.Cecil;
 namespace Glovebox {
   public class UserError : Exception { public UserError(string m) : base(m) { } }
@@ -66,11 +66,27 @@ namespace Glovebox {
     public const string RevampVersion = "0.70.5"; const string RevampUrl = "https://github.com/TLD-RevaMP/TLD-RevaMP/releases/download/v0.70.5/TLD-RevaMP-0.70.5.zip", RevampSha = "9175d4e8bdc76b03f769b3cc60bdbfe1803387a9112bc77d21f53c112bdc5ebb"; public Action<string, string> Fetch = Download;
     static readonly string[] RootFiles = { "winhttp.dll", "doorstop_config.ini", ".doorstop_version" };
     static readonly string[] Blocked = { ".exe", ".bat", ".cmd", ".ps1", ".vbs", ".js", ".lnk", ".scr", ".msi", ".com", ".hta", ".reg" };
-    public static bool GameRunning() { try { var p = Process.GetProcessesByName("TheLongDrive"); foreach (var x in p) x.Dispose(); return p.Length > 0; } catch (Exception) { return false; } }
+    // The game can leave a process behind after its window has closed. That one doesn't count: nobody is playing it. A game that closed just now gets a few seconds to finish.
+    static DateTime noWindow = DateTime.MaxValue; static bool seen; public const int StartTime = 90, Leftover = 8;
+    public static bool Counts(bool window, double age, double gone) { return window || age < StartTime || gone < Leftover; }
+    public static bool GameRunning() { try { bool any = false, window = false; double age = double.MaxValue; foreach (var p in Process.GetProcessesByName("TheLongDrive")) using (p) { if (stone.Contains(p.Id) || Gone(p)) continue; any = true; try { if (p.MainWindowHandle != IntPtr.Zero) window = true; age = Math.Min(age, (DateTime.Now - p.StartTime).TotalSeconds); } catch (InvalidOperationException) { } catch (System.ComponentModel.Win32Exception) { window = true; } } if (!any || window) { noWindow = DateTime.MaxValue; seen = window; return any; } if (noWindow == DateTime.MaxValue) noWindow = DateTime.Now; return Counts(false, age, seen ? (DateTime.Now - noWindow).TotalSeconds : double.MaxValue); } catch (InvalidOperationException) { return false; } }
+    // Ends what's left of a game that has already closed, so Steam can start it again.
+    public static void EndLeftover() { if (!GameRunning()) EndAll(false); }
+    static readonly HashSet<int> stone = new HashSet<int>();     // processes Windows itself can't end
+    static bool Gone(Process p) { try { return p.HasExited; } catch (InvalidOperationException) { return true; } catch (System.ComponentModel.Win32Exception) { return false; } }
+    static List<int> Left() { var l = new List<int>(); foreach (var p in Process.GetProcessesByName("TheLongDrive")) using (p) if (!stone.Contains(p.Id) && !Gone(p)) l.Add(p.Id); return l; }
+    // Force close: asks Windows to end it, then ends it together with everything it started, and looks whether it's really gone. As administrator, Windows asks first.
+    public static bool EndAll(bool admin) {
+      for (int go = 0; go < 3; go++) { foreach (int id in Left()) try { using (var p = Process.GetProcessById(id)) { p.Kill(); p.WaitForExit(1500); } } catch (ArgumentException) { } catch (InvalidOperationException) { } catch (System.ComponentModel.Win32Exception) { } if (Left().Count == 0) return true; }
+      try { var k = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "taskkill.exe"), "/F /T /IM TheLongDrive.exe") { UseShellExecute = admin, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden }; if (admin) k.Verb = "runas"; using (var t = Process.Start(k)) if (t != null) t.WaitForExit(8000); } catch (System.ComponentModel.Win32Exception) { } catch (InvalidOperationException) { }
+      for (int i = 0; i < 12 && Left().Count > 0; i++) Thread.Sleep(250); var left = Left(); if (admin) foreach (int id in left) stone.Add(id); return left.Count == 0;
+    }
+    public Func<bool, bool> ForceEnd = EndAll;
+    public Action Tidy = EndLeftover;
     // Asks the game to quit the way its own Quit button does. With force it's ended on the spot. False when there was no window to ask.
     public Func<bool, bool> CloseGame = CloseRunning;
     [System.Runtime.InteropServices.DllImport("user32.dll", SetLastError = true)] static extern bool PostMessage(IntPtr window, uint message, IntPtr a, IntPtr b);
-    public static bool CloseRunning(bool force) { bool asked = false; try { foreach (var p in Process.GetProcessesByName("TheLongDrive")) using (p) { try { if (force) { p.Kill(); asked = true; } else if (p.MainWindowHandle != IntPtr.Zero) asked |= PostMessage(p.MainWindowHandle, 0x10, IntPtr.Zero, IntPtr.Zero); } catch (InvalidOperationException) { asked = true; } catch (System.ComponentModel.Win32Exception) { } } } catch (InvalidOperationException) { } return asked; }
+    public static bool CloseRunning(bool force) { if (force) return EndAll(false); bool asked = false; try { foreach (var p in Process.GetProcessesByName("TheLongDrive")) using (p) { try { if (p.MainWindowHandle != IntPtr.Zero) asked |= PostMessage(p.MainWindowHandle, 0x10, IntPtr.Zero, IntPtr.Zero); } catch (InvalidOperationException) { asked = true; } catch (System.ComponentModel.Win32Exception) { } } } catch (InvalidOperationException) { } return asked; }
     void MustBeParked() { if (Running()) throw new UserError("The game is running. Close it first, then try again."); }
 
     public Engine Engine { get {

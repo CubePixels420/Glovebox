@@ -31,7 +31,7 @@ namespace Glovebox {
     // Shown once each time Glovebox opens, until the update is in.
     void Offer() { if (card != null || later || busy != null) return; var c = Shop == null ? null : Shop.Changes.FirstOrDefault(x => x.Title.StartsWith(Updater.Tag(Up.Next))); string what = c == null ? "" : "\n\n" + string.Join("\n", c.Lines.Take(7).Select(l => "- " + l).ToArray());
       Ask("Update available", "Glovebox " + Updater.Tag(Up.Next) + " is out. You have " + Updater.Tag(Up.Now) + ". It takes a few seconds, and your mods and settings stay." + what, "Update now", (Action)DoUpdate, "Later", (Action)(() => later = true)); }
-    void CheckUpdate() { bool n = false; Work("Checking", () => { n = Up.Check(false); if (Shop != null) Shop.Refresh(); }, () => { newer = n; if (!n) Say("You have the newest version."); else { later = false; Offer(); } }); }
+    void CheckUpdate() { bool n = false, wait = false; var done = new List<string>(); Work("Checking", () => { n = Up.Check(false); if (Shop == null || !Shop.Refresh() || !New) return; if (Shop.Ready && Shop.Behind && G.Running()) wait = true; else done = Shop.Update(); }, () => { newer = n; if (n) { later = false; Offer(); } else Say(wait ? "There's an update. Close the game and press Play to get it." : done.Count > 0 ? string.Join(" and ", done.ToArray()) + " updated." : "You have the newest version."); }); }
     void DoUpdate() { Work("Updating", Up.Install, () => { if (Quit != null) Quit(); }); }
 
     // ---- state ----
@@ -43,7 +43,8 @@ namespace Glovebox {
     }
     void AskClose() { Ask("Close the game?", (Eng == Engine.Godot ? "Anything since the last save is lost. The game autosaves every few minutes, or press F6 in the game to save now." : "This version doesn't save when it closes. Save in the game first.") + " If you're hosting, your friends are disconnected.", "Close game", (Action)(() => CloseGame(false)), "Keep playing", null); }
     void CloseGame(bool force) { if (G.CloseGame(force)) { Closing = true; closeAt = DateTime.Now; Invalidate(); } else if (G.Running()) Stuck(); }
-    void Stuck() { Ask("The game isn't closing", "It may be busy or frozen. Force it to close? Anything you haven't saved is lost.", "Force close", (Action)(() => CloseGame(true)), "Wait", null); }
+    void Stuck() { Ask("The game isn't closing", "It may be busy or frozen. Force it to close? Anything you haven't saved is lost.", "Force close", (Action)(() => Force(false)), "Wait", null); }
+    void Force(bool admin) { bool ok = false; Closing = false; Work("Closing", () => ok = G.ForceEnd(admin), () => { if (ok) { Poll(); Say("The game is closed."); } else if (!admin) Ask("Windows won't let go of it", "Glovebox can try again as administrator. Windows asks you first.", "Try as administrator", (Action)(() => Force(true)), "Cancel", null); else { Poll(); Ask("Still there", "Not even Windows can end it. Restart your PC before you play again."); } }); }
     public void Say(string t, string act = null, Action a = null) { toast = t; toastDo = act == null ? null : Tuple.Create(act, a); toastEnd = DateTime.Now.AddSeconds(act == null ? 5 : 8); frame.Start(); Invalidate(); }
     public void Ask(string title, string body, params object[] b) { card = new Card { Title = title, Body = body }; for (int i = 0; i < b.Length; i += 2) card.Buttons.Add(Tuple.Create((string)b[i], (Action)b[i + 1])); if (b.Length == 0) card.Buttons.Add(Tuple.Create("Close", (Action)null)); focus = "card" + (card.Buttons.Count - 1); Invalidate(); }
     static string Friendly(Exception e) { if (e is UserError) return e.Message; if (e is UnauthorizedAccessException) return "Windows didn't allow a change in that folder. Close the game and Steam's file check, then try again."; if (e is IOException) return "A file is in use or the disk is full. " + e.Message; return e.Message; }
@@ -59,9 +60,11 @@ namespace Glovebox {
     // ---- actions ----
     void Setup() { bool fix = Loader == LoaderState.Broken; Work(fix ? "Repairing" : "Installing", G.InstallLoader, () => { S.ModsOn = true; S.Save(); Say(fix ? "Mod loader repaired." : "Mod loader installed. You're ready to drive."); }); }
     void Play() {
-      if (Out || Waiting && (DateTime.Now - launchAt).TotalSeconds < 3) return; Work("Starting", () => G.Prepare(S), () => { try { if (LaunchHook != null) LaunchHook("steam"); else Steam.Launch(); } catch (Exception) { Ask("Steam didn't open", "Start Steam yourself, then press Play again."); return; }
+      if (Out || Waiting && (DateTime.Now - launchAt).TotalSeconds < 3) return; Work("Starting", () => { if (!G.Running()) G.Tidy(); Fresh(); G.Prepare(S); }, () => { try { if (LaunchHook != null) LaunchHook("steam"); else Steam.Launch(); } catch (Exception) { Ask("Steam didn't open", "Start Steam yourself, then press Play again."); return; }
         Waiting = true; launchAt = DateTime.Now; if (G.BackupProblem) Say("Your saves couldn't be backed up this time. Starting anyway."); Invalidate(); }); // only the running game counts as playing: Steam's own window can be cancelled
     }
+    // The newest version goes in right before the game starts. Without internet it just starts.
+    void Fresh() { if (!New || Shop == null || !Shop.Ready || !Shop.ModsOn) return; try { if (Shop.Refresh()) Shop.Update(); } catch (UserError) { } catch (IOException) { } catch (UnauthorizedAccessException) { } }
     void FindGame() { string p = PickFolder == null ? null : PickFolder(); if (p == null) return; var g = new Garage(p, res); if (g.Engine == Engine.Missing) { Ask("The game isn't in that folder", "Pick the folder that has TheLongDrive.exe in it. In Steam, right-click the game, then choose Manage and Browse local files."); return; } G = g; S.GamePath = p; S.Save(); Refresh2(); Say("Found the game."); }
     public void AddFiles(string[] files) {
       if (files == null || files.Length == 0) return; if (New) { var good = new List<string>(); var bad = new List<string>(); Work("Adding", () => { foreach (var f in files) try { good.Add(Shop.Add(f)); } catch (Exception e) { bad.Add(Path.GetFileName(f) + "\n" + Friendly(e)); } }, () => { Page = Page.Mods; if (bad.Count > 0) Ask("That mod wasn't added", string.Join("\n\n", bad.ToArray())); else Say(good[0] + " added."); }); return; }
@@ -212,7 +215,7 @@ namespace Glovebox {
       else if (on == "Lag fixes") {
         Row(g, y, "Lag fixes", rev ? "Off, because RevaMP has its own." : "Fewer mirror redraws, shorter shadows, VSync off."); Pick(g, "lag", "Lag fixes", R, y + 6, rev || !S.TuneOn ? 0 : Same(S.Tune, Most()) ? 2 : 1, new[] { "Off", "Balanced", "Most frames" }, v => { S.TuneOn = v > 0; if (v > 0) { int cap = S.Tune.FrameCap; S.Tune = v == 2 ? Most() : new Tune(); S.Tune.FrameCap = cap; } SaveTune(); }, !rev); y += rh;
         int[] caps = { 0, 60, 120, 144 }; bool en = S.TuneOn && !rev; Row(g, y, "Frame cap", en ? "The most frames per second." : "Turn on lag fixes to use this."); Pick(g, "cap", "Frame cap", R, y + 6, Math.Max(0, Array.IndexOf(caps, S.Tune.FrameCap)), new[] { "Game's", "60", "120", "144" }, v => { S.Tune.FrameCap = caps[v]; SaveTune(); }, en); }
-      else { Row(g, y, "Version " + (Up == null ? "" : Updater.Tag(Up.Now)), newer ? "Version " + Updater.Tag(Up.Next) + " is out." : "Glovebox looks for updates each time it opens."); if (newer) Btn(g, "upd", "Update now", R, y + 6, DoUpdate, false, Green); else if (Up != null) Btn(g, "upd", "Check for updates", R, y + 6, CheckUpdate); y += rh;
+      else { Row(g, y, "Version " + (Up == null ? "" : Updater.Tag(Up.Now)), newer ? "Version " + Updater.Tag(Up.Next) + " is out." : "Glovebox looks for updates when it opens and when you press Play."); if (newer) Btn(g, "upd", "Update now", R, y + 6, DoUpdate, false, Green); else if (Up != null) Btn(g, "upd", "Check for updates", R, y + 6, CheckUpdate); y += rh;
         Row(g, y, "GitHub", "The code, every mod, and how to make your own."); Btn(g, "git", "Open", R, y + 6, () => Web("")); y += rh;
         Row(g, y, "Credits", "Fan-made, not from the game's developers."); Btn(g, "lic", "Open", R, y + 6, () => Ask("Credits", "The Long Drive is made by Genesz. Glovebox includes none of its files.\n\nLiberation Sans is under the SIL Open Font License. For the beta version: BepInEx by the BepInEx team and Mono.Cecil by Jb Evain, both under the MIT license. TLD RevaMP is by its own authors under GPL-3.0 and is downloaded from its GitHub page.")); } }
 
@@ -237,7 +240,8 @@ namespace Glovebox {
     protected override void OnDragEnter(DragEventArgs e) { if (e.Data.GetDataPresent(DataFormats.FileDrop) && busy == null) { e.Effect = DragDropEffects.Copy; dropping = true; Invalidate(); } }
     protected override void OnDragLeave(EventArgs e) { dropping = false; Invalidate(); }
     protected override void OnDragDrop(DragEventArgs e) { dropping = false; Invalidate(); AddFiles(e.Data.GetData(DataFormats.FileDrop) as string[]); }
-    public void Press(string id) { var h = hits.FirstOrDefault(x => x.Id == id); if (h == null) throw new Exception("no control " + id + " in " + string.Join(",", hits.Select(x => x.Id).ToArray())); h.Do(); }
+    public void Press(string id) { var h = hits.FirstOrDefault(x => x.Id == id); if (h == null) throw new Exception("no control " + id + (card == null ? "" : " [" + card.Title + ": " + card.Body + "]") + " in " + string.Join(",", hits.Select(x => x.Id).ToArray())); h.Do(); }
+    public bool Newer { set { newer = value; } }
     public void ScrollTo(float y) { scroll = Math.Max(0, y); }
     public IEnumerable<string> Ids { get { return hits.Select(h => h.Id); } } public void Finish() { toast = null; }
     public void ShowFocus(string id) { focus = id; showFocus = true; }
