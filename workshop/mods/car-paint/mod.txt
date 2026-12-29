@@ -1,0 +1,4 @@
+name=Car paint
+version=1.0
+author=CubePixels420
+about=Pick the color and finish of cars you spawn, or repaint any car. It is on the Mods page in the pause menu.

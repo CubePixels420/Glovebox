@@ -1,7 +1,10 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "2.2"
+const VERSION := "2.3"
+# Something was spawned from the Mods page. It's null when the host still has to make it.
+signal spawned(node: Node)
+
 const CARS := ["tld_car.gd", "car01_vehicle.gd", "car01e_vehicle.gd"]
 const NEEDS := ["res://addons/alapok_vehicle/vehicle.gd", "res://addons/alapok_vehicle/vehicle_mount.gd", "res://addons/alapok_vehicle/vehicle_opening.gd", "res://addons/alapok_character/usable.gd", "res://addons/tld_items/tld_car.gd"]
 const PAGE := "Glovebox"
@@ -9,6 +12,7 @@ const PAGE := "Glovebox"
 var home := ""
 var items: Array[Dictionary] = []   # buttons on the Mods page: { label, what, about }
 var tools: Array[Dictionary] = []   # buttons on the Mods page that do something: { label, run, about }
+var panels: Array[Callable] = []    # extra rows on the Mods page; each makes a Control
 var mods: Array[Node] = []
 var told := {}
 var _order := 0
@@ -71,6 +75,10 @@ func add_item(label: String, what: Variant, about := "") -> void:
 func add_tool(label: String, run: Callable, about := "") -> void:
 	tools.append({ label = label, run = run, about = about })
 
+# A row of your own on the Mods page. `make` returns a new Control each time the page opens.
+func add_panel(make: Callable) -> void:
+	panels.append(make)
+
 # A setting with several choices. `changed` is called with the number of the chosen one. `page` is the settings tab.
 func add_choice(key: String, label: String, about: String, choices: Array, chosen: int, changed: Callable, page := PAGE) -> void:
 	var st := get_node_or_null(^"/root/Settings")
@@ -79,6 +87,16 @@ func add_choice(key: String, label: String, about: String, choices: Array, chose
 		return
 	st.call("define", "glovebox/" + key, chosen, { page = page, label = label, tooltip = about, options = choices, order = _order })
 	st.call("bind", "glovebox/" + key, func(v: Variant) -> void: changed.call(int(v)))
+	_order += 1
+
+# A slider. `changed` is called with the number now and whenever it moves.
+func add_slider(key: String, label: String, about: String, low: float, high: float, step: float, value: float, changed: Callable, page := PAGE) -> void:
+	var st := get_node_or_null(^"/root/Settings")
+	if st == null or not st.has_method("define") or not st.has_method("bind"):
+		changed.call(value)
+		return
+	st.call("define", "glovebox/" + key, value, { page = page, label = label, tooltip = about, min = low, max = high, step = step, order = _order })
+	st.call("bind", "glovebox/" + key, func(v: Variant) -> void: changed.call(float(v)))
 	_order += 1
 
 # A switch on the Glovebox page of the game's settings. `changed` is called with true or false now and whenever it's flipped.

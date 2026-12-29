@@ -13,10 +13,26 @@ var slides := false
 var way := Vector3.ZERO # which way the glass goes, in this node's frame; for sliding windows
 var knob := Callable()  # where the hand holds the handle right now
 var _local_until := 0
+var vehicle: Node:      # what the player ends up aiming at
+	get: return self
+
+const REACH := 0.1      # how close to the handle you have to look
+const SUNK := 0.45      # the door's own shape is thicker than it looks and covers the handle
 
 func _enter_tree() -> void:
+	add_to_group(&"aim_mesh")
 	add_to_group(&"saveable")
 	add_to_group(&"net_sync")
+
+# The game asks this before anything else gets the aim. Without it the handle only answers where it sticks out of the door's shape.
+func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
+	if collision_layer == 0 or not is_inside_tree():
+		return INF
+	var to := global_position - from
+	var along := to.dot(dir)
+	if along < 0.0 or along > most + SUNK or along > 2.0:
+		return INF
+	return along if (to - dir * along).length() < REACH else INF
 
 func can_interact(_by: Node) -> bool:
 	return true
