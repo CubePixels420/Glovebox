@@ -28,6 +28,7 @@ func _ready() -> void:
 	e.free()
 	_ext.take_over_path("res://glovebox/mods/rv/extinguisher.tscn")
 	glovebox.add_item("RV", SCENE, "A camper with a kitchen, a bathroom and beds. Drive it, or live in it.", "Vehicles")
+	glovebox.items[-1]["found"] = { garage = false }   # too tall
 	var pic := "res://glovebox/mods/rv/rv.png"
 	if FileAccess.file_exists(pic):
 		glovebox.items[-1]["picture"] = pic

@@ -32,6 +32,8 @@ func _with(look: float) -> Dictionary:
 func _add(label: String, data: Callable, about: String, settings: String, first := Callable()) -> void:
 	glovebox.add_item(label, func() -> Dictionary: return { scene = Parts.PART, data = data.call() }, about, "Vehicle parts", settings, first)
 	glovebox.items[-1]["picture"] = (get_script() as Script).resource_path.get_base_dir().path_join("pictures").path_join(label.to_lower().replace(",", "").replace(" ", "-") + ".png")
+	# The fast engine and the high-grip wheels only come from the menu. The rest can be found in the world, wheels and spacers in fours.
+	glovebox.items[-1]["found"] = { chance = 0.0 } if label.begins_with("Fast") or label.begins_with("High") else { chance = 0.7, with = [label, label, label] }
 
 func car_added(car: Node) -> void:
 	var x: Node = Parts.new()

@@ -20,6 +20,7 @@ func _ready() -> void:
 		glovebox.add_item("Spoiler, " + k.to_lower().replace("gt", "GT"), func() -> Dictionary: return { scene = PART, data = Place.data(k) },
 				["A small one along the edge.", "Kicks up at the back.", "On two legs, with end plates.", "Two wings on top of each other."][i] + " Fits the back of every car. Paint it with a spray paint can.", "Vehicle parts")
 		glovebox.items[-1]["picture"] = Place.DIR + k.to_lower().replace(" ", "-") + ".png"
+		glovebox.items[-1]["found"] = { chance = 0.35 }
 
 func car_added(car: Node) -> void:
 	if str(car.get("vclass")) in ["bike", "trailer"]:

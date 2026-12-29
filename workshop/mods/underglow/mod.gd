@@ -22,6 +22,7 @@ func _ready() -> void:
 	glovebox.add_panel(_panel, "Underglow")
 	glovebox.add_item("Underglow remote", REMOTE, "Underglow and rock lights. Hold it and look at a car: the left mouse button puts them on and switches them, scroll picks the color, the right one the effect.", "Vehicle parts", "Underglow")
 	glovebox.items[-1]["picture"] = DIR + "glow.png"
+	glovebox.items[-1]["found"] = { big = false }
 
 func car_added(car: Node) -> void:
 	var k := Kit.new()

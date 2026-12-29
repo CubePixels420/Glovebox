@@ -56,7 +56,7 @@ static func wheel_data(size: String, how := {}) -> Dictionary:
 	h.f = 1.0 if size == "small" else 0.0
 	h.merge(how, true)
 	var r: float = RADIUS[size] * h.s
-	return { type = "wheel", title = "High-grip wheel", mass = MASS[size], tyre = true,
+	return { type = "wheel", title = ["High-grip wheel", "NT03 wheel", "Big rig show wheel"][clampi(roundi(h.n), 0, 2)], mass = MASS[size], tyre = true,
 			source = "maker:%s%s:L~%s%s#%s" % [SELF, MARK, DIR, WHEELS[size], write(h)], boxes = [[Vector3(WIDTH[size] * h.w * minf(1.0, h.s / 0.7), r * 2.0, r * 2.0), Transform3D()]] }
 
 static func write(h: Dictionary) -> String:
