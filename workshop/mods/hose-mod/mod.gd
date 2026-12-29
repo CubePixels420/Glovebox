@@ -80,7 +80,6 @@ class Hose extends Node3D:
 	var frame := -1
 	var previous_tip := Vector3.ZERO
 	var outlet := Vector3.ZERO
-	var grip := Vector3.ZERO
 	var tube := MeshInstance3D.new()
 	var rubber := StandardMaterial3D.new()
 	var sway := Vector2.ZERO
@@ -140,44 +139,35 @@ class Hose extends Node3D:
 		previous_tip = free_end
 		wearer_id = player.get_instance_id()
 		global_transform = Transform3D(Basis.IDENTITY, pivot)
-		var wrist := pivot + Vector3.UP * 0.29 + view.x * 0.21 + aim * 0.36
-		if is_instance_valid(skeleton) and is_instance_valid(body) and pelvis >= 0:
-			wrist = _reach(wrist, view)
-		grip = wrist + aim * 0.055
-		outlet = grip + aim * 0.095
-		# Keep both ends fixed. Only the slack between belt and hand swings.
+		# Preserve the old aiming position without posing the character's arm.
+		var guide := pivot + Vector3.UP * 0.29 + view.x * 0.21 + aim * 0.36
+		if pelvis >= 0 and is_instance_valid(skeleton):
+			var upper := skeleton.find_bone("upperarm_r")
+			if upper >= 0:
+				var shoulder := skeleton.to_global(skeleton.get_bone_global_pose(upper).origin)
+				guide = shoulder + aim * 0.41 - view.y * 0.19 + view.x * 0.035
+		var bend := guide + aim * 0.055
+		outlet = bend + aim * 0.095
+		# Only the slack between belt and outlet swings.
 		var sag := view.x * (0.19 + sway.y * 0.36) + Vector3.UP * (-0.19 + sway.x * 0.27)
-		_build(sag + pose.basis * Vector3.FORWARD * 0.12, grip - pivot, aim)
+		_build(sag + pose.basis * Vector3.FORWARD * 0.12, bend - pivot, aim)
 		show()
 		if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
 			var correction := Basis(Quaternion(JET.normalized(), Vector3.FORWARD))
 			stream.global_transform = Transform3D(view * correction, outlet)
 
-	func _reach(fallback: Vector3, view: Basis) -> Vector3:
-		var upper := skeleton.find_bone("upperarm_r")
-		var lower := skeleton.find_bone("lowerarm_r")
-		var hand := skeleton.find_bone("hand_r")
-		if mini(upper, mini(lower, hand)) < 0 or not body.has_method("_limb_ik"):
-			return fallback
-		var shoulder := skeleton.to_global(skeleton.get_bone_global_pose(upper).origin)
-		var target := shoulder - view.z * 0.41 - view.y * 0.19 + view.x * 0.035
-		var pole := shoulder + view.x * 0.35 - view.y * 0.55 + view.z * 0.12
-		# Use the game's arm solver after animation, without modifying networked hand anchors.
-		body.call("_limb_ik", "upperarm_r", "lowerarm_r", "hand_r", skeleton.to_local(target), skeleton.to_local(pole), 1.0, false)
-		return skeleton.to_global(skeleton.get_bone_global_pose(hand).origin)
-
-	func _build(first: Vector3, palm: Vector3, aim: Vector3) -> void:
-		var second := palm - aim * 0.16
+	func _build(first: Vector3, bend: Vector3, aim: Vector3) -> void:
+		var second := bend - aim * 0.16
 		var surface := SurfaceTool.new()
 		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 		surface.set_material(rubber)
 		var side := Vector3.UP
 		for i in RINGS + 2:
 			var t := minf(1.0, float(i) / RINGS)
-			var center := Vector3.ZERO.bezier_interpolate(first, second, palm, t)
-			var tangent := Vector3.ZERO.bezier_derivative(first, second, palm, t).normalized()
+			var center := Vector3.ZERO.bezier_interpolate(first, second, bend, t)
+			var tangent := Vector3.ZERO.bezier_derivative(first, second, bend, t).normalized()
 			if i > RINGS:
-				center = palm + aim * 0.095
+				center = bend + aim * 0.095
 			if side.slide(tangent).length_squared() < 0.0001:
 				side = Vector3.RIGHT if absf(tangent.x) < 0.9 else Vector3.UP
 			side = side.slide(tangent).normalized()
