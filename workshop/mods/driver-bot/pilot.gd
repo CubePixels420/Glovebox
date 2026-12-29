@@ -53,7 +53,10 @@ var _no_way := 0
 var _side := 1.0
 var _side_t := 0.0
 var _told := ""
+var _said := {}              # what he has said, and when
 var _turns := 0              # how often he has been told to turn around so far
+var _lost := Vector3.INF     # where he found no way out. He leaves it at that until the car is somewhere else
+var _over := 0.0             # how long it has been lying on its side or roof
 var _about := false          # has to go the other way
 var _long := 2.5
 var _front := 2.0
@@ -152,16 +155,44 @@ func _physics_process(dt: float) -> void:
 		who[0] = self
 	intent.jump = false
 	if not on or box.halted:
+		_lost = Vector3.INF
 		if going:
 			say("Waiting. It only drives with someone inside." if not on and not _alone() else "Stopped. The red button makes him drive on.")
 		going = false
 		waiting = -1.0
 		_stop()
 		return
+	if _crashed(dt):
+		return
+	if _lost != Vector3.INF:
+		if _here().distance_to(_lost) < 5.0:
+			_stop()
+			return
+		_lost = Vector3.INF
 	if not going and not _begin():
 		_stop()
 		return
 	_drive(dt)
+
+# In the air, on its side or on its roof he keeps his hands still. Lying there for a few seconds it's put back on its wheels.
+func _crashed(dt: float) -> bool:
+	var up := car.global_basis.y.normalized().y
+	var on := 0
+	for w: Node in car.get("wheels"):
+		on += int(w.get("mounted") == true and w.get("contact") == true)
+	if on >= mini(2, (car.get("wheels") as Array).size() - 1) and up > 0.45:
+		_over = 0.0
+		return false
+	intent.move = Vector2.ZERO
+	yard = null
+	_pedal = 0.0
+	_clear = false
+	_over = _over + dt if up < 0.45 and car.linear_velocity.length() < 1.0 else 0.0
+	if _over > 3.5 and car.has_method("flip_upright"):
+		_over = 0.0
+		say("Oops. Back on the wheels.")
+		car.call("flip_upright")
+	return true
 
 func _hold() -> void:
 	if "handbrake_on" in car:
@@ -180,8 +211,10 @@ func _stop() -> void:
 		intent.move = Vector2(0, -clampf(absf(v) * 0.12, 0.25, 0.7) * signf(v))
 
 func say(t: String) -> void:
-	if t != _told:
+	# Never the same thing twice in a row, not even after he has said something else.
+	if t != _told and (not _said.has(t) or Time.get_ticks_msec() - int(_said[t]) > 20000):
 		_told = t
+		_said[t] = Time.get_ticks_msec()
 		get_node(^"/root/Core").call("toast", "Driver bot: " + t)
 
 func _begin() -> bool:
@@ -521,18 +554,29 @@ func _bends(s: float, v: float) -> float:
 	var hard := lerpf(minf(HARD, _holds.y * 0.6), _holds.y * 0.72, eager)
 	var reach := clampf(v * v / (2.0 * hard) + 35.0, 60.0, 420.0)
 	var out := 999.0
-	var step := 9.0
+	var step := 7.0
 	var was: Vector3 = _line(s - way * step * 0.5)[1]
 	var d := 0.0
+	# The tops of hills: over a certain speed the car takes off there. It keeps at least a part of its weight on the wheels.
+	var light := lerpf(0.35, 0.62, eager) * 9.81
+	var y0: float = (_line(s - way * step)[0] as Vector3).y
+	var y1: float = (_line(s)[0] as Vector3).y
+	var slope := (y1 - y0) / step
 	while d < reach:
+		var y2: float = (_line(s + way * (d + step))[0] as Vector3).y
+		var after := (y2 - y1) / step
+		if slope - after > 0.004:
+			out = minf(out, sqrt(light * step / (slope - after) + 2.0 * hard * maxf(d - 5.0, 0.0)))
+		slope = after
+		y1 = y2
 		var now: Vector3 = _line(s + way * (d + step * 0.5))[1]
 		var turn := was.angle_to(now)
 		if turn > 0.004:
 			out = minf(out, sqrt(side * step / turn + 2.0 * hard * maxf(d - 5.0, 0.0)))
 		was = now
 		d += step
-		if d > 120.0:
-			step = 14.0
+		if d > 150.0:
+			step = 11.0
 	return out
 
 # Gas and brake. Downhill he lets it roll a little over his speed, then brakes once, gently, until it's back under it. Never on and off.
@@ -596,9 +640,10 @@ func _manoeuvre(dt: float, v: float) -> void:
 		return
 	if yard.state < 0:
 		# No way out, or nothing to go round. He just tries it, and thinks again in a while.
-		_no_way = Time.get_ticks_msec() + 15000
+		_lost = _here()
+		going = false
 		yard = null
-		say("I don't see a way out of here. Please drive me to a clear spot.")
+		say("I'm stuck. Move the car to a clear spot, or press the red button twice to let me try again.")
 		return
 	var path: Array = yard.path
 	var here := Yard.flat(FloatingOrigin.to_world_of(car, car.global_transform * Vector3(0, 0, _axle)))
