@@ -6,6 +6,8 @@
 - Wheel spacers snap onto the bare hub again when you hold one near it
 - Put high-grip wheels on the car you look at with one button, also when it has ordinary wheels
 - The spot you grab to roll a window is smaller
+- The middle mirror turns on its stem and doesn't swing loose any more. Side mirrors are back to normal
+- A ladder at the back of the army-style bus, so you can get in. It works while the back is open
 
 ## 1.6.2, December 29, 2026
 

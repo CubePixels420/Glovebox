@@ -3,6 +3,7 @@ extends Node
 
 const CAR := "res://addons/tld_items/tld_car.gd"
 const Parts := preload("parts.gd")
+const Steps := preload("steps.gd")
 
 var glovebox: Node
 var opts := { gloveboxes = true, windows = true, seats = true }
@@ -22,6 +23,10 @@ func _ready() -> void:
 func car_added(car: Node) -> void:
 	var got: Dictionary = Parts.fit(car, opts)
 	glovebox.once(str(got), "%s: %s" % [str(car.get("kind")) if "kind" in car else "starter car", got])
+	if str(car.get("kind")) == "bus02_full":
+		await get_tree().create_timer(0.3).timeout      # it finishes its back part a moment later
+		if is_instance_valid(car):
+			Steps.add(car)
 
 func _added(n: Node) -> void:
 	if n.has_signal(&"dropped") and "held" in n and n.has_method("pick_up"):
