@@ -4,6 +4,8 @@ const ACTION := &"tld_pee"
 var glovebox: Node
 var needs: Node
 var enabled := true
+var latched := false
+var owner_id := 0
 var local := Hose.new()
 var others: Dictionary[int, Hose] = {}
 
@@ -12,14 +14,51 @@ func _ready() -> void:
 	# Run after HumanModel's pose update at priority 1001.
 	process_priority = 1010
 	add_child(local)
-	glovebox.add_switch("hose_mod", "Hose Mod", "Show tan hoses for you and other players when using the pee action.", true, _toggle)
+	glovebox.add_switch("hose_mod", "Hose Mod", "Tap the pee key once to start and again to stop. Pause cancels it.", true, _toggle)
 	get_tree().node_added.connect(_added)
 
 func _toggle(on: bool) -> void:
 	enabled = on
 	if not on:
-		local.hide()
+		_stop()
 		_clear_others()
+
+func _stop() -> void:
+	if latched and InputMap.has_action(ACTION):
+		Input.action_release(ACTION)
+	latched = false
+	local.hide()
+
+func _exit_tree() -> void:
+	_stop()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and latched:
+		_stop()
+
+func _playing() -> bool:
+	if not enabled or get_tree().paused or not is_instance_valid(needs) or not needs.is_inside_tree():
+		return false
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit:
+		return false
+	var core := get_node_or_null(^"/root/Core")
+	return not core or not core.has_method("mouse_should_be_captured") or bool(core.call("mouse_should_be_captured"))
+
+func _input(event: InputEvent) -> void:
+	if not enabled or not InputMap.has_action(ACTION) or not event.is_action(ACTION):
+		return
+	if event.is_action_pressed(ACTION) and _playing():
+		var player := needs.get("player") as Node3D
+		if latched:
+			_stop()
+		elif is_instance_valid(player) and player.is_inside_tree():
+			owner_id = player.get_instance_id()
+			latched = true
+			Input.action_press(ACTION)
+	elif latched and event.is_action_released(ACTION):
+		# Physical key-up clears the action. Keep it down until the next tap.
+		Input.action_press(ACTION)
 
 func _clear_others() -> void:
 	for item: Hose in others.values():
@@ -29,16 +68,21 @@ func _clear_others() -> void:
 
 func _added(n: Node) -> void:
 	if "_peeing" in n and "_stream" in n and "player" in n:
+		_stop()
 		needs = n
 
 func _process(dt: float) -> void:
 	if not enabled or not is_instance_valid(needs) or not needs.is_inside_tree():
-		local.hide()
+		_stop()
 		if not others.is_empty():
 			_clear_others()
 		return
 	var player := needs.get("player") as Node3D
-	if not get_tree().paused and is_instance_valid(player) and player.is_inside_tree() and InputMap.has_action(ACTION) and Input.is_action_pressed(ACTION):
+	if latched and (not _playing() or not is_instance_valid(player) or not player.is_inside_tree() or player.get_instance_id() != owner_id or not InputMap.has_action(ACTION)):
+		_stop()
+	if latched:
+		if not Input.is_action_pressed(ACTION):
+			Input.action_press(ACTION)
 		var stream := needs.get("_stream") as GPUParticles3D
 		local.follow(player, stream if needs.get("_peeing") == true else null, dt)
 	else:
@@ -82,10 +126,22 @@ class Hose extends Node3D:
 	var velocity := Vector3.ZERO
 	var frame := -1
 	var seated := false
+	var thighs := PackedVector3Array()
+	var probe := PhysicsShapeQueryParameters3D.new()
+	var target := Vector3.ZERO
+	var wearer: Node3D
+	var lift := 0.0
+	var reach := 1.0
+	var pending := false
 
 	func _ready() -> void:
 		hide()
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		var ball := SphereShape3D.new()
+		# Include the rib radius and the shallow bow in the sweep.
+		ball.radius = 0.034
+		probe.shape = ball
+		probe.margin = 0.002
 		_build()
 
 	func _hip_pose(player: Node3D) -> Transform3D:
@@ -117,7 +173,8 @@ class Hose extends Node3D:
 		# HumanModel follows the seat even on slopes. Pelvis rotation alone can point into the cushion.
 		var basis := hip.basis
 		var pitch := 0.0
-		var height := 0.125
+		var height := 0.155
+		thighs.clear()
 		if pelvis >= 0 and is_instance_valid(body) and is_instance_valid(skeleton):
 			basis = body.global_basis.orthonormalized()
 			var inv := Transform3D(basis, hip.origin).inverse() * skeleton.global_transform
@@ -131,13 +188,15 @@ class Hose extends Node3D:
 				var leg := inv * skeleton.get_bone_global_pose(knee).origin - start
 				if leg.z >= -0.10:
 					continue
+				thighs.append(hip.origin + basis * start)
+				thighs.append(hip.origin + basis * (start + leg))
 				pitch += atan2(leg.y, -leg.z)
 				count += 1
 				var at_belt := start.y + leg.y * clampf((start.z - ANCHOR.z) / -leg.z, 0.0, 1.0)
-				height = maxf(height, at_belt + 0.12)
+				height = maxf(height, at_belt + 0.15)
 			if count > 0:
 				pitch /= count
-		var base := hip.origin + basis * Vector3(0, height, ANCHOR.z)
+		var base := hip.origin + basis * Vector3(0, height, ANCHOR.z - 0.035)
 		var level := basis * Basis(Vector3.RIGHT, clampf(pitch, -0.61, 0.61))
 		return Transform3D(level, base - level * ANCHOR)
 
@@ -150,35 +209,82 @@ class Hose extends Node3D:
 			pose = _lap_pose(pose)
 		if changed or not visible or last.origin.distance_to(pose.origin) > 2.0:
 			offset = Vector3.ZERO
-			velocity = Vector3(0.30, 1.65, 0.0)
+			velocity = Vector3(0.06, 0.36, 0.0)
+			lift = 0.0
+			reach = 1.0
 		else:
 			var motion := pose.basis.inverse() * ((last * OUTLET) - (pose * OUTLET))
-			velocity += motion.limit_length(0.15) * 6.5
+			velocity += motion.limit_length(0.15) * 2.0
 		last = pose
 		# Small integration steps keep the spring stable during frame drops.
 		var left := minf(dt, 0.06)
 		while left > 0.0:
 			var h := minf(left, 0.008)
-			velocity -= (offset * 97.0 + velocity * 3.2) * h
-			offset = (offset + velocity * h).limit_length(0.145)
+			velocity -= (offset * 145.0 + velocity * 15.0) * h
+			offset = (offset + velocity * h).limit_length(0.035)
 			left -= h
 		global_transform = pose
 		show()
-		var tip := OUTLET + offset
-		var stream_basis := pose.basis
+		var delta := OUTLET + offset - ANCHOR
 		if seated:
-			# Limit the lap motion independently of the larger standing bounce.
-			var angle := deg_to_rad(35.0) + clampf(offset.y, -0.12, 0.12)
-			var direction := Vector3(0, sin(angle), -cos(angle))
-			tip = ANCHOR + direction * ANCHOR.distance_to(OUTLET)
-			var guide := ANCHOR + direction * 0.10 + Vector3.RIGHT * (0.055 + offset.x * 0.15)
-			_bend(tip, guide, direction)
-			stream_basis = pose.basis * Basis(Quaternion(JET.normalized(), direction))
-		else:
-			_bend(tip, Vector3(0, -0.22125, -0.17625), JET.normalized())
-		# The game owns emission, consumption and sound. Move only the active effect.
-		if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
-			stream.global_transform = Transform3D(stream_basis, pose * tip)
+			var angle := deg_to_rad(35.0) + clampf(offset.y, -0.045, 0.045)
+			delta = Vector3(0, sin(angle), -cos(angle)) * ANCHOR.distance_to(OUTLET)
+		wearer = player
+		target = delta
+		pending = true
+		if not ProjectSettings.get_setting("physics/3d/run_on_separate_thread", false):
+			_resolve()
+		var start := ANCHOR + Vector3.UP * lift
+		var tip := start + delta * reach
+		var direction := delta.normalized().rotated(Vector3.RIGHT, deg_to_rad(8.0))
+		for part in hose:
+			part.visible = reach > 0.1
+		if reach > 0.1:
+			_bend(start, tip, direction)
+			if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
+				stream.global_transform = Transform3D(pose.basis * Basis(Quaternion(JET.normalized(), direction)), pose * tip)
+
+	func _physics_process(_dt: float) -> void:
+		if pending and visible and is_instance_valid(wearer):
+			_resolve()
+
+	func _resolve() -> void:
+		pending = false
+		var space := get_world_3d().direct_space_state
+		if not space:
+			return
+		var excluded: Array[RID] = []
+		if wearer is CollisionObject3D:
+			excluded.append(wearer.get_rid())
+		probe.exclude = excluded
+		var travel := global_basis * target
+		lift = 0.0
+		reach = 0.0
+		# Try successively higher routes. Never push a vehicle or another player.
+		for step in (5 if seated else 1):
+			var rise := step * 0.035
+			var from := to_global(ANCHOR + Vector3.UP * rise)
+			if seated and _touches_leg(from, from + travel):
+				continue
+			probe.transform = Transform3D(Basis.IDENTITY, from)
+			probe.motion = Vector3.ZERO
+			if not space.intersect_shape(probe, 1).is_empty():
+				continue
+			probe.motion = travel
+			var hit := space.cast_motion(probe)
+			var fraction := hit[0] if hit.size() > 0 else 1.0
+			if fraction > reach:
+				reach = fraction
+				lift = rise
+			if reach >= 0.999:
+				break
+
+	func _touches_leg(a: Vector3, b: Vector3) -> bool:
+		for i in range(0, thighs.size(), 2):
+			var closest := Geometry3D.get_closest_points_between_segments(a, b, thighs[i], thighs[i+1])
+			if closest[0].distance_to(closest[1]) < 0.134:
+				return true
+		return false
 
 	func _build() -> void:
 		var rubber := StandardMaterial3D.new()
@@ -206,11 +312,12 @@ class Hose extends Node3D:
 		var rot := Basis(Quaternion(Vector3.UP, axis.normalized()))
 		part.transform = Transform3D(rot.scaled_local(Vector3(1, axis.length(), 1)), (a + b) * 0.5)
 
-	func _bend(tip: Vector3, guide: Vector3, direction: Vector3) -> void:
-		var a := ANCHOR
-		var handle := tip - direction * 0.135
+	func _bend(start: Vector3, tip: Vector3, direction: Vector3) -> void:
+		var a := start
+		var guide := start + (tip - start).rotated(Vector3.RIGHT, deg_to_rad(-8.0)) / 3.0
+		var handle := tip - direction * start.distance_to(tip) / 3.0
 		for i in LINKS:
-			var b := ANCHOR.bezier_interpolate(guide, handle, tip, float(i + 1) / LINKS)
+			var b := start.bezier_interpolate(guide, handle, tip, float(i + 1) / LINKS)
 			var pad := (b - a).normalized() * 0.003
 			_span(hose[i], a - pad, b if i == LINKS - 1 else b + pad)
 			a = b
