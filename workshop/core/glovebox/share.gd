@@ -94,6 +94,10 @@ func _tell(p: int) -> void:
 	var chat := get_node_or_null(^"/root/Chat")
 	if _policy == 0 and chat and chat.has_method("_line"):
 		chat.rpc_id(p, &"_line", "This game has mods. To see them, get Glovebox (free): github.com/%s" % REPO)
+		# Chat lines are gone after a few seconds, so once more a minute later.
+		await get_tree().create_timer(60.0, true).timeout
+		if without.has(p) and _hosting() and (_net().get("players") as Dictionary).has(p):
+			chat.rpc_id(p, &"_line", "Glovebox, to see the mods: github.com/%s" % REPO)
 
 static func bare(n: String) -> String:
 	while n.begins_with(TAG.strip_edges()):

@@ -6,6 +6,8 @@
 - New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 - Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
 - The pop-up and the chat message for people without Glovebox are shorter, the pop-up was cut off on both sides.
+- FPS boost: cars and items more than 250 metres from everybody that keep moving for no reason are put to sleep, so stuff you left far away no longer costs FPS. The log also says what's awake, to find out what's slow.
+- People without Glovebox get the link in chat a second time a minute after they join.
 - New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
 - Things in a car stay on their spot in the car when it lifts, squats or slams. Some of them used to stay in the air where they were.
 - The fire extinguisher has its nozzle on top now, and that's where the powder comes out.

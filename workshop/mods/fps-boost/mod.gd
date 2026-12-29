@@ -4,6 +4,7 @@ extends Node
 
 const PAGE := "FPS boost"
 const Check := preload("check.gd")
+const Rest := preload("rest.gd")
 
 # What the presets set the sliders to.
 const PRESETS := {
@@ -22,6 +23,7 @@ const NO_SHADOW := 0.35            # metres; smaller car parts cast none
 const NOT_IN_MIRRORS := ["ssr_enabled", "ssao_enabled", "ssil_enabled", "volumetric_fog_enabled", "glow_enabled", "sdfgi_enabled"]
 
 var glovebox: Node
+var rest: Node                     # puts things to sleep that nobody is near
 var level := 1                     # 0 off, 1 balanced, 2 most, 3 your own
 var set_to := { car_shadows = 1, shadow_far = 110.0, far_car = 25.0, fx = 1, mirrors = true, tiny = 3.0, detail = 1.6 }
 var _filling := true               # the sliders are being set by a preset, not by you
@@ -48,6 +50,10 @@ func _ready() -> void:
 	_slider("detail", "Simpler far models", "Higher uses simpler shapes for things far away. 1 is the game's own.", 1.0, 8.0, 0.2)
 	_filling = false
 	_level(level)
+	rest = Rest.new()
+	rest.name = "Rest"
+	add_child(rest)
+	glovebox.add_switch("fps/rest", "Rest things far away", "Cars and items more than 250 metres from everybody are put to sleep when they keep moving about for no reason. They wake up when you come back.", true, func(v: bool) -> void: rest.on = v, PAGE)
 	var check := Check.new()
 	check.name = "Check"
 	check.boost = self
