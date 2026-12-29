@@ -81,6 +81,7 @@ class Hose extends Node3D:
 	var offset := Vector3.ZERO
 	var velocity := Vector3.ZERO
 	var frame := -1
+	var seated := false
 
 	func _ready() -> void:
 		hide()
@@ -112,9 +113,42 @@ class Hose extends Node3D:
 			height = 0.5
 		return player.global_transform.orthonormalized().translated_local(Vector3.UP * height)
 
+	func _lap_pose(hip: Transform3D) -> Transform3D:
+		# HumanModel follows the seat even on slopes. Pelvis rotation alone can point into the cushion.
+		var basis := hip.basis
+		var pitch := 0.0
+		var height := 0.125
+		if pelvis >= 0 and is_instance_valid(body) and is_instance_valid(skeleton):
+			basis = body.global_basis.orthonormalized()
+			var inv := Transform3D(basis, hip.origin).inverse() * skeleton.global_transform
+			var count := 0
+			for side: String in ["l", "r"]:
+				var thigh := skeleton.find_bone("thigh_" + side)
+				var knee := skeleton.find_bone("calf_" + side)
+				if thigh < 0 or knee < 0:
+					continue
+				var start := inv * skeleton.get_bone_global_pose(thigh).origin
+				var leg := inv * skeleton.get_bone_global_pose(knee).origin - start
+				if leg.z >= -0.10:
+					continue
+				pitch += atan2(leg.y, -leg.z)
+				count += 1
+				var at_belt := start.y + leg.y * clampf((start.z - ANCHOR.z) / -leg.z, 0.0, 1.0)
+				height = maxf(height, at_belt + 0.12)
+			if count > 0:
+				pitch /= count
+		var base := hip.origin + basis * Vector3(0, height, ANCHOR.z)
+		var level := basis * Basis(Vector3.RIGHT, clampf(pitch, -0.61, 0.61))
+		return Transform3D(level, base - level * ANCHOR)
+
 	func follow(player: Node3D, stream: GPUParticles3D, dt: float) -> void:
 		var pose := _hip_pose(player)
-		if not visible or last.origin.distance_to(pose.origin) > 2.0:
+		var sitting := "seat" in player and is_instance_valid(player.get("seat"))
+		var changed := sitting != seated
+		seated = sitting
+		if seated:
+			pose = _lap_pose(pose)
+		if changed or not visible or last.origin.distance_to(pose.origin) > 2.0:
 			offset = Vector3.ZERO
 			velocity = Vector3(0.30, 1.65, 0.0)
 		else:
@@ -131,10 +165,20 @@ class Hose extends Node3D:
 		global_transform = pose
 		show()
 		var tip := OUTLET + offset
-		_bend(tip)
+		var stream_basis := pose.basis
+		if seated:
+			# Limit the lap motion independently of the larger standing bounce.
+			var angle := deg_to_rad(35.0) + clampf(offset.y, -0.12, 0.12)
+			var direction := Vector3(0, sin(angle), -cos(angle))
+			tip = ANCHOR + direction * ANCHOR.distance_to(OUTLET)
+			var guide := ANCHOR + direction * 0.10 + Vector3.RIGHT * (0.055 + offset.x * 0.15)
+			_bend(tip, guide, direction)
+			stream_basis = pose.basis * Basis(Quaternion(JET.normalized(), direction))
+		else:
+			_bend(tip, Vector3(0, -0.22125, -0.17625), JET.normalized())
 		# The game owns emission, consumption and sound. Move only the active effect.
 		if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
-			stream.global_transform = Transform3D(pose.basis, pose * tip)
+			stream.global_transform = Transform3D(stream_basis, pose * tip)
 
 	func _build() -> void:
 		var rubber := StandardMaterial3D.new()
@@ -162,11 +206,11 @@ class Hose extends Node3D:
 		var rot := Basis(Quaternion(Vector3.UP, axis.normalized()))
 		part.transform = Transform3D(rot.scaled_local(Vector3(1, axis.length(), 1)), (a + b) * 0.5)
 
-	func _bend(tip: Vector3) -> void:
+	func _bend(tip: Vector3, guide: Vector3, direction: Vector3) -> void:
 		var a := ANCHOR
-		var handle := tip - JET.normalized() * 0.135
+		var handle := tip - direction * 0.135
 		for i in LINKS:
-			var b := ANCHOR.bezier_interpolate(Vector3(0, -0.22125, -0.17625), handle, tip, float(i + 1) / LINKS)
+			var b := ANCHOR.bezier_interpolate(guide, handle, tip, float(i + 1) / LINKS)
 			var pad := (b - a).normalized() * 0.003
 			_span(hose[i], a - pad, b if i == LINKS - 1 else b + pad)
 			a = b
