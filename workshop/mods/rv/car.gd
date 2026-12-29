@@ -8,6 +8,9 @@ const Dash := preload("dash.gd")
 const Toilet := preload("toilet.gd")
 const Kit := preload("kit.gd")
 const Beds := preload("beds.gd")
+const Stow := preload("stow.gd")
+const Loft := preload("loft.gd")
+const Canopy := preload("canopy.gd")
 const DONOR := "res://assets/items/cars/full/car07_full/car07_full.tscn"
 const KILOS := 2700.0
 const INSIDE := AABB(Vector3(-1.12, 0.05, -2.5), Vector3(2.24, 2.4, 6.0))
@@ -53,6 +56,7 @@ func _after() -> void:
 				p[2] = [1, 0, 0]
 				p[3] = -24.0
 				p[5] = false
+	Canopy.add_switches(self)
 	fit = Fit.new()
 	fit.name = "Fit"
 	fit.car = self
@@ -76,6 +80,20 @@ func _after() -> void:
 	beds.car = self
 	beds.first = BED
 	add_child(beds)
+	var canopy := Canopy.new()
+	canopy.name = "Canopy"
+	canopy.car = self
+	canopy.fit = fit
+	add_child(canopy)
+	var stow := Stow.new()
+	stow.name = "Stow"
+	stow.car = self
+	stow.fit = fit
+	add_child(stow)
+	var loft := Loft.new()
+	loft.name = "Loft"
+	loft.car = self
+	add_child(loft)
 	# The ladder at the back goes up to the roof.
 	var climb := Ladder.new()
 	climb.name = "RoofLadder"
@@ -127,11 +145,12 @@ const WALLS := [
 	# furniture
 	[-1.09, -0.44, 0.62, 1.12, 0.8, 1.08], [-1.09, -0.44, 1.0, 1.12, 1.0, 1.74], [-1.09, -0.44, -0.42, 0.08, 0.8, 1.08], [-1.09, -0.44, -0.42, -0.31, 1.0, 1.74], [-1.09, -0.44, 0.07, 0.63, 1.43, 1.475],
 	[0.49, 1.09, 0.09, 1.10, 0.8, 1.06], [0.91, 1.09, 0.09, 1.10, 1.0, 1.68], [0.52, 1.09, 0.065, 0.085, 0.8, 2.32],
-	[-1.09, -0.55, -2.27, -0.45, 0.8, 1.69], [-1.09, -0.79, -2.27, 1.09, 2.34, 2.79], [0.79, 1.09, 0.07, 1.09, 2.34, 2.79],
+	[-1.09, -0.55, -2.27, -0.45, 0.8, 1.69], [-1.09, -0.79, -2.27, 1.09, 2.34, 2.79], [0.82, 1.09, 0.07, 1.09, 2.34, 2.79],
 	[0.53, 1.09, -1.36, -0.89, 0.8, 2.79],
-	[0.41, 0.47, -2.33, -2.20, 0.8, 2.79], [0.41, 0.47, -1.62, -1.38, 0.8, 2.79], [0.41, 0.47, -2.20, -1.62, 2.74, 2.79], [0.41, 1.09, -1.42, -1.37, 0.8, 2.79], [0.41, 1.09, -2.34, -2.29, 0.8, 2.79],
-	[0.44, 1.09, -2.3, -1.41, 0.8, 0.955], [0.70, 1.09, -2.29, -1.74, 0.95, 1.37], [0.78, 1.09, -1.73, -1.42, 1.4, 1.76],
-	[-1.09, 1.09, -3.44, -2.37, 0.8, 1.40], [-1.09, -0.50, -2.32, -2.28, 0.8, 2.79], [-1.09, 1.09, -3.44, -3.18, 2.35, 2.79], [-1.08, 0.42, 1.15, 1.18, 2.15, 2.40, "s"],
+	# The bathroom door is wider for your feet than for your eyes, or you'd get wedged in it.
+	[0.41, 0.47, -2.34, -2.27, 0.8, 2.79], [0.41, 0.47, -1.47, -1.38, 0.8, 2.79], [0.41, 0.47, -2.20, -1.62, 2.74, 2.79], [0.41, 1.09, -1.42, -1.37, 0.8, 2.79], [0.41, 1.09, -2.34, -2.29, 0.8, 2.79],
+	[0.44, 1.09, -2.3, -1.41, 0.8, 0.955], [0.80, 1.09, -2.29, -1.74, 0.95, 1.37], [0.78, 1.09, -1.73, -1.42, 1.4, 1.76],
+	[-1.09, 1.09, -3.44, -2.37, 0.8, 1.40], [-1.09, -0.50, -2.32, -2.28, 0.8, 2.79], [-1.09, 1.09, -3.44, -3.18, 2.35, 2.79], [-1.08, 0.18, 1.15, 1.18, 2.15, 2.40, "s"],
 ]
 
 func _take_shapes(body: Node3D, _doors: Array = []) -> void:

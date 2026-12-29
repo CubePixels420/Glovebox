@@ -30,8 +30,9 @@ const WORDS := {
 	"BedDoor": "cupboard", "BedCurtain": "curtain", "CabCurtain": "curtain", "Curtain_": "curtain", "MirrorDoor": "mirror cabinet", "ToiletLid": "toilet lid", "ToiletSeat": "toilet seat",
 	"RoofVentLid": "roof hatch", "Visor_": "sun visor", "Glovebox": "glovebox", "Ashtray": "ashtray", "Arm_": "armrest", "Doghouse": "engine cover", "VentWindow": "small window",
 	"Window": "window", "W": "window", "HeaterKnob": "heater", "PowerFlap": "power flap", "WaterCap": "water cap", "FuelFlap": "fuel flap" }
-const SWITCHES := { "SwitchLiving": "living room light", "SwitchKitchen": "kitchen light", "SwitchBath": "bathroom light", "SwitchBed": "bedroom light", "SwitchPorch": "porch light",
+const SWITCHES := { "SwitchLiving": "living room light", "SwitchKitchen": "kitchen light", "SwitchBath": "bathroom light", "SwitchBed": "bedroom light", "SwitchPorch": "porch light", "SwitchAwning": "awning", "SwitchAwningIn": "awning",
 	"WiperSwitch": "wipers", "DomeLampLens": "cab light", "Lamp_read_dinette_lens": "reading light", "Lamp_read_bed_lens": "reading light", "Lamp_read_bed2_lens": "reading light", "Lamp_read_bunk_lens": "reading light" }
+const MORE := { "SwitchAwning": { type = "hinge", axis = [0, 0, 1], open = -0.35 }, "SwitchAwningIn": { type = "hinge", axis = [0, 0, 1], open = 0.35 } }
 const FREE := ["SinkTap", "CookerKnob", "HeaterKnob"]
 # Lifting a seat works at its edge, the rest of it is for sitting on.
 const EDGE := { "DinetteSeatFront": 1.0, "DinetteSeatRear": 1.0, "SofaSeatA": -1.0, "SofaSeatB": -1.0 }
@@ -72,7 +73,7 @@ func _ready() -> void:
 		var node := car.find_child(n, true, false) as MeshInstance3D
 		if node == null:
 			continue
-		var m: Dictionary = Model.moves.get(n, { type = "still", axis = [0, 1, 0], open = 0.0 })
+		var m: Dictionary = Model.moves.get(n, MORE.get(n, { type = "still", axis = [0, 1, 0], open = 0.0 }))
 		var a: Array = m.axis
 		var box := node.get_aabb().grow(0.006)
 		if EDGE.has(n):
@@ -91,6 +92,8 @@ func _ready() -> void:
 		if n.begins_with("WindowCrank_"):
 			e.window = "Window" + n.right(1)
 			e.open = -absf(e.open)
+		if n == "SwitchAwningIn":
+			e.window = "SwitchAwning"
 		by_name[n] = list.size()
 		list.append(e)
 	# The bathroom door is one you can't walk through.
@@ -163,9 +166,12 @@ func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
 				continue
 		var t: Transform3D = e.inv
 		var lf := t * f
-		if (e.box as AABB).has_point(lf):
+		var box: AABB = e.box
+		if e.title == "drawer" and float(e.shown) > 0.3:
+			box = AABB(Vector3(box.end.x - 0.05, box.position.y, box.position.z), Vector3(0.05, box.size.y, box.size.z))
+		if box.has_point(lf):
 			continue
-		var hit: Variant = (e.box as AABB).intersects_ray(lf, t.basis * d)
+		var hit: Variant = box.intersects_ray(lf, t.basis * d)
 		if hit is Vector3:
 			var at := f.distance_to((e.fwd as Transform3D) * (hit as Vector3))
 			if at < best:
@@ -201,6 +207,8 @@ func get_interact_text() -> String:
 		return ""
 	if e.curtain:
 		return "Open the curtain" if e.amount > 0.5 else "Close the curtain"
+	if e.title == "awning":
+		return "Roll the awning in" if e.amount > 0.5 else "Roll the awning out"
 	if e.switch:
 		return "Turn %s the %s" % ["off" if e.amount > 0.5 else "on", e.title]
 	if _free(e.name):
@@ -363,7 +371,22 @@ func _pose(e: Dictionary, t: float) -> Transform3D:
 			return r
 	return Transform3D(Basis(e.axis, float(e.open) * t) * r.basis, r.origin)
 
+# Shut while somebody stands in it, it lets him through instead of squashing him.
+func _in_the_door() -> bool:
+	for p: Node3D in get_tree().get_nodes_in_group(&"player"):
+		var at := car.to_local(p.global_position)
+		if absf(at.x - 0.44) < 0.36 and absf(at.z - 1.91) < 0.6 and at.y > 0.0 and at.y < 2.0:
+			return true
+	return false
+
+var _door_t := 0.0
+
 func _process(dt: float) -> void:
+	_door_t -= dt
+	if _door_t <= 0.0 and _wall:
+		_door_t = 0.15
+		if amount("BathDoor") <= 0.25:
+			_wall.disabled = _in_the_door()
 	if _busy.is_empty():
 		return
 	for i: int in _busy.keys():
@@ -387,8 +410,12 @@ func _show(i: int) -> void:
 		if by_name.has(c):
 			list[by_name[c]].shown = e.shown
 			(list[by_name[c]].node as Node3D).transform = _pose(list[by_name[c]], e.shown)
+	if e.name == "SwitchAwning" and by_name.has("SwitchAwningIn"):
+		var k := list[by_name.SwitchAwningIn]
+		k.shown = e.shown
+		(k.node as Node3D).transform = _pose(k, e.shown)
 	if e.name == "BathDoor" and _wall:
-		_wall.disabled = e.shown > 0.25
+		_wall.disabled = e.shown > 0.25 or _in_the_door()
 	changed.emit(e.name, e.shown)
 
 static var _drawn := {}      # curtain -> its shape without the tie
