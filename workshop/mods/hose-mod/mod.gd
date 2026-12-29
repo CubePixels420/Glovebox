@@ -69,93 +69,23 @@ func _process(dt: float) -> void:
 			others.erase(peer)
 
 class Hose extends Node3D:
-	const ANCHOR := Vector3(0, 0.045, -0.11)
+	const LINKS := 14
+	const ANCHOR := Vector3(0, 0.045, -0.135)
+	const OUTLET := Vector3(0, -0.0375, -0.41625)
 	const JET := Vector3(0, 0.35, -1)
 	var body: Node3D
 	var skeleton: Skeleton3D
 	var pelvis := -1
+	var hose: Array[MeshInstance3D] = []
+	var last := Transform3D.IDENTITY
+	var offset := Vector3.ZERO
+	var velocity := Vector3.ZERO
 	var frame := -1
-	var wearer_id := 0
-	var drop := 0.0814
-	var previous := Vector3.ZERO
-	var speed := Vector3.ZERO
-	var swing := Vector3.DOWN
-	var rate := Vector3.ZERO
-	var outlet := Vector3.ZERO
-	var tan := StandardMaterial3D.new()
-	var pendant := Node3D.new()
-	var line := MeshInstance3D.new()
-	var elbow := Node3D.new()
-	var nozzle := Node3D.new()
-	const MAX_TILT := PI / 60.0 # 3 degrees
-	const SPOUT_LENGTH := 0.032
-
-	func _part(parent: Node3D, mesh: PrimitiveMesh, at: Vector3, angles := Vector3.ZERO) -> MeshInstance3D:
-		mesh.material = tan
-		var piece := MeshInstance3D.new()
-		piece.mesh = mesh
-		parent.add_child(piece)
-		piece.position = at
-		piece.rotation = angles
-		return piece
-
-	func _pipe(radius: float, height: float, sides := 20) -> CylinderMesh:
-		var mesh := CylinderMesh.new()
-		mesh.top_radius = radius
-		mesh.bottom_radius = radius
-		mesh.height = height
-		mesh.rings = 0
-		mesh.radial_segments = sides
-		return mesh
-
-	func _mount() -> void:
-		# A flat stamped plate. The swivel sits at the origin, above the two fasteners.
-		var outline := PackedVector3Array()
-		for i in 48:
-			var a := TAU * i / 48.0
-			var width := 0.041 * (1.0 - 0.52 * cos(a))
-			outline.append(Vector3(width * sin(a), 0.058 * cos(a) - 0.033, 0.021))
-		var surface := SurfaceTool.new()
-		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-		surface.set_material(tan)
-		var center := Vector3(0, -0.033, 0.021)
-		var back := Vector3.BACK * 0.013
-		for i in outline.size():
-			var a := outline[i]
-			var b := outline[(i + 1) % outline.size()]
-			for v: Vector3 in [center, b, a, center + back, a + back, b + back, a, b, b + back, a, b + back, a + back]:
-				surface.add_vertex(v)
-		surface.generate_normals()
-		var plate := MeshInstance3D.new()
-		plate.mesh = surface.commit()
-		add_child(plate)
-		var axial := Vector3(PI / 2, 0, 0)
-		for x: float in [-0.029, 0.029]:
-			_part(self, _pipe(0.006, 0.006, 6), Vector3(x, -0.058, 0.018), axial)
-		_part(self, _pipe(0.017, 0.026, 6), Vector3(0, 0, 0.009), axial)
-		_part(self, _pipe(0.015, 0.012), Vector3(0, 0, -0.009), axial)
 
 	func _ready() -> void:
 		hide()
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-		tan.albedo_color = Color("#d2b48c")
-		tan.roughness = 0.72
-		tan.cull_mode = BaseMaterial3D.CULL_DISABLED
-		# Belt mount and compact hex coupling.
-		var forward := Vector3(PI / 2, 0, 0)
-		_mount()
-		add_child(pendant)
-		line.mesh = _pipe(0.013, 1.0)
-		line.mesh.material = tan
-		pendant.add_child(line)
-		pendant.add_child(elbow)
-		_part(elbow, _pipe(0.019, 0.014, 6), Vector3.ZERO)
-		# Keep the outlet and emitter parallel to the hose.
-		elbow.add_child(nozzle)
-		nozzle.rotation.x = -PI / 2.0
-		var spout := _pipe(0.014, SPOUT_LENGTH)
-		spout.cap_top = false
-		_part(nozzle, spout, Vector3.FORWARD * (SPOUT_LENGTH * 0.5), -forward)
+		_build()
 
 	func _hip_pose(player: Node3D) -> Transform3D:
 		if not is_instance_valid(body) or body.get_parent() != player or not is_instance_valid(skeleton) or not skeleton.is_inside_tree():
@@ -184,50 +114,59 @@ class Hose extends Node3D:
 
 	func follow(player: Node3D, stream: GPUParticles3D, dt: float) -> void:
 		var pose := _hip_pose(player)
-		var pivot := pose * (ANCHOR + Vector3.FORWARD * 0.035)
-		global_transform = Transform3D(pose.basis, pivot)
-		if not visible or wearer_id != player.get_instance_id() or pivot.distance_to(previous) > 1.5 or dt > 0.15:
-			wearer_id = player.get_instance_id()
-			drop = _length()
-			swing = Vector3.DOWN
-			speed = Vector3.ZERO
-			rate = Vector3.ZERO
-		elif dt > 0.0001:
-			# Relative acceleration drives a damped pendulum of fixed length.
-			var velocity := (pivot - previous) / dt
-			var acceleration := ((velocity - speed) / dt).limit_length(28.0)
-			speed = velocity
-			var force := Vector3.DOWN * 9.81 - acceleration
-			var steps := ceili(dt * 120.0)
-			var h := dt / steps
-			for i in steps:
-				var restoring := Vector3.DOWN.slide(swing) * 295.0
-				rate = (rate + (force.slide(swing) / drop + restoring) * h) * exp(-28.0 * h)
-				swing = (swing + rate * h).normalized()
-				# Limit travel at the swivel to keep the valve below the belt.
-				if swing.y > -cos(MAX_TILT):
-					swing = (Vector3.DOWN + swing.slide(Vector3.UP).normalized() * (sin(MAX_TILT) / cos(MAX_TILT))).normalized()
-					rate *= 0.25
-				rate = rate.slide(swing)
-		previous = pivot
-		var front := (-pose.basis.z).slide(swing)
-		if front.length_squared() < 0.0001:
-			front = swing.cross(pose.basis.x)
-		pendant.global_basis = Basis.looking_at(front.normalized(), -swing)
-		line.scale.y = drop
-		line.position.y = -drop * 0.5
-		elbow.position.y = -drop
-		outlet = nozzle.to_global(Vector3.FORWARD * SPOUT_LENGTH)
+		if not visible or last.origin.distance_to(pose.origin) > 2.0:
+			offset = Vector3.ZERO
+			velocity = Vector3(0.30, 1.65, 0.0)
+		else:
+			var motion := pose.basis.inverse() * ((last * OUTLET) - (pose * OUTLET))
+			velocity += motion.limit_length(0.15) * 6.5
+		last = pose
+		# Small integration steps keep the spring stable during frame drops.
+		var left := minf(dt, 0.06)
+		while left > 0.0:
+			var h := minf(left, 0.008)
+			velocity -= (offset * 97.0 + velocity * 3.2) * h
+			offset = (offset + velocity * h).limit_length(0.145)
+			left -= h
+		global_transform = pose
 		show()
+		var tip := OUTLET + offset
+		_bend(tip)
+		# The game owns emission, consumption and sound. Move only the active effect.
 		if is_instance_valid(stream) and stream.is_inside_tree() and stream.emitting:
-			var correction := Basis(Quaternion(JET.normalized(), Vector3.FORWARD))
-			stream.global_transform = Transform3D(nozzle.global_basis * correction, outlet)
+			stream.global_transform = Transform3D(pose.basis, pose * tip)
 
-	func _length() -> float:
-		if pelvis >= 0 and is_instance_valid(skeleton):
-			var knee := skeleton.find_bone("calf_r")
-			if knee >= 0:
-				var hip := skeleton.get_bone_global_rest(pelvis).origin
-				var leg := skeleton.get_bone_global_rest(knee).origin - hip
-				return clampf((skeleton.global_basis * leg).length() * 0.176, 0.0638, 0.1056)
-		return 0.0814
+	func _build() -> void:
+		var rubber := StandardMaterial3D.new()
+		rubber.albedo_color = Color("#d2b48c")
+		rubber.roughness = 0.78
+		rubber.cull_mode = BaseMaterial3D.CULL_DISABLED
+		# Alternating diameters form the corrugations using one material.
+		for i in LINKS:
+			var mesh := CylinderMesh.new()
+			mesh.radial_segments = 16
+			mesh.rings = 0
+			mesh.height = 1.0
+			mesh.top_radius = 0.019 if i % 2 == 0 else 0.014
+			mesh.bottom_radius = 0.014 if i % 2 == 0 else 0.019
+			mesh.cap_top = false
+			mesh.cap_bottom = false
+			mesh.material = rubber
+			var part := MeshInstance3D.new()
+			part.mesh = mesh
+			add_child(part)
+			hose.append(part)
+
+	func _span(part: MeshInstance3D, a: Vector3, b: Vector3) -> void:
+		var axis := b - a
+		var rot := Basis(Quaternion(Vector3.UP, axis.normalized()))
+		part.transform = Transform3D(rot.scaled_local(Vector3(1, axis.length(), 1)), (a + b) * 0.5)
+
+	func _bend(tip: Vector3) -> void:
+		var a := ANCHOR
+		var handle := tip - JET.normalized() * 0.135
+		for i in LINKS:
+			var b := ANCHOR.bezier_interpolate(Vector3(0, -0.22125, -0.17625), handle, tip, float(i + 1) / LINKS)
+			var pad := (b - a).normalized() * 0.003
+			_span(hose[i], a - pad, b if i == LINKS - 1 else b + pad)
+			a = b

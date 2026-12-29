@@ -1,4 +1,4 @@
 name=Hose Mod
-version=1.11
+version=1.12
 author=CubePixels420 with Codex
-about=Hold the pee key for a short, all-tan belt hose with a teardrop belt plate and compact hex fitting. Enable this mod to see other players' hoses during their streams.
+about=The springy tan belt hose from v1.2, now shorter and bouncier with seven ribs. Hold the pee key to show it. Other players need the mod enabled to see it.

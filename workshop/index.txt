@@ -35,9 +35,9 @@ part	fps-boost
 file	fps-boost	check.gd	32d9c087a17c412e0bbad3ea7a583f480379553ab8009d53521141cbfb93adc2	6608
 file	fps-boost	mod.gd	4d1513d4a3817022b37e42db5efe7d4bd05d2a67d1a7c33d4772c0eee43156fc	12762
 file	fps-boost	mod.txt	d4ff445ad75734a09d0bdc1d114c0a58f7f071a4d5867131a8f3416eebd9b99b	237
-mod	hose-mod	1.11	Hose Mod	CubePixels420 with Codex	Hold the pee key for a short, all-tan belt hose with a teardrop belt plate and compact hex fitting. Enable this mod to see other players' hoses during their streams.
-file	hose-mod	mod.gd	a1f2443ebdf5cd28fc7c2ada8d0248fb530d69c2fe36d680d1080c15367aa028	8742
-file	hose-mod	mod.txt	cf01d3d434e3bf344ee4dffce3bfd456bf7a3690632af781ee608fffac8c5ee7	231
+mod	hose-mod	1.12	Hose Mod	CubePixels420 with Codex	The springy tan belt hose from v1.2, now shorter and bouncier with seven ribs. Hold the pee key to show it. Other players need the mod enabled to see it.
+file	hose-mod	mod.gd	92e88990b20d853b208ae4e4c98c6fbf2b2dc5c95fc38452493c4c2e0869c27d	6261
+file	hose-mod	mod.txt	c3478d18feef48089e55feaf6c8429277c55f4c88f499f15b896d95e8f2c1244	219
 mod	interiors	1.2	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
@@ -74,6 +74,7 @@ file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95a
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
 change	1.6.2, December 29, 2026	Mod updates arrive the moment they're published. No more waiting five minutes
+change	1.6.2, December 29, 2026	Hose Mod 1.12 brings back the v1.2 hose with 25% less length at rest, seven ribs instead of twelve and more bounce.
 change	1.6.2, December 29, 2026	Hose Mod 1.11 straightens the outlet and limits swivel movement to 3 degrees.
 change	1.6.2, December 29, 2026	Hose Mod 1.10 mounts the swivel at the narrow top of a tan teardrop plate, lengthens the hose by 10% and limits swing to 6 degrees.
 change	1.6.2, December 29, 2026	Hose Mod 1.9 stiffens the swivel, limits swing to 10 degrees and settles faster after movement.
