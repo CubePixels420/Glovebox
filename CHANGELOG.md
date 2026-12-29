@@ -2,6 +2,7 @@
 
 ## Mods, December 29, 2026
 
+- A door you hold stops hard at its limit now. With a second player in the game it swung back and forth there. It leaves the limit again when you really pull the other way.
 - Pulling doors by hand no longer snaps back. Whichever way you pull a closed door, hood, trunk or fridge, it opens and keeps following your hand until you let go.
 - Any spray kills hornets now: point the spray paint or the Jizz-o-nit at one and spray. There's a switch for it in the settings.
 - New mod: RV. A 1970s camper to drive and live in: dinette, sofa, kitchen, bathroom, bed and a bunk over the cab. About a hundred drawers, cupboards, windows, curtains and switches work, eight people can sit down, and you can walk around inside while it drives. The engine, radiator, headlights, radio, battery, bumpers, doors and wheels come off like on any other car.
