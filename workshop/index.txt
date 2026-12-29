@@ -1,22 +1,22 @@
 glovebox-workshop	1
-core	1.7.2
+core	1.7.3
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
-corefile	core	glovebox/lend.gd	8701f739baeeda92065c0c4411b7475ba5ae8561f9d824a123082212d4714183	5429
-corefile	core	glovebox/loader.gd	3f5c61718025e435889d6fac71d48ad46089c0d1e01b3c3c755a1a6229ac6e7e	8638
+corefile	core	glovebox/lend.gd	c7c196fbe80637f9f4bbbfda4511bb2edb64fa285970061fabc9a1185f9f1945	5482
+corefile	core	glovebox/loader.gd	4110dbeaab728ca02815c1d747af0f8d4c482f9c44d7cb435b36ee9b3f3f4248	8638
 corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12bbf33de3b731420	23960
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
 corefile	core	glovebox/share.gd	4cc6d62512a2de1e69b40681e27a90235b11505199d91bdf3f7955fdd008428e	12431
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
-mod	air-lift	1.2	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
+mod	air-lift	1.3	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part	air-lift
 file	air-lift	bag.gd	750c3db1567cd145778ce84fa14457a0effdbf0a51c7ac1709c7fdc0122b7619	7663
 file	air-lift	bag.png	b8141327a24bcacf4ca17a592cd03848ac2ea7c917085ea974c7be63dc728b46	23056
 file	air-lift	hiss.wav	6346d553b567c54746ce840758aeac9ecb18d28b9327eedcfcc2fd5b3a7c1b6f	44144
-file	air-lift	lift.gd	75e12d1539baa09e7974f4fd8fe764eae7974d1e930c37aa8e29bb4e3807018a	7463
+file	air-lift	lift.gd	d0c6a83ee752c1888d0e72afb44807ff7d072d39029eddf3593ff2c2920f81c1	9918
 file	air-lift	mod.gd	7a3a51eef0c1d7363cf7b3b569751e202240e753a31d3a6e97fdd1cb9c6b68f7	4210
-file	air-lift	mod.txt	4f615203dee6e34c21de7f02bcc07ab90200dd7ffea4effda3cd2a8aa6671269	362
+file	air-lift	mod.txt	cc2d81dfd50dac801c71dd03e48b59fadd3f88fccbdf44096ed697e9cc7014bc	362
 file	air-lift	pump.wav	9b3c2ea99f2fbf25828620ca85e89674ff42294972b688b58e5d6e06516f0a22	44144
 file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d7441235208779937d	7084
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
@@ -120,11 +120,20 @@ mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
 file	scorpion-snack	mod.txt	0ff5e4674dfbca58473f638fb5ff6a6c5b20371d926ccebc2f5de2c4fa7b40bb	141
+mod	window-hammer	1.0	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings.
+part	window-hammer
+file	window-hammer	hammer.gd	74b8e06139c8dace1fdf2680907cb816e0d7b920cee8bb7710d57e5e649bfaf6	4079
+file	window-hammer	hammer.glb	09ce16cb8eb47eb6c7a6e6c0d3aeb929680b8747f2ded0447ea6f0b70e5d0d55	72516
+file	window-hammer	hammer.png	8b3a8089e95689de569d0d3cfb7921fafbf9274a3762ec919bf4012d5ed06373	32251
+file	window-hammer	mod.gd	37e17ec9d221091bcb1e60ed7af3c0b3a3e64f8b40ee177616a2b3c773a06858	4500
+file	window-hammer	mod.txt	d5fdf72472d54dd807d5ceb1862a3a35ee01e11461c5b22d40d53f24f6172143	225
 mod	world	1.1	World	CubePixels420	Choose how often buildings, towers and shacks turn up along the road. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
 part	world
 file	world	mod.gd	45907aa897dfeb0531d2ed231ce19176963536c4af2e78b77023fd0de6d95ad6	3041
 file	world	mod.txt	d475263da9571cb58a03c3096c10f51078623f2eb458266cb4df827464c461e8	232
 file	world	sets.gd	d0a16479c5c38ed52d558786537a37acf45e6cc65f12dcdd624478cb38cd82f8	1903
+change	1.7, December 29, 2026	New: window hammer. Hold it, look at a broken window and click: the glass comes back with cracks. Click again and it's like new. For cars and buildings.
+change	1.7, December 29, 2026	Things lying in a car feel the air lift now. They slide when it squats and get tossed about when it slams, instead of being stuck to one spot.
 change	1.7, December 29, 2026	The fire extinguisher has its nozzle on top now, and that's where the powder comes out.
 change	1.7, December 29, 2026	A truck stuffed full of dolls no longer shoots into the air like a rocket.
 change	1.7, December 29, 2026	People without Glovebox see your things too now, as something of the game's own: ordinary wheels for grip wheels, the big V8 for the fast engine, a car for the RV. Before, those were invisible to them or not there.
