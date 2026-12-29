@@ -1,4 +1,4 @@
 name=Hose Mod
-version=1.12
+version=1.13
 author=CubePixels420 with Codex
-about=The springy tan belt hose from v1.2, now shorter and bouncier with seven ribs. Hold the pee key to show it. Other players need the mod enabled to see it.
+about=A springy tan belt hose that lifts above your lap while seated. Hold the pee key to show it. Other players need the mod enabled to see it.
