@@ -1,9 +1,10 @@
 glovebox-workshop	1
-core	2.7
+core	2.8
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
-corefile	core	glovebox/loader.gd	f6e510a3a4062b7062256ca58a5115fd5e2c212e00db9b1954ad50a824ed2830	7997
-corefile	core	glovebox/menu.gd	39f95266f77ed60918da6c3bc610317db40e1402458e920fdca7b1860dc3ae04	20368
+corefile	core	glovebox/loader.gd	5a09bb5f0abcadb647b3be0af1f293c0d700c38d327fdf437eb4febc54eef8f7	8496
+corefile	core	glovebox/menu.gd	c4f1900bd744607256e1702d569e25499c7b3b91f8f5a66a021f51b05f300293	22610
+corefile	core	glovebox/share.gd	b9e1d4bffa4b2ed819487809a4647841ab9e11970344ad436429cbbb8a908b33	10249
 corefile	core	glovebox/steady.gd	ef795f150e3d64de2076551ab07c84824e1f8a105de2c44254fa8c985e1f6126	2509
 mod	car-paint	1.1	Car paint	CubePixels420	Pick the color and finish of cars you spawn, or repaint any car. Use the settings icon on a car in the spawn list.
 part	car-paint

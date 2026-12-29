@@ -2,6 +2,9 @@
 
 ## Mods, December 29, 2026
 
+- Glovebox 2.8: join a game with mods you don't have, like the RV, and Glovebox asks if you want them. It gets them from the Workshop and joins again by itself. A setting makes it stop asking.
+- Glovebox 2.8: the host is told when somebody in the game can't see the mods.
+- Glovebox 2.8: teleport to anyone in the game, on the Players tab. If they're driving, you land in a free seat.
 - RV 1.1: lie down in the back bed (room for two) and in the bunk over the cab, and sleep there. You can sit on the toilet too.
 - RV 1.1: the toilet fills a 20 litre tank. When it's full, take the red plug off the pipe under the right side.
 - RV 1.1: the fire extinguisher comes off its holder by the door and sprays with the left mouse button. It cools a hot engine and kills hornets. Hang it back with F.
