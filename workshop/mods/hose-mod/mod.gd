@@ -197,6 +197,10 @@ class Hose extends Node3D:
 	var velocity := Vector3.ZERO
 	var seated := false
 	var thighs := PackedVector3Array()
+	var fitting := MeshInstance3D.new()
+	var sleeve := MeshInstance3D.new()
+	var belt := Vector3.ZERO
+	var socket := Vector3.ZERO
 	var probe := PhysicsShapeQueryParameters3D.new()
 	var target := Vector3.ZERO
 	var wearer: Node3D
@@ -244,7 +248,7 @@ class Hose extends Node3D:
 		# HumanModel follows the seat even on slopes. Pelvis rotation alone can point into the cushion.
 		var basis := hip.basis
 		var pitch := 0.0
-		var height := 0.155
+		var height := 0.128
 		thighs.clear()
 		if pelvis >= 0 and is_instance_valid(body) and is_instance_valid(skeleton):
 			basis = body.global_basis.orthonormalized()
@@ -264,10 +268,20 @@ class Hose extends Node3D:
 				pitch += atan2(leg.y, -leg.z)
 				count += 1
 				var at_belt := start.y + leg.y * clampf((start.z - ANCHOR.z) / -leg.z, 0.0, 1.0)
-				height = maxf(height, at_belt + 0.15)
+				height = maxf(height, at_belt + 0.125)
 			if count > 0:
 				pitch /= count
-		var base := hip.origin + basis * Vector3(0, height, ANCHOR.z - 0.035)
+		# The socket follows the waist, independently of leg pitch and collision lift.
+		var waist := hip.origin + basis.y * 0.084
+		if pelvis >= 0 and is_instance_valid(skeleton):
+			var spine := skeleton.find_bone("spine_01")
+			if spine >= 0:
+				var up := skeleton.to_global(skeleton.get_bone_global_pose(spine).origin) - hip.origin
+				if up.length_squared() > 0.0001:
+					waist = hip.origin + up.normalized() * 0.084
+		belt = waist - basis.z * 0.035
+		socket = waist - basis.z * 0.113
+		var base := hip.origin + basis * Vector3(0, height, -0.13)
 		var level := basis * Basis(Vector3.RIGHT, clampf(pitch, -0.61, 0.61))
 		return Transform3D(level, base - level * ANCHOR)
 
@@ -307,6 +321,14 @@ class Hose extends Node3D:
 		if not ProjectSettings.get_setting("physics/3d/run_on_separate_thread", false):
 			_resolve()
 		var start := ANCHOR + Vector3.UP * lift
+		fitting.visible = seated
+		sleeve.visible = seated
+		if seated:
+			var mount := to_local(socket)
+			_span(fitting, to_local(belt), mount)
+			# Overlap the cuffs at both ends so turns cannot open a seam.
+			var join := mount.direction_to(start)
+			_span(sleeve, mount - join * 0.009, start + join * 0.009)
 		var corner := start + delta * reach
 		var tip := corner + deflection
 		var direction := delta.normalized().rotated(Vector3.RIGHT, deg_to_rad(8.0))
@@ -431,6 +453,16 @@ class Hose extends Node3D:
 		rubber.albedo_color = Color("#d2b48c")
 		rubber.roughness = 0.78
 		rubber.cull_mode = BaseMaterial3D.CULL_DISABLED
+		for piece: MeshInstance3D in [fitting, sleeve]:
+			var link := CylinderMesh.new()
+			link.height = 1.0
+			link.rings = 0
+			link.radial_segments = 6 if piece == fitting else 16
+			link.top_radius = 0.026 if piece == fitting else 0.017
+			link.bottom_radius = link.top_radius
+			link.material = rubber
+			piece.mesh = link
+			add_child(piece)
 		# Alternating diameters form the corrugations using one material.
 		for i in LINKS:
 			var mesh := CylinderMesh.new()

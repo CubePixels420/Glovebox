@@ -1,4 +1,4 @@
 name=Hose Mod
-version=1.16
+version=1.17
 author=CubePixels420 with Codex
 about=Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
