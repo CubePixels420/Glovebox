@@ -6,7 +6,9 @@ namespace Glovebox {
   public class Change { public string Title; public List<string> Lines = new List<string>(); }
 
   public class Shop {
-    const string Base = "https://raw.githubusercontent.com/" + Updater.Repo + "/main/workshop/";
+    const string Raw = "https://raw.githubusercontent.com/" + Updater.Repo + "/", Newest = "https://github.com/" + Updater.Repo + ".git/info/refs?service=git-upload-pack";
+    string at = "main"; DateTime listedAt = DateTime.MinValue; string Base { get { return Raw + at + "/workshop/"; } }
+    class Mixed : UserError { public Mixed() : base("That mod's files on GitHub don't match its list, so nothing was changed. Whoever made it needs to publish it again.") { } }
     static readonly string[] Kinds = { ".gd", ".txt", ".cfg", ".md", ".glb", ".png", ".jpg", ".ogg", ".wav", ".json" };
     readonly string cache; public string Game; public Func<string, byte[]> Get = Updater.Http; public Func<bool> Running = Garage.GameRunning;
     string coreVersion = ""; List<ShopFile> core = new List<ShopFile>(); List<ShopMod> listed = new List<ShopMod>(); public List<Change> Changes = new List<Change>();
@@ -26,10 +28,15 @@ namespace Glovebox {
     void Parked() { if (Running()) throw new UserError("The game is running. Close it first, then try again."); }
 
     // ---- the list ----
-    public bool Refresh() { // a new address each time, or GitHub may answer with a list that's minutes old
-      byte[] b; try { b = Get(Base + "index.txt?" + DateTime.UtcNow.Ticks); } catch (Exception e) { if (!(e is WebException || e is IOException)) throw; return false; }
-      string t = Encoding.UTF8.GetString(b); Read(t); try { Directory.CreateDirectory(Path.GetDirectoryName(cache)); File.WriteAllText(cache, t); } catch (IOException) { } catch (UnauthorizedAccessException) { } return true;
+    // GitHub keeps handing out old copies of "main" for minutes after a change. So this asks which exact version is newest, and takes the list and every file from that one.
+    public bool Refresh() {
+      string now = "main"; try { var m = Regex.Match(Encoding.ASCII.GetString(Get(Newest)), "([0-9a-f]{40}) refs/heads/main\n"); if (m.Success) now = m.Groups[1].Value; } catch (Exception e) { if (!(e is WebException || e is IOException)) throw; }
+      byte[] b = null; foreach (string v in new[] { now, "main" }) try { b = Get(Raw + v + "/workshop/index.txt" + (v == "main" ? "?" + DateTime.UtcNow.Ticks : "")); now = v; break; } catch (Exception e) { if (!(e is WebException || e is IOException)) throw; }
+      if (b == null) return false; string t = Encoding.UTF8.GetString(b); Read(t); at = now; listedAt = DateTime.UtcNow; try { Directory.CreateDirectory(Path.GetDirectoryName(cache)); File.WriteAllText(cache, t); } catch (IOException) { } catch (UnauthorizedAccessException) { } return true;
     }
+    // Looks for the newest version before installing, and once more if something was published halfway through.
+    T Latest<T>(Func<T> a) { if ((DateTime.UtcNow - listedAt).TotalSeconds > 10) Refresh(); for (int i = 0; ; i++) try { return a(); } catch (Mixed) { if (i == 2) throw; System.Threading.Thread.Sleep(Pause); Refresh(); } }
+    public int Pause = 2000;
     void Read(string t) {
       var lines = t.Replace("\r", "").Split('\n').Select(l => l.Split('\t')).ToList(); if (lines.Count == 0 || lines[0][0] != "glovebox-workshop" || lines[0].Length < 2 || lines[0][1] != "1") throw new UserError("The mod list had something unexpected in it. You may need a newer Glovebox.");
       string cv = ""; var cf = new List<ShopFile>(); var ms = new List<ShopMod>(); var ch = new List<Change>();
@@ -59,27 +66,30 @@ namespace Glovebox {
     static string Sum(byte[] b) { using (var s = SHA256.Create()) return BitConverter.ToString(s.ComputeHash(b)).Replace("-", "").ToLowerInvariant(); }
     // Everything is downloaded and checked before anything is written.
     Dictionary<string, byte[]> Fetch(string folder, List<ShopFile> files) {
-      var got = new Dictionary<string, byte[]>(); foreach (var f in files) { byte[] b; try { b = Get(Base + folder + string.Join("/", f.Path.Split('/').Select(Uri.EscapeDataString).ToArray())); } catch (WebException) { throw new UserError("The download didn't finish. Check your internet connection and try again."); }
-        if (Sum(b) != f.Sum) throw new UserError("The mods were being updated just now. Wait five minutes, then try again."); got[f.Path] = b; } return got; }
+      var got = new Dictionary<string, byte[]>(); foreach (var f in files) { byte[] b; try { b = Get(Base + folder + string.Join("/", f.Path.Split('/').Select(Uri.EscapeDataString).ToArray()) + (at == "main" ? "?" + f.Sum.Substring(0, 12) : "")); } catch (WebException) { throw new UserError("The download didn't finish. Check your internet connection and try again."); }
+        if (Sum(b) != f.Sum) throw new Mixed(); got[f.Path] = b; } return got; }
     static void Write(string root, Dictionary<string, byte[]> files) { var to = files.ToDictionary(f => Inside(root, f.Key), f => f.Value); foreach (var f in to) { Directory.CreateDirectory(Path.GetDirectoryName(f.Key)); if (File.Exists(f.Key) && File.ReadAllBytes(f.Key).SequenceEqual(f.Value)) continue; File.WriteAllBytes(f.Key, f.Value); } }
 
-    public void InstallCore() {
+    public void InstallCore() { Latest(() => { Core(); return 0; }); }
+    void Core() {
       Parked(); Need(); var files = Fetch("core/", core); foreach (var f in files.Keys) if (f != "override.cfg" && !f.StartsWith("glovebox/")) throw new UserError("The mod loader had a file in an unexpected place, so nothing was changed.");
       bool off = !ModsOn && Ours(Cfg + ".off"); if (!off && File.Exists(Cfg) && !Ours(Cfg)) File.Copy(Cfg, Cfg + ".before-glovebox", true); if (off) { var c = files["override.cfg"]; files.Remove("override.cfg"); File.WriteAllBytes(Cfg + ".off", c); }
       Write(Game, files); foreach (var old in new[] { "parts.gd", "car.gd" }) if (File.Exists(P("glovebox", old))) File.Delete(P("glovebox", old)); // the first version kept its parts here
       File.WriteAllText(P("glovebox", "core.txt"), "version=" + coreVersion + "\n");
     }
     void Need() { if (!Known && !Refresh()) throw new UserError("Couldn't reach GitHub. Check your internet connection and try again."); if (Game == null) throw new UserError("Glovebox needs to find your game first."); }
-    public void Install(string id) {
-      Parked(); Need(); if (!Ready || HaveCore != coreVersion) InstallCore(); var m = Mods().First(x => x.Id == id); if (!m.Listed) return; string root = Path.Combine(m.Installed && !m.On ? OffDir : ModsDir, id); var files = Fetch("mods/" + id + "/", m.Files); Write(root, files);
+    public void Install(string id) { Parked(); Latest(() => { One(id); return 0; }); }
+    void One(string id) {
+      Parked(); Need(); if (!Ready || HaveCore != coreVersion) Core(); var m = Mods().FirstOrDefault(x => x.Id == id); if (m == null || !m.Listed) return; string root = Path.Combine(m.Installed && !m.On ? OffDir : ModsDir, id); var files = Fetch("mods/" + id + "/", m.Files); Write(root, files);
       foreach (var f in Directory.GetFiles(root, "*.gd", SearchOption.AllDirectories)) if (!files.Keys.Any(k => string.Equals(Inside(root, k), Path.GetFullPath(f), StringComparison.OrdinalIgnoreCase))) File.Delete(f); // scripts the new version no longer has; your own models stay
     }
     // Glovebox's own features always come along. Extra mods only when you ask for them.
-    public int InstallParts() { Parked(); Need(); InstallCore(); return Parts(); }
-    int Parts() { int n = 0; foreach (var m in Mods().Where(m => m.Listed && m.Part && !m.Installed)) { Install(m.Id); n++; if (Directory.Exists(P("glovebox", "removed", m.Id))) Toggle(Mods().First(x => x.Id == m.Id), false); } return n; } // taken out in an older Glovebox: it comes back switched off
-    public int InstallAll() { int n = InstallParts(); foreach (var m in Mods().Where(m => m.Listed && (!m.Installed || m.Old))) { Install(m.Id); n++; } return n; }
+    public int InstallParts() { Parked(); return Latest(() => { Need(); Core(); return Parts(); }); }
+    int Parts() { int n = 0; foreach (var m in Mods().Where(m => m.Listed && m.Part && !m.Installed)) { One(m.Id); n++; if (Directory.Exists(P("glovebox", "removed", m.Id))) Toggle(Mods().First(x => x.Id == m.Id), false); } return n; } // taken out in an older Glovebox: it comes back switched off
+    public int InstallAll() { Parked(); return Latest(() => { Need(); Core(); int n = Parts(); foreach (var m in Mods().Where(m => m.Listed && (!m.Installed || m.Old))) { One(m.Id); n++; } return n; }); }
     // Brings everything up to date. Never adds an extra mod you don't have.
-    public List<string> Update() { var done = new List<string>(); if (!Ready || Running()) return done; if (HaveCore != coreVersion && coreVersion != "") { InstallCore(); done.Add("Glovebox"); } if (Parts() > 0 && done.Count == 0) done.Add("Glovebox"); foreach (var m in Mods().Where(m => m.Old)) { Install(m.Id); string n = m.Part ? "Glovebox" : m.Name; if (!done.Contains(n)) done.Add(n); } return done; }
+    public List<string> Update() { var done = new List<string>(); return !Ready || Running() ? done : Latest(() => Bring(done)); }
+    List<string> Bring(List<string> done) { if (HaveCore != coreVersion && coreVersion != "") { Core(); done.Add("Glovebox"); } if (Parts() > 0 && done.Count == 0) done.Add("Glovebox"); foreach (var m in Mods().Where(m => m.Old)) { One(m.Id); string n = m.Part ? "Glovebox" : m.Name; if (!done.Contains(n)) done.Add(n); } return done; }
 
     static void Move(string a, string b) { Directory.CreateDirectory(Path.GetDirectoryName(b)); if (Directory.Exists(b)) Directory.Delete(b, true); Directory.Move(a, b); }
     public void Toggle(ShopMod m, bool on) { Parked(); if (m.On != on) Move(Path.Combine(m.On ? ModsDir : OffDir, m.Id), Path.Combine(on ? ModsDir : OffDir, m.Id)); }

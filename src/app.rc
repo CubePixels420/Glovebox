@@ -12,8 +12,8 @@ BEGIN
   BEGIN
    VALUE "FileDescription", "Glovebox, a mod loader for The Long Drive"
    VALUE "ProductName", "Glovebox"
-   VALUE "FileVersion", "1.6.1"
-   VALUE "ProductVersion", "1.6.1"
+   VALUE "FileVersion", "1.6.2"
+   VALUE "ProductVersion", "1.6.2"
    VALUE "OriginalFilename", "Glovebox.exe"
   END
  END
