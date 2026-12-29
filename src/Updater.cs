@@ -6,7 +6,7 @@ namespace Glovebox {
     public readonly Version Now; public readonly string Exe; public Version Next; string sum; public Func<string, byte[]> Get = Http; public Action<string> Start = p => Process.Start(new ProcessStartInfo(p, "--updated") { UseShellExecute = false });
     public Updater(Version now, string exe) { Now = Trim(now); Exe = exe; }
     static Version Trim(Version v) { return new Version(v.Major, v.Minor, Math.Max(0, v.Build)); }
-    static byte[] Http(string url) {
+    public static byte[] Http(string url) {
       ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072; var q = (HttpWebRequest)WebRequest.Create(url); q.UserAgent = "Glovebox"; q.Timeout = 15000; q.ReadWriteTimeout = 30000; q.CachePolicy = new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
       using (var r = q.GetResponse()) { if (r.ResponseUri.Scheme != "https") throw new IOException("The update site isn't secure."); using (var s = r.GetResponseStream()) { var m = new MemoryStream(); var b = new byte[65536]; int n; while ((n = s.Read(b, 0, b.Length)) > 0) { m.Write(b, 0, n); if (m.Length > Most) throw new IOException("The update is too big."); } return m.ToArray(); } } }
     // True when a newer version is out. Being offline just means there's nothing to report.

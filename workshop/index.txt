@@ -27,6 +27,12 @@ file	mirrors	mod.txt	9ff3f655aff39864e0798b2ec132858ae8a59bfc63a3abdf050f586d678
 mod	punching	1.0	Punching switch	CubePixels420	A setting that turns punching off.
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
 file	punching	mod.txt	3c66ed6c178a57abf4782d2e172cf671298ef90124dd1b2418949aab8430049c	95
+change	1.4, December 28, 2026	Glovebox now works with the new version of the game (new-test)
+change	1.4, December 28, 2026	The Workshop: get every mod with one click, and switch each one on or off
+change	1.4, December 28, 2026	Mods update by themselves when you open Glovebox
+change	1.4, December 28, 2026	When a new Glovebox is out, it asks if you want to update
+change	1.4, December 28, 2026	A new look, like the game's own menu
+change	1.4, December 28, 2026	This page, which you can hide
 change	Mods, December 28, 2026	Mods for the new Godot version (new-test), each in its own folder
 change	Mods, December 28, 2026	Gloveboxes open and hold things, even while you drive
 change	Mods, December 28, 2026	Car windows roll to any height: hold the handle and move the mouse

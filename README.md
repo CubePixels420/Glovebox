@@ -1,52 +1,34 @@
 # Glovebox
 
-Mods for The Long Drive.
+Mods for The Long Drive, and an app that installs them.
 
-## Play the new version with mods (`new-test`)
+![Glovebox](art/play.png)
+
+## Play with mods
 
 1. In Steam, right-click The Long Drive, choose **Properties**, then **Game Versions & Betas**, and pick **new-test**.
-2. Download **[Glovebox-new-test.zip](https://github.com/CubePixels420/Glovebox/raw/main/download/Glovebox-new-test.zip)**.
-3. In Steam, right-click the game again and choose **Manage**, then **Browse local files**. Unzip everything into that folder, so `override.cfg` is next to `TheLongDrive.exe`.
-4. Start the game. There's a **Glovebox** page in the settings and a **Mods** page in the pause menu.
-
-Everyone you play with should have the same mods. To take them out, delete `override.cfg` and the `glovebox` folder.
-
-**[See all the mods](workshop/)** or **[make your own](AGENTS.md)**. [What's new](CHANGELOG.md)
-
-## The Glovebox app, for the older `beta` version
-
-![The Play page](art/play.png)
-
-- Sets up BepInEx, your mods and save backups, then starts the game through Steam
-- In-game menu to spawn items, fly and fix cars (host only, from the pause menu or F7)
-- One-click install of TLD RevaMP, which replaces the game's multiplayer
-- Friend codes that show which mods or game files don't match
-- Optional lag fixes
-- Updates itself
-
-### Install
-
-1. In Steam, right-click The Long Drive, choose **Properties**, then **Game Versions & Betas**, and pick **beta**.
 2. Download `Glovebox.exe` from the [latest release](https://github.com/CubePixels420/Glovebox/releases/latest) and open it. It isn't signed, so Windows may warn you: choose **More info**, then **Run anyway**.
-3. Click **Set up mods**, then **Play**.
+3. Press **Install mods**, then **Play**.
+
+Everyone you play with should have the same mods. Mods update by themselves each time you open Glovebox, and it tells you when a new Glovebox is out.
 
 You need your own copy of the game on Steam.
 
-## Optional mod • Hot Dog
+### Without the app
 
-[Download Glovebox.HotDog.dll](https://github.com/CubePixels420/Glovebox/raw/refs/heads/main/plugin/Glovebox.HotDog.dll) and select it in **Mods → Add mods** with the game closed. Requires the Unity beta and Glovebox's BepInEx setup.
+Download [Glovebox-new-test.zip](https://github.com/CubePixels420/Glovebox/raw/main/download/Glovebox-new-test.zip). In Steam, right-click the game and choose **Manage**, then **Browse local files**. Unzip everything into that folder, so `override.cfg` is next to `TheLongDrive.exe`. To take the mods out, delete `override.cfg` and the `glovebox` folder.
 
-Start peeing in a world and turn the camera to swing a mustard-covered hot dog. It disappears when you stop. The prop is local and cosmetic. Disable it from the Mods page like any other plugin.
+## The mods
 
-To rebuild it separately, use the same M and B paths as in build.sh and run this from the repository root.
+![The Workshop](art/workshop.png)
 
-```sh
-mcs -target:library -optimize+ -out:plugin/Glovebox.HotDog.dll plugin/HotDog.cs "-r:$B/BepInEx.dll" "-r:$M/UnityEngine.dll" "-r:$M/UnityEngine.CoreModule.dll" "-r:$M/UnityEngine.PhysicsModule.dll" -r:/usr/lib/mono/4.5/Facades/netstandard.dll
-```
+**[See them all](workshop/)** or **[make your own](AGENTS.md)**, by hand or with Codex. [What's new](CHANGELOG.md)
 
-### Playing with friends
+In the game, there's a **Glovebox** page in the settings. The host also gets a **Mods** page in the pause menu for spawning things.
 
-Everyone needs the same Glovebox version, the same mods and the multiplayer fix from the Mods page. Press F11 in a world to host or join.
+## The older `beta` version
+
+Glovebox also sets up mods for Steam's `beta` branch: BepInEx, an in-game menu, optional lag fixes, save backups and TLD RevaMP, which replaces that version's multiplayer. It switches over by itself when you change the version in Steam.
 
 ## Code
 
@@ -59,12 +41,12 @@ Everyone needs the same Glovebox version, the same mods and the multiplayer fix 
 
 `build.sh` builds with Mono's `mcs`. Edit the paths at the top: `M` is the game's `TheLongDrive_Data/Managed` folder and `B` is BepInEx's `core` folder.
 
-### Putting out a new version
+### Putting out changes
 
-1. Raise the version in `src/Program.cs` and `src/app.rc`, then run `build.sh`.
-2. Make a GitHub release tagged `v` plus the version, such as `v1.4`.
-3. Attach `out/Glovebox.exe` and `out/version.txt`, keeping those names.
+**Mods:** follow the last section of [AGENTS.md](AGENTS.md). Players get them as soon as they're on `main`.
+
+**The app:** raise the version in `src/Program.cs` and `src/app.rc`, add it to `CHANGELOG.md`, and run `build.sh`. Then make a GitHub release tagged `v` plus the version, such as `v1.5`, and attach `out/Glovebox.exe` and `out/version.txt` with those names.
 
 ## Credits
 
-This is a fan-made tool, not from the game's developers. The Long Drive is made by Genesz, and none of its files are included here. BepInEx and Mono.Cecil are under the MIT license, and the Barlow font is under the SIL Open Font License. Their licenses are in `assets/NOTICES.txt`. TLD RevaMP is by its own authors under GPL-3.0 and is downloaded from its own GitHub page.
+This is a fan-made tool, not from the game's developers. The Long Drive is made by Genesz, and none of its files are included here. BepInEx and Mono.Cecil are under the MIT license, and the Barlow and Liberation Sans fonts are under the SIL Open Font License. Their licenses are in `assets/NOTICES.txt`. TLD RevaMP is by its own authors under GPL-3.0 and is downloaded from its own GitHub page.
