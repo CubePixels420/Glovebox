@@ -14,7 +14,7 @@
 - Wheels: the menu has one high-grip wheel. Its settings icon picks what it's for (car, large, bicycle, bus or truck) and the rim. The NT03 and big rig wheels have normal grip now, and you can find them in the world too.
 - New look for the fast engine: a big V8 with red valve covers, a round red air cleaner, headers, belts and pulleys that turn.
 - New: supercharger and turbocharger for every engine. Take the engine out, hold the part, look at the engine and click. One supercharger and two turbos fit on one engine. R takes them off again. The supercharger whines, the turbo whistles, and its valve blows off when you let go of the gas.
-- New: save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Settings, Saved cars.
+- New: save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars.
 
 ## 1.7, December 29, 2026
 
