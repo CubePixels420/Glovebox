@@ -2,6 +2,7 @@
 
 ## 1.6, December 29, 2026
 
+- Hose Mod 1.3 moves the hose back slightly and replaces the spring and ribs with a shorter, smooth tube that hangs down.
 - What Glovebox does is part of Glovebox now: it installs itself when you press Play, and you switch it on and off in Settings. The Workshop and Mods pages are for extra mods, like Hose and Low gravity
 - Close the game from Glovebox: the Play button turns into Close game while you're playing. If it's frozen, you can force it to close
 - In the game, the spawn list gets the whole page, with new Weapons and Modded groups. Things you can adjust have a settings icon in the corner
