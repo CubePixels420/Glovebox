@@ -13,16 +13,16 @@ namespace Glovebox {
   public class Tune { public int FrameCap = 60, Shadow = 60, Mirrors = 20, Lights = 2; public bool VsyncOff = true; }
 
   public class Settings {
-    public string GamePath = ""; public bool ModsOn = true, BackupSaves = true, TuneOn = true, MenuOn = true; public Tune Tune = new Tune(); public string File_;
+    public string GamePath = ""; public bool ModsOn = true, BackupSaves = true, TuneOn = true, MenuOn = true, NewsHidden; public Tune Tune = new Tune(); public string File_;
     public static Settings Load(string file) {
       var s = new Settings { File_ = file };
       try { foreach (var line in File.ReadAllLines(file)) { int i = line.IndexOf('='); if (i < 1) continue; string k = line.Substring(0, i), v = line.Substring(i + 1); int n; int.TryParse(v, out n);
-        switch (k) { case "game": s.GamePath = v; break; case "modsOn": s.ModsOn = v == "1"; break; case "backup": s.BackupSaves = v == "1"; break; case "tuneOn": s.TuneOn = v == "1"; break; case "menuOn": s.MenuOn = v == "1"; break;
+        switch (k) { case "game": s.GamePath = v; break; case "modsOn": s.ModsOn = v == "1"; break; case "backup": s.BackupSaves = v == "1"; break; case "tuneOn": s.TuneOn = v == "1"; break; case "menuOn": s.MenuOn = v == "1"; break; case "newsHidden": s.NewsHidden = v == "1"; break;
           case "cap": s.Tune.FrameCap = n; break; case "shadow": s.Tune.Shadow = n; break; case "mirrors": s.Tune.Mirrors = n; break; case "lights": s.Tune.Lights = n; break; case "vsyncOff": s.Tune.VsyncOff = v == "1"; break; } } } catch (IOException) { } catch (UnauthorizedAccessException) { }
       return s;
     }
     public void Save() {
-      try { Directory.CreateDirectory(Path.GetDirectoryName(File_)); File.WriteAllLines(File_, new[] { "game=" + GamePath, "modsOn=" + (ModsOn ? 1 : 0), "backup=" + (BackupSaves ? 1 : 0), "tuneOn=" + (TuneOn ? 1 : 0), "menuOn=" + (MenuOn ? 1 : 0), "cap=" + Tune.FrameCap, "shadow=" + Tune.Shadow, "mirrors=" + Tune.Mirrors, "lights=" + Tune.Lights, "vsyncOff=" + (Tune.VsyncOff ? 1 : 0) }); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+      try { Directory.CreateDirectory(Path.GetDirectoryName(File_)); File.WriteAllLines(File_, new[] { "game=" + GamePath, "modsOn=" + (ModsOn ? 1 : 0), "backup=" + (BackupSaves ? 1 : 0), "tuneOn=" + (TuneOn ? 1 : 0), "menuOn=" + (MenuOn ? 1 : 0), "newsHidden=" + (NewsHidden ? 1 : 0), "cap=" + Tune.FrameCap, "shadow=" + Tune.Shadow, "mirrors=" + Tune.Mirrors, "lights=" + Tune.Lights, "vsyncOff=" + (Tune.VsyncOff ? 1 : 0) }); } catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
   }
 
@@ -71,6 +71,7 @@ namespace Glovebox {
 
     public Engine Engine { get {
       if (!Directory.Exists(Game) || !File.Exists(P("TheLongDrive.exe"))) return Glovebox.Engine.Missing;
+      if (new FileInfo(P("TheLongDrive.exe")).Length > 200L << 20) return Glovebox.Engine.Godot; // the new version keeps the whole game inside the exe
       if (File.Exists(P("UnityPlayer.dll")) && File.Exists(P("TheLongDrive_Data", "Managed", "Assembly-CSharp.dll"))) return Glovebox.Engine.Unity;
       if (Directory.GetFiles(Game, "libgodot*").Length > 0 || Directory.GetFiles(Game, "*.pck").Length > 0) return Glovebox.Engine.Godot; return Glovebox.Engine.Unknown; } }
     public LoaderState Loader { get { bool dll = File.Exists(P("winhttp.dll")), core = File.Exists(P("BepInEx", "core", "BepInEx.dll")) && File.Exists(P("BepInEx", "core", "BepInEx.Preloader.dll")), ini = File.Exists(P("doorstop_config.ini"));

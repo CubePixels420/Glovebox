@@ -1,5 +1,14 @@
 # What's new
 
+## 1.4, December 28, 2026
+
+- Glovebox now works with the new version of the game (`new-test`)
+- The Workshop: get every mod with one click, and switch each one on or off
+- Mods update by themselves when you open Glovebox
+- When a new Glovebox is out, it asks if you want to update
+- A new look, like the game's own menu
+- This page, which you can hide
+
 ## Mods, December 28, 2026
 
 - Mods for the new Godot version (`new-test`), each in its own folder
