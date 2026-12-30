@@ -52,26 +52,26 @@ file	farmers	man.gd	d85f1f867235fe91a2bcc4c5d5694bd3ed5d5fef05b90e197138ab9ba19b
 file	farmers	mod.gd	7602cf35be9ce645fd5c5e1abc0c43f187330afa5c2f5ab6769846bba22a33d0	13302
 file	farmers	mod.txt	2997c253dd735c5f5191e4de785814b6259b2202049d36d80ba537285fb8a7b9	393
 file	farmers	wheel.gd	3554bd29d142add5e0b46de4e1e9e99bd42553340a0d10998e2131d9d3213211	2692
-mod	fast-parts	2.6	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger and turbochargers for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	2.7	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger and turbochargers for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
-file	fast-parts	boost.gd	b43697f811056b7223b8ffbf5cfc0160ce54c8a9a6ff5b94882af13e944ee4d2	10800
+file	fast-parts	boost.gd	13731a4e79cd4f9789b2dd5bfd1c89464451656cf598f80e385aa51cee9d9321	17643
 file	fast-parts	bov1.wav	358c06589556d3cb6f2755626a47a34c7d4b2744f013b2c159d7eb0c0d2c1a78	203256
 file	fast-parts	bov2.wav	48dbce978c8f7d6fe6c5ce058dae85331866ed178d1917e911e4a47544e1cb69	247358
 file	fast-parts	bov3.wav	6d1067d55b6079426748bf1077f789ef8097806698dbd55e5beaf69d051f708f	247358
-file	fast-parts	fitting.gd	b27f035d0117a70217ab53c5f63d0d31bb3be0536a72b81d2a6c2a66467354c0	7243
-file	fast-parts	mod.gd	d254b26b23288711aa8b3de277247ca684992bf0ee36b7de3f1ab97c0016988d	8823
-file	fast-parts	mod.txt	79dd821839ee09f43b247827aebdc881234822b4c174eecb55b3a9df362b8ab3	585
-file	fast-parts	parts.gd	8dcfadca6b2fd0981bbb95c0ea10ed83a3587ceca455f60d6f8290fa0ef51e07	23948
+file	fast-parts	fitting.gd	33cfc8d33395172dd0872b21b5a0bd161960b458c64d27d25314ed9fe466f3a2	10439
+file	fast-parts	mod.gd	92654be3ced94481713efaf36f867838065fc4c74d63d9cf11fa20a4820af4ed	8871
+file	fast-parts	mod.txt	d92776cdfeab7098b01cea940960604ac009269d06eb0d418e8234de445c6d74	585
+file	fast-parts	parts.gd	f8ac90620c42d54e1c80fab8dbef24084bdfd2b1923330d8eced2779b7cfa751	23932
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
-file	fast-parts	v8.glb	522eac48b92ba7cafca2792c366c0dd799ac0f66b98459f656c08f9b8b3b9e41	1495492
+file	fast-parts	v8.glb	952f6bd61e3c47fdccf8ca82c0903f55d4c549a791d4acde5ea1f734a9978ba7	1819796
 file	fast-parts	wheels.glb	ccb74b84f8f0ab9c71e4a8e94383ceb3eeca911ff5f35c7e8b4b230e0852a4c6	1261836
 file	fast-parts	whine.wav	1f447afc7f3194666f105017ad79138fb209e16dbf5092aa175c992de8087de5	503146
 file	fast-parts	pictures/big-rig-show-wheel.png	437951e0131d771d25b4f0bd5c2d1fffc99753d42a11b4c5470d0dceca66321a	113531
-file	fast-parts	pictures/fast-engine.png	76a93ba6a71d1f9b3bb25ccd794f8901407e067b12d5ca479b0f7367bd2a03ec	72121
+file	fast-parts	pictures/fast-engine.png	ca19f75637d446f694430e77053fdacf2abca018ea492eff850e5316018cd090	72133
 file	fast-parts	pictures/high-grip-wheel.png	dacec2590a76523083184f6acfe60a8f7b8da87ef2b81a160091e2450fb89cba	42393
 file	fast-parts	pictures/nt03-wheel-semi-slick.png	4d68830a8606c52c453238c4058b04b1577bbcca24221679dc4163ab98fbe91c	106230
-file	fast-parts	pictures/supercharger.png	93bf178b0e8011df020b4b3230b063bbf2cd52dc1807d9f7d2c86210acb39f13	54932
-file	fast-parts	pictures/turbocharger.png	91e389f46b7a1f0df281f245b8d4cfa1add55e7e0b26d6e17d4c48c49b136cac	50829
+file	fast-parts	pictures/supercharger.png	11a476022ef7702b1fff2e169dee39d68463fab76b7b97f2e2840678dc73c746	49840
+file	fast-parts	pictures/turbocharger.png	164ad8c84ce049188f67c0869c925199320753a20408dedc6658d0e0cec5a6e8	35969
 file	fast-parts	pictures/wheel-spacer.png	403d0be5f5f16db9a3c3f64f469476b610d4fda6a456e7807e8e84b211da83b4	50480
 mod	fps-boost	1.4	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
 part	fps-boost
@@ -111,13 +111,13 @@ part	locks
 file	locks	locks.gd	da5e233bdca44661e1e117f061153f1960d5a8842b8631205dca46a230f43ed1	13431
 file	locks	mod.gd	aab62246228779e7ff5b7a817831c4abe4eaf04185289e1507dca80ff07034ec	675
 file	locks	mod.txt	df333842a89e1f81d9ade0dce717cc08ec9592d287f091343b3c2f606e8e13e2	251
-mod	loose-guns	1.1	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
+mod	loose-guns	1.2	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
-file	loose-guns	firearm.gd	7ef8433c674247b427b44943d8bbb68a12863641d14506b886faf692d0f10544	1616
+file	loose-guns	firearm.gd	b7db46f31e5de84d03d24cd95e24879316f1769cf8d005067085a37d878f0954	4966
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	269d5ff57f4cace4484384a0911fa57952e62950891815a08e3d279e4c734479	922
-file	loose-guns	mod.txt	a893f63ef05842c75ff8d84db923f98a8bb8ce5a89f1ba0fdf0e6ebb73b7e94c	212
+file	loose-guns	mod.txt	b9ea1aae6e21ba7f4188a537d69bf7be491bf8e63552be9bcbcd29c0e5e048b0	212
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -203,12 +203,12 @@ file	weather	mod.gd	0442a1a78a52476f4347a4cdcdde70c12482488426528ba9c6807066f689
 file	weather	mod.txt	49db40f411d6c2f002e117349c9cf2795f7ee8f31fb6a2a5bed3e678111c5775	256
 file	weather	roof.ogg	045a9050b9a4815e44f59df3edfa2b2ef973ed1e535aa0960c8509c9d83ef916	164544
 file	weather	wind.ogg	4efad73910f2c29725c15bbcec6f33c6f9b1c4462cfc70db90ff172c1b36eb69	343957
-mod	weld-torch	1.0	Welding torch	CubePixels420	A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
+mod	weld-torch	1.1	Welding torch	CubePixels420	A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
 file	weld-torch	flame.wav	6ca5fa3f24ca662c7a2608c27074ac73ba13dba7cfdd95b35ff3847018eb7d36	44144
-file	weld-torch	mod.gd	66e60c8fa72b8b73135e1cf1a6084fb8552858baeac5776f086b0bdc83dd81c5	13107
-file	weld-torch	mod.txt	114dba1ccd7726078a46b2364cf966e89bdbfe8055d29d4bfe5deb6d45040346	263
+file	weld-torch	mod.gd	822083bde785289b4f56aed4255181a1cf418c2fceec389dd75b55d2f0bbb797	12929
+file	weld-torch	mod.txt	386b15f66d0711ead7763bda63aa3b64a2b05608c09da4896305bc11fb1766b1	263
 file	weld-torch	spark.wav	0156426367932df72f071a4085cd4672b7875053a3d0bfe30a794d90b4baf2f7	35324
-file	weld-torch	torch.gd	90feeb2f7d54235f0943d8fa4508ade44fea1c943224d4144952f1c5bc92ebdb	10447
+file	weld-torch	torch.gd	8e5ac48145dc03e4e561b658dbf131bd7b01a617c9e9069d7d22f119b211478f	12003
 file	weld-torch	torch.glb	9b07acf5dd70f63b446f15097d69394ac50d0d80297b187cbc8b72b01df7e842	118404
 file	weld-torch	torch.png	43ad0a4161e9bd723500494b6e8b47d51c954b7e2395c09470b04a26199c4f39	42005
 file	weld-torch	weld.gd	eac0cea434f31e9622ecce983fc608ebfefc27e137653762d04d82fdd5291768	1989
@@ -242,6 +242,7 @@ change	1.8, December 29, 2026	The supercharger's whine is lower and deeper.
 change	1.8, December 29, 2026	New: farmers drive along the road now. They stop for nobody. Spin one out by hitting the side of his back end, or get in front and brake. When his car stands still he gets out and fights you. Win and the car and his stuff are yours. How often: settings, World page. Tools, Send a farmer calls one.
 change	1.8, December 29, 2026	New: dust storms. Brown haze, blowing sand and howling wind outside. Shut the car door and it's calm: no dust in the air, and only sand ticking on the metal. How often: settings, World page. Tools, Dust storm starts or ends one.
 change	1.8, December 29, 2026	New: door locks on every car. A keyhole by the handle outside, a knob under the window inside. The driver's one locks all doors. Whoever locked it has the key. From inside the handle always opens.
+change	1.8, December 29, 2026	Fixed: shooting out of your own car no longer flings it, and the bullet goes out through the window. New: the supercharger is remodelled as a real roots blower with two carburettors, without the snail on it. Turbos and superchargers go on a loose engine with F and the wrench, and come off with F. Put two turbos on one after the other: they pick their own side and the pipes connect by themselves. Weld torch: hold the middle mouse button to turn things, like every other item.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
