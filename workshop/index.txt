@@ -141,6 +141,10 @@ file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec65244
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
+mod	iron-sights	1.0	Iron sights	CubePixels420	Hold the right mouse button with a gun to look down its sights. At the wheel your left hand keeps steering while the right one holds the gun. Each has its own switch.
+part	iron-sights
+file	iron-sights	mod.gd	0ed31f55a4ab4f60bf6317dab1c92aa594c52f0546366b4ee6eecd2dc7fc5c8f	8166
+file	iron-sights	mod.txt	aa328553df2370410cd043956f5d91044f59503c4d0f6c75d0638668255713a0	232
 mod	locks	1.3	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. It only locks and unlocks from inside, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
 part	locks
 file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a8937440	6717
@@ -315,6 +319,7 @@ change	1.8, December 29, 2026	Fixed: shooting from a moving car, or at one, hits
 change	1.8, December 29, 2026	The windshield banner is a good deal thicker on every car except the Peel.
 change	1.8, December 29, 2026	Someone without Glovebox who flies in your game lands back where he took off, every time he tries. Glovebox settings, When someone flies without permission: tell me, kick them, or put them back. More Russian.
 change	1.8, December 29, 2026	Fixed: settings with several choices were blank on the Glovebox page. Someone without Glovebox who flies in your game lands back where he took off, every time he tries: settings, When someone flies without permission. More Russian.
+change	1.8, December 29, 2026	New: right click with a gun looks down its sights instead of the dot. Behind the wheel your left hand stays on the steering wheel while your right hand holds the gun. Two switches in the settings: Aim down sights, One hand on the wheel.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

@@ -40,6 +40,7 @@
 - The windshield banner is a good deal thicker on every car except the Peel.
 - Someone without Glovebox who flies in your game lands back where he took off, every time he tries. Glovebox settings, When someone flies without permission: tell me, kick them, or put them back. More Russian.
 - Fixed: settings with several choices were blank on the Glovebox page. Someone without Glovebox who flies in your game lands back where he took off, every time he tries: settings, When someone flies without permission. More Russian.
+- New: right click with a gun looks down its sights instead of the dot. Behind the wheel your left hand stays on the steering wheel while your right hand holds the gun. Two switches in the settings: Aim down sights, One hand on the wheel.
 
 ## 1.7, December 29, 2026
 
