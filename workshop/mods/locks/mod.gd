@@ -1,7 +1,8 @@
 extends Node
-# Puts the same lock on every door of every car.
+# Puts the same lock on every door of every car, and lets you climb in where the glass is gone.
 
 const Locks := preload("locks.gd")
+const Climb := preload("climb.gd")
 
 var glovebox: Node
 
@@ -18,3 +19,12 @@ func car_added(car: Node) -> void:
 	l.car = car
 	l.doors = doors
 	car.add_child(l)
+	var c := Climb.new()
+	c.name = "BedSeatClimb"
+	c.car = car
+	car.add_child(c)
+
+# The guns call this for every bullet that hits a car.
+func shot(car: Node, from: Vector3, dir: Vector3, at: Vector3) -> bool:
+	var l := car.get_node_or_null(^"GloveboxLocks") if is_instance_valid(car) else null
+	return l != null and bool(l.call("shot", from, dir.normalized(), at))
