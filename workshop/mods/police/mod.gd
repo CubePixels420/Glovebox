@@ -60,7 +60,7 @@ func _ready() -> void:
 	one.free()
 	glovebox.add_slider("world/police", "Police", "How many police cars are parked along the road. 1 is one every one and a half to three kilometers, 2 is twice as many, 0 is none.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, "World")
 	glovebox.add_slider("world/police_minutes", "Police chases", "How many minutes the police keep chasing you once they've seen you, however far you get. Every time you shoot somebody it starts again.", 1.0, 60.0, 1.0, 5.0, func(v: float) -> void: long = v, "World")
-	for e: Array in [["Police car", "car", "A police car with nobody in it. It's yours.", "Vehicles"], ["Police car with an officer", "patrol", "Parked where you look, with an officer in it. He stays there until somebody near him shoots a person.", "Vehicles"],
+	for e: Array in [["Police car", "car", "A police car with nobody in it. It's yours. H turns the lights and the siren on and off.", "Vehicles"], ["Police car with an officer", "patrol", "Parked where you look, with an officer in it. He stays there until somebody near him shoots a person.", "Vehicles"],
 			["Police officer", "man", "On foot, with a revolver. He leaves you alone until you shoot somebody.", "NPC"]]:
 		glovebox.add_item(e[0], _ordered.bind(e[1]), e[2], e[3])
 		glovebox.items[-1]["found"] = { chance = 0.0 }
@@ -493,7 +493,7 @@ func _watch(r: Dictionary, dt: float) -> void:
 		badge.call("be", true, false)
 	# Somebody else at the wheel: it's his now.
 	var at: Variant = car.call("driver")
-	if at != null and not (lives and is_same(at, r.man)):
+	if at != null and not (is_instance_valid(r.man) and is_same(at, r.man)):
 		car.remove_meta(&"keep_physics")
 		car.set_meta(&"claimed", true)
 		if badge and badge.siren:
@@ -521,7 +521,8 @@ func _watch(r: Dictionary, dt: float) -> void:
 		rows.erase(r)
 		return
 	if not lives:
-		if badge and badge.siren:
+		# Shot at the wheel: the siren stays on until the car has come to rest.
+		if badge and badge.siren and (at == null or car.linear_velocity.length() < 1.0):
 			badge.call("be", true, false)
 		if is_instance_valid(r.pilot):
 			r.pilot.queue_free()

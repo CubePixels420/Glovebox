@@ -58,6 +58,7 @@ func _ready() -> void:
 
 	if _net():
 		_net().connect(&"big_message", _heard)
+		_net().connect(&"welcomed", _show_dead)
 
 # He bangs on a door that's locked. Everybody hears it.
 const BANG := "glovebox_bang"
@@ -68,6 +69,12 @@ func bang(car: Node3D, at: Vector3) -> void:
 		_net().call("send_big", 0, BANG, [str(get_tree().current_scene.get_path_to(car)), at])
 
 func _heard(sender: int, kind: String, value: Variant) -> void:
+	if kind == "glovebox_pull":
+		var e: Variant = (_net().get("entities") as Dictionary).get(value) if value is int and _host() else null
+		var m: Variant = e.get("body") if is_instance_valid(e) else null
+		if is_instance_valid(m) and m.has_method("fall_out"):
+			m.call("fall_out")
+		return
 	if kind == CLEAR and _host():
 		var rights := get_node_or_null(^"/root/Glovebox/Rights")
 		if rights and bool(rights.call("lets", sender, "spawn")):
@@ -78,6 +85,16 @@ func _heard(sender: int, kind: String, value: Variant) -> void:
 	var c := get_tree().current_scene.get_node_or_null(NodePath(value[0])) as Vehicle
 	if c:
 		_bang_here(c, value[1])
+
+# Who joins later hasn't seen them die.
+func _show_dead(peer: int) -> void:
+	await get_tree().create_timer(4.0).timeout
+	if not _online() or not _host() or not peer in multiplayer.get_peers():
+		return
+	for m: Node in get_tree().get_nodes_in_group(&"tld_munkas"):
+		if m.has_method("limp") and m.call("limp") and _net().call("entity_of", m) != null:
+			var bare: bool = m.get("_limp").headless
+			m.rpc_id(peer, &"_die_remote", Vector3.ZERO, bare, 0.0, bare)
 
 func _bang_here(car: Node3D, at: Vector3) -> void:
 	const S := "res://assets/shared/sounds/collide06.ogg"
@@ -269,8 +286,14 @@ func _spot(s: float, way: float, p: Node3D) -> Variant:
 # Any car, van or truck, each a different one until he has had them all. No RVs, buses, trailers, motorbikes or forklifts.
 const MORE := ["res://addons/tld_items/car01_vehicle.tscn", "res://addons/tld_items/cars/bus02_full.tscn", "res://glovebox/mods/peel/peel.tscn"]
 var _bag: Array[String] = []
+const BIKES := ["res://addons/tld_items/cars/bike01_full.tscn", "res://addons/tld_items/cars/bike03_full.tscn", "res://addons/tld_items/cars/bike03_full2.tscn"]
+const BIKE := 0.08           # how many of them come on a motorbike
 
 func _car_scene() -> String:
+	if randf() < BIKE:
+		var b: String = BIKES.pick_random()
+		if ResourceLoader.exists(b):
+			return b
 	if _bag.is_empty():
 		for f in DirAccess.get_files_at(CARS):
 			f = f.trim_suffix(".remap")

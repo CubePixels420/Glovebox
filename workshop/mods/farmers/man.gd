@@ -331,11 +331,84 @@ func _on_hit(b: Node3D) -> void:
 func run_over_by(c: Node, v: Vector3) -> bool:
 	return false if at_wheel() else super(c, v)
 
-# Killed at the wheel, he's out of the seat first. Otherwise nobody could sit there any more.
+# Killed at the wheel, he stays there and the car goes where it likes. Off a motorbike he falls.
+const Slump := preload("slump.gd")
+var _limp: Node3D
+var _nohead := false         # it came off back in the car
+
+func head_center() -> Vector3:
+	return Vector3.INF if _nohead else super()
+
+func limp() -> bool:
+	return is_instance_valid(_limp)
+
 func _die(v: Vector3, decap := false, car_speed := 0.0) -> void:
-	if at_wheel() and not remote and doing != Do.DEAD:
-		var c: Node3D = seat.get("vehicle")
+	if limp():
+		_nohead = _limp.headless
+		_limp.queue_free()       # pulled out, or thrown out: from here on he's like any other
+		_limp = null
+		doing = Do.IDLE
+	elif doing != Do.DEAD and mode == Mode.SEATED and is_instance_valid(seat):
+		var c: Variant = seat.get("vehicle")
+		if is_instance_valid(c) and not str(c.get("vclass")).contains("bike") and not (c as Node).scene_file_path.contains("/bike") and car_speed <= 0.0:
+			_stay(v, decap)
+			return
+		if not remote and is_instance_valid(c):
+			if "horn_button" in c:
+				c.set("horn_button", false)
+			v += (c as RigidBody3D).linear_velocity * 1.2
+			c.call("server_set_seat", self, -1)
+	super(v, decap, car_speed)
+
+func _stay(v: Vector3, decap: bool) -> void:
+	doing = Do.DEAD
+	_act_end()
+	intent.reset()
+	_voice.stop()
+	var at := head_center()
+	if (_blown or decap) and at != Vector3.INF:
+		(load("res://addons/tld_items/tld_head_burst.gd") as GDScript).call("burst", get_tree().current_scene, at, v)
+	elif not remote or not _voice.playing:
+		var line := _pick("death")
+		if line != "":
+			_voice.stream = load(line)
+			_voice.play()
+	if is_instance_valid(pilot):
+		pilot.set_physics_process(false)
+	_limp = Slump.new()
+	_limp.name = "GloveboxSlump"
+	_limp.man = self
+	_limp.headless = _blown or decap
+	_limp.ride = seat.get("vehicle")
+	add_child(_limp)
+
+# Pulled or thrown out of the car, or the car has left the world and he with it.
+func fall_out() -> void:
+	if remote or not limp():
+		return
+	var c: Variant = seat.get("vehicle") if is_instance_valid(seat) else null
+	if not is_instance_valid(seat) and mode == Mode.SEATED:
+		_vanish()
+		return
+	if is_instance_valid(c):
 		if "horn_button" in c:
 			c.set("horn_button", false)
 		c.call("server_set_seat", self, -1)
-	super(v, decap, car_speed)
+	_blown = _limp.headless
+	_kill(Vector3.ZERO, _blown)
+	_hush(self)
+
+func _vanish() -> void:
+	var net := get_node_or_null(^"/root/Net")
+	var ent: Node = net.call("entity_of", self) if net and net.call("is_online") else null
+	if ent:
+		net.call("despawn", int(ent.get("net_id")))
+	else:
+		queue_free()
+
+# He's been dead for a while. He doesn't cry out again.
+static func _hush(m: Node) -> void:
+	for c: Node in m.get_tree().get_nodes_in_group(&"tld_carcass"):
+		if str(c.name).contains(str(m.name)):
+			for a: Node in c.find_children("*", "AudioStreamPlayer3D", true, false):
+				a.call("stop")

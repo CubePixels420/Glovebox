@@ -228,6 +228,8 @@ func _flee_from(_p: Node3D) -> void:
 func _die(v: Vector3, decap := false, car_speed := 0.0) -> void:
 	var first := doing != Do.DEAD and not remote
 	var at := global_transform.translated_local(Vector3(0.4, 1.0, -0.4))
+	if mode == Mode.SEATED and is_instance_valid(seat):
+		at = seat.global_transform.translated_local(Vector3(0.45, -0.15, -0.05))       # beside him
 	super(v, decap, car_speed)
 	if not first or mod == null:
 		return
