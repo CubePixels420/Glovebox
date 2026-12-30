@@ -1,16 +1,18 @@
 glovebox-workshop	1
-core	1.8.16
+core	1.8.17
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	0e55b8e428ca1b6ef57a3d1f3fbd4ffce70fe9185d679189659a70497c74e197	8823
+corefile	core	glovebox/loader.gd	d697c16fb39c00aff7385130f7295236f7b9fecfaa274d2f9bbc51485922fa05	8853
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
 corefile	core	glovebox/ru.txt	82491976260b603a60f8fe93bfc40cf8d0323836fa2720fdeadab20c19ae6881	81790
-corefile	core	glovebox/share.gd	332f07ac1da9d59cb4ed32403a7c066a3b0f23d674893e26cd3b697175417a5f	12772
+corefile	core	glovebox/share.gd	18d8991f581425dd9cced2ce2e16bc43fa2cec8d0dbe8a9506c351c3c93155e5	12963
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
+corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
+corefile	core	glovebox/tags.txt	dc8e5b1b262bb2eb83ef6b9af74a0f23856e0b0665e3befda6f871d1f18c808c	301
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part	air-lift
 file	air-lift	bag.gd	5c9a61779fa4bcd8b4ca1cbd15ee32577b4688ba04c6af8c78437d5cdb73c0fa	7812
@@ -371,6 +373,7 @@ change	1.9.1, December 30, 2026	New: a subwoofer in a ported box and an amplifie
 change	1.9.1, December 30, 2026	Subwoofer 1.1: songs for the others are sent slowly enough that the game doesn't lag, start after a few seconds and always arrive; closing the trunk on a box can't throw the car away any more; the texts name the right key (G) for putting things down. Glovebox gives slow computers more time before it says somebody doesn't have it.
 change	1.9.1, December 30, 2026	Subwoofer 1.2: a lot more bass with the gain all the way up, with a bit of distortion and a trunk lid you hear rattling; a radio on full is louder than the car; F puts the box or amplifier flush into an open trunk and a loose speaker into an empty box, and a click puts them down instead of throwing them; an amplifier on a loose box can't throw the car away when the trunk shuts; you're told when somebody's Glovebox is too old to hear your songs.
 change	1.9.1, December 30, 2026	Car paint 1.2: a toy car look for the Peel P50 (red with a yellow roof), and a button that takes all the rust off the car you look at. Window banner 1.3: E puts it on too, the windshield is easier to aim at, and it tells you when the windshield is broken. Spoilers 1.3: a spoiler on a car that was just brought back keeps looking for its place until it has it.
+change	1.9.1, December 30, 2026	Glovebox 1.8.17: the owner, the co-owner and the VIP have their own colored tag in front of their name in every game. It goes by the Steam account, so nobody else can have one.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

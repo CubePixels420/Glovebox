@@ -111,8 +111,13 @@ func _tags() -> void:
 	var new := false
 	for p: int in here:
 		var now := str(here[p].get("name", ""))
-		var want := (TAG if has.has(p) else "") + bare(now)
-		if want != now and bare(now) != "":
+		var own := ""
+		var plain := bare(now)
+		if has_node(^"../Tags"):
+			plain = get_node(^"../Tags").call("bare", plain)
+			own = get_node(^"../Tags").call("of", p)
+		var want := (TAG if has.has(p) else "") + (own + " " if own != "" else "") + plain
+		if want != now and plain != "":
 			here[p]["name"] = want
 			new = true
 	if new:
