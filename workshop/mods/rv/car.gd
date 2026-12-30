@@ -178,6 +178,26 @@ func preview(piece: String, tool: String, f: float) -> void:
 		if m:
 			m.set_shader_parameter(&"wear", lerpf(float(s[3]), float(to[i]), clampf(f, 0.0, 1.0)) if i < to.size() and to[i] >= 0 else float(s[3]))
 
+# Everything between the windscreen and the back wall.
+func cabin() -> AABB:
+	var a := at(-1.12, 2.75, 0.55)
+	var b := at(1.12, -3.46, 2.95)
+	return AABB(a, Vector3.ZERO).expand(b).abs()
+
+# How open it is, from 0 to 1: windows, roof hatch and doors.
+func windows_open() -> float:
+	var sum := 0.0
+	for e: Dictionary in fit.list if is_instance_valid(fit) else []:
+		var n := str(e.name)
+		if n.contains("sash") or n.contains("slider") or n.contains("VentWindow") or n == "WindowL" or n == "WindowR":
+			sum += float(e.amount) * 0.55
+		elif n == "RoofVentLid":
+			sum += float(e.amount) * 0.35
+	for o: VehicleOpening in openings:
+		if str(o.name) in ["Fldoor", "Frdoor", "Housedoor"]:
+			sum += clampf(o.amount * 1.5, 0.0, 1.0)
+	return clampf(sum, 0.0, 1.0)
+
 func _look_box(_body: Node3D) -> AABB:
 	return AABB(at(-1.15, 3.3, 0.45), Vector3(2.3, 2.57, 6.9))
 

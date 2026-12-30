@@ -1,5 +1,5 @@
 name=Weather
-version=1.3
+version=1.4
 author=CubePixels420
 about=Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part=yes

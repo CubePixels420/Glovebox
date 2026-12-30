@@ -57,6 +57,7 @@
 - The rocket launcher's sights stay in the middle in a car too, and aiming works from the first click
 - Your hands hold the machine pistol by its grip and handguard
 - Bar stools, wheels and other things with many parts no longer make the car they lie in stop dead or shake
+- RV: no sun glare through the walls, a much quieter engine inside, and open windows let the outside and the wind in. Dust storms last one to two minutes.
 
 ## 1.7, December 29, 2026
 

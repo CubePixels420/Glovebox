@@ -6,9 +6,9 @@ const BUS := &"GloveboxWeather"
 const KEY := "glovebox_dust"
 const SAND := Color(0.76, 0.50, 0.28)
 const SEES := Vector2(48.0, 17.0)        # metres you can see in the thick of it, at half strength and at full
-const RISE := 32.0           # seconds until it's here
-const FALL := 35.0
-const LASTS := Vector2(240.0, 480.0)
+const RISE := 20.0           # seconds until it's here
+const FALL := 18.0
+const LASTS := Vector2(60.0, 130.0)
 const EVERY := Vector2(1500.0, 3000.0)      # seconds of play between two of them
 const GRAINS := 8000
 const CLOUDS := 190
@@ -65,7 +65,7 @@ func _ready() -> void:
 			level = 0.0
 			if d is Array and d.size() == 4 and d[2] is Vector3:
 				blowing = bool(d[0])
-				left = float(d[1])
+				left = minf(float(d[1]), LASTS.y)
 				wind = d[2]
 				next = float(d[3])
 				level = 1.0 if blowing else 0.0)

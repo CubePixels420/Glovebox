@@ -226,23 +226,25 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.7	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.8	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	awning.jpg	0cee1a20e290eba8f79090b3e8e74b15ace84541d0b660b32a5bd54c9cc3898e	172769
 file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
 file	rv	canopy.gd	4319f92152b59fc3f9bfc34804497b952efc6cc2fed591f667624892abfff9d5	7366
-file	rv	car.gd	7a4f91465819c5c5bf789ebcfddcf98f64ad05dc8fca905f4b8d1ab7ace4c856	16603
+file	rv	car.gd	7642cb5a3f0bfacccbeff554db32df1d9fb7a3f41d084e1c37318fd987de7999	17359
 file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
 file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
 file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
 file	rv	extinguisher.glb	4338caf75f6686232b55ad2e6114b348539526353dbe62c7cc693422d9ada5aa	366732
 file	rv	extinguisher.png	02f56941dd10717d8b6e69d9231144caf99aa6d8361eaa231c371d91c092550a	43518
 file	rv	fit.gd	e8c15a2295c04825df6f0f37d8d69a4de27a44b5cbf3806904f23e00d6901acc	20378
+file	rv	flare.gd	1c1f439a929ba979f798db5106da9ea41adb3b31204e2fb6d3ca529f68d7b803	1009
+file	rv	hush.gd	69267f2366b01dc65cc470ce7acbd4da317992aef4ebc1a229d83ff7e9c68f10	4223
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
-file	rv	mod.gd	e4909937ea28a9e1199aa11a51fb11fc66b1b57075888ff333b49d75b7558932	1368
-file	rv	mod.txt	f031d70310e9e8435504e4513377164ca8e35609258e9e60ff114ec479b34e31	341
+file	rv	mod.gd	555c8f3ed50cacdbeac0e342da062ad27101643edd6e1d22472de28b5198cf28	1474
+file	rv	mod.txt	ad636be5b93d55394880f28549afb3ea103c24a10091484b4b2644ac93f99a2e	341
 file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	8071a819add27c58029457edf89225f5d6614eab469d72fe0eb7f58b509297b4	6752788
@@ -285,13 +287,13 @@ part	van
 file	van	mod.gd	2e51c2c40a6c297ab72c77ccf036fe79f210bf02a0a809c9465a078f454ba06f	4778
 file	van	mod.txt	9ee74f72b04b1fd1d0bd8a9355386dc084aef5f0a148289a5a16552dda4b8e5d	240
 file	van	van.png	52da0757b49bad5912a2643b53b2cb57f700226c0cd806f03855f2cc82d3f7a6	30604
-mod	weather	1.3	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
+mod	weather	1.4	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part	weather
 file	weather	cabin.gd	a6e273053effe287f661b3d2de03f84e3eb370a56a424487e8c98946c52169f2	2924
-file	weather	dust.gd	2312ddbfe276269ac6ca68100d5b9900b34eb913cae0b38b45466af69d31cfbc	15452
+file	weather	dust.gd	272c5b1e344ec14f8951a5817d1226a4bfe8472e0a836a5c1c515522b6758a38	15466
 file	weather	grit.ogg	28011f0c6e27a934fa6b29061ce19d069f33c6361e075b65bea4cf8d53e3faaa	170372
-file	weather	mod.gd	0da4c8be32fafc44321c4d608752226f96b6ba108b177847e80d0d1d666b5a25	8576
-file	weather	mod.txt	ca50677206a0173162b0bcb2088c7e595a6ac5f64724336a092d2cce4559ec3e	256
+file	weather	mod.gd	63c29f480291f98e99ba70b7c32acb095d0b22805676d42077edbf3e3464efd3	8643
+file	weather	mod.txt	2e8a1c65f97514cf3dd894a697990c714f0552f90281cf2dc01c61d9a140e8a2	256
 file	weather	roof.ogg	045a9050b9a4815e44f59df3edfa2b2ef973ed1e535aa0960c8509c9d83ef916	164544
 file	weather	wind.ogg	4efad73910f2c29725c15bbcec6f33c6f9b1c4462cfc70db90ff172c1b36eb69	343957
 mod	weld-torch	1.1	Welding torch	CubePixels420	A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
@@ -380,6 +382,7 @@ change	1.8, December 29, 2026	Saving a car works: the folder for it couldn't be 
 change	1.8, December 29, 2026	The rocket launcher's sights stay in the middle in a car too, and aiming works from the first click
 change	1.8, December 29, 2026	Your hands hold the machine pistol by its grip and handguard
 change	1.8, December 29, 2026	Bar stools, wheels and other things with many parts no longer make the car they lie in stop dead or shake
+change	1.8, December 29, 2026	RV: no sun glare through the walls, a much quieter engine inside, and open windows let the outside and the wind in. Dust storms last one to two minutes.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
