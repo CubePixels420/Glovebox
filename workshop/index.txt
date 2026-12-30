@@ -1,12 +1,14 @@
 glovebox-workshop	1
-core	1.8.1
+core	1.8.2
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
+corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	58f615f5f75dc4b183cf2862ae67a0e68fb7a2be89671cf559c33dc4ddcdafeb	8638
-corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12bbf33de3b731420	23960
+corefile	core	glovebox/loader.gd	a44885e6ee3a6aa7cb50efec14450c34ea799abd7d9a862ff8f3c8ea5dfa422c	8822
+corefile	core	glovebox/menu.gd	d9d914aa95c20358fd5b7cdcc039de4dffb1c39a9bb1705391bef781969e5d43	24222
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
+corefile	core	glovebox/ru.txt	5b140a799b3acb2ae6dbe63038c639cbe984e6d94c093baa378566b4f5b1ccbc	63659
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
@@ -264,6 +266,7 @@ change	1.8, December 29, 2026	Fixed: shooting out of your own car no longer flin
 change	1.8, December 29, 2026	Turbos face the front of the engine now and sit a little higher. The second one is a mirror image on the other side.
 change	1.8, December 29, 2026	Turbos: four different blow-off valves (red, blue, gold, black), each with its own sound, a lot louder than before. Put one on or take it off with F. The pipes to the turbos lie low over the engine now.
 change	1.8, December 29, 2026	RV: the awning has worn cloth, its switch sits on the light panel inside and the one outside is gone, and the roof hatch has a proper lid. Supercharger: a new whine, cut from a real one, with its roar and air. Take the blow-off valve off a turbo and it goes stu-tu-tu-tu.
+change	1.8, December 29, 2026	Glovebox's menu, items, tools and messages are in Russian on a Russian computer. Pick Auto, English or Russian in the menu's settings.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
