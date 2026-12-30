@@ -55,7 +55,30 @@ static func pieces() -> Dictionary:
 			for m: MeshInstance3D in made.find_children("*", "MeshInstance3D", true, false):
 				_parts[str(m.name)] = [m.mesh, m.transform]
 			made.free()
+			if _parts.has("Turbo"):
+				_parts["TurboLeft"] = [_mirrored(_parts["Turbo"][0]), _parts["Turbo"][1]]
 	return _parts
+
+static func _mirrored(m: Mesh) -> ArrayMesh:
+	var out := ArrayMesh.new()
+	var flip := Vector3(1, 1, -1)
+	for i in m.get_surface_count():
+		var a := m.surface_get_arrays(i)
+		for k: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL]:
+			var v: PackedVector3Array = a[k]
+			for q in v.size():
+				v[q] *= flip
+			a[k] = v
+		a[Mesh.ARRAY_TANGENT] = null
+		var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		for q in range(0, ix.size(), 3):
+			var t := ix[q]
+			ix[q] = ix[q + 1]
+			ix[q + 1] = t
+		a[Mesh.ARRAY_INDEX] = ix
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		out.surface_set_material(i, m.surface_get_material(i))
+	return out
 
 static func _add(into: Node3D, names: Array, at: Transform3D) -> void:
 	for n: String in names:
@@ -103,8 +126,8 @@ static func make_boost(into: Node3D, what: String) -> void:
 	var k := 1.0
 	var top := Vector3(0, 0.235, 0)
 	var crank := Vector3(0, -0.095, -0.350)
-	var side := Vector3(0.53, -0.03, 0.05)
-	var left := Vector3(-0.53, -0.03, 0.05)
+	var side := Vector3(0.505, 0.07, 0.0)
+	var left := Vector3(-0.505, 0.07, 0.0)
 	var hat := Transform3D(Basis(), V8_HAT)
 	if base == "fast":
 		(load(DIR + "parts.gd") as GDScript).call("make_engine", into, "fast" + ("+sc" if blown else "") + ("+tb" if turbo else ""))
@@ -118,8 +141,8 @@ static func make_boost(into: Node3D, what: String) -> void:
 			var at := _outside(into, base, b, k)
 			top = Vector3(c.x, at.y - 0.01 * k, clampf(b.position.z + 0.34 * k, c.z - 0.12, c.z + 0.12))
 			crank = Vector3(c.x, b.position.y + b.size.y * 0.4, top.z + AXLE.z * k)
-			side = Vector3(at.x + 0.175 * k, c.y - 0.03 * k, c.z)
-			left = Vector3(at.z - 0.175 * k, c.y - 0.03 * k, c.z)
+			side = Vector3(at.x + 0.15 * k, c.y + 0.06 * k, c.z)
+			left = Vector3(at.z - 0.15 * k, c.y + 0.06 * k, c.z)
 			hat = Transform3D(Basis.from_scale(Vector3.ONE * k), Vector3(c.x, at.y + 0.015 * k, c.z))
 		if turbo and not blown:
 			_add(into, ["Hat"], hat)
@@ -131,9 +154,12 @@ static func make_boost(into: Node3D, what: String) -> void:
 		_belt(into, hat * AXLE, crank, 0.0525 * k, 0.0825 * k, 0.026 * k, 0.005 * k)
 	if not turbo:
 		return
-	var r := Transform3D(s, side)
-	var l := Transform3D(Basis(Vector3.UP, PI) * s, left)
-	if _tight(into):
+	# They face the front. The left one is a mirror image, so that both blow up along the engine and not round the outside.
+	var fwd := Basis(Vector3.UP, PI * 0.5) * s
+	var r := Transform3D(fwd, side)
+	var l := Transform3D(fwd, left)
+	var tight := _tight(into)
+	if tight:
 		# No room beside the engine in there: they stand on it, facing the front.
 		var f := Basis(Vector3.UP, PI * 0.5) * Basis.from_scale(Vector3.ONE * 0.5)
 		r = Transform3D(f, Vector3(0.035, 0.30, -0.255))
@@ -144,8 +170,8 @@ static func make_boost(into: Node3D, what: String) -> void:
 		_add(into, ["Turbo", "SpinTurbo"], r)
 		_pipe(into, r, hat, lid)
 	if "t2" in mods:
-		_add(into, ["Turbo", "SpinTurbo"], l)
-		_pipe(into, l, hat, lid * Vector3(-1, 1, 1))
+		_add(into, ["Turbo" if tight else "TurboLeft", "SpinTurbo"], l)
+		_pipe(into, l, hat, lid * Vector3(-1, 1, 1), not tight)
 
 # How far an engine really sticks out in its middle: right, up, left. Its box counts every hose and fan too.
 static var _edges := {}
@@ -201,8 +227,8 @@ static func _made(into: Node3D, name: String, st: SurfaceTool, paint: Material, 
 	return mesh
 
 # The pipe from a turbo up and over into the lid, with a blue sleeve at each end.
-static func _pipe(into: Node3D, turbo: Transform3D, hat: Transform3D, lid: Vector3) -> void:
-	var a := turbo * PORT
+static func _pipe(into: Node3D, turbo: Transform3D, hat: Transform3D, lid: Vector3, mirror := false) -> void:
+	var a := turbo * (PORT * (Vector3(1, 1, -1) if mirror else Vector3.ONE))
 	var up := turbo.basis.y.normalized()
 	var b := hat * lid
 	var out := (hat.basis * Vector3(signf(lid.x), 0.12, 0)).normalized()
