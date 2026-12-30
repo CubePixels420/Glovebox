@@ -55,6 +55,7 @@ func _players_changed() -> void:
 
 func page() -> Control:
 	var v := VBoxContainer.new()
+	v.set_translation_domain(&"glovebox")
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var tabs := ["Spawn", "Tools", "My settings"] if may_spawn() else ["My settings", "Catalog"]
@@ -390,10 +391,15 @@ class Tap extends Node:
 		var mine := []
 		for it: Dictionary in glovebox.items:
 			var cat := "Modded " + str(PLACES.get(it.group, "")) if it.group != "" else "Modded"
-			mine.append({ label = it.label, what = { glovebox = it.label }, category = cat, words = it.about, own = it })
+			mine.append({ label = it.label, what = { glovebox = it.label }, category = cat, words = it.about + " " + _said(it.label), own = it })
 			ours["%s (%s)" % [it.label, cat]] = it
 		all = mine + all
 		return all if only == "" else all.filter(func(s: Dictionary) -> bool: return str(s.category).to_lower().contains(only))
+
+	# So the search finds it by its name in the other language too.
+	func _said(label: String) -> String:
+		var l := glovebox.get_node_or_null(^"Lang")
+		return str(l.call("read", label)) if l else ""
 
 	func spawn_thing(what: Variant) -> Node3D:
 		if what is Dictionary and what.has("glovebox"):
