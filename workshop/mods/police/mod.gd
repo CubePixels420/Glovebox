@@ -12,7 +12,6 @@ const KEY := "glovebox_police"
 const WANTED := 300.0        # seconds
 const SPOTS := 150.0         # metres at which they notice somebody who's wanted
 const NEAR_SHOT := 30.0      # whoever fires this close to one of them doesn't have to hit anybody
-const LOSES := 400.0         # further away than this for two minutes and they've lost him
 const BEHIND := 270.0        # one who drops back this far turns up behind him again
 const GONE := 650.0
 const PASSED := 450.0        # one that's parked goes when everybody is this far away
@@ -21,7 +20,7 @@ const LEFT := 120.0          # seconds a car may stand about with nobody to it
 
 var glovebox: Node
 var often := 1.0
-var long := 20.0             # minutes they keep at it once they've seen him
+var long := 5.0             # minutes they keep at it once they've seen him
 var rows: Array[Dictionary] = []     # { car, man, pilot, still, at, far }
 var wanted := {}             # peer: { until, lost, chased }
 var _farmers: Node
@@ -60,7 +59,7 @@ func _ready() -> void:
 	_officer.pack(one)
 	one.free()
 	glovebox.add_slider("world/police", "Police", "How many police cars are parked along the road. 1 is one every one and a half to three kilometers, 2 is twice as many, 0 is none.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, "World")
-	glovebox.add_slider("world/police_long", "Police chases", "How many minutes the police keep chasing you once they've seen you. Every time you shoot somebody it starts again.", 5.0, 60.0, 5.0, 20.0, func(v: float) -> void: long = v, "World")
+	glovebox.add_slider("world/police_minutes", "Police chases", "How many minutes the police keep chasing you once they've seen you, however far you get. Every time you shoot somebody it starts again.", 1.0, 60.0, 1.0, 5.0, func(v: float) -> void: long = v, "World")
 	for e: Array in [["Police car", "car", "A police car with nobody in it. It's yours.", "Vehicles"], ["Police car with an officer", "patrol", "Parked where you look, with an officer in it. He stays there until somebody near him shoots a person.", "Vehicles"],
 			["Police officer", "man", "On foot, with a revolver. He leaves you alone until you shoot somebody.", "NPC"]]:
 		glovebox.add_item(e[0], _ordered.bind(e[1]), e[2], e[3])
@@ -222,7 +221,7 @@ func accuse(peer: int, why := "You shot somebody. The police are looking for you
 		return
 	var had: bool = wanted.has(peer)
 	var chased: bool = had and wanted[peer].chased
-	wanted[peer] = { until = maxf(wanted[peer].until if had else 0.0, Time.get_ticks_msec() / 1000.0 + (long * 60.0 if chased else WANTED)), lost = 0.0, chased = chased }
+	wanted[peer] = { until = maxf(wanted[peer].until if had else 0.0, Time.get_ticks_msec() / 1000.0 + (long * 60.0 if chased else WANTED)), chased = chased }
 	if not had:
 		_tell(peer, why)
 
@@ -458,8 +457,6 @@ func _process(dt: float) -> void:
 			acquit(peer, "The police have given up looking for you.")
 	for r: Dictionary in rows.duplicate():
 		_watch(r, 0.25)
-	for peer: int in wanted.keys():
-		_shake_off(peer, 0.25)
 	_place_t -= 0.25
 	if _place_t <= 0.0 and often > 0.0:
 		_place_t = 1.5
@@ -517,7 +514,7 @@ func _watch(r: Dictionary, dt: float) -> void:
 	var gap := _far_from_all(car)
 	var waits: bool = lives and is_instance_valid(r.pilot) and r.pilot.parked
 	r.far = r.far + dt if car.freeze and gap > 250.0 and not waits else 0.0
-	if not after and (gap > (PASSED if waits else GONE) or r.far > 4.0) or gap > GONE * 4.0:
+	if not after and (gap > (PASSED if waits else GONE) or r.far > 4.0):
 		_farmers.call("_away", car)
 		if lives:
 			_farmers.call("_away", r.man)
@@ -561,8 +558,13 @@ func _catch_up(r: Dictionary) -> bool:
 	var look := v if v.length() > 3.0 else -(q.call("look_basis") as Basis).z
 	var s: float = _farmers.call("_along", FloatingOrigin.to_world_of(q, q.global_position), int(q.get_instance_id()))
 	var way := 1.0 if ((_farmers.call("_line", s) as Array)[1] as Vector3).dot(look) >= 0.0 else -1.0
+	var places := []
 	for d: float in [230.0, 210.0, 250.0, 190.0, 170.0]:
-		var xf: Variant = _farmers.call("_spot", s - way * d, way, q)
+		places.append(_farmers.call("_spot", s - way * d, way, q))
+	# He's out in the desert: across the sand then, from behind him.
+	for a: float in [0.0, 0.3, -0.3, 0.7, -0.7, 1.2, -1.2, 2.2, -2.2, PI]:
+		places.append(_open_ground(q, look.rotated(Vector3.UP, a)))
+	for xf: Variant in places:
 		if xf == null:
 			continue
 		var at := (xf as Transform3D).origin
@@ -585,6 +587,30 @@ func _catch_up(r: Dictionary) -> bool:
 		return true
 	return false
 
+# Flat enough and free, 220 metres behind him, facing him.
+func _open_ground(q: Node3D, look: Vector3) -> Variant:
+	var dir := (look * Vector3(1, 0, 1)).normalized()
+	if dir == Vector3.ZERO:
+		return null
+	var at := q.global_position - dir * 220.0
+	var space := q.get_world_3d().direct_space_state
+	var ys: Array[float] = []
+	for o: Vector3 in [Vector3.ZERO, dir * 2.4, dir * -2.4, dir.cross(Vector3.UP) * 1.2, dir.cross(Vector3.UP) * -1.2]:
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at + o + Vector3.UP * 90.0, at + o + Vector3.DOWN * 120.0, Layers.WORLD))
+		if hit.is_empty() or (hit.normal as Vector3).y < 0.85:
+			return null
+		ys.append((hit.position as Vector3).y)
+	if ys.max() - ys.min() > 1.2:
+		return null
+	at.y = ys.max() + 0.95
+	var p := PhysicsShapeQueryParameters3D.new()
+	var b := BoxShape3D.new()
+	b.size = Vector3(3.2, 1.3, 7.0)
+	p.shape = b
+	p.transform = Transform3D(Basis.looking_at(dir, Vector3.UP), at + Vector3.UP * 0.7)
+	p.collision_mask = Layers.WORLD | Layers.VEHICLES | Layers.PROPS | Layers.CHARACTERS
+	return Transform3D(Basis.looking_at(dir, Vector3.UP), at) if space.intersect_shape(p, 1).is_empty() else null
+
 func _far_from_all_at(at: Vector3) -> float:
 	var gap := INF
 	for p in _players():
@@ -599,20 +625,6 @@ func _seen_by(q: Node3D) -> void:
 		w.chased = true
 		w.until = maxf(w.until, Time.get_ticks_msec() / 1000.0 + long * 60.0)
 		_tell(peer_of(q), "The police have seen you. Stop, or get away.")
-
-# Everybody who was after him is far behind, or gone from the road: after a while he's free.
-func _shake_off(peer: int, dt: float) -> void:
-	var w: Dictionary = wanted[peer]
-	var p := player_of(peer)
-	if not w.chased or p == null:
-		return
-	var near := INF
-	for o: Dictionary in rows:
-		if is_instance_valid(o.man) and not o.man.is_dead():
-			near = minf(near, o.man.global_position.distance_to(p.global_position))
-	w.lost = w.lost + dt if near > LOSES else 0.0
-	if w.lost > 120.0:
-		acquit(peer, "You got away from the police.")
 
 func _far_from_all(n: Node3D) -> float:
 	var gap := INF

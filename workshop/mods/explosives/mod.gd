@@ -20,9 +20,9 @@ var _said := {}                            # peer: when it last sent something, 
 var last := {}                             # for tests
 
 func _ready() -> void:
-	_add("Hand grenade", "grenade", "Hold the left button: the pin comes out, and the longer you hold the further it goes. Let go to throw. It goes off after four seconds. The right button puts the pin back.", { chance = 0.5, with = ["Hand grenade"] })
-	_add("Rocket launcher", "launcher", "Left click fires. R loads a rocket you look at or have in your inventory. Hold the right button to aim along the sights.", { chance = 0.2, with = ["Rocket"] })
-	_add("Rocket", "rocket", "For the rocket launcher. One shot.", { chance = 0.35, with = ["Rocket"] })
+	_add("Hand grenade", "grenade", "Hold the left button: the pin comes out, and the longer you hold the further it goes. Let go to throw. It goes off after four seconds. The right button puts the pin back.", { chance = 0.1 })
+	_add("Rocket launcher", "launcher", "Left click fires. R loads a rocket you look at or have in your inventory. Hold the right button to aim along the sights.", { chance = 0.04, with = ["Rocket"] })
+	_add("Rocket", "rocket", "For the rocket launcher. One shot.", { chance = 0.06 })
 	glovebox.add_switch("boom_cars", "Explosions hurt cars", "Grenades and rockets break windows, pop tires, tear parts off and shove the car. In multiplayer the host's switch counts for the parts, tires and windows.", true, func(on: bool) -> void: hurts_cars = on)
 	var net := _net()
 	if net:
