@@ -526,7 +526,7 @@ func _hear(r: float, gas: float, d: float) -> void:
 				s.stop()
 
 # Each valve has its own sound in three versions. Without one the air slams back through the turbo: stu-tu-tu-tu,
-# as soon as there's a good recording of that in here (flutter1.ogg to flutter3.ogg).
+# with the turbo's squeal in front. A short push on the gas only gives a short one.
 var _last_blow := 0
 func _blow_off(k: float) -> void:
 	if not is_instance_valid(_blow):
@@ -534,7 +534,7 @@ func _blow_off(k: float) -> void:
 		_blow.max_db = 6.0
 	var n := valve(mods)
 	_last_blow = (_last_blow + randi_range(0, 1)) % 3 + 1
-	_blow.stream = sound("valve%d_%d.ogg" % [n, _last_blow] if n > 0 else "flutter%d.ogg" % _last_blow, false)
+	_blow.stream = sound("valve%d_%d.ogg" % [n, _last_blow] if n > 0 else "flutter_%s%d.ogg" % ["short" if k < 0.55 else "mid" if k < 0.85 else "long", 1 + _last_blow % 2], false)
 	if _blow.stream == null:
 		return
 	_blow.pitch_scale = randf_range(0.97, 1.05)
