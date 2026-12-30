@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.19
+core	1.8.20
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
@@ -7,10 +7,10 @@ corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb891118
 corefile	core	glovebox/hold.gd	df4c87c1e2af0e9102e4a7d75d9b822a265696df3ec37bfd45599997b197f4c6	3993
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	9556fe1ef2ea11145853204d0a718225cfa63262ce2029843acd5aee68a09dd4	8913
+corefile	core	glovebox/loader.gd	57d8c85780926a33669ddc05dc7274e64b97c1f7f5dfd3e2b21f6cfbdcab6737	8913
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	3bb13483a61a26ae1462c815b2d332915769bd6499e37b542ae27a7a799b7dab	84244
+corefile	core	glovebox/ru.txt	748d6c9d43e4f6fdc3ec3d5ec7ba82add90efb76966a0dc35ed519d6129ef188	84980
 corefile	core	glovebox/share.gd	62250df6e377188d2acf60bf4419a4324cba7f1ad8f7d6ea1cb667bbb9d9e355	13303
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -53,11 +53,11 @@ file	driver-bot	pilot.gd	96e1693949df74aa1ded8440e3ec4b0890a26ffabd63e8133866722
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
-mod	explosives	1.5	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
+mod	explosives	1.6	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part	explosives
 file	explosives	boom.ogg	50667a682edd810092c0990b331af1b4caf4755b3d58dc4add3f094e2449b1ad	35175
 file	explosives	boom_far.ogg	429843f4422dcec9e195cfdb6c780de171932afe90863dd844d90857f5fc2e90	21091
-file	explosives	flight.gd	ce653a20cf29c628921786ea380cf4481258351e3cf37301d7566301640789b4	2419
+file	explosives	flight.gd	140802d6e4bbcf1608459e8576aa42b428af78ffea09890d54ffb9f1150c1a98	2656
 file	explosives	fly.ogg	7d4f9c624accb56b61ba9aff7a19f0269f939f3f1bf4f29af4598a70712d4259	18494
 file	explosives	fx.gd	dc1fb53f5e80b8ca7f983078dccf6defa1799c584a377a9ea602c1e45f4558cf	11947
 file	explosives	grenade.gd	23703f5b671e9caacf3683f3320bd223963244e5c64ffc4de916a929b4ca3865	5310
@@ -71,7 +71,7 @@ file	explosives	launcher.glb	e168ba266aa524c4baaeb248166748c0aafa8b5d12aec000509
 file	explosives	launcher.png	7778ccdc59924c153929958810444790e76749606413de75e5abe9491eaf8e36	28508
 file	explosives	load.ogg	da126e98f0b792b0dfc7a33f66b1e2b022e54bc85d280ebb7edbd5c6f3a581a7	8638
 file	explosives	mod.gd	76414134c6930a8f3ca68329efa80df3b08167b98557f9c93b6a71200a2e6aee	8162
-file	explosives	mod.txt	adbf682835186e2333aca64f0e972a4973ae9e7ea0f27dec49cfc7a5886aefa8	260
+file	explosives	mod.txt	b28b8d084c76689bafd3bd53092276438a858a7d867ee9ad9cdc6365e0ad1ecb	260
 file	explosives	ping.ogg	3727a1d05845039a10f07ffb9365e1ce773d3456b60d42d84941e21dc426eb43	7476
 file	explosives	puff.png	049338d64172ca8639f52ae572a71d8170a3b119813561558be34ae0479d0919	240939
 file	explosives	ring.ogg	c78a03bf8740330bd978759d3f97adc73f676174c2313efca844199f9cf23e34	20084
@@ -188,14 +188,16 @@ file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a893
 file	locks	locks.gd	bcd665e678fc92d3fdd57d0de6f7eef9c963bf8afe1831ed3a1e551afc542562	17492
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
 file	locks	mod.txt	f17c8f1b2a179eb7baaaaacc7ac9380c54c7eaefcff73fdb50cbffb010e8c519	357
-mod	loose-guns	1.9	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
+mod	loose-guns	1.10	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
-file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
+file	loose-guns	airgun.gd	d4e9762b1fceff789e3ecc1a5be8d967a2df1035f7877c94f93356a7d8b976fe	1732
 file	loose-guns	ammo_box.jpg	48c1a8efe805c4498df58323c494209d0f49d0c642b3740c8901502d8e03bcbf	96466
-file	loose-guns	firearm.gd	4c7758712befaa762f9fac953bde87c835a71a19317b99558058c3da3d754ba2	20391
+file	loose-guns	bow.gd	55800f9d31e9a8b9c028fdb89c22a8d100510c5803aefbf4e72cf2fcbc3e9525	384
+file	loose-guns	firearm.gd	4d1d62b7edf5182300c87fd73d207a5be14c1af2ac62269760a4213adae2a934	22819
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
-file	loose-guns	mod.gd	f2e46adfe0e2738d791cf5795aa54426e69cb57756db24e792ff998ad6385e60	3923
-file	loose-guns	mod.txt	38f644eb25e915e02989052ce236f6fe75bbfa645e6e20fd4c11158ae86421c1	280
+file	loose-guns	mod.gd	698a97b546234e843686871d91f105f178b52475c1e2a52ee11f62a0f1db3451	4020
+file	loose-guns	mod.txt	79f8146690ff9909c10812f30e3129821ebd05ef1642095f1bd22b34383d1cff	281
+file	loose-guns	shield.gd	545b5f60cb803a618dd0e4919562ddd237e653733afbf95be16bbb6ac8dd0ade	1154
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -226,16 +228,17 @@ file	peel	mod.txt	671191a14ce3b5be0dc60e2ff7a1a548626cb1fe802dd20a2b40f9672c55e5
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
-mod	police	1.5	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
+mod	police	1.6	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
 part	police
+file	police	cage.gd	91f35619fa2a3178c029d55524b94026295ab1aea062430a5305041aa269f5ea	24653
 file	police	car.png	58d72263a7540a850406b9dcb44d4f68a60af01bcd8f721cbee18c721999d4ba	36052
 file	police	cruiser.gd	b57addbb9ccbffea70e20816a99aabd7c7671ac81b87822a3c1b332189e69aed	7982
 file	police	dress.gd	1f55635b1cc6ceceaeaaab093ff0434d28e895e1268a40058ede783c9bb1234b	4670
-file	police	livery.gd	45bc5d3585b7161bcc6ad7386796b6979f80f87e37f559755d2786e71f26bb5c	11194
+file	police	livery.gd	bc6e06da6d8777624777dff46c97dc0bf0530a2898d5e835eeb88b967da43b69	11718
 file	police	man.png	650465c9256a02dc243a04db2463c5d39d64bd056e5d5c0bdc7552d795d73abd	20139
 file	police	mod.gd	ec8f15973f66f0965f3a0cafe94b9fc0747f83ad3f282f914c0b33d2945f1686	29584
-file	police	mod.txt	554f0d1f7ea97eb0b1d5b90be4326bc5c254c65f41cd3662ba6554b4a2d58506	369
-file	police	officer.gd	1d4d5fc987b9c61344c9857e08ec05e8136e83ca6f9876cc7aabdcfde71e5455	8345
+file	police	mod.txt	16812bd52453a3b0f4a7d6e8f352fd3036155e2de1df464e1a23c1d8edbda7d0	369
+file	police	officer.gd	764cc193c31a4a211c3c835528832c4e72246bca2e2a7634ef863cde00b9dfb9	8561
 file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
 file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
 file	police	word.png	a998d97973e83f7d18bebfa18cb62b43734d97ad20aa64f6c7ac6eca7871a8aa	14466
@@ -334,10 +337,11 @@ file	underglow	kit.gd	c11de32af13ccbfa86420baf7e2e372636fe2b0541274a727f95de2f72
 file	underglow	mod.gd	9ac8466ae3814865039db01de1ea003cb60e3e26255cffea0a60a3f3d7c6280f	2424
 file	underglow	mod.txt	96659336f8589ad035d250ac41bd7e1a7501eb044e8c534f64f4afdc030b2d23	269
 file	underglow	remote.gd	2e7e3c4539b2fcc92562ce4c61e81b222270366154ddde156b31e11b6ef7ab88	6862
-mod	van	1.1	Van with a solid partition	CubePixels420	A second version of the minivan: no windows behind the front seats, and a solid wall between them and the back. It comes off and goes on like the ordinary one.
+mod	van	1.2	Van with a solid partition	CubePixels420	A second version of the minivan: no windows behind the front seats, and a solid wall between them and the back. It comes off and goes on like the ordinary one.
 part	van
-file	van	mod.gd	2e51c2c40a6c297ab72c77ccf036fe79f210bf02a0a809c9465a078f454ba06f	4778
-file	van	mod.txt	9ee74f72b04b1fd1d0bd8a9355386dc084aef5f0a148289a5a16552dda4b8e5d	240
+file	van	mod.gd	2efd5411d85884426bbed32c918f01e867a1ea6fb6e43347b74c164301ec1b14	5060
+file	van	mod.txt	e42d60828a92fcadcafccd0e7a16a71e32dc01c5d9cf4f86561951a19052303e	240
+file	van	shield.gd	9954ddafd3245d167ade99618e41389db784bed93b0e639fc4b40641b64498dd	1111
 file	van	van.png	52da0757b49bad5912a2643b53b2cb57f700226c0cd806f03855f2cc82d3f7a6	30604
 mod	weather	1.4	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part	weather
@@ -396,6 +400,8 @@ change	1.9.1, December 30, 2026	Subwoofer 1.3: every box you add makes it louder
 change	1.9.1, December 30, 2026	Interiors 2.0: the Targonca has a place for a radio on its dashboard. Any radio out of another car fits.
 change	1.9.1, December 30, 2026	New: car speakers and flat speaker boxes. Put them in a car (F at an open trunk, G anywhere else) and its radio plays louder and clearer, without an amplifier. The subwoofer still does the low bass. Glovebox 1.8.19: the setting for people without Glovebox can hold them at the start, in a parked car, until they come back with it.
 change	1.9.1, December 30, 2026	Punching 1.2: other players' hands (and yours) no longer stay clenched and twisted after a punch or after holding a gun.
+change	1.9.1, December 30, 2026	Police 1.6: the back is a real police car's now: a steel partition with a net behind the front seats, bars on the rear windows, and a bolt on the outside of the rear doors. Whoever is in the back can't get out until somebody opens it from outside; if nobody is near, hold E for 5 seconds (suggested by maxyman629).
+change	1.9.1, December 30, 2026	Loose guns 1.10, Van 1.2, Explosives 1.6: nothing you or the police shoot gets through a partition, in police cars and in vans.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

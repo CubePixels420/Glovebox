@@ -763,3 +763,9 @@ Pick up: car speaker	Взять: динамик
 Pick up: speaker box	Взять: короб с динамиками
 Pick up: empty speaker box	Взять: пустой короб для динамиков
 Take the speaker out of the box	Вынуть динамик из короба
+Locked. The back doors only open from outside	Заперто. Задние двери открываются только снаружи
+The back doors only open from outside.	Задние двери открываются только снаружи.
+Locked. The back windows don't go down	Заперто. Задние окна не опускаются
+Lock the rear doors for the inside	Запереть задние двери изнутри
+Unlock the rear doors for the inside	Отпереть задние двери изнутри
+Nobody is here to let you out. Hold {interact} for 5 seconds to get out.	Здесь некому вас выпустить. Удерживайте {interact} 5 секунд, чтобы выйти.

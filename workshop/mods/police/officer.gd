@@ -178,6 +178,11 @@ func _reach(from: Vector3, to: Vector3) -> float:
 			t = minf(t, float(s.t) if s.man == null else INF)
 		elif v.has_method("in_the_way") and v.call("in_the_way", from, to):
 			t = minf(t, most * 0.8)
+	# And no partition lets one through.
+	for n: Node in get_tree().get_nodes_in_group(&"glovebox_shield"):
+		var part: float = n.call("stops_shot", from, to)
+		if part < 1.0:
+			return minf(part, minf(t / most, 0.98))
 	return 1.0 if t > most - 0.35 else t / most
 
 func _fire(his: Vector3, d: float) -> void:

@@ -19,6 +19,8 @@
 - Interiors 2.0: the Targonca has a place for a radio on its dashboard. Any radio out of another car fits.
 - New: car speakers and flat speaker boxes. Put them in a car (F at an open trunk, G anywhere else) and its radio plays louder and clearer, without an amplifier. The subwoofer still does the low bass. Glovebox 1.8.19: the setting for people without Glovebox can hold them at the start, in a parked car, until they come back with it.
 - Punching 1.2: other players' hands (and yours) no longer stay clenched and twisted after a punch or after holding a gun.
+- Police 1.6: the back is a real police car's now: a steel partition with a net behind the front seats, bars on the rear windows, and a bolt on the outside of the rear doors. Whoever is in the back can't get out until somebody opens it from outside; if nobody is near, hold E for 5 seconds (suggested by maxyman629).
+- Loose guns 1.10, Van 1.2, Explosives 1.6: nothing you or the police shoot gets through a partition, in police cars and in vans.
 
 ## 1.8, December 29, 2026
 

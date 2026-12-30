@@ -61,6 +61,11 @@ func _physics_process(dt: float) -> void:
 	var from := eye if own and eye.is_finite() else global_position
 	eye = Vector3.INF
 	var to := global_position + (dir * _v + Vector3.DOWN * _fall + carry * exp(-_t * 1.5)) * dt
+	for n: Node in get_tree().get_nodes_in_group(&"glovebox_shield"):       # a partition in a car
+		var part: float = n.call("stops_shot", from, to)
+		if part < 1.0:
+			_end(from.lerp(to, part) - (to - from).normalized() * 0.12)
+			return
 	var out: Array[RID] = []
 	out.assign(skip)
 	for i in 6:
