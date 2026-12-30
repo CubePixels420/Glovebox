@@ -98,6 +98,8 @@ func _input(event: InputEvent) -> void:
 			fire(holder())
 	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"tld_tab_hold", false) or event.is_action_pressed(&"rotate_held", false):
+		get_viewport().set_input_as_handled()       # see _firm
 	elif InputMap.has_action(&"tld_reload") and event.is_action_pressed(&"tld_reload", false):
 		get_viewport().set_input_as_handled()
 		load_one(holder())
@@ -183,6 +185,8 @@ func _process(dt: float) -> void:
 		_right = false
 		_aim = 0.0
 		return
+	if not _firm(who):
+		return
 	hint("launcher", "Left click fires, R loads, hold the right button to aim")
 	# Asked for, not waited for: something else may have taken the click itself.
 	_right = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and Core.mouse_should_be_captured()
@@ -201,6 +205,18 @@ func _process(dt: float) -> void:
 	global_transform = eye * rel
 	set_meta(&"carried_rel", Transform3D(who.call("carry_basis"), who.call("eye_position")).affine_inverse() * global_transform)
 	_hands(who)
+
+# It's always on your shoulder. Tab and the middle mouse button make the game carry a thing loosely, like a box: then the physics pull
+# at it while this puts it back on your shoulder, so it jumps about, and the right mouse button moves the thing instead of your view.
+func _firm(who: Node3D) -> bool:
+	var it := who.get_node(^"Interactor") as Interactor
+	if it == null or it.held_mode == Interactor.CarryMode.FIXED:
+		return true
+	set_meta(&"tab_switch", true)          # to the game it's never left your hands
+	it.drop()
+	remove_meta(&"tab_switch")
+	it.pick_up(self)
+	return is_same(it.held, self) and it.held_mode == Interactor.CarryMode.FIXED
 
 # Both hands on it. In a car you drive the left one stays on the wheel.
 func _hands(who: Node3D) -> void:

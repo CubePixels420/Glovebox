@@ -247,7 +247,52 @@ func put(d: Dictionary, xf: Transform3D) -> Node3D:
 	if car:
 		car.add_to_group(&"alapok_spawned")
 		_dress(car, d, xf)
+		_let_down(car as RigidBody3D)
 	return car
+
+# The game holds a car that comes out of a file where it is until the world around it is loaded. In a world that never says it's done,
+# that's for good, and the car hangs in the air. The same if it comes to rest on something of its own that's fixed in place.
+func _let_down(car: RigidBody3D) -> void:
+	if car == null:
+		return
+	var t := 0.0
+	var still := 0.0
+	while t < 14.0:
+		await get_tree().create_timer(0.25).timeout
+		t += 0.25
+		if not is_instance_valid(car) or not car.is_inside_tree() or car.get("_remote") == true:
+			return
+		if t < 3.0 or car.has_meta(&"carried_by") or car.has_meta(&"parked_in"):
+			continue
+		var q := PhysicsRayQueryParameters3D.create(car.global_position + Vector3.UP * 0.5, car.global_position + Vector3.DOWN * 40.0, Layers.WORLD)
+		if car.get_world_3d().direct_space_state.intersect_ray(q).is_empty():
+			continue             # really no ground there yet
+		if car.freeze and car.get("_load_frozen") == true:
+			car.set("_load_hold", 0.0)
+			car.set("_load_frozen", false)
+			car.call("_find_cargo")
+			car.freeze = false
+			car.linear_velocity = Vector3.ZERO
+			glovebox.say("%s was still waiting for the world to load, so it was let down." % car.name)
+			continue
+		var up: bool = not car.freeze and car.linear_velocity.length() < 0.3 and not (car.get("wheels") as Array).any(func(w: Node) -> bool: return w.get("mounted") == true and w.get("contact") == true)
+		still = still + 0.25 if up else 0.0
+		if still >= 0.75:
+			still = 0.0
+			var on := []
+			car.contact_monitor = true
+			car.max_contacts_reported = maxi(car.max_contacts_reported, 16)
+			car.sleeping = false
+			car.apply_central_impulse(Vector3.DOWN * car.mass * 0.05)
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			for b: Node in car.get_colliding_bodies():
+				if b is RigidBody3D and not b.is_in_group(&"vehicle") and not b in car.get_collision_exceptions():
+					car.add_collision_exception_with(b)
+					on.append(str(b.name))
+			car.sleeping = false
+			if not on.is_empty():
+				glovebox.say("%s hung in the air on %s." % [car.name, on])
 
 # Things from mods sit on a car a moment after it's there, so each gets its own back once it has turned up.
 func _dress(car: Node3D, d: Dictionary, xf: Transform3D) -> void:

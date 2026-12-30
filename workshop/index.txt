@@ -1,11 +1,12 @@
 glovebox-workshop	1
-core	1.8.17
+core	1.8.18
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
+corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	d697c16fb39c00aff7385130f7295236f7b9fecfaa274d2f9bbc51485922fa05	8853
+corefile	core	glovebox/loader.gd	33972411a719e94c6dce97ae32d49367a59c251e498f1fd6b2ef7ca0007745d3	8883
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
 corefile	core	glovebox/ru.txt	82491976260b603a60f8fe93bfc40cf8d0323836fa2720fdeadab20c19ae6881	81790
@@ -51,7 +52,7 @@ file	driver-bot	pilot.gd	96e1693949df74aa1ded8440e3ec4b0890a26ffabd63e8133866722
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
-mod	explosives	1.4	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
+mod	explosives	1.5	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part	explosives
 file	explosives	boom.ogg	50667a682edd810092c0990b331af1b4caf4755b3d58dc4add3f094e2449b1ad	35175
 file	explosives	boom_far.ogg	429843f4422dcec9e195cfdb6c780de171932afe90863dd844d90857f5fc2e90	21091
@@ -64,12 +65,12 @@ file	explosives	grenade.png	01f440b5a239545f6e33206da911852f0d7ddbd8dc12f77acfc8
 file	explosives	hurt.gd	a09b11a8fd6a93c5a75f4effd3235e088b7824f1277ec939fc33111994bcc633	10035
 file	explosives	item.gd	02f6fed766858d61ada9316d5d02a7819d3b79f505974748ddc467d436dedee9	3757
 file	explosives	launch.ogg	758ad8f5ba4a5de720faff6536de99b422e7493e05a5d3a272c5731f3822a9e0	15167
-file	explosives	launcher.gd	389c7e4f6bfd922530ef2a9a4e8f7abdf45a2433b2e1ba92b45638080e188a83	7881
+file	explosives	launcher.gd	64087abf593a9deb53319384e6c77d95fd6756eb6b9a53111f1b84b233ab8708	8721
 file	explosives	launcher.glb	e168ba266aa524c4baaeb248166748c0aafa8b5d12aec000509eda0bd2d0dc2f	149668
 file	explosives	launcher.png	7778ccdc59924c153929958810444790e76749606413de75e5abe9491eaf8e36	28508
 file	explosives	load.ogg	da126e98f0b792b0dfc7a33f66b1e2b022e54bc85d280ebb7edbd5c6f3a581a7	8638
 file	explosives	mod.gd	76414134c6930a8f3ca68329efa80df3b08167b98557f9c93b6a71200a2e6aee	8162
-file	explosives	mod.txt	3af16ced89590ddf7ff0633e6749ee3c3ee474279e82c77962d31258e626e8ca	260
+file	explosives	mod.txt	adbf682835186e2333aca64f0e972a4973ae9e7ea0f27dec49cfc7a5886aefa8	260
 file	explosives	ping.ogg	3727a1d05845039a10f07ffb9365e1ce773d3456b60d42d84941e21dc426eb43	7476
 file	explosives	puff.png	049338d64172ca8639f52ae572a71d8170a3b119813561558be34ae0479d0919	240939
 file	explosives	ring.ogg	c78a03bf8740330bd978759d3f97adc73f676174c2313efca844199f9cf23e34	20084
@@ -144,10 +145,10 @@ file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f
 file	fps-boost	mod.gd	dab05f0e9ad9185fe6975ded1f50f53337dbf68d2680edc1951c4f8cb4e1b0e1	13181
 file	fps-boost	mod.txt	3dbf331378467408a3d7220af7ef71f87f2eaa101b199a7c7b3ffde8a159df33	237
 file	fps-boost	rest.gd	649191a4b7b2488af7e4cecdc2b2c24e566dd62e6c8acc037213bc4741cc2ed9	3311
-mod	garage	1.2	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
+mod	garage	1.3	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
 part	garage
-file	garage	mod.gd	a44b08dd3306e0bdebfa34d73c986a1b63f39a16bca13b803ef3c6cd60c5c985	13911
-file	garage	mod.txt	11975aefb38846fcc61a148530f6c205999d0bb7e35c8494a3f441b9cadcfbe6	355
+file	garage	mod.gd	db2eeda160c64a0bf5094a94efa434d6b95f16b61f1fbaee88d71e36de6311e0	16011
+file	garage	mod.txt	995526bc4b60691e4b1afbe5d5ebc220a5d6ddd0087c9fb36b9b4a20013d819a	355
 file	garage	shot.gd	8491ce5d224f451eb70a78167b5103de790b3719a05bcbf29ebe1daa14054a09	3246
 file	garage	undo.gd	d8dd6c4556d348e97315f4770e77d5435f98a4c2a1885693d14d29400a57c5aa	15985
 mod	gas-bladder	1.1	Gas bladder	CubePixels420	Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back. Engines run on pee too: aim at an open fuel tank.
@@ -174,10 +175,10 @@ file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec65244
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
-mod	iron-sights	1.2	Iron sights	CubePixels420	Hold the right mouse button with a gun to look down its sights. At the wheel your left hand keeps steering while the right one holds the gun. Each has its own switch.
+mod	iron-sights	1.3	Iron sights	CubePixels420	Hold the right mouse button with a gun to look down its sights. At the wheel your left hand keeps steering while the right one holds the gun. Each has its own switch.
 part	iron-sights
-file	iron-sights	mod.gd	7df60a760a4f3d6873aace8cb044191d52d00d9429d92d48d542f486c7fcafb7	10091
-file	iron-sights	mod.txt	c8f02371020498644fd81434985629d4e0c20278f98911ed12420b563362c5e1	232
+file	iron-sights	mod.gd	942212f6440590e4cfebdc225a297e54ce10b68f6251febf87dee880fab8f490	10175
+file	iron-sights	mod.txt	9bbc8ca3ab98bac69957e2f526b9f9e98a85d26aab0ca605e796afa0ac715c1e	232
 mod	locks	1.3	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. It only locks and unlocks from inside, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
 part	locks
 file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a8937440	6717
@@ -374,6 +375,7 @@ change	1.9.1, December 30, 2026	Subwoofer 1.1: songs for the others are sent slo
 change	1.9.1, December 30, 2026	Subwoofer 1.2: a lot more bass with the gain all the way up, with a bit of distortion and a trunk lid you hear rattling; a radio on full is louder than the car; F puts the box or amplifier flush into an open trunk and a loose speaker into an empty box, and a click puts them down instead of throwing them; an amplifier on a loose box can't throw the car away when the trunk shuts; you're told when somebody's Glovebox is too old to hear your songs.
 change	1.9.1, December 30, 2026	Car paint 1.2: a toy car look for the Peel P50 (red with a yellow roof), and a button that takes all the rust off the car you look at. Window banner 1.3: E puts it on too, the windshield is easier to aim at, and it tells you when the windshield is broken. Spoilers 1.3: a spoiler on a car that was just brought back keeps looking for its place until it has it.
 change	1.9.1, December 30, 2026	Glovebox 1.8.17: the owner, the co-owner and the VIP have their own colored tag in front of their name in every game. It goes by the Steam account, so nobody else can have one.
+change	1.9.1, December 30, 2026	Explosives 1.5, iron sights 1.3: the rocket launcher stays firmly on your shoulder. Tab or the middle mouse button no longer makes it jump around and lock your view while you aim. Saved cars 1.3: a car you bring back can't stay hanging in the air. Glovebox 1.8.18: another player no longer flickers in and out of the ground on your screen when the ground there is different on their computer.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
