@@ -207,11 +207,11 @@ file	spoilers	mod.gd	6928a34937bcd11381c0a1776fb81402676e223ccc232ee60281f4be253
 file	spoilers	mod.txt	8c612cad0e1ac1a567f873ed40a637e30a02c221ff013dd5445b60821abb3d4d	295
 file	spoilers	place.gd	98f4a3d180e128ec97d0f8eadaf407d43831a06e99db9bf230936f39cb2775f2	7164
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	tow-rope	1.0	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
-file	tow-rope	line.gd	498f44838995deb6f617aab478410f2125c6467d50498d476ffb1a73da0599a9	12220
-file	tow-rope	mod.gd	3d7ce4669de736fab0e836e7c768b48912552e15c1ffc6a05801ad647743320a	838
-file	tow-rope	mod.txt	06c896fd971849f0278b5075871953775c463e5b1abff42862e0a9426113eb64	229
-file	tow-rope	rope.gd	8d075487b8209364357176a91d10c878dd443165861b0cd24fb98fb298b46801	7789
+mod	tow-rope	1.1	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
+file	tow-rope	line.gd	735fd22d3d677a1937e4e1c0cffa88b50562e5cdfeefbf0fe93b68da422505a3	12648
+file	tow-rope	mod.gd	7be580c328c5aa7c9cd0bde3f8bc0ec09e63285f656ba3bd5a0885d8123c3e09	861
+file	tow-rope	mod.txt	00d9e56a8210a2e8ce0c8518b295d85427fdc669957e19ef97215bde590870e2	229
+file	tow-rope	rope.gd	1e6ef39eb0ecbdde012f44f20f825ca78a59a4753b1597ab4f91862b07da5076	9731
 file	tow-rope	rope.glb	0a332c3d516e2d139d9aa91ab855060b4df1c3b70665e1c436d2bfe4133a335d	310080
 file	tow-rope	rope.png	3c5787b510adee47a17924c9eb86b1666ca750072d91aecae9a81d2950c1daaa	58616
 mod	underglow	1.1	Underglow	CubePixels420	Neon tubes under the car and rock lights in the wheel arches, with a remote for the color. 24 colors and white, and they can stay on, breathe, flash or run through the rainbow. Fits everything with wheels.
@@ -278,6 +278,7 @@ change	1.8, December 29, 2026	Glovebox's menu, items, tools and messages are in 
 change	1.8, December 29, 2026	Locked cars can't be opened, or lose their doors, from outside any more: shoot the lock, or break the windshield and climb in. Bullets go through car windows both ways and pop tires: a flat one drags and grips less until you change the wheel or tire. Dust storms are far thicker, darker, faster and louder, and push your car about. How strong is on the World page.
 change	1.8, December 29, 2026	Farmers drive all kinds of cars now, with things in the trunk. They come past when you stand still by the road as well. Sit in a car and an angry one runs round to your door and opens it, unless it's locked. Shoot out his tires and he slows down, two and he gets out.
 change	1.8, December 29, 2026	The driver bot keeps clear of farmers and other cars: he follows slow ones at a distance, overtakes when nothing is coming, goes round parked ones and pulls over for cars coming the other way.
+change	1.8, December 29, 2026	Fixed: the tow rope comes off. Look at the rope or at either hook and press F, and it's in your hand.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

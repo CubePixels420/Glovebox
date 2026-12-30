@@ -28,6 +28,7 @@
 - Locked cars can't be opened, or lose their doors, from outside any more: shoot the lock, or break the windshield and climb in. Bullets go through car windows both ways and pop tires: a flat one drags and grips less until you change the wheel or tire. Dust storms are far thicker, darker, faster and louder, and push your car about. How strong is on the World page.
 - Farmers drive all kinds of cars now, with things in the trunk. They come past when you stand still by the road as well. Sit in a car and an angry one runs round to your door and opens it, unless it's locked. Shoot out his tires and he slows down, two and he gets out.
 - The driver bot keeps clear of farmers and other cars: he follows slow ones at a distance, overtakes when nothing is coming, goes round parked ones and pulls over for cars coming the other way.
+- Fixed: the tow rope comes off. Look at the rope or at either hook and press F, and it's in your hand.
 
 ## 1.7, December 29, 2026
 

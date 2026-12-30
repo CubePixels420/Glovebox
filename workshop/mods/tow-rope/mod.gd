@@ -18,6 +18,6 @@ func _ready() -> void:
 	_scene.pack(r)
 	r.free()
 	_scene.take_over_path(SCENE)
-	glovebox.add_item("Tow rope", SCENE, "Hold it, look at the front of a car and click, then at the hitch of another car and click again. Then drive. Pick the rope up to take it off.", "Vehicle parts")
+	glovebox.add_item("Tow rope", SCENE, "Hold it, look at the front of a car and click, then at the hitch of another car and click again. Then drive. To take it off, look at the rope or a hook and press F.", "Vehicle parts")
 	glovebox.items[-1]["picture"] = DIR + "rope.png"
 	glovebox.items[-1]["found"] = { chance = 1.5, big = false }

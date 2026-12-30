@@ -6,6 +6,26 @@ const DIR := "res://glovebox/mods/tow-rope/"
 const REACH := 3.2
 const CLICK := "res://assets/shared/sounds/radiobutton.ogg"
 
+# What you look at while it hangs between two cars: all of the rope and both hooks. F takes it off.
+class Grip extends Node3D:
+	var rope: RigidBody3D
+	var vehicle: Node:
+		get: return self
+	func _enter_tree() -> void:
+		add_to_group(&"aim_mesh")
+	func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
+		return rope.call("aimed", from, dir, most)
+	func can_interact(_by: Node) -> bool:
+		return true
+	func get_interact_text() -> String:
+		return "Take the tow rope off"
+	func get_take_off_text(_by: Node = null) -> String:
+		return "Take the tow rope off"
+	func take_off_press(by: Node) -> void:
+		rope.call("take_off", by)
+	func use_press(by: Node) -> void:
+		rope.call("take_off", by)
+
 static var _model: Node3D
 static var _tried := false
 
@@ -53,6 +73,11 @@ func _init() -> void:
 
 func _ready() -> void:
 	_solid()
+	if not has_node(^"Grip"):
+		var g := Grip.new()
+		g.name = "Grip"
+		g.rope = self
+		add_child(g)
 	continuous_cd = true
 	if has_node(^"Model") or not model():
 		return
@@ -72,6 +97,38 @@ func _solid() -> void:
 
 func net_spawned(_d: Dictionary) -> void:
 	pass
+
+func aimed(from: Vector3, dir: Vector3, most: float) -> float:
+	if not _out or has_meta(&"carried_by"):
+		return INF
+	var pts: PackedVector3Array = line.call("curve")
+	if pts.size() < 2:
+		return INF
+	var to := from + dir * minf(most, REACH)
+	var best := INF
+	for i in pts.size() - 1:
+		var c := Geometry3D.get_closest_points_between_segments(from, to, pts[i], pts[i + 1])
+		if c[0].distance_to(c[1]) < 0.11:
+			best = minf(best, from.distance_to(c[0]))
+	# The hooks sit right on the car, so they come before it.
+	for p: Vector3 in [pts[0], pts[pts.size() - 1]]:
+		var q := Geometry3D.get_closest_point_to_segment(p, from, to)
+		if q.distance_to(p) < 0.2:
+			best = minf(best, maxf(from.distance_to(q) - 0.35, 0.05))
+	return best
+
+func take_off(by: Node) -> void:
+	var it := by.get_node_or_null(^"Interactor")
+	if it == null or not _out:
+		return
+	line.let_go()
+	_stretch(false)
+	_sound()
+	if it.get("held") == null and by.has_method("aim_ray"):
+		var ray: Array = by.call("aim_ray")
+		global_transform = Transform3D(Basis(), (ray[0] as Vector3) + (ray[1] as Vector3).normalized() * 0.7)
+		reset_physics_interpolation()
+		it.call("pick_up", self)
 
 func get_interact_text() -> String:
 	return "Take the tow rope off" if _out else "Pick up: tow rope"
