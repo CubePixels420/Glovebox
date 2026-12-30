@@ -30,6 +30,7 @@
 - The driver bot keeps clear of farmers and other cars: he follows slow ones at a distance, overtakes when nothing is coming, goes round parked ones and pulls over for cars coming the other way.
 - Fixed: the tow rope comes off. Look at the rope or at either hook and press F, and it's in your hand.
 - Fixed: shooting a car doesn't push it or turn it over. The stututu starts with the turbo's squeal, and a quick tap on the gas gives a short one.
+- NPC cars go away when nobody has moved them for two minutes. Sit at the wheel and the car is yours and stays. Tools has a Clear NPC cars button, and they drive with their lights on at night and in dust storms. Shooting a driver in the head through the windshield kills him. The machine pistol has one ammo box with four magazines in it. Dust storms stop at the mouth of a tunnel. The log says what was going on when a car loses a door or a window.
 
 ## 1.7, December 29, 2026
 

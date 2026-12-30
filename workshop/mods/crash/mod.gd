@@ -32,12 +32,20 @@ var wreck: GDScript
 var blood: GDScript
 var was := {}
 var t := 0.0
+var witness: Node
+var last := []            # the last crash: when, and how hard
 
 func _ready() -> void:
 	glovebox.add_switch("crash_parts", "Parts fall off in a crash", "Doors, bumpers, wheels and more, like in the old version. In multiplayer the host's switch counts.", true, func(on: bool) -> void: parts_on = on)
 	glovebox.add_switch("crash_blood", "Blood in a crash", "When you hit something at about 80 km/h or more.", true, func(on: bool) -> void: blood_on = on)
 	wreck = load(WRECK) if ResourceLoader.exists(WRECK) else null
 	blood = load(BLOOD) if ResourceLoader.exists(BLOOD) else null
+	var w := preload("witness.gd").new()
+	w.name = "Witness"
+	w.crash = self
+	w.glovebox = glovebox
+	add_child(w)
+	witness = w
 	if wreck == null:
 		glovebox.say("tld_car_wreck.gd is missing, so parts stay on in a crash.")
 
@@ -90,6 +98,7 @@ func _watch(car: RigidBody3D) -> void:
 		crashed(car, full)
 
 func crashed(car: RigidBody3D, kmh: float) -> void:
+	last = [witness.get("_now"), kmh]
 	var who: Variant = car.call("driver") if car.has_method("driver") else null
 	var bloody := false
 	if who is Node3D and is_instance_valid(who):

@@ -1,5 +1,5 @@
 name=Crash damage
-version=1.3
+version=1.4
 author=CubePixels420
 about=Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
 part=yes
