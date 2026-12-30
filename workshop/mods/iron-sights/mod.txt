@@ -1,5 +1,5 @@
 name=Iron sights
-version=1.1
+version=1.2
 author=CubePixels420
 about=Hold the right mouse button with a gun to look down its sights. At the wheel your left hand keeps steering while the right one holds the gun. Each has its own switch.
 part=yes
