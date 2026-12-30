@@ -69,6 +69,17 @@ func _physics_process(dt: float) -> void:
 	_hunt(dt)
 	_push()
 
+# Somewhere else on the road all of a sudden: nothing he knew about the road there is of any use.
+func fresh() -> void:
+	going = false
+	halt = false
+	_on_line = false
+	_about = false
+	_rev = 0.0
+	_still = 0.0
+	yard = null
+	track = PackedVector2Array()
+
 func _start(dt: float) -> void:
 	_stop()
 	if _key == 0.0:

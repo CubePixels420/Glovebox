@@ -1,5 +1,5 @@
 name=Police
-version=1.2
+version=1.3
 author=CubePixels420
-about=Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren until you get away. They're bad shots, but a hit costs 30 health.
+about=Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for twenty minutes, or as long as you set. They're bad shots, but a hit costs 30 health.
 part=yes

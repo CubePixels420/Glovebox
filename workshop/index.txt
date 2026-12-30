@@ -1,14 +1,14 @@
 glovebox-workshop	1
-core	1.8.6
+core	1.8.7
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	8f6143ee33c0b9e7b0ca2cc3234c6eb0eeb6a137c86e71b1f0b449db8639eb5b	8822
+corefile	core	glovebox/loader.gd	fe919383eb17bdc536de700b4fbc863a101fc1b4f1dacec3fe21be2c8d1b9a13	8822
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	33799a2202ff6168d9709a09e72bf19a1cc3abe9037225280977a5aee168ef74	72779
+corefile	core	glovebox/ru.txt	3ae63a54f1cbc5ec1e39d39c0859ed7e0651d32ce2667c118c034467ea65baa8	73152
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
@@ -177,14 +177,14 @@ file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a893
 file	locks	locks.gd	bcd665e678fc92d3fdd57d0de6f7eef9c963bf8afe1831ed3a1e551afc542562	17492
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
 file	locks	mod.txt	f17c8f1b2a179eb7baaaaacc7ac9380c54c7eaefcff73fdb50cbffb010e8c519	357
-mod	loose-guns	1.7	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
+mod	loose-guns	1.8	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
 file	loose-guns	ammo_box.jpg	48c1a8efe805c4498df58323c494209d0f49d0c642b3740c8901502d8e03bcbf	96466
-file	loose-guns	firearm.gd	87fe83ce1d404fdd351e916c888f68a79915e34309a0251f7cd9a46bb0ca2b9a	17132
+file	loose-guns	firearm.gd	3b27ff6cae8255221b0d0961023e794e17d332d0044363845825622cc2b5e859	18345
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	f2e46adfe0e2738d791cf5795aa54426e69cb57756db24e792ff998ad6385e60	3923
-file	loose-guns	mod.txt	823d4e958b0fe03c48721d0e078a1ab7cce4111b66c239ab785c3f9bb251bb93	280
+file	loose-guns	mod.txt	ee61b7620b13e8847083d876f28d8d0c13ddc08c102e83a7803cd61bad31601b	280
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -201,15 +201,15 @@ file	peel	mod.txt	671191a14ce3b5be0dc60e2ff7a1a548626cb1fe802dd20a2b40f9672c55e5
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
-mod	police	1.2	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren until you get away. They're bad shots, but a hit costs 30 health.
+mod	police	1.3	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for twenty minutes, or as long as you set. They're bad shots, but a hit costs 30 health.
 part	police
 file	police	car.png	58d72263a7540a850406b9dcb44d4f68a60af01bcd8f721cbee18c721999d4ba	36052
-file	police	cruiser.gd	cb24bebf646f4e9ebdf2f4d5be293f501d5cd2199cd3fa1722cdf3755de64b3e	7729
+file	police	cruiser.gd	b57addbb9ccbffea70e20816a99aabd7c7671ac81b87822a3c1b332189e69aed	7982
 file	police	dress.gd	1f55635b1cc6ceceaeaaab093ff0434d28e895e1268a40058ede783c9bb1234b	4670
 file	police	livery.gd	3927bd4ab4f68259f247109de5d52de9debd815ec9b7dc6aaaea57b5004ed865	10425
 file	police	man.png	650465c9256a02dc243a04db2463c5d39d64bd056e5d5c0bdc7552d795d73abd	20139
-file	police	mod.gd	a1db0ba164473eec86e3156019e123118d3d0bb4d428c12ce873bf6898c8e890	26164
-file	police	mod.txt	85a6c7d530a2e26eed74507e3fe0824ad52d1ffb57939e3c7d816c14908654fc	312
+file	police	mod.gd	dffcac7dc87028535d0f6c0137a6fdc5576640f501cc9c95a2e557b744df725d	28670
+file	police	mod.txt	beadedcac0248bb13fa5d792be3ad000140aeffd1a11e69d6b58323a7b0dc422	350
 file	police	officer.gd	9ae9441d772b093aa36892feaa5cd348c57f3c2fa8e0ce3d76ac73e27a554a32	8198
 file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
 file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
@@ -363,6 +363,7 @@ change	1.8, December 29, 2026	New: police. Their cars stand parked along the roa
 change	1.8, December 29, 2026	New: hand grenades and a rocket launcher, under Weapons and out in the world. Grenade: hold the left button and let go to throw, it goes off after four seconds. Launcher: left click fires, R loads a rocket, right click aims. Explosions hurt people, break windows, pop tires and tear parts off cars. Switch: Explosions hurt cars.
 change	1.8, December 29, 2026	Police: spawn a police car, a police car with an officer, or an officer on foot. Dev, Events has buttons to park one down the road, have them chase you and call it off. The Police multiplier in the World settings goes up to 5 and more of them can be around at once. Middle mouse button with a gun switches between the sights and the dot, and no longer loosens your grip on it.
 change	1.8, December 29, 2026	Police cars have real black and white paint now instead of a shell that floated around the car. You can look out through the windshield banner from inside
+change	1.8, December 29, 2026	The police chase you for 20 minutes (5 to 60 in the settings) and come up behind you again when you leave them far behind. Bullets go in through the back window and through seats, trim and whatever lies in the car
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
