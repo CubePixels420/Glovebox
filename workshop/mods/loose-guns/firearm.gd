@@ -102,7 +102,7 @@ static func _shown(car: Node3D) -> Array:
 		_lists.clear()
 	var out := []
 	for m: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
-		if m.mesh != null and m.is_visible_in_tree() and not _is_air(m) and not _inside_person(m, car):
+		if m.mesh != null and m.is_visible_in_tree() and not _is_air(m) and not str(m.name).begins_with("GloveboxBannerStrip") and not _inside_person(m, car):
 			out.append([m, (m.global_transform * m.mesh.get_aabb()).grow(0.01)])
 	_lists[car.get_instance_id()] = [now, out]
 	return out

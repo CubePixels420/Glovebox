@@ -1,38 +1,62 @@
 extends Node3D
 # What makes a car a police car: the paint, the bar on the roof and the siren. One copy sits on every car of that model and does
-# nothing until it's told to. Shared with the others and saved with the car. A coat of paint doesn't cover it.
+# nothing until it's told to. Shared with the others and saved with the car. It's on the panels themselves,
+# and a spray can or a panel that gets worse doesn't take it off.
 
 const PAINT := "res://addons/tld_items/tld_paintwork.gd"
 const SKIN := """shader_type spatial;
 render_mode cull_back;
 uniform mat4 to_car = mat4(1.0);
-uniform sampler2D word : source_color, filter_linear_mipmap_anisotropic, hint_default_white;
+uniform sampler2D words : hint_default_white, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform vec4 doors = vec4(-1.0, 1.0, 0.0, 1.0);   // from, to along the car, and bottom, top
+uniform vec4 tail = vec4(0.0);                    // the trunk's lid: its middle along the car, how wide a word fits
 varying vec3 p;
-varying float side;
+varying vec3 n;
 void vertex() {
 	p = (to_car * vec4(VERTEX, 1.0)).xyz;
-	side = (to_car * vec4(NORMAL, 0.0)).x;
-	VERTEX += NORMAL * 0.0014;
+	n = normalize(mat3(to_car) * NORMAL);
+}
+float ink(vec2 uv, vec4 part) {
+	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return 0.0;
+	return 1.0 - texture(words, part.xy + uv * part.zw).r;
+}
+float rnd(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
+float cloud(vec2 q) {
+	vec2 i = floor(q);
+	vec2 f = fract(q);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(rnd(i), rnd(i + vec2(1.0, 0.0)), f.x), mix(rnd(i + vec2(0.0, 1.0)), rnd(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 void fragment() {
-	vec3 navy = vec3(0.012, 0.022, 0.075);
-	vec3 white = vec3(0.78, 0.79, 0.80);
+	vec3 black = vec3(0.010, 0.010, 0.012);
+	vec3 white = vec3(0.70, 0.70, 0.68);
+	float high = doors.w - doors.z;
 	bool mid = p.z > doors.x && p.z < doors.y;
-	vec3 c = mid || p.y > doors.w + 0.25 ? white : navy;
-	float h = (p.y - doors.z) / (doors.w - doors.z);
-	if (abs(side) > 0.35 && mid) {
-		float wide = (doors.w - doors.z) * 0.36 * 4.0;
-		float m = (doors.x + doors.y) * 0.5;
-		vec2 uv = vec2((p.z - m) / wide * -sign(side) * -1.0 + 0.5, 1.0 - (h - 0.40) / 0.36);
-		if (side > 0.0) uv.x = 1.0 - ((p.z - m) / wide + 0.5);
-		else uv.x = (p.z - m) / wide + 0.5;
-		if (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) c = mix(c, navy, 1.0 - texture(word, uv).r);
+	bool pale = mid || p.y > doors.w + 0.17;
+	vec3 c = pale ? white : black;
+	if (abs(n.x) > 0.5) {
+		float way = n.x > 0.0 ? -1.0 : 1.0;           // so that it reads from both sides
+		if (mid) {
+			float tall = high * 0.40;
+			float wide = tall * 4.4;
+			vec2 uv = vec2((p.z - (doors.x + doors.y) * 0.5) / wide * way + 0.5, 0.5 - (p.y - doors.z - high * 0.50) / tall);
+			c = mix(c, black, ink(uv, vec4(0.0, 0.0, 1.0, 0.5)));
+		} else if (p.z > doors.y) {
+			float tall = high * 0.20;
+			vec2 uv = vec2((p.z - doors.y - 0.80) / (tall * 1.5) * way + 0.5, 0.5 - (p.y - doors.w + high * 0.40) / tall);
+			c = mix(c, white, ink(uv, vec4(0.0, 0.5, 0.36, 0.5)));
+		}
 	}
-	if (abs(side) > 0.35 && h > 0.22 && h < 0.30) c = vec3(0.75, 0.50, 0.02);
-	ALBEDO = c;
-	ROUGHNESS = 0.34;
-	METALLIC = 0.0;
+	if (n.y > 0.7 && tail.y > 0.0 && p.z > doors.y) {
+		vec2 uv = vec2(p.x / tail.y + 0.5, 0.5 + (p.z - tail.x) / (tail.y / 4.4));
+		c = mix(c, white, ink(uv, vec4(0.0, 0.0, 1.0, 0.5)));
+	}
+	// A desert patrol car is dusty low down.
+	vec2 q = abs(n.x) > 0.5 ? p.zy : p.xz;
+	float dust = clamp((doors.z + high * 0.35 - p.y) / (high * 0.6), 0.0, 1.0) * 0.55 + 0.07;
+	dust *= 0.45 + 0.8 * cloud(q * 5.0) * (0.5 + cloud(q * 23.0));
+	ALBEDO = mix(c, vec3(0.36, 0.25, 0.15), clamp(dust, 0.0, 0.6));
+	ROUGHNESS = mix(0.32, 0.85, clamp(dust * 1.6, 0.0, 1.0));
 	SPECULAR = 0.5;
 }
 """
@@ -44,7 +68,8 @@ var _until := 0
 var _built := false
 var _t := 0.0
 var _clock := 0.0
-var _skins: Array[MeshInstance3D] = []
+var _coat: Array = []      # [mesh, surface, paint]
+var _look := 0.0
 var _bar: Node3D
 var _lamps: Array = []
 var _snd: AudioStreamPlayer3D
@@ -89,6 +114,10 @@ func _process(dt: float) -> void:
 	if not _built:
 		return
 	_clock += dt
+	_look -= dt
+	if _look <= 0.0:
+		_look = 0.5
+		_keep_on()
 	var cam := get_viewport().get_camera_3d()
 	var near := cam != null and cam.global_position.distance_to(car.global_position) < 260.0
 	var beat := int(_clock * 7.0) % 8
@@ -159,6 +188,7 @@ func _build() -> void:
 	var roof := -INF
 	var ends := -INF         # how high the roof is out where the bar's feet stand
 	var inv := car.global_transform.affine_inverse()
+	var back := Vector3.ZERO
 	var seats: Array = car.get("seats")
 	var over: float = (seats[0] as Node3D).position.z + 0.15 if not seats.is_empty() else 0.0
 	for piece: String in cond:
@@ -166,7 +196,7 @@ func _build() -> void:
 			if not is_instance_valid(s[0]) or not P.call("is_paint", s):
 				continue
 			var m := s[0] as MeshInstance3D
-			if m.mesh == null or int(s[1]) >= m.mesh.get_surface_count() or m.has_node(NodePath("PoliceSkin%d" % int(s[1]))):
+			if m.mesh == null or int(s[1]) >= m.mesh.get_surface_count():
 				continue
 			var x := inv * m.global_transform
 			var o: Node = m
@@ -188,25 +218,27 @@ func _build() -> void:
 						roof = maxf(roof, on.y)
 					elif on != null:
 						ends = maxf(ends, on.y)
-			var skin := ArrayMesh.new()
-			skin.add_surface_from_arrays(m.mesh.surface_get_primitive_type(int(s[1])), arr)
+			if piece.begins_with("Trunk"):
+				var bb := x * m.mesh.get_aabb()
+				back = Vector3(bb.position.z, bb.end.z, bb.size.x)
 			var mat := ShaderMaterial.new()
 			mat.shader = _shader
 			mat.set_shader_parameter("to_car", x)
 			mat.set_shader_parameter("doors", Vector4(z.x, z.y, y.x, y.y))
 			if _word:
-				mat.set_shader_parameter("word", _word)
-			skin.surface_set_material(0, mat)
-			var i := MeshInstance3D.new()
-			i.name = "PoliceSkin%d" % int(s[1])
-			i.mesh = skin
-			i.set_meta(&"tld_no_wear", true)
-			i.visibility_range_end = 300.0
-			m.add_child(i)
-			_skins.append(i)
+				mat.set_shader_parameter("words", _word)
+			_coat.append([m, int(s[1]), mat])
+	for c: Array in _coat:
+		(c[2] as ShaderMaterial).set_shader_parameter("tail", Vector4(lerpf(back.x, back.y, 0.52), back.z * 0.72, 0, 0))
+	_keep_on()
 	if roof == -INF:
 		roof = 0.9
 	_light_bar(Vector3(0, roof, over), clampf(roof - ends, 0.0, 0.12) if ends > -INF else 0.05)
+
+func _keep_on() -> void:
+	for c: Array in _coat:
+		if is_instance_valid(c[0]) and (c[0] as MeshInstance3D).get_surface_override_material(c[1]) != c[2]:
+			(c[0] as MeshInstance3D).set_surface_override_material(c[1], c[2])
 
 func _mat(c: Color, rough: float, glow := 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

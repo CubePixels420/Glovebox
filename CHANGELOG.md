@@ -44,6 +44,7 @@
 - New: police. Their cars stand parked along the road with an officer inside and stay there. If you shot somebody in the last five minutes they come after you with lights and siren until you get away, five minutes pass or the officer dies. They're bad shots, a hit costs 30 health. How many: settings, World. Tools: Park a police car.
 - New: hand grenades and a rocket launcher, under Weapons and out in the world. Grenade: hold the left button and let go to throw, it goes off after four seconds. Launcher: left click fires, R loads a rocket, right click aims. Explosions hurt people, break windows, pop tires and tear parts off cars. Switch: Explosions hurt cars.
 - Police: spawn a police car, a police car with an officer, or an officer on foot. Dev, Events has buttons to park one down the road, have them chase you and call it off. The Police multiplier in the World settings goes up to 5 and more of them can be around at once. Middle mouse button with a gun switches between the sights and the dot, and no longer loosens your grip on it.
+- Police cars have real black and white paint now instead of a shell that floated around the car. You can look out through the windshield banner from inside
 
 ## 1.7, December 29, 2026
 
