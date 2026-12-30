@@ -39,16 +39,16 @@ part	doors
 file	doors	mod.gd	6cb5626e4b0d3182f04bbdd58e046616f213acaeaeade0820a00571b8e719dee	5171
 file	doors	mod.txt	3bb35e52dbd441a5f227e09e4442bd484009bfacc85380566538be338a5ba0bd	212
 file	doors	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
-mod	driver-bot	1.5	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, keeps clear of other cars and overtakes the slow ones, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed and a button to turn around. On a motorbike the panel is on the tail.
+mod	driver-bot	1.6	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, keeps clear of other cars and overtakes the slow ones, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed and a button to turn around. On a motorbike the panel is on the tail.
 file	driver-bot	bot.glb	3baf7410ae479dc1764a00d6f27022ea9ffb229140ecab44f0f0592e78b5eae2	274712
 file	driver-bot	bot.png	451fb1dcc7bfa2855ca786e0879fdbf3073507df40011a92c118e6ef75ea9887	38946
 file	driver-bot	box.gd	cc66018c774cb308b9e687884c4a8c2c03b37cd3786e374d235dffd45a48a064	4751
 file	driver-bot	mod.gd	3faac7348543679f9078024ea08041fd1b6a42d3f071e0bd85e986ed71256150	1448
-file	driver-bot	mod.txt	ad5088552af51cf87e672621449b16d324c837973548263b30571c5df5a918b0	508
-file	driver-bot	pilot.gd	31abde8e6486423d104c8bd97261f5e4d23f4606d4e19c932c32bd9d9470c03a	31367
+file	driver-bot	mod.txt	1f40e45e537d2f613bfa9144463d7b30bbc7b5958bb7eb8f93c8f459addd6185	508
+file	driver-bot	pilot.gd	96e1693949df74aa1ded8440e3ec4b0890a26ffabd63e8133866722ead2a4a79	32440
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
-file	driver-bot	yard.gd	4121019d3657bf8b0a11423988c90eccdfd1262abc2f330657378f0cc9d38650	7232
+file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
 mod	extra-slots	1.0	Extra slots	CubePixels420	More places in your inventory, on the keys after 4. One extra from the start, up to four with the slider in the settings.
 part	extra-slots
 file	extra-slots	hud.gd	0b682db45bf42d884c8ce743c6806f35b1e94ce56529b08d95704edfef01ed3d	11213
@@ -310,6 +310,7 @@ change	1.8, December 29, 2026	Fixed: getting in, getting out or shutting the doo
 change	1.8, December 29, 2026	Every door on every van locks now, the sliding and rear ones too. New: a minivan with a solid wall behind the front seats, in the Vehicles list and out in the world. The window hammer fixes shot door locks.
 change	1.8, December 29, 2026	New: an extra inventory slot on key 5, up to four of them with the slider in the settings. Engines run on pee: open the fuel cap, aim at it and pee. Peel P50: four gears and reverse, no squealing on the roof of an RV, it stays off when you throw it off, and in your inventory you no longer bump into it.
 change	1.8, December 29, 2026	New: a GLOVEBOX banner for the top of the windshield, like race cars have. Hold it, look at a windshield and press F. The van with the solid partition has no windows at all behind the front seats now. Car doors only lock from inside.
+change	1.8, December 29, 2026	Fixed: the driver bot no longer says he's stuck in a sloping tunnel, and he gives enough gas to get going uphill.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

@@ -166,23 +166,37 @@ func _fits(space: PhysicsDirectSpaceState3D, x: float, z: float, heading: float,
 	at.y = was
 	var b := Basis(Vector3.UP, heading + PI)
 	var mid := at + b * Vector3(0, 0, _mid.z)
-	var q := PhysicsRayQueryParameters3D.create(mid + Vector3.UP * 1.2, mid + Vector3.DOWN * 4.0, Layers.WORLD, _out)
-	var ground := space.intersect_ray(q)
+	var ground := _ground(space, mid)
 	if ground.is_empty() or (ground.normal as Vector3).y < 0.75:
 		return NAN
-	var y := (ground.position as Vector3).y + _stand
+	var foot: Vector3 = ground.position
+	var y := foot.y + _stand
 	if absf(y - was) > 0.6:
 		return NAN
+	# On a slope the car leans with it. A level box as long as a bus would dig its nose into the road. The slope is taken from under
+	# the middle half of the car, so a low wall in front of it doesn't count as a hill.
+	var half := b * Vector3(0, 0, _shape.size.z * 0.25)
+	var back := _ground(space, mid + half)
+	var front := _ground(space, mid - half)
+	if not back.is_empty() and not front.is_empty():
+		var along := (back.position as Vector3) - (front.position as Vector3)
+		if absf(along.y) < 0.45 * _shape.size.z * 0.5:
+			var lean := along.normalized()
+			var right := Vector3.UP.cross(lean).normalized()
+			b = Basis(right, lean.cross(right), lean)
 	var s := PhysicsShapeQueryParameters3D.new()
 	s.shape = _shape
 	s.exclude = _out
 	s.collision_mask = Layers.WORLD | Layers.VEHICLES | Layers.PROPS
-	s.transform = Transform3D(b, Vector3(at.x, y, at.z) + b * _mid)
+	s.transform = Transform3D(b, foot + b * Vector3(_mid.x, _stand + _mid.y, 0.0))
 	for h: Dictionary in space.intersect_shape(s, 6):
 		var c := h.collider as Node
 		if not (c is RigidBody3D and (c as RigidBody3D).mass < 12.0):
 			return NAN
 	return y
+
+func _ground(space: PhysicsDirectSpaceState3D, p: Vector3) -> Dictionary:
+	return space.intersect_ray(PhysicsRayQueryParameters3D.create(p + Vector3.UP * 1.2, p + Vector3.DOWN * 4.0, Layers.WORLD, _out))
 
 var _stand := 0.6            # how high the middle of the car is above the ground
 

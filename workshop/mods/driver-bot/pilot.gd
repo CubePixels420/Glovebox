@@ -761,7 +761,13 @@ func _manoeuvre(dt: float, v: float) -> void:
 		yard.look()
 		return
 	if yard.state < 0:
-		# No way out, or nothing to go round. He just tries it, and thinks again in a while.
+		# No way out found, but he's on the road, pointed along it, and nothing's ahead: then he simply drives on.
+		if _ahead_free() and (_here().distance_to(_tried_at) > 6.0 or _tried < 3):
+			_tried = 1 if _here().distance_to(_tried_at) > 6.0 else _tried + 1
+			_tried_at = _here()
+			_clear = true
+			yard = null
+			return
 		_lost = _here()
 		going = false
 		yard = null
@@ -822,7 +828,9 @@ func _manoeuvre(dt: float, v: float) -> void:
 	var turned: bool = absf(float(car.get("steer")) / maxf(float(car.get("max_steer")), 0.05) + turn) < 0.35 or absf(v) > 0.6
 	var push := 0.0
 	if turned:
-		push = clampf((want - v * dir) * 0.45, -0.35, 0.55)
+		# Uphill it takes more gas, and still more when the car doesn't move.
+		var climb := clampf(-car.global_basis.z.normalized().y * dir * 4.0, 0.0, 0.45) + clampf((_wait - 0.8) * 0.25, 0.0, 0.45)
+		push = clampf((want - v * dir) * 0.45 + (climb if v * dir < want else 0.0), -0.35, minf(0.55 + climb, 1.0))
 		if push < 0.0 and v * dir < 0.5:
 			push = 0.0
 	intent.move = Vector2(turn, push * dir)
@@ -831,6 +839,22 @@ func _manoeuvre(dt: float, v: float) -> void:
 		_wait = 0.0
 		yard = null
 		_clear = false
+
+var _tried := 0
+var _tried_at := Vector3.INF
+
+func _ahead_free() -> bool:
+	if not track.is_empty() or _about:
+		return false
+	var s := _along()
+	if _off_road(s) > 5.0 or (-car.global_basis.z).dot((_line(s)[1] as Vector3) * way) < 0.85 or _free(0.0) < INF:
+		return false
+	var space := car.get_world_3d().direct_space_state
+	for x: float in [-0.8, 0.0, 0.8]:
+		var from := car.to_global(Vector3(x, _nose, -_front))
+		if not space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from - car.global_basis.z * 6.0, Layers.WORLD, _not_these())).is_empty():
+			return false
+	return true
 
 # ---- what's around
 
