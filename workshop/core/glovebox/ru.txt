@@ -698,3 +698,5 @@ Right click: zoom with the dot	Правая кнопка: приближение
 Police chases	Погони полиции
 How many minutes the police keep chasing you once they've seen you, however far you get. Every time you shoot somebody it starts again.	Сколько минут полиция гонится за тобой, когда заметила, как бы далеко ты ни уехал. С каждым новым выстрелом в человека отсчёт начинается заново.
 Pull him out	Вытащить его
+Look at a car and save it. It keeps the parts, engine, paint, dirt, dents, fuel and mods, and everything that lies in it or on it.	Посмотрите на машину и сохраните её. Сохраняются детали, двигатель, краска, грязь, вмятины, топливо, моды и всё, что лежит в машине или на ней.
+The one you look at, or the one you sit in. The same name again replaces the old one.	Та, на которую вы смотрите, или та, в которой сидите. То же имя заменит старую.
