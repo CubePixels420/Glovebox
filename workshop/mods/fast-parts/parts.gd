@@ -100,7 +100,7 @@ static func make_engine(into: Node3D, what: String) -> void:
 			b = VehicleMount._bounds_in(look, into, [])
 			look.position += Vector3(room.get_center().x, room.position.y, room.get_center().z) - Vector3(b.get_center().x, b.position.y, b.get_center().z)
 		return
-	if bool(Boost.v8(into, what.contains("+sc"))):
+	if bool(Boost.v8(into, what)):
 		return
 	E.call("make", into, V8)
 	for c: MeshInstance3D in into.find_children("*", "MeshInstance3D", true, false):

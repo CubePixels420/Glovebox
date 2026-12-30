@@ -32,7 +32,7 @@ func _ready() -> void:
 	_scene.pack(r)
 	r.free()
 	_scene.take_over_path(SCENE)
-	glovebox.add_item("Welding torch", SCENE, "Click a thing, then click where it goes. Scroll turns it, R turns it over, Shift keeps it where it is now. Right click cuts it loose. Works on moving cars, doors and lids too.", "Weapons")
+	glovebox.add_item("Welding torch", SCENE, "Click a thing, then click where it goes. Hold the middle mouse button and move the mouse to turn it, like everything else. Shift keeps it where it is now. Right click cuts it loose. Works on moving cars, doors and lids too.", "Weapons")
 	glovebox.items[-1]["picture"] = DIR + "torch.png"
 	var saves := get_node_or_null(^"/root/Saves")
 	if saves:
@@ -278,7 +278,6 @@ static func _face(o: Node, a: Vector3, d: Vector3, t: float, car: Node3D, otherw
 		n = -n
 	return (car.global_basis * n).normalized()
 
-const SIDES := [Vector3.ZERO, Vector3(PI / 2, 0, 0), Vector3(0, 0, PI / 2), Vector3(PI, 0, 0), Vector3(-PI / 2, 0, 0), Vector3(0, 0, -PI / 2)]
 
 static func size_of(b: Node3D) -> AABB:
 	var out := AABB()
@@ -292,18 +291,19 @@ static func size_of(b: Node3D) -> AABB:
 	return out if not first else VM._bounds_in(b, b, [])
 
 # It stands on the surface, turned by `turn`, with side `side` down.
-static func stand(b: Node3D, at: Vector3, normal: Vector3, who: Node3D, turn: float, side: int) -> Transform3D:
+static func ground(at: Vector3, normal: Vector3, who: Node3D) -> Basis:
 	var up := normal.normalized()
 	var to := who.global_position - at
 	var f := to - up * to.dot(up)
 	if f.length() < 0.1:
 		f = Vector3.UP - up * up.y
 	f = f.normalized()
-	var base := Basis(up.cross(f).normalized(), up, f).orthonormalized()
-	var b2 := base * Basis(Vector3.UP, turn) * Basis.from_euler(SIDES[side % SIDES.size()])
-	var box := Transform3D(Basis.from_euler(SIDES[side % SIDES.size()]), Vector3.ZERO) * size_of(b)
-	var mid := Basis(Vector3.UP, turn) * Vector3(box.get_center().x, 0, box.get_center().z)
-	return Transform3D(b2, at + base * Vector3(-mid.x, -box.position.y - 0.004, -mid.z))
+	return Basis(up.cross(f).normalized(), up, f).orthonormalized()
+
+static func stand(b: Node3D, at: Vector3, normal: Vector3, who: Node3D, turned: Basis) -> Transform3D:
+	var base := ground(at, normal, who)
+	var box := Transform3D(turned, Vector3.ZERO) * size_of(b)
+	return Transform3D(base * turned, at + base * Vector3(-box.get_center().x, -box.position.y - 0.004, -box.get_center().z))
 
 # ---------- sparks ----------
 

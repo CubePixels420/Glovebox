@@ -7,13 +7,14 @@ const TIP := Vector3(0.1113, 0.2452, 0.0)
 const NOZZLE := Vector3(0.883, 0.469, 0.0)
 const BURN := 0.7            # seconds a weld takes
 const TURN := PI / 12.0
+const IN_HAND := Vector3(-12, 78, 0)
 
 static var _model: Node3D
 static var _tried := false
 
 var thing: RigidBody3D = null
-var turn := 0.0
-var side := 0
+var turned := Basis()        # how you turned it, as it stands on what's under it
+var _turning := false
 var spot := {}               # where it would go now
 var _burn := -1.0
 var _do := {}                # what the flame is working on
@@ -44,7 +45,7 @@ func _init() -> void:
 	c.screen_point = Vector2(0.72, 0.86)
 	c.depth = 0.5
 	c.use_rotation = true
-	c.rotation_degrees = Vector3(-12, 78, 0)
+	c.rotation_degrees = IN_HAND
 	add_child(c)
 	for s: Array in [[Vector3(0.075, 0.2, 0.075), Vector3(0, 0.1, 0)], [Vector3(0.13, 0.05, 0.03), Vector3(0.05, 0.225, 0)]]:
 		var cs := CollisionShape3D.new()
@@ -89,7 +90,11 @@ func holder() -> Node3D:
 func _input(event: InputEvent) -> void:
 	if not is_inside_tree() or not Core.mouse_should_be_captured() or holder() == null:
 		return
-	if event is InputEventMouseButton:
+	if event is InputEventMouseMotion:
+		if _turning:
+			get_viewport().set_input_as_handled()
+			_turn(Core.mouse_look((event as InputEventMouseMotion).screen_relative), Input.is_action_pressed(&"move_held"))
+	elif event is InputEventMouseButton:
 		var b := event as InputEventMouseButton
 		match b.button_index:
 			MOUSE_BUTTON_LEFT:
@@ -97,17 +102,48 @@ func _input(event: InputEvent) -> void:
 				if b.pressed:
 					click(b.shift_pressed or Input.is_key_pressed(KEY_SHIFT))
 			MOUSE_BUTTON_RIGHT:
-				get_viewport().set_input_as_handled()
-				if b.pressed:
-					right()
+				if not _turning:
+					get_viewport().set_input_as_handled()
+					if b.pressed:
+						right()
 			MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
 				if is_instance_valid(thing):
 					get_viewport().set_input_as_handled()
 					if b.pressed:
-						turn = fposmod(turn + (TURN if b.button_index == MOUSE_BUTTON_WHEEL_UP else -TURN), TAU)
-	elif event is InputEventKey and (event as InputEventKey).pressed and not event.is_echo() and (event as InputEventKey).physical_keycode == KEY_R and is_instance_valid(thing):
-		get_viewport().set_input_as_handled()
-		side = (side + 1) % 6
+						turned = Basis(Vector3.UP, TURN if b.button_index == MOUSE_BUTTON_WHEEL_UP else -TURN) * turned
+
+# Turning works like with everything else in the game: hold the rotate button and move the mouse, and with the move button
+# down as well it rolls. It turns the thing you're about to weld, or the torch itself when you haven't picked a thing yet.
+func _turn(look: Vector2, roll: bool) -> void:
+	var who := holder()
+	if who == null:
+		return
+	var tip := Basis(Vector3.RIGHT, look.y)
+	var by := Basis(Basis(Vector3.RIGHT, float(who.get("pitch"))) * Vector3.FORWARD, look.x) * tip if roll else Basis(Vector3.UP, look.x) * tip
+	if is_instance_valid(thing):
+		if spot.is_empty():
+			return
+		var eyes: Basis = who.call("facing_basis_physics")
+		var on: Basis = _mod().call("ground", spot.at, spot.normal, who)
+		turned = (on.inverse() * eyes * by * eyes.inverse() * on * turned).orthonormalized()
+	else:
+		var c := get_node(^"Carryable") as Carryable
+		var e := (by * Basis.from_euler(c.rotation_degrees * PI / 180.0)).orthonormalized().get_euler()
+		c.rotation_degrees = e * 180.0 / PI
+
+var _locked: Node = null
+func _hold_look(who: Node, on: bool) -> void:
+	_turning = on
+	if on and _locked == null:
+		_locked = who
+		who.set_meta(&"look_hold", true)
+	elif not on and _locked != null:
+		if is_instance_valid(_locked):
+			_locked.remove_meta(&"look_hold")
+		_locked = null
+
+func _exit_tree() -> void:
+	_hold_look(null, false)
 
 func click(keep: bool) -> void:
 	if _burn >= 0.0 or _mod() == null:
@@ -116,8 +152,7 @@ func click(keep: bool) -> void:
 		var t := _thing_at()
 		if t:
 			thing = t
-			turn = 0.0
-			side = 0
+			turned = Basis()
 			_make_ghost()
 		else:
 			_toast("Look at a loose thing first.")
@@ -184,10 +219,11 @@ func _spot(keep: bool) -> void:
 	var sc := get_tree().current_scene
 	if not bool(_mod().call("may", str(sc.get_path_to(thing)), str(sc.get_path_to(s.on)))) :
 		return
-	spot = { on = s.on, at = s.at, xf = thing.global_transform.orthonormalized() if keep else _mod().call("stand", thing, s.at, s.normal, who, turn, side) }
+	spot = { on = s.on, at = s.at, normal = s.normal, xf = thing.global_transform.orthonormalized() if keep else _mod().call("stand", thing, s.at, s.normal, who, turned) }
 
 func _process(dt: float) -> void:
 	var who := holder()
+	_hold_look(who, who != null and _burn < 0.0 and Core.mouse_should_be_captured() and Input.is_action_pressed(&"rotate_held"))
 	if who == null:
 		if thing or _burn >= 0.0:
 			thing = null
@@ -223,7 +259,7 @@ func _process(dt: float) -> void:
 			_ghost.visible = not spot.is_empty()
 			if _ghost.visible:
 				_ghost.global_transform = spot.xf
-		_say_at(spot.get("at", Vector3.INF), "Left click: weld it here\nScroll: turn   R: turn over   Shift: leave it where it is")
+		_say_at(spot.get("at", Vector3.INF), "Left click: weld it here\nHold middle mouse: turn it   Shift: leave it where it is")
 	else:
 		var t := _thing_at()
 		_say_at(t.global_position if t else Vector3.INF, "" if t == null else "Left click: weld this to something" + ("\nRight click: cut it loose" if t.has_meta(&"glovebox_welded") else ""))

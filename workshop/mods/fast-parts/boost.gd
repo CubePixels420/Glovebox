@@ -14,7 +14,7 @@ const KILOS := { "sc": 24.0, "tb": 14.0 }
 const PUSH := { "sc": 0.45, "tb": 0.65, "t2": 0.50 }    # how much more engine
 const MARK := "|make_boost:"
 const NEAR := 25.0
-const TURNS := { "SpinCrank": 1.0, "SpinPump": 1.45, "SpinSteer": 2.2, "SpinAlt": 2.5, "SpinBlow": 1.6 }
+const TURNS := { "SpinCrank": 1.0, "SpinPump": 1.45, "SpinSteer": 2.2, "SpinAlt": 2.5, "SpinBlow": 1.6, "SpinLow": 1.0 }
 
 static var _parts := {}      # what is in v8.glb: name: [mesh, place]
 static var _tried := false
@@ -41,7 +41,7 @@ static func source(mods: Array, base: String) -> String:
 	return "maker:%s%s%s;%s" % [SELF, MARK, "+".join(m), base]
 
 static func data(what: String) -> Dictionary:
-	return { type = "glovebox_other", title = NAMES[what], mass = KILOS[what], source = "maker:%s|make_mod:%s" % [SELF, what], boxes = [[Vector3(0.3, 0.3, 0.3), Transform3D()]] }
+	return { type = "glovebox_other", title = NAMES[what], mass = KILOS[what], source = "maker:%s|make_mod:%s" % [SELF, what], boxes = [[Vector3(0.24, 0.38, 0.56) if what == "sc" else Vector3(0.44, 0.36, 0.2), Transform3D()]] }
 
 # ---------- looks ----------
 
@@ -70,41 +70,67 @@ static func _add(into: Node3D, names: Array, at: Transform3D) -> void:
 			m.set_meta(&"glovebox_spin", true)
 		into.add_child(m, true)      # a second one gets a number, not a made-up name
 
-# The V8 itself. A blower takes the place of its air cleaner.
-static func v8(into: Node3D, blown: bool) -> bool:
+# The V8 itself. A blower takes the place of its carburettor, and with only turbos a sealed lid takes the place of its air cleaner.
+static func v8(into: Node3D, what: String) -> bool:
 	if not pieces().has("Engine"):
 		return false
-	_add(into, ["Engine", "SpinCrank", "SpinPump", "SpinAlt", "SpinSteer"] + ([] if blown else ["Filter"]), Transform3D())
+	_add(into, ["Engine", "SpinCrank", "SpinPump", "SpinAlt", "SpinSteer"], Transform3D())
+	if not what.contains("+sc"):
+		_add(into, ["Carb", "Hat" if what.contains("+tb") else "Filter"], Transform3D())
+		if what.contains("+tb"):
+			(into.get_child(-1) as Node3D).position = V8_HAT
 	return true
 
 static func home_frame(_what: String) -> Transform3D:
 	return Transform3D()
 
 static func make_mod(into: Node3D, what: String) -> void:
-	var low := Vector3(0, 0.0, 0) if what == "sc" else Vector3(-0.1, 0.12, 0)
-	_add(into, ["Blower", "SpinBlow"] if what == "sc" else ["Turbo", "SpinTurbo"], Transform3D(Basis(), low))
+	if what == "sc":
+		_add(into, ["Blower", "SpinBlow", "BlowFilter"], Transform3D(Basis(), -Vector3(0, 0.155, -0.06)))
+	else:
+		_add(into, ["Turbo", "SpinTurbo"], Transform3D(Basis(), -Vector3(0.035, 0.05, 0)))
+
+const V8_HAT := Vector3(0, 0.325, 0)
+const LID := { "Hat": Vector3(0.080, 0.036, 0), "BlowHat": Vector3(0.082, 0.306, 0.0075) }     # where a pipe goes in, on the right
+const PORT := Vector3(0.075, 0.175, -0.109)      # where the air leaves the turbo, upwards
+const AXLE := Vector3(0, 0.106, -0.350)    # the blower's pulley
 
 static func make_boost(into: Node3D, what: String) -> void:
 	var mods := what.get_slice(";", 0).split("+", false)
 	var base := what.get_slice(";", 1)
-	var top := Vector3(0, 0.235, 0)
-	var side := Vector3(0.55, -0.03, 0.05)
-	var left := Vector3(-0.55, -0.03, 0.05)
+	var blown := "sc" in mods
+	var turbo := "tb" in mods or "t2" in mods
 	var k := 1.0
+	var top := Vector3(0, 0.235, 0)
+	var crank := Vector3(0, -0.095, -0.350)
+	var side := Vector3(0.53, -0.03, 0.05)
+	var left := Vector3(-0.53, -0.03, 0.05)
+	var hat := Transform3D(Basis(), V8_HAT)
 	if base == "fast":
-		(load(DIR + "parts.gd") as GDScript).call("make_engine", into, "fast+sc" if "sc" in mods else "fast")
+		(load(DIR + "parts.gd") as GDScript).call("make_engine", into, "fast" + ("+sc" if blown else "") + ("+tb" if turbo else ""))
 	else:
 		var E: GDScript = load(ENGINES)
 		E.call("make", into, base)
 		var b: AABB = E.call("spec", base).box
 		if b.size.y > 0.01:
+			var c := b.get_center()
 			k = clampf(b.size.x / 0.80, 0.42, 1.15)
-			top = Vector3(b.get_center().x, b.end.y - 0.02 * k, b.get_center().z)
-			side = Vector3(b.end.x + 0.19 * k, b.get_center().y, b.get_center().z)
-			left = Vector3(b.position.x - 0.19 * k, b.get_center().y, b.get_center().z)
+			var at := _outside(into, base, b, k)
+			top = Vector3(c.x, at.y - 0.01 * k, clampf(b.position.z + 0.34 * k, c.z - 0.12, c.z + 0.12))
+			crank = Vector3(c.x, b.position.y + b.size.y * 0.4, top.z + AXLE.z * k)
+			side = Vector3(at.x + 0.175 * k, c.y - 0.03 * k, c.z)
+			left = Vector3(at.z - 0.175 * k, c.y - 0.03 * k, c.z)
+			hat = Transform3D(Basis.from_scale(Vector3.ONE * k), Vector3(c.x, at.y + 0.015 * k, c.z))
+		if turbo and not blown:
+			_add(into, ["Hat"], hat)
 	var s := Basis.from_scale(Vector3.ONE * k)
-	if "sc" in mods:
-		_add(into, ["Blower", "SpinBlow"], Transform3D(s, top))
+	if blown:
+		hat = Transform3D(s, top)
+		_add(into, ["Blower", "SpinBlow", "BlowHat" if turbo else "BlowFilter"], hat)
+		_add(into, ["SpinLow"], Transform3D(s, crank - s * Vector3(0, 0, AXLE.z)))
+		_belt(into, hat * AXLE, crank, 0.0525 * k, 0.0825 * k, 0.026 * k, 0.005 * k)
+	if not turbo:
+		return
 	var r := Transform3D(s, side)
 	var l := Transform3D(Basis(Vector3.UP, PI) * s, left)
 	if _tight(into):
@@ -112,10 +138,149 @@ static func make_boost(into: Node3D, what: String) -> void:
 		var f := Basis(Vector3.UP, PI * 0.5) * Basis.from_scale(Vector3.ONE * 0.5)
 		r = Transform3D(f, Vector3(0.035, 0.30, -0.255))
 		l = Transform3D(f, Vector3(-0.115, 0.30, -0.255))
+	# One turbo goes on the right. A second one goes on the left by itself, and each gets its own pipe into the lid.
+	var lid: Vector3 = LID["BlowHat" if blown else "Hat"]
 	if "tb" in mods:
 		_add(into, ["Turbo", "SpinTurbo"], r)
+		_pipe(into, r, hat, lid)
 	if "t2" in mods:
 		_add(into, ["Turbo", "SpinTurbo"], l)
+		_pipe(into, l, hat, lid * Vector3(-1, 1, 1))
+
+# How far an engine really sticks out in its middle: right, up, left. Its box counts every hose and fan too.
+static var _edges := {}
+static func _outside(into: Node3D, base: String, b: AABB, k: float) -> Vector3:
+	if _edges.has(base):
+		return _edges[base]
+	var c := b.get_center()
+	var out := Vector3(-INF, -INF, INF)
+	for m: MeshInstance3D in into.find_children("*", "MeshInstance3D", true, false):
+		if m.mesh == null:
+			continue
+		var x := Transform3D()
+		var n: Node = m
+		while n and n != into:
+			x = (n as Node3D).transform * x
+			n = n.get_parent()
+		var f := m.mesh.get_faces()
+		for i in range(0, f.size(), 3):
+			for v: Vector3 in [f[i], f[i + 1], f[i + 2], (f[i] + f[i + 1] + f[i + 2]) / 3.0]:
+				v = x * v
+				if absf(v.z - c.z) > 0.2 * k:
+					continue
+				if absf(v.x - c.x) < 0.11 * k:
+					out.y = maxf(out.y, v.y)
+				if absf(v.y - c.y) < 0.12 * k:
+					out.x = maxf(out.x, v.x)
+					out.z = minf(out.z, v.x)
+	if not is_finite(out.y) or out.y < c.y:
+		out.y = b.end.y
+	if not is_finite(out.x) or out.x < c.x:
+		out.x = b.end.x
+	if not is_finite(out.z) or out.z > c.x:
+		out.z = b.position.x
+	_edges[base] = out
+	return out
+
+static func _paint(piece: String, name: String) -> Material:
+	var m: Mesh = _parts[piece][0] if pieces().has(piece) else null
+	for i in (m.get_surface_count() if m else 0):
+		if m.surface_get_material(i) and m.surface_get_material(i).resource_name == name:
+			return m.surface_get_material(i)
+	return null
+
+static func _made(into: Node3D, name: String, st: SurfaceTool, paint: Material, onto: ArrayMesh = null) -> ArrayMesh:
+	var mesh := st.commit(onto)
+	mesh.surface_set_material(mesh.get_surface_count() - 1, paint)
+	if onto == null:
+		var m := MeshInstance3D.new()
+		m.name = name
+		m.mesh = mesh
+		m.set_meta(&"tld_no_wear", true)
+		into.add_child(m, true)
+	return mesh
+
+# The pipe from a turbo up and over into the lid, with a blue sleeve at each end.
+static func _pipe(into: Node3D, turbo: Transform3D, hat: Transform3D, lid: Vector3) -> void:
+	var a := turbo * PORT
+	var up := turbo.basis.y.normalized()
+	var b := hat * lid
+	var out := (hat.basis * Vector3(signf(lid.x), 0.12, 0)).normalized()
+	var far := a.distance_to(b)
+	var c1 := a + up * maxf(far * 0.4, b.y - a.y + far * 0.08)
+	var c2 := b + out * far * 0.42
+	b -= out * 0.01
+	var pts: Array[Vector3] = []
+	for i in 19:
+		pts.append(a.bezier_interpolate(c1, c2, b, i / 18.0))
+	var ra := 0.031 * turbo.basis.x.length()
+	var rb := 0.029 * hat.basis.x.length()
+	var mesh := _made(into, "ChargePipe", _hose(pts, ra, rb), _paint("Turbo", "x_polish"))
+	var blue := _paint("Turbo", "x_blue")
+	_made(into, "", _hose([a - up * 0.5 * ra, a + up * 0.9 * ra], ra * 1.17, ra * 1.17), blue, mesh)
+	_made(into, "", _hose([b + out * 0.012, b + out * (0.012 + 1.4 * rb)], rb * 1.18, rb * 1.18), blue, mesh)
+
+static func _hose(pts: Array[Vector3], ra: float, rb: float) -> SurfaceTool:
+	const N := 14
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var u := Vector3.ZERO
+	for i in pts.size():
+		var d := (pts[mini(i + 1, pts.size() - 1)] - pts[maxi(i - 1, 0)]).normalized()
+		if i == 0:
+			u = d.cross(Vector3.FORWARD if absf(d.z) < 0.8 else Vector3.RIGHT).normalized()
+		u = (u - d * u.dot(d)).normalized()
+		var w := d.cross(u)
+		var r := lerpf(ra, rb, float(i) / (pts.size() - 1))
+		for q in N:
+			var n := u * cos(TAU * q / N) + w * sin(TAU * q / N)
+			st.set_normal(n)
+			st.set_uv(Vector2(float(q) / N, i))
+			st.add_vertex(pts[i] + n * r)
+	for i in pts.size() - 1:
+		for q in N:
+			var e := (q + 1) % N
+			for v: int in [i * N + q, (i + 1) * N + e, i * N + e, i * N + q, (i + 1) * N + q, (i + 1) * N + e]:
+				st.add_index(v)
+	return st
+
+# The belt round the blower's pulley and the one on the crank.
+static func _belt(into: Node3D, up: Vector3, low: Vector3, ra: float, rb: float, wide: float, thick: float) -> void:
+	var d := maxf(up.y - low.y, 0.02)
+	var lean := asin(clampf((rb - ra) / d, -1.0, 1.0))
+	var loop: Array[Vector2] = []      # x, y
+	var dirs: Array[Vector2] = []
+	for i in 13:
+		var a := lerpf(lean, PI - lean, i / 12.0)
+		dirs.append(Vector2(cos(a), sin(a)))
+		loop.append(Vector2(up.x, up.y) + dirs[-1] * ra)
+	for i in 17:
+		var a := lerpf(PI - lean, TAU + lean, i / 16.0)
+		dirs.append(Vector2(cos(a), sin(a)))
+		loop.append(Vector2(low.x, low.y) + dirs[-1] * rb)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := loop.size()
+	var h := Vector3(0, 0, wide * 0.5)
+	for i in n:
+		var j := (i + 1) % n
+		var a := Vector3(loop[i].x, loop[i].y, up.z)
+		var b := Vector3(loop[j].x, loop[j].y, up.z)
+		var na := Vector3(dirs[i].x, dirs[i].y, 0)
+		var nb := Vector3(dirs[j].x, dirs[j].y, 0)
+		var a2 := a + na * thick
+		var b2 := b + nb * thick
+		_quad(st, [a2 - h, b2 - h, b2 + h, a2 + h], [na, nb, nb, na])
+		_quad(st, [a + h, b + h, b - h, a - h], [-na, -nb, -nb, -na])
+		_quad(st, [a - h, b - h, b2 - h, a2 - h], [Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD, Vector3.FORWARD])
+		_quad(st, [a2 + h, b2 + h, b + h, a + h], [Vector3.BACK, Vector3.BACK, Vector3.BACK, Vector3.BACK])
+	_made(into, "DriveBelt", st, _paint("Engine", "x_rubber"))
+
+static func _quad(st: SurfaceTool, p: Array, n: Array) -> void:
+	for i: int in [0, 1, 2, 0, 2, 3]:
+		st.set_normal(n[i])
+		st.set_uv(Vector2(i % 2, i / 2))
+		st.add_vertex(p[i])
 
 static func _tight(n: Node) -> bool:
 	while n:
