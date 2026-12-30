@@ -3,6 +3,7 @@ extends Node
 
 const GUN := "res://addons/tld_items/tld_firearm.gd"
 const AIRGUN := "res://addons/tld_items/tld_airgun.gd"
+const BOW := "res://addons/tld_items/tld_exhaustbow.gd"
 
 var glovebox: Node
 var guns: Array[GDScript] = []
@@ -15,7 +16,7 @@ static var _box_mesh: ArrayMesh
 func _ready() -> void:
 	var here := (get_script() as Script).resource_path.get_base_dir()
 	get_tree().node_added.connect(_boxed)
-	for e: Array in [["firearm.gd", GUN], ["airgun.gd", AIRGUN]]:
+	for e: Array in [["firearm.gd", GUN], ["airgun.gd", AIRGUN], ["bow.gd", BOW]]:
 		var s := load(here.path_join(e[0])) as GDScript if ResourceLoader.exists(e[1]) else null
 		if s and s.can_instantiate():
 			s.take_over_path(e[1])
@@ -24,7 +25,8 @@ func _ready() -> void:
 			glovebox.say("%s didn't load, so that gun works the usual way." % e[0])
 	glovebox.add_switch("loose_guns", "Shoot guns you carry", "Fire and reload without pressing Tab first. The shot goes where the gun points.", true, func(on: bool) -> void:
 		for s in guns:
-			s.set("loose_on", on))
+			if "loose_on" in s:
+				s.set("loose_on", on))
 
 func _boxed(n: Node) -> void:
 	if n is Node3D and n.scene_file_path == MAG_SCENE:

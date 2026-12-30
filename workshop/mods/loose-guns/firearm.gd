@@ -2,6 +2,7 @@ extends "res://addons/tld_items/tld_firearm.gd"
 # The game's guns, also while they're carried loosely.
 
 const Hold := preload("hold.gd")
+const Shield := preload("shield.gd")
 
 static var loose_on := true
 const KICK := 1.6        # how hard a shot throws the gun back in your hands, for each kilogram
@@ -84,6 +85,8 @@ func _ray(b: RigidBody3D, from: Vector3, dir: Vector3, energy: float, first: boo
 		if first:
 			b.apply_impulse(-dir * b.mass * KICK, from - b.global_position)
 	var car := _my_car()
+	if _shielded(car, b, from, dir):
+		return
 	if car:
 		var m := _lag(car)
 		from = m.affine_inverse() * _out_of(car, b, m * from, (m.basis * dir).normalized())
@@ -208,6 +211,64 @@ func _process(dt: float) -> void:
 	super(dt)
 	if _held() != null:
 		_get_ready(dt)
+
+# ---------- partitions ----------
+
+# Does it end at the partition of a car? Only when nothing and nobody is in front of that: then it's an ordinary shot.
+func _shielded(mine: Node3D, b: RigidBody3D, seen_from: Vector3, seen_dir: Vector3) -> bool:
+	var w: Dictionary = Shield.first(get_tree(), seen_from, seen_from + seen_dir * FAR)
+	if w.is_empty():
+		return false
+	var car := w.car as Node3D
+	var lag := _lag(car)
+	var from := lag * seen_from
+	var dir := (lag.basis * seen_dir).normalized()
+	w = Shield.first(get_tree(), from, from + dir * FAR)
+	if w.is_empty() or w.car != car:
+		return false
+	var at: Vector3 = w.at
+	var t: float = w.t
+	var sat: Dictionary = SEATED.along(player, from, at, true)
+	if not sat.is_empty():
+		return false
+	var q := PhysicsRayQueryParameters3D.create(from, at, Layers.WORLD | Layers.PROPS | Layers.CHARACTERS, [b.get_rid(), (player as CollisionObject3D).get_rid()])
+	var space := player.get_world_3d().direct_space_state
+	for i in 12:
+		var hit := space.intersect_ray(q)
+		if hit.is_empty():
+			break
+		var o := hit.collider as Node
+		if o == null or not o.has_meta(&"parked_in") and _car_of(o) != car:
+			return false
+		q.exclude += [hit.rid]
+	if mine and mine != car and _out_of(mine, b, from, dir).is_equal_approx(from):
+		return false             # it doesn't even get out of his own car
+	for v: Node in get_tree().get_nodes_in_group(&"vehicle"):
+		if v == mine and v != car or not v is Node3D or not (v as Node3D).is_visible_in_tree():
+			continue
+		var c := (v as Node3D).global_position
+		if Geometry3D.get_closest_point_to_segment(c, from, at).distance_to(c) > 9.0:
+			continue
+		var s := _seen_on(v as Node3D, from, dir, t - 0.02)
+		if s.man != null or s.wheel != null and v != mine:
+			return false
+		if s.t < INF and v != mine:
+			if v != car:
+				return false
+			# The bodywork stops it before that. Whoever sits behind the partition is safe either way.
+			at = from + dir * float(s.t)
+			t = s.t
+			w.solid = true
+			var locks := get_node_or_null(^"/root/Glovebox/locks")
+			if locks and locks.has_method("shot"):
+				locks.call("shot", car, from, dir, at)
+	var glass := get_tree().current_scene.get_node_or_null(^"Glass")
+	if glass:
+		glass.call("strike", from, at, 1.0)
+	if w.solid:
+		_mark_all(at, -dir, dir, 0.5 if int(_w(b).shot_count) > 1 else 1.0)
+	_hit_fx(HIT_HARD, at, dir, 0.0)
+	return true
 
 # ---------- shooting at cars ----------
 # For the game a car is one closed box. Here a bullet hits what you see: it goes in through the windows and it finds the tires.

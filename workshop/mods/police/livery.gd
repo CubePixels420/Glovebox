@@ -64,6 +64,7 @@ void fragment() {
 var car: Node3D
 var on := false
 var siren := false
+var bolt := true           # the bolt outside on the rear doors: with it on nobody in the back gets out by himself
 var _until := 0
 var _built := false
 var _t := 0.0
@@ -107,19 +108,26 @@ func be(yes: bool, loud: bool) -> void:
 	on = yes
 	siren = loud
 
+func set_bolt(yes: bool) -> void:
+	be(on, siren)
+	bolt = yes
+
 func get_net_state() -> Array:
-	return [on, siren]
+	return [on, siren, bolt]
 
 func apply_net_state(s: Array, _age := 0.0) -> void:
 	if s.size() >= 2 and Time.get_ticks_msec() >= _until:
 		on = s[0] == true
 		siren = s[1] == true
+		if s.size() > 2:
+			bolt = s[2] == true
 
 func save_data() -> Dictionary:
-	return { police = true } if on else {}
+	return { police = true, bolt = bolt } if on else {}
 
 func load_data(d: Dictionary) -> void:
 	on = d.get("police") == true
+	bolt = d.get("bolt", true) == true
 	siren = false
 
 func _process(dt: float) -> void:
@@ -176,6 +184,7 @@ func _build() -> void:
 		return
 	_built = true
 	_no_horn()
+	_cage()
 	if _shader == null:
 		_shader = Shader.new()
 		_shader.code = SKIN
@@ -253,6 +262,14 @@ func _build() -> void:
 	if roof == -INF:
 		roof = 0.9
 	_light_bar(Vector3(0, roof, over), clampf(roof - ends, 0.0, 0.12) if ends > -INF else 0.05)
+
+# The partition behind the front seats and the bolt on the rear doors.
+func _cage() -> void:
+	var c := (load(_file("cage.gd")) as GDScript).new() as Node3D
+	c.name = "GloveboxCage"
+	c.set("car", car)
+	c.set("badge", self)
+	car.add_child(c)
 
 func _keep_on() -> void:
 	for c: Array in _coat:

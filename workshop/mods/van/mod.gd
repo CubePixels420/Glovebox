@@ -48,6 +48,13 @@ func car_added(car: Node) -> void:
 	if is_instance_valid(car) and car.is_inside_tree() and int(car.get("paint_seed")) >= MARK:
 		wall(car)
 		close(car)
+	if is_instance_valid(car) and not car.has_node(^"GloveboxShield"):
+		var s := Node.new()
+		s.set_script(load("res://glovebox/mods/van/shield.gd"))
+		s.name = "GloveboxShield"
+		s.set("car", car)
+		s.set("slot", car.find_child("Part_SeparatorSlot", true, false))
+		car.add_child(s)
 
 # And nothing to look in through behind the front doors: the game has the body, the side door and the back door without windows too.
 const DIR := "res://assets/shared/meshes/car09_meshes/"

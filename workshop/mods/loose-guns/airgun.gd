@@ -42,3 +42,16 @@ func fire() -> void:
 	_eye.make_current()
 	super()
 	cam.make_current()
+
+const Shield := preload("shield.gd")
+
+# Not through a partition.
+func hit_player(o: Node, at: Vector3, dir: Vector3) -> bool:
+	var cam := get_viewport().get_camera_3d()
+	if cam:
+		var wall: Dictionary = Shield.first(get_tree(), cam.global_position, at)
+		if not wall.is_empty():
+			_hit_fx_all("res://assets/shared/sounds/collide06.ogg", wall.at, -10.0, 0.0, dir)
+			_play("res://assets/shared/sounds/collide06.ogg", wall.at, -10.0)
+			return true
+	return super(o, at, dir)
