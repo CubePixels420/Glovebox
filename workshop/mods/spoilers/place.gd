@@ -14,6 +14,7 @@ var lid: Node3D              # the trunk lid it sits on, if it's on one
 var home := Transform3D()
 var fit := Vector3.ONE
 var _known := false
+var _again := 0.0
 var _shown := Color.BLACK
 
 static func data(kind: String) -> Dictionary:
@@ -51,6 +52,18 @@ func set_look(src: String) -> void:
 	_shown = Color(-1, 0, 0)
 
 func _process(_dt: float) -> void:
+	# A car that just came back may not be all there yet when its spoiler goes on. Then it's tried again until it has its place.
+	if mounted and not _known:
+		_again -= _dt
+		if _again <= 0.0:
+			_again = 0.4
+			find_place()
+			if _known:
+				_shown = Color(-1, 0, 0)
+				var src := look_src
+				set_look("")
+				set_look(src)
+		return
 	if is_instance_valid(lid):
 		if lid.get("mounted") == false:
 			if mounted and vehicle.get("_remote") != true:

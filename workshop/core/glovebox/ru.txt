@@ -637,7 +637,7 @@ Hold it, look at a broken window and click. The first tap puts the glass back, t
 Left click: fix the lock	Левая кнопка: починить замок
 Pick up: window hammer	Взять: молоток для стёкол
 Windshield banner	Полоса на лобовое стекло
-Hold it, look at a windshield and press F or click. It goes across the top, like on a race car. Look at it and press F to take it off.	Возьми в руку, посмотри на лобовое стекло и нажми F или кнопку мыши. Полоса ляжет сверху, как на гоночной машине. Чтобы снять, посмотри на неё и нажми F.
+Hold it, look at a windshield and press E, F or click. It goes across the top, like on a race car. Look at it and press F to take it off.	Возьми в руку, посмотри на лобовое стекло и нажми F или кнопку мыши. Полоса ляжет сверху, как на гоночной машине. Чтобы снять, посмотри на неё и нажми F.
 Pick up: windshield banner	Взять: полоса на лобовое стекло
 Put the banner on	Наклеить полосу
 Take the banner off	Снять полосу
@@ -742,3 +742,10 @@ Open the trunk to put it in	Откройте багажник, чтобы пос
 It doesn't fit in this trunk. Put it on the back seat with G.	В этот багажник не помещается. Поставьте на заднее сиденье клавишей G.
 %s can't hear your song yet. They need to close the game and update in the Glovebox app.	%s пока не слышит вашу песню. Нужно закрыть игру и обновить её в приложении Glovebox.
 The song from %s doesn't come. One of you has an older Glovebox: close the game and update it.	Песня от %s не приходит. У кого-то из вас старый Glovebox: закройте игру и обновите его.
+The windshield is broken	Лобовое стекло разбито
+This car's windshield is broken. Fix it first, for example with a window hammer.	У этой машины разбито лобовое стекло. Сначала почините его, например молотком для окон.
+Remove its rust	Убрать ржавчину
+Makes the body, doors, rims and everything else of the car you look at like new. The colors stay.	Кузов, двери, диски и всё остальное у машины, на которую вы смотрите, станет как новое. Цвета останутся.
+Toy car look (Peel P50)	Игрушечная машинка (Peel P50)
+Red with a yellow roof, like the little plastic car you had as a kid. Look at a Peel P50.	Красная с жёлтой крышей, как пластиковая машинка из детства. Посмотрите на Peel P50.
+That look is only for the Peel P50.	Эта раскраска только для Peel P50.

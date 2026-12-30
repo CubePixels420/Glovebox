@@ -62,7 +62,54 @@ func _panel() -> Control:
 		else:
 			get_node(^"/root/Core").call("toast", "Look at a car first."))
 	row.add_child(now)
+	var rust := Button.new()
+	rust.text = "Remove its rust"
+	rust.tooltip_text = "Makes the body, doors, rims and everything else of the car you look at like new. The colors stay."
+	rust.pressed.connect(func() -> void: _on_aimed(clean_up))
+	row.add_child(rust)
+	var toy := Button.new()
+	toy.text = "Toy car look (Peel P50)"
+	toy.tooltip_text = "Red with a yellow roof, like the little plastic car you had as a kid. Look at a Peel P50."
+	toy.pressed.connect(func() -> void: _on_aimed(func(car: Node) -> void:
+		if car.scene_file_path.contains("/peel/"):
+			car.get_node(^"GloveboxCoat").call("choose", Coat.RED, 1, true)
+		else:
+			get_node(^"/root/Core").call("toast", "That look is only for the Peel P50.")))
+	row.add_child(toy)
 	return row
+
+func _on_aimed(what: Callable) -> void:
+	var car := _aimed()
+	if car and car.has_node(^"GloveboxCoat"):
+		what.call(car)
+	else:
+		get_node(^"/root/Core").call("toast", "Look at a car first.")
+
+# ---------- rust ----------
+
+func clean_up(car: Node) -> void:
+	_new(car)
+	var net := get_node_or_null(^"/root/Net")
+	if net and bool(net.call("is_online")):
+		_cleaned.rpc(str(get_tree().current_scene.get_path_to(car)))
+
+@rpc("any_peer", "call_remote", "reliable")
+func _cleaned(path: String) -> void:
+	var car := get_tree().current_scene.get_node_or_null(NodePath(path)) if get_tree().current_scene else null
+	if car and car.is_in_group(&"vehicle"):
+		_new(car)
+
+# Tyres keep their wear, that's no rust.
+static func _new(car: Node) -> void:
+	var cond: Variant = car.get("_cond")
+	if not cond is Dictionary or not car.has_method("set_condition"):
+		return
+	for piece: String in (cond as Dictionary).keys():
+		if not piece.ends_with(":tyre"):
+			car.call("set_condition", piece, (cond[piece] as Array).map(func(s: Array) -> int: return mini(int(s[3]), 0)))
+	var coat := car.get_node_or_null(^"GloveboxCoat")
+	if coat and coat.get("chosen") == true:
+		coat.call("show_it")
 
 func _aimed() -> Node:
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")

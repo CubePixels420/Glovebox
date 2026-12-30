@@ -1,5 +1,5 @@
 name=Windshield banner
-version=1.2
+version=1.3
 author=CubePixels420
 about=The banner race cars have across the top of the windshield. It says Glovebox, and from inside you look right through it. Fits every car, bus and van, and it's saved with the car.
 part=yes
