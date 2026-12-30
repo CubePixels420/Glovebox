@@ -46,21 +46,20 @@ file	driver-bot	pilot.gd	88b5c5ff8d60381f4d1b5ac5d7bacb9a19cf2625eed0fd9ab9c28d0
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	4121019d3657bf8b0a11423988c90eccdfd1262abc2f330657378f0cc9d38650	7232
-mod	fast-parts	2.4	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger and turbochargers for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	2.5	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger and turbochargers for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
-file	fast-parts	boost.gd	78943d69da1fc3943aef68111fd7bb9a9800997e44b339c51031fe5fecb53977	11278
-file	fast-parts	bov1.wav	99e8c9e7d0dcebabdf05a9ff15f8c9b2648c4de10fbbd89f44e16c4b98d7d1dc	54728
-file	fast-parts	bov2.wav	c4c23ed29aa8f7ffca7928f487359858a2f3ffa6059a3fae9cd12f7f5dd95d64	66194
-file	fast-parts	bov3.wav	2481b77540f0b731c3ed5e412b9269d54b47fd78f765f15d3fd32e6a68cad2f3	75014
+file	fast-parts	boost.gd	8b44bdfa749e76aed6beacdc08295eafa3b2dd0748f714c791d8060e13e1e76d	10799
+file	fast-parts	bov1.wav	358c06589556d3cb6f2755626a47a34c7d4b2744f013b2c159d7eb0c0d2c1a78	203256
+file	fast-parts	bov2.wav	48dbce978c8f7d6fe6c5ce058dae85331866ed178d1917e911e4a47544e1cb69	247358
+file	fast-parts	bov3.wav	6d1067d55b6079426748bf1077f789ef8097806698dbd55e5beaf69d051f708f	247358
 file	fast-parts	fitting.gd	b27f035d0117a70217ab53c5f63d0d31bb3be0536a72b81d2a6c2a66467354c0	7243
 file	fast-parts	mod.gd	d254b26b23288711aa8b3de277247ca684992bf0ee36b7de3f1ab97c0016988d	8823
-file	fast-parts	mod.txt	1836e6824d833459637f577b104f92d98034d5a014d65093f3ecd69d2e29a53d	425
+file	fast-parts	mod.txt	4ccaa6783697a0ea294cfd4e1acccfe14704224db9c3c7c1bc07f2b51a0b7362	585
 file	fast-parts	parts.gd	8dcfadca6b2fd0981bbb95c0ea10ed83a3587ceca455f60d6f8290fa0ef51e07	23948
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
-file	fast-parts	spool.wav	b8ee36a799b51989937af2a8ec8aabc0e1bfec2913f2440a161ff98ee664080b	88244
 file	fast-parts	v8.glb	522eac48b92ba7cafca2792c366c0dd799ac0f66b98459f656c08f9b8b3b9e41	1495492
 file	fast-parts	wheels.glb	ccb74b84f8f0ab9c71e4a8e94383ceb3eeca911ff5f35c7e8b4b230e0852a4c6	1261836
-file	fast-parts	whine.wav	876a9eebc07da87d0bd218abdd0dd223f216d6b872abe9a9f8c0c0c1bf4d8de1	88244
+file	fast-parts	whine.wav	46052c44ae7460640d5d02e9f047a05fe556a21482d7961c8e4b869539c76fb4	503146
 file	fast-parts	pictures/big-rig-show-wheel.png	437951e0131d771d25b4f0bd5c2d1fffc99753d42a11b4c5470d0dceca66321a	113531
 file	fast-parts	pictures/fast-engine.png	76a93ba6a71d1f9b3bb25ccd794f8901407e067b12d5ca479b0f7367bd2a03ec	72121
 file	fast-parts	pictures/high-grip-wheel.png	dacec2590a76523083184f6acfe60a8f7b8da87ef2b81a160091e2450fb89cba	42393
@@ -224,6 +223,7 @@ change	1.8, December 29, 2026	Wheels: the menu has one high-grip wheel. Its sett
 change	1.8, December 29, 2026	New look for the fast engine: a big V8 with red valve covers, a round red air cleaner, headers, belts and pulleys that turn.
 change	1.8, December 29, 2026	New: supercharger and turbocharger for every engine. Take the engine out, hold the part, look at the engine and click. One supercharger and two turbos fit on one engine. R takes them off again. The supercharger whines, the turbo whistles, and its valve blows off when you let go of the gas.
 change	1.8, December 29, 2026	New: save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars.
+change	1.8, December 29, 2026	Turbo and supercharger: real recordings now, three blow-offs from a twin turbo car and the whine of a supercharged V8. The turbo's old whistle is gone.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
