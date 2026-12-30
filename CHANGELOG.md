@@ -36,6 +36,7 @@
 - New: an extra inventory slot on key 5, up to four of them with the slider in the settings. Engines run on pee: open the fuel cap, aim at it and pee. Peel P50: four gears and reverse, no squealing on the roof of an RV, it stays off when you throw it off, and in your inventory you no longer bump into it.
 - New: a GLOVEBOX banner for the top of the windshield, like race cars have. Hold it, look at a windshield and press F. The van with the solid partition has no windows at all behind the front seats now. Car doors only lock from inside.
 - Fixed: the driver bot no longer says he's stuck in a sloping tunnel, and he gives enough gas to get going uphill.
+- Fixed: shooting from a moving car, or at one, hits what you aim at. Before, the bullet landed up to half a metre off at speed, so drivers behind a window couldn't be hit.
 
 ## 1.7, December 29, 2026
 

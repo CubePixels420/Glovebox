@@ -39,15 +39,23 @@ func _ray(b: RigidBody3D, from: Vector3, dir: Vector3, energy: float, first: boo
 			b.apply_impulse(-dir * b.mass * KICK, from - b.global_position)
 	var car := _my_car()
 	if car:
-		from = _out_of(car, b, from, dir)
+		var m := _lag(car)
+		from = m.affine_inverse() * _out_of(car, b, m * from, (m.basis * dir).normalized())
 	for i in 4:
-		var next: Variant = _at_cars(car, b, from, dir, energy)
-		if next == null:
+		var next: Array = _at_cars(car, b, from, dir, energy)
+		if next.is_empty():
 			return           # it hit a tire or somebody in a car
-		if (next as Vector3).is_equal_approx(from):
+		var on: bool = not next[2] and not (next[0] as Vector3).is_equal_approx(from)
+		from = next[0]       # in at one window and out at another
+		dir = next[1]
+		if not on:
 			break
-		from = next          # in at one window and out at another
 	super(b, from, dir, energy, first)
+
+# What you see of a car is a moment behind where it is for the game: at 100 km/h that's up to half a metre. You aim at what you see,
+# so a shot is moved along to where the car is. This takes it from the one to the other.
+static func _lag(car: Node3D) -> Transform3D:
+	return car.global_transform * car.get_global_transform_interpolated().affine_inverse() if car.is_physics_interpolated_and_enabled() else Transform3D()
 
 # ---------- shooting from inside your own car ----------
 # The game shoves whatever a bullet hits, very hard. From inside that was your own car: it took off. A bullet can't push
@@ -158,7 +166,10 @@ func _process(dt: float) -> void:
 # ---------- shooting at cars ----------
 # For the game a car is one closed box. Here a bullet hits what you see: it goes in through the windows and it finds the tires.
 
-func _at_cars(mine: Node3D, b: RigidBody3D, from: Vector3, dir: Vector3, energy: float) -> Variant:
+# Gives back where the bullet goes on from, which way, and whether it's stopped by the car it's at. Nothing when it's done.
+func _at_cars(mine: Node3D, b: RigidBody3D, seen_from: Vector3, seen_dir: Vector3, energy: float) -> Array:
+	var from := seen_from
+	var dir := seen_dir
 	var near := []
 	for v: Node in get_tree().get_nodes_in_group(&"vehicle"):
 		if v == mine or not v is Node3D or not (v as Node3D).is_visible_in_tree():
@@ -168,13 +179,16 @@ func _at_cars(mine: Node3D, b: RigidBody3D, from: Vector3, dir: Vector3, energy:
 		if along > -9.0 and along < FAR and (from + dir * maxf(along, 0.0)).distance_to(c) < 9.0:
 			near.append([along, v])
 	if near.is_empty():
-		return from
+		return [from, dir, false]
 	near.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
 	var q := PhysicsRayQueryParameters3D.create(from, from + dir * FAR, Layers.WORLD | Layers.PROPS | Layers.CHARACTERS, [b.get_rid(), (player as CollisionObject3D).get_rid()])
 	var wall := player.get_world_3d().direct_space_state.intersect_ray(q)
 	var most := from.distance_to(wall.position) if not wall.is_empty() else FAR
 	for n: Array in near:
 		var car := n[1] as Node3D
+		var lag := _lag(car)
+		from = lag * seen_from
+		dir = (lag.basis * seen_dir).normalized()
 		var s := _seen_on(car, from, dir, minf(most, float(n[0]) + 12.0))
 		var man: Variant = s.man
 		var tire: Variant = s.wheel
@@ -189,7 +203,7 @@ func _at_cars(mine: Node3D, b: RigidBody3D, from: Vector3, dir: Vector3, energy:
 				locks.call("shot", car, from, dir, at)
 		if man == null and tire == null and (s.t < INF or s.panes.is_empty() and not s.box):
 			if s.t < INF:
-				return from      # the bodywork stops it
+				return [from, dir, true]      # the bodywork stops it
 			continue
 		var stop: float = s.man_t if man != null else s.t
 		for p: Vector3 in s.panes:
@@ -198,16 +212,16 @@ func _at_cars(mine: Node3D, b: RigidBody3D, from: Vector3, dir: Vector3, energy:
 		if man != null:
 			# In the head is dead, with any gun.
 			_hit(man, from + dir * stop, -dir, dir, energy * (20.0 if s.get("head", false) else 1.0))
-			return null
+			return []
 		if tire != null:
 			var flats := get_node_or_null(^"/root/Glovebox/flat-tires")
 			_mark_all(from + dir * stop, -dir, dir, 0.6)
 			_hit_fx(HIT_HARD, from + dir * stop, dir, 0.0)
 			if flats:
 				flats.call("pop", car, tire)
-			return null
-		return from + dir * minf(s.out, maxf(most - 0.05, 0.0))
-	return from
+			return []
+		return [seen_from + seen_dir * minf(s.out, maxf(most - 0.05, 0.0)), seen_dir, false]
+	return [seen_from, seen_dir, false]
 
 # The first thing of a car a bullet runs into, and the windows it goes through before that.
 func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictionary:
@@ -264,9 +278,8 @@ func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictiona
 			continue
 		var eye: Vector3 = o.call("eye_position_physics")
 		var up := car.global_basis.y.normalized()
-		var head: Vector3 = o.call("head_center") if o.has_method("head_center") else Vector3.INF
-		if not head.is_finite():
-			head = eye
+		# His head hangs a little behind his eyes. Asked for it, the game says where it was drawn last, and a car that drives has left there.
+		var head := eye + up * 0.085 + car.global_basis.z.normalized() * 0.105
 		for part: Array in [[head - up * 0.05, head + up * 0.06, 0.15], [eye - up * 0.28, eye - up * 0.68, 0.22]]:
 			var pts := Geometry3D.get_closest_points_between_segments(from, to, part[0], part[1])
 			if pts[0].distance_to(pts[1]) < float(part[2]):
