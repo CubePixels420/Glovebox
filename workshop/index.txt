@@ -255,15 +255,15 @@ file	weld-torch	torch.gd	8e5ac48145dc03e4e561b658dbf131bd7b01a617c9e9069d7d22f11
 file	weld-torch	torch.glb	9b07acf5dd70f63b446f15097d69394ac50d0d80297b187cbc8b72b01df7e842	118404
 file	weld-torch	torch.png	43ad0a4161e9bd723500494b6e8b47d51c954b7e2395c09470b04a26199c4f39	42005
 file	weld-torch	weld.gd	eac0cea434f31e9622ecce983fc608ebfefc27e137653762d04d82fdd5291768	1989
-mod	window-banner	1.0	Windshield banner	CubePixels420	The banner race cars have across the top of the windshield. It says Glovebox. Fits every car, bus and van, and it's saved with the car.
+mod	window-banner	1.1	Windshield banner	CubePixels420	The banner race cars have across the top of the windshield. It says Glovebox. Fits every car, bus and van, and it's saved with the car.
 part	window-banner
 file	window-banner	CREDITS.txt	3b876750ef83cf8983cf17414223800659a0a8d6a0ea744fd4c1b7c005d41d22	4529
 file	window-banner	banner.gd	c7c776059160503618dc884dfeb396c67690048052acf1b32fb24ef050c467dc	3973
 file	window-banner	banner.png	5e828bab7f5530096a426e9c442541ecb842c639a51c3f3d670e0ba2375d9eab	13927
 file	window-banner	item.gd	53a3380fb63351d97eb6aa16bcb88784637cb5a039761d2a4c86c44b0bea43cb	2552
 file	window-banner	mod.gd	9e752765aa00e061df4154e050615095bd124f736edc40eae264565aeb7c1d89	7787
-file	window-banner	mod.txt	10c94e4b65a77141cbb6ef4722f0f6fb213038981a9258164a796b07ad923e53	207
-file	window-banner	pane.gd	a2c9cc8c66f378796f09ce4a8b05dfac0530217df316bd00342a4beb5b81bc34	12510
+file	window-banner	mod.txt	78b49dc4ef732f85d60a3b259f487ab725ff3155db95b70ac027dac3c02010a3	207
+file	window-banner	pane.gd	80c8f6810099269d24d94c9728ec256bea114fa2835f96eb8fe2349e8b46d950	12712
 file	window-banner	word.png	c8078ff33c2a4562b25b148975005f0b2a187daf6933c4caed22d7378ea609a7	29197
 mod	window-hammer	1.1	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings, and it fixes shot door locks.
 part	window-hammer
@@ -312,6 +312,7 @@ change	1.8, December 29, 2026	New: an extra inventory slot on key 5, up to four 
 change	1.8, December 29, 2026	New: a GLOVEBOX banner for the top of the windshield, like race cars have. Hold it, look at a windshield and press F. The van with the solid partition has no windows at all behind the front seats now. Car doors only lock from inside.
 change	1.8, December 29, 2026	Fixed: the driver bot no longer says he's stuck in a sloping tunnel, and he gives enough gas to get going uphill.
 change	1.8, December 29, 2026	Fixed: shooting from a moving car, or at one, hits what you aim at. Before, the bullet landed up to half a metre off at speed, so drivers behind a window couldn't be hit.
+change	1.8, December 29, 2026	The windshield banner is a good deal thicker on every car except the Peel.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

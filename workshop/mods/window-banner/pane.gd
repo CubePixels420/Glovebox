@@ -131,8 +131,10 @@ static func cut(car: Node3D, glass: Node, panes: Array, front: Material, back: M
 		for c: Array in list:
 			c[1] -= rim
 	tall -= rim
-	var h := clampf(tall * 0.235, 0.075, 0.17)
-	h = minf(h, (hi - lo) * 0.84 / WIDE)
+	# The Peel's little window gets a small one, the others a proper thick one.
+	var small := kind.contains("peel")
+	var h := clampf(tall * 0.235, 0.075, 0.17) if small else clampf(tall * 0.37, 0.12, 0.26)
+	h = minf(h, (hi - lo) * (0.84 if small else 0.96) / WIDE)
 	# The word sits level, below the lowest bit of the edge above it.
 	var head := INF
 	for list: Array in cols:
@@ -150,7 +152,7 @@ static func cut(car: Node3D, glass: Node, panes: Array, front: Material, back: M
 				by = c
 	for k in 12:
 		var d := _deep(by[3], by[0], head - h)
-		if h < 0.07 or d == -INF or (up * (head - h) + n * d).y > eye.y + 0.025:
+		if h < 0.07 or d == -INF or (up * (head - h) + n * d).y > eye.y + (0.025 if small else 0.008):
 			break
 		h *= 0.93
 	var out := []
