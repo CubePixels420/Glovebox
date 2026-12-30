@@ -22,6 +22,7 @@
 - New: door locks on every car. A keyhole by the handle outside, a knob under the window inside. The driver's one locks all doors. Whoever locked it has the key. From inside the handle always opens.
 - Fixed: shooting out of your own car no longer flings it, and the bullet goes out through the window. New: the supercharger is remodelled as a real roots blower with two carburettors, without the snail on it. Turbos and superchargers go on a loose engine with F and the wrench, and come off with F. Put two turbos on one after the other: they pick their own side and the pipes connect by themselves. Weld torch: hold the middle mouse button to turn things, like every other item.
 - Turbos face the front of the engine now and sit a little higher. The second one is a mirror image on the other side.
+- Turbos: four different blow-off valves (red, blue, gold, black), each with its own sound, a lot louder than before. Put one on or take it off with F. The pipes to the turbos lie low over the engine now.
 
 ## 1.7, December 29, 2026
 
