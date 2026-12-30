@@ -18,6 +18,7 @@ var startled := 0.0         # seconds
 var spun := false            # he has lost it: brakes until the car stands
 
 func _ready() -> void:
+	minds = false                # he makes way for nobody
 	process_physics_priority = -10
 	var c := Calm.new()
 	box = c

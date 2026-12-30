@@ -38,22 +38,22 @@ part	doors
 file	doors	mod.gd	6cb5626e4b0d3182f04bbdd58e046616f213acaeaeade0820a00571b8e719dee	5171
 file	doors	mod.txt	3bb35e52dbd441a5f227e09e4442bd484009bfacc85380566538be338a5ba0bd	212
 file	doors	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
-mod	driver-bot	1.4	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed and a button to turn around. On a motorbike the panel is on the tail.
+mod	driver-bot	1.5	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, keeps clear of other cars and overtakes the slow ones, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed and a button to turn around. On a motorbike the panel is on the tail.
 file	driver-bot	bot.glb	3baf7410ae479dc1764a00d6f27022ea9ffb229140ecab44f0f0592e78b5eae2	274712
 file	driver-bot	bot.png	451fb1dcc7bfa2855ca786e0879fdbf3073507df40011a92c118e6ef75ea9887	38946
 file	driver-bot	box.gd	cc66018c774cb308b9e687884c4a8c2c03b37cd3786e374d235dffd45a48a064	4751
 file	driver-bot	mod.gd	3faac7348543679f9078024ea08041fd1b6a42d3f071e0bd85e986ed71256150	1448
-file	driver-bot	mod.txt	83cb8c08539df0988a0b103fcae02eded84a8dff6902a35090001daec0c4a5c0	453
-file	driver-bot	pilot.gd	88b5c5ff8d60381f4d1b5ac5d7bacb9a19cf2625eed0fd9ab9c28d0d811d7b35	26144
+file	driver-bot	mod.txt	ad5088552af51cf87e672621449b16d324c837973548263b30571c5df5a918b0	508
+file	driver-bot	pilot.gd	31abde8e6486423d104c8bd97261f5e4d23f4606d4e19c932c32bd9d9470c03a	31367
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	4121019d3657bf8b0a11423988c90eccdfd1262abc2f330657378f0cc9d38650	7232
-mod	farmers	1.1	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
+mod	farmers	1.2	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
 part	farmers
 file	farmers	man.gd	87588f12ed9431d1a604badf8f6d4302251d9a44dcef465475d4d265c1ee4a9b	12029
 file	farmers	mod.gd	60a2248872b7eba51a87c42e600a58478856eb1f2776c2f13fadfde867118158	22634
-file	farmers	mod.txt	ed9dda757fb971e0572ed27a91eaca9ae6dd39ac44fdd5ac703cb29d2200bda9	393
-file	farmers	wheel.gd	3554bd29d142add5e0b46de4e1e9e99bd42553340a0d10998e2131d9d3213211	2692
+file	farmers	mod.txt	1355fdd2b035b12ebb813339afab23602a7b4c32c3595bccbdf62c806c11a200	393
+file	farmers	wheel.gd	be3a05f7080437b1783fb9ef595ad6a5e90c8e56252d803d353c93dfd006c21a	2748
 mod	fast-parts	3.0	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
 file	fast-parts	boost.gd	a7e9c0d7c4c267770d4207ba48b228945733930f4c13ea97771f2efbb9275d32	22093
@@ -277,6 +277,7 @@ change	1.8, December 29, 2026	RV: the awning has worn cloth, its switch sits on 
 change	1.8, December 29, 2026	Glovebox's menu, items, tools and messages are in Russian on a Russian computer. Pick Auto, English or Russian in the menu's settings.
 change	1.8, December 29, 2026	Locked cars can't be opened, or lose their doors, from outside any more: shoot the lock, or break the windshield and climb in. Bullets go through car windows both ways and pop tires: a flat one drags and grips less until you change the wheel or tire. Dust storms are far thicker, darker, faster and louder, and push your car about. How strong is on the World page.
 change	1.8, December 29, 2026	Farmers drive all kinds of cars now, with things in the trunk. They come past when you stand still by the road as well. Sit in a car and an angry one runs round to your door and opens it, unless it's locked. Shoot out his tires and he slows down, two and he gets out.
+change	1.8, December 29, 2026	The driver bot keeps clear of farmers and other cars: he follows slow ones at a distance, overtakes when nothing is coming, goes round parked ones and pulls over for cars coming the other way.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
