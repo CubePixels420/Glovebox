@@ -6,6 +6,7 @@ extends Node
 
 const ASK := "glovebox_song_get"
 const PART := "glovebox_song_piece"
+const OLD := "glovebox_song_ask"       # how the first version asked, which this one can't answer
 const PIECE := 12000         # bytes in one go
 const SPEED := 110000.0      # bytes a second at most, and a bit more for every other player who's getting one
 const LEAST := 2.0           # pieces on their way to us at once, at least
@@ -194,6 +195,9 @@ func _ask_on() -> void:
 				c.asked.erase(i)          # lost, or very late
 				c.again += 1
 				c.ways = maxf(LEAST, c.ways * 0.5)
+				if c.n == 0 and c.again == 4:
+					_say("%s doesn't send the song." % _who(c.from))
+					get_node(^"/root/Core").call("toast", "The song from %s doesn't come. One of you has an older Glovebox: close the game and update it." % _who(c.from))
 				c.late = minf(c.late * 1.5, 4000.0)
 				if c.n == 0:
 					c.wait = ms + 1000
@@ -303,6 +307,10 @@ func _heard(sender: int, kind: String, value: Variant) -> void:
 	if kind == ASK and value is Array and value.size() == 2 and value[0] is String and value[1] is int:
 		if _paths.has(value[0]) and value[1] >= 0 and _out.size() < 64 and not _out.has([sender, value[0], value[1]]):
 			_out.append([sender, value[0], value[1]])
+	elif kind == OLD and not _told.has("old %d" % sender):
+		_told["old %d" % sender] = true
+		_say("%s has an older Glovebox and can't hear your songs." % _who(sender))
+		get_node(^"/root/Core").call("toast", "%s can't hear your song yet. They need to close the game and update in the Glovebox app." % _who(sender))
 	elif kind == PART and value is Array and value.size() == 6:
 		_take(sender, value)
 
