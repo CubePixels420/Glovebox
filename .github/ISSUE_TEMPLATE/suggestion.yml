@@ -1,0 +1,16 @@
+name: Suggestion
+description: Something to add or fix in Glovebox or one of its mods
+labels: ["suggestion"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your suggestion
+      description: One idea at a time, please. Check first that nobody has asked for it already.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Glovebox version
+      description: Glovebox fills this in.

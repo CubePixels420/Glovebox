@@ -88,7 +88,7 @@ You have the newest version.	У вас самая новая версия.
 %s was updated.	%s: обновлено.
 %d mods were updated.	Обновлено модов: %d.
 Check for updates	Проверить обновления
-Glovebox looks for updates when it opens and when you press Play.	Glovebox ищет обновления при запуске и при нажатии «Играть».
+It looks for updates when it opens and when you press Play.	Проверяет при запуске и перед игрой.
 Version %s is out.	Вышла версия %s.
 Version not listed	Версия не указана
 Version not listed, runs through RevaMP	Версия не указана, работает через RevaMP
@@ -198,7 +198,7 @@ The most frames per second.	Больше кадров в секунду не б�
 Turn on lag fixes to use this.	Работает, когда включено «Меньше лагов».
 Game's	Как в игре
 Saved. It takes effect next time you play.	Сохранено. Сработает при следующем запуске.
-The code, every mod, and how to make your own.	Код, все моды и как сделать свой.
+The code, every mod, and who made what.	Код, все моды и кто что сделал.
 Credits	Авторы
 Fan-made, not from the game's developers.	Сделано фанатами, а не разработчиками игры.
 The Long Drive is made by Genesz. Glovebox includes none of its files.	The Long Drive сделал Genesz. В Glovebox нет файлов игры.
@@ -248,3 +248,23 @@ Glovebox hit a problem:	В Glovebox произошла ошибка:
 Details are in	Подробности здесь:
 Unknown error	Неизвестная ошибка
 %s...	%s...
+Update Glovebox by itself	Обновлять Glovebox автоматически
+A new version goes in when you open Glovebox.	Новая версия ставится, когда вы открываете Glovebox.
+It only tells you when there's a new version.	Только сообщает, что вышла новая версия.
+Update mods by themselves	Обновлять моды автоматически
+When Glovebox opens and before the game starts.	При открытии Glovebox и перед запуском игры.
+Update them on the Mods page. Everyone you play with needs the same ones.	Обновляйте их на странице «Моды». У всех, с кем вы играете, должны быть одинаковые.
+GitHub and credits	GitHub и авторы
+Open GitHub	Открыть GitHub
+Suggestions	Предложения
+Send	Отправить
+Something to add or fix? %d more today.	Что добавить или исправить? Сегодня можно ещё %d.
+That's all for today. You can send more tomorrow.	На сегодня всё. Завтра можно отправить ещё.
+You can send the next one in %d minutes.	Следующее можно отправить через %d мин.
+You can send the next one in %d minute.	Следующее можно отправить через %d мин.
+Write a little more, so it's clear what you mean.	Напишите чуть подробнее, чтобы было понятно.
+That's three suggestions today. You can send more tomorrow.	Сегодня уже три предложения. Завтра можно отправить ещё.
+You already sent that one.	Это вы уже отправляли.
+That's too long to send. Make it a little shorter.	Слишком длинно. Сократите немного.
+One more click	Ещё одно нажатие
+Your browser has your suggestion filled in. Press the green button there to send it. You need a free GitHub account.	Предложение уже вписано в браузере. Нажмите там зелёную кнопку, чтобы отправить. Нужен бесплатный аккаунт GitHub.

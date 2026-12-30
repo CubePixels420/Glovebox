@@ -25,8 +25,13 @@ namespace Glovebox {
     public void Begin() {
       Refresh2(); poll.Start(); if (G != null && Loader == LoaderState.Ready && !G.Running()) { try { G.WriteMenu(S.MenuOn); G.WriteTune(S.Tune, S.TuneOn); } catch (Exception e) { if (!(e is UserError || e is IOException || e is UnauthorizedAccessException)) throw; } Refresh2(); } // brings the built-in mods up to this version
       if (JustUpdated) { S.NewsHidden = false; Say("Updated to version " + Updater.Tag(Up.Now) + "."); }
-      ThreadPool.QueueUserWorkItem(_ => { bool n = false; var done = new List<string>(); try { if (Shop != null && Shop.Refresh() && New) done = Shop.Update(); } catch (Exception) { } try { n = Up != null && Up.Check(true); } catch (Exception) { }
-        try { BeginInvoke((Action)(() => { Refresh2(); if (done.Count > 0) Say(done.Count == 1 ? done[0] + " was updated." : done.Count + " mods were updated."); if (n) { newer = true; Offer(); } Invalidate(); })); } catch (InvalidOperationException) { } });
+      ThreadPool.QueueUserWorkItem(_ => { bool n = false; var done = new List<string>(); try { if (Shop != null && Shop.Refresh() && New && S.AutoMods) done = Shop.Update(); } catch (Exception) { } try { n = Up != null && Up.Check(true); } catch (Exception) { }
+        try { BeginInvoke((Action)(() => { Refresh2(); if (done.Count > 0) Say(done.Count == 1 ? done[0] + " was updated." : done.Count + " mods were updated."); if (n) { newer = true; Auto(); } Invalidate(); })); } catch (InvalidOperationException) { } });
+    }
+    // With automatic updates on, the new version goes straight in. If that doesn't work out, it asks the way it always did.
+    void Auto() {
+      if (!S.AutoApp || JustUpdated || card != null || busy != null) { Offer(); return; } busy = "Updating"; Invalidate();
+      ThreadPool.QueueUserWorkItem(_ => { bool ok = false; try { Up.Install(); ok = true; } catch (Exception) { } try { BeginInvoke((Action)(() => { busy = null; if (ok) { if (Quit != null) Quit(); } else Offer(); Invalidate(); })); } catch (InvalidOperationException) { } });
     }
     // Shown once each time Glovebox opens, until the update is in.
     void Offer() { if (card != null || later || busy != null) return; var c = Shop == null ? null : Shop.Changes.FirstOrDefault(x => x.Title.StartsWith(Updater.Tag(Up.Next))); string what = c == null ? "" : "\n\n" + string.Join("\n", c.Lines.Take(7).Select(l => "- " + l).ToArray());
@@ -64,7 +69,7 @@ namespace Glovebox {
         Waiting = true; launchAt = DateTime.Now; if (G.BackupProblem) Say("Your saves couldn't be backed up this time. Starting anyway."); Invalidate(); }); // only the running game counts as playing: Steam's own window can be cancelled
     }
     // The newest version goes in right before the game starts. Without internet it just starts.
-    void Fresh() { if (!New || Shop == null || !Shop.Ready || !Shop.ModsOn) return; try { if (Shop.Refresh()) Shop.Update(); } catch (UserError) { } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+    void Fresh() { if (!S.AutoMods || !New || Shop == null || !Shop.Ready || !Shop.ModsOn) return; try { if (Shop.Refresh()) Shop.Update(); } catch (UserError) { } catch (IOException) { } catch (UnauthorizedAccessException) { } }
     void FindGame() { string p = PickFolder == null ? null : PickFolder(); if (p == null) return; var g = new Garage(p, G == null ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Glovebox", "old-game-loader-1.zip") : G.PackFile); if (g.Engine == Engine.Missing) { Ask("The game isn't in that folder", "Pick the folder that has TheLongDrive.exe in it. In Steam, right-click the game, then choose Manage and Browse local files."); return; } G = g; S.GamePath = p; S.Save(); Refresh2(); Say("Found the game."); }
     public void AddFiles(string[] files) {
       if (files == null || files.Length == 0) return; if (New) { var good = new List<string>(); var bad = new List<string>(); Work("Adding", () => { foreach (var f in files) try { good.Add(Shop.Add(f)); } catch (Exception e) { bad.Add(Path.GetFileName(f) + "\n" + Friendly(e)); } }, () => { Page = Page.Mods; if (good.Count > 0) { kind = 1; scroll = 0; } if (bad.Count > 0) Ask("That mod wasn't added", string.Join("\n\n", bad.ToArray())); else Say(good[0] + " added."); }); return; }
@@ -135,7 +140,7 @@ namespace Glovebox {
 
     protected override void OnPaintBackground(PaintEventArgs e) { }
     protected override void OnResize(EventArgs e) { base.OnResize(e); Invalidate(); }
-    protected override void OnPaint(PaintEventArgs e) { Draw(e.Graphics, ClientSize.Width); }
+    protected override void OnPaint(PaintEventArgs e) { boxAt = RectangleF.Empty; Draw(e.Graphics, ClientSize.Width); PlaceBox(); }
     public void Draw(Graphics g, int width) {
       if (wood == null) { wood = MakeWood(); wall = MakeWall(); } k = width / (float)W; hits = new List<Hit>(); g.SmoothingMode = SmoothingMode.AntiAlias; g.TextRenderingHint = TextRenderingHint.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.HighQuality; g.InterpolationMode = InterpolationMode.HighQualityBilinear; g.Clear(Color.Black); g.ScaleTransform(k, k); g.DrawImage(wall, new RectangleF(0, 0, W, H), new RectangleF(0, 0, W, H), GraphicsUnit.Pixel);
       string now = Clock(); float cw = Wd(g, now, F(22)) + 16; Fill(g, new RectangleF(7, 5, cw, 27), 2, Color.FromArgb(235, Navy)); Tx(g, now, F(22), Orange, 15, 5); float tw = Wd(g, "Glovebox", F(28)); Tx(g, "Glovebox", F(28), Title, W - 16 - tw, 6, 0, Color.FromArgb(230, 40, 16, 4), 1.6f);
@@ -215,10 +220,21 @@ namespace Glovebox {
       else if (on == "Lag fixes") {
         Row(g, y, "Lag fixes", rev ? "Off, because RevaMP has its own." : "Fewer mirror redraws, shorter shadows, VSync off."); Pick(g, "lag", "Lag fixes", R, y + 6, rev || !S.TuneOn ? 0 : Same(S.Tune, Most()) ? 2 : 1, new[] { "Off", "Balanced", "Most frames" }, v => { S.TuneOn = v > 0; if (v > 0) { int cap = S.Tune.FrameCap; S.Tune = v == 2 ? Most() : new Tune(); S.Tune.FrameCap = cap; } SaveTune(); }, !rev); y += rh;
         int[] caps = { 0, 60, 120, 144 }; bool en = S.TuneOn && !rev; Row(g, y, "Frame cap", en ? "The most frames per second." : "Turn on lag fixes to use this."); Pick(g, "cap", "Frame cap", R, y + 6, Math.Max(0, Array.IndexOf(caps, S.Tune.FrameCap)), new[] { "Game's", "60", "120", "144" }, v => { S.Tune.FrameCap = caps[v]; SaveTune(); }, en); }
-      else { Row(g, y, "Version " + (Up == null ? "" : Updater.Tag(Up.Now)), newer ? "Version " + Updater.Tag(Up.Next) + " is out." : "Glovebox looks for updates when it opens and when you press Play."); if (newer) Btn(g, "upd", "Update now", R, y + 6, DoUpdate, false, Green); else if (Up != null) Btn(g, "upd", "Check for updates", R, y + 6, CheckUpdate); y += rh;
+      else { Row(g, y, "Version " + (Up == null ? "" : Updater.Tag(Up.Now)), newer ? "Version " + Updater.Tag(Up.Next) + " is out." : "It looks for updates when it opens and when you press Play."); if (newer) Btn(g, "upd", "Update now", R, y + 6, DoUpdate, false, Green); else if (Up != null) Btn(g, "upd", "Check for updates", R, y + 6, CheckUpdate); y += rh;
+        Row(g, y, "Update Glovebox by itself", S.AutoApp ? "A new version goes in when you open Glovebox." : "It only tells you when there's a new version."); OnOff(g, "autoApp", "Update Glovebox by itself", R, y + 6, S.AutoApp, v => { S.AutoApp = v; S.Save(); if (v && newer) DoUpdate(); }); y += rh;
+        Row(g, y, "Update mods by themselves", S.AutoMods ? "When Glovebox opens and before the game starts." : "Update them on the Mods page. Everyone you play with needs the same ones."); OnOff(g, "autoMods", "Update mods by themselves", R, y + 6, S.AutoMods, v => { S.AutoMods = v; S.Save(); if (v && Up != null) CheckUpdate(); }); y += rh;
         Row(g, y, "Language", "Auto takes the language of your computer."); Pick(g, "lang", "Language", R, y + 6, S.Lang, new[] { "Auto", "English", "\u0420\u0443\u0441\u0441\u043a\u0438\u0439" }, v => { S.Lang = v; S.Save(); Lang.Use(v, res); Invalidate(); }, true); y += rh;
-        Row(g, y, "GitHub", "The code, every mod, and how to make your own."); Btn(g, "git", "Open", R, y + 6, () => Web("")); y += rh;
-        Row(g, y, "Credits", "Fan-made, not from the game's developers."); Btn(g, "lic", "Open", R, y + 6, () => Ask("Credits", "The Long Drive is made by Genesz. Glovebox includes none of its files.\n\nLiberation Sans is under the SIL Open Font License. For the beta version: BepInEx by the BepInEx team, under the MIT license. It's a separate download. TLD RevaMP is by its own authors under GPL-3.0 and is downloaded from its GitHub page.")); } }
+        Row(g, y, "GitHub and credits", "The code, every mod, and who made what.", 440); float cr = Btn(g, "lic", "Credits", R, y + 6, () => Ask("Credits", "The Long Drive is made by Genesz. Glovebox includes none of its files.\n\nLiberation Sans is under the SIL Open Font License. For the beta version: BepInEx by the BepInEx team, under the MIT license. It's a separate download. TLD RevaMP is by its own authors under GPL-3.0 and is downloaded from its GitHub page.")); Btn(g, "git", "Open GitHub", cr, y + 6, () => Web("")); y += rh;
+        if (Ideas != null) { int left = Ideas.Left, wait = Ideas.Minutes; Tx(g, "Suggestions", F(16), White, 262, y + 4); float sx = 262 + Wd(g, "Suggestions", F(16)) + 12; Tx(g, left == 0 ? "That's all for today. You can send more tomorrow." : wait > 0 ? "You can send the next one in " + wait + (wait == 1 ? " minute." : " minutes.") : "Something to add or fix? " + left + " more today.", F(13), Grey, sx, y + 7, R - sx);
+          Btn(g, "send", "Send", R, y + 28, wait > 0 ? (Action)null : SendIdea, false, wait > 0 ? (Color?)null : Green); boxAt = new RectangleF(262, y + 28, R - 262 - Wd(g, "Send", F(15)) - 42, 548 - y - 34); } } }
+
+    // The box you type in is a real Windows text box, laid over the page while it shows.
+    public Suggest Ideas; RectangleF boxAt; TextBox box; public string Idea { get { return box == null ? "" : box.Text; } set { box.Text = value; } }
+    void PlaceBox() {
+      bool show = Ideas != null && !boxAt.IsEmpty && card == null && busy == null && !dropping; if (box == null) { if (!show) return; box = new TextBox { Multiline = true, MaxLength = Suggest.Most, BorderStyle = BorderStyle.FixedSingle, BackColor = C("1b1d22"), ForeColor = White, AccessibleName = "Suggestions", AcceptsReturn = true, Visible = false }; Controls.Add(box); }
+      if (show) { var r = new Rectangle((int)(boxAt.X * k), (int)(boxAt.Y * k), (int)(boxAt.Width * k), (int)(boxAt.Height * k)); if (box.Bounds != r) { box.Bounds = r; box.Font = new Font("Segoe UI", 14 * k, FontStyle.Regular, GraphicsUnit.Pixel); } } if (box.Visible != show) box.Visible = show; }
+    void SendIdea() { Try(() => { string t = Idea, u = Ideas.Page(t, Up == null ? "" : Updater.Tag(Up.Now)); OpenPage(u); Ideas.Sent(t); box.Text = ""; Ask("One more click", "Your browser has your suggestion filled in. Press the green button there to send it. You need a free GitHub account."); }); }
+    public Action<string> OpenPage = u => Process.Start(new ProcessStartInfo(u) { UseShellExecute = true });
 
     void DrawCard(Graphics g) {
       hits.Clear(); using (var b = new SolidBrush(Color.FromArgb(150, 0, 0, 0))) g.FillRectangle(b, 0, 0, W, H); float w = 560, bh = Wrap(g, card.Body, F(15), White, 0, 0, w - 48, false), h = 70 + bh + 74; var r = new RectangleF((W - w) / 2, (H - h) / 2, w, h); g.DrawImage(wood, r, new RectangleF(60, 30, w, Math.Min(h, 480)), GraphicsUnit.Pixel); Line(g, r, 1, Color.FromArgb(160, 0, 0, 0), 2); Tx(g, card.Title, F(22), White, r.X + 24, r.Y + 16, w - 48); Wrap(g, card.Body, F(15), White, r.X + 24, r.Y + 56, w - 48);
