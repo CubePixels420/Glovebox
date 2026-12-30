@@ -8,6 +8,7 @@
 - Force close no longer asks for administrator rights.
 - The app is in Russian on a Russian computer. Pick the language in Settings.
 - New: NOS. Put the bottle on the floor on the passenger side of any car and turn the valve: it purges through the hood. Then it gives more power and more revs in every gear when you floor it, for about two minutes. Fill it up again with a nitrous refill tank.
+- NOS: the purge comes out by the gap on the driver's side of the hood now, from a nearly flat nozzle. With the valve open the bottle loses 1 percent every three seconds.
 
 ## 1.8, December 29, 2026
 
