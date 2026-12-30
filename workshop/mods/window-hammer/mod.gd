@@ -1,5 +1,5 @@
 extends Node
-# Knows how the game keeps its broken windows, and puts them back.
+# Knows how the game keeps its broken windows, and puts them back. Shot door locks too.
 
 const DIR := "res://glovebox/mods/window-hammer/"
 const SCENE := DIR + "hammer.tscn"
@@ -19,7 +19,7 @@ func _ready() -> void:
 	_scene.pack(h)
 	h.free()
 	_scene.take_over_path(SCENE)
-	glovebox.add_item("Window hammer", SCENE, "Hold it, look at a broken window and click. The first tap puts the glass back, the second one takes the cracks away.", "Weapons")
+	glovebox.add_item("Window hammer", SCENE, "Hold it, look at a broken window and click. The first tap puts the glass back, the second one takes the cracks away. It fixes shot door locks too.", "Weapons")
 	glovebox.items[-1]["picture"] = DIR + "hammer.png"
 
 func _glass() -> Node:
@@ -29,6 +29,17 @@ func _glass() -> Node:
 
 # The nearest cracked or broken pane on this line.
 func find(from: Vector3, to: Vector3) -> Dictionary:
+	var pane := _pane(from, to)
+	for car in get_tree().get_nodes_in_group(&"vehicle"):
+		var l := car.get_node_or_null(^"GloveboxLocks")
+		if l == null or not l.has_method("broken_on") or (car as Node3D).global_position.distance_to(from) > 12.0:
+			continue
+		var hit: Dictionary = l.call("broken_on", from, to)
+		if not hit.is_empty() and (pane.is_empty() or from.distance_to(hit.at) < from.distance_to(pane.at) + 0.1):
+			return hit
+	return pane
+
+func _pane(from: Vector3, to: Vector3) -> Dictionary:
 	var g := _glass()
 	if g == null or (g.get("_state") as Dictionary).is_empty():
 		return {}
@@ -54,6 +65,11 @@ func find(from: Vector3, to: Vector3) -> Dictionary:
 	return best
 
 func tap(hit: Dictionary) -> void:
+	if hit.has("lock"):
+		if is_instance_valid(hit.lock):
+			hit.lock.call("mend", hit.door)
+		_sound(hit.at, true)
+		return
 	_mend(str(hit.key), hit.at)
 	var net := get_node_or_null(^"/root/Net")
 	if net and bool(net.call("is_online")):

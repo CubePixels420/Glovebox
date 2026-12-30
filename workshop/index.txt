@@ -136,12 +136,12 @@ file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec65244
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
-mod	locks	1.1	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. From outside you can only lock it, not unlock it, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
+mod	locks	1.2	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. From outside you can only lock it, not unlock it, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
 part	locks
 file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a8937440	6717
-file	locks	locks.gd	d8ce43a162d8534ae634fc32dbd8f4cf43460c7d2c7a4e5023da2eb68d3038f8	15989
+file	locks	locks.gd	e568a712b2411917267cec985282907aa9113484028b06db1c6a6bea6b2d51f5	17529
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
-file	locks	mod.txt	e93bd29904a4b4c4cbf6b0a3636417f49a7003910737583a7b7a60e098f20eea	368
+file	locks	mod.txt	f3c5792aa2461c973df3e24e6f747a3e7de6c68a49d9387e936c56cf185b9839	368
 mod	loose-guns	1.5	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
@@ -227,6 +227,11 @@ file	underglow	kit.gd	c11de32af13ccbfa86420baf7e2e372636fe2b0541274a727f95de2f72
 file	underglow	mod.gd	9ac8466ae3814865039db01de1ea003cb60e3e26255cffea0a60a3f3d7c6280f	2424
 file	underglow	mod.txt	96659336f8589ad035d250ac41bd7e1a7501eb044e8c534f64f4afdc030b2d23	269
 file	underglow	remote.gd	2e7e3c4539b2fcc92562ce4c61e81b222270366154ddde156b31e11b6ef7ab88	6862
+mod	van	1.0	Van with a solid partition	CubePixels420	A second version of the minivan: the wall between the front seats and the back has no window. It comes off and goes on like the ordinary one.
+part	van
+file	van	mod.gd	d831e185b501ded8ef06ad12a7a7401079ab3a061fc221150b985ec1a97fd291	3165
+file	van	mod.txt	29aa762a35eadfdc6245a147fa294791f64a12332c449c46d583e154a59e4f4a	222
+file	van	van.png	52da0757b49bad5912a2643b53b2cb57f700226c0cd806f03855f2cc82d3f7a6	30604
 mod	weather	1.3	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part	weather
 file	weather	cabin.gd	a6e273053effe287f661b3d2de03f84e3eb370a56a424487e8c98946c52169f2	2924
@@ -245,13 +250,13 @@ file	weld-torch	torch.gd	8e5ac48145dc03e4e561b658dbf131bd7b01a617c9e9069d7d22f11
 file	weld-torch	torch.glb	9b07acf5dd70f63b446f15097d69394ac50d0d80297b187cbc8b72b01df7e842	118404
 file	weld-torch	torch.png	43ad0a4161e9bd723500494b6e8b47d51c954b7e2395c09470b04a26199c4f39	42005
 file	weld-torch	weld.gd	eac0cea434f31e9622ecce983fc608ebfefc27e137653762d04d82fdd5291768	1989
-mod	window-hammer	1.0	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings.
+mod	window-hammer	1.1	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings, and it fixes shot door locks.
 part	window-hammer
-file	window-hammer	hammer.gd	74b8e06139c8dace1fdf2680907cb816e0d7b920cee8bb7710d57e5e649bfaf6	4079
+file	window-hammer	hammer.gd	81b932aa9420069a70d3e263b86ad43e7d20213ebcaee00954345e7c809a19cf	4131
 file	window-hammer	hammer.glb	09ce16cb8eb47eb6c7a6e6c0d3aeb929680b8747f2ded0447ea6f0b70e5d0d55	72516
 file	window-hammer	hammer.png	8b3a8089e95689de569d0d3cfb7921fafbf9274a3762ec919bf4012d5ed06373	32251
-file	window-hammer	mod.gd	37e17ec9d221091bcb1e60ed7af3c0b3a3e64f8b40ee177616a2b3c773a06858	4500
-file	window-hammer	mod.txt	d5fdf72472d54dd807d5ceb1862a3a35ee01e11461c5b22d40d53f24f6172143	225
+file	window-hammer	mod.gd	de765b1164434a56b399d2ad8aa5ae5c684c0149bed212bd64ed277f44388929	5173
+file	window-hammer	mod.txt	7ee437d044937d264b94468f6fb5d2bf9aef94597eab889bd9eb7300fae8cb7d	255
 mod	world	1.2	World	CubePixels420	Choose how often buildings, towers and shacks turn up along the road, and find the modded cars and items out in the world. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
 part	world
 file	world	mod.gd	f6ec14f776b7e25d9e74594593e9ff5152aac190aae7dbd1a2896e171aa81c65	4415
@@ -287,6 +292,7 @@ change	1.8, December 29, 2026	Fixed: the tow rope comes off. Look at the rope or
 change	1.8, December 29, 2026	Fixed: shooting a car doesn't push it or turn it over. The stututu starts with the turbo's squeal, and a quick tap on the gas gives a short one.
 change	1.8, December 29, 2026	NPC cars go away when nobody has moved them for two minutes. Sit at the wheel and the car is yours and stays. Tools has a Clear NPC cars button, and they drive with their lights on at night and in dust storms. Shooting a driver in the head through the windshield kills him. The machine pistol has one ammo box with four magazines in it. Dust storms stop at the mouth of a tunnel. The log says what was going on when a car loses a door or a window.
 change	1.8, December 29, 2026	Fixed: getting in, getting out or shutting the door of a car that stands still can't knock its doors off or break its windows.
+change	1.8, December 29, 2026	Every door on every van locks now, the sliding and rear ones too. New: a minivan with a solid wall behind the front seats, in the Vehicles list and out in the world. The window hammer fixes shot door locks.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

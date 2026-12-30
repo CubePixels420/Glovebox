@@ -1,0 +1,5 @@
+name=Van with a solid partition
+version=1.0
+author=CubePixels420
+about=A second version of the minivan: the wall between the front seats and the back has no window. It comes off and goes on like the ordinary one.
+part=yes

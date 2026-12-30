@@ -19,7 +19,7 @@ var broken := {}             # name of the door: true, its lock was shot and nev
 var _own := {}               # door: whether it can be taken off at all
 var _calm := 0.0             # seconds since it was going fast
 var _was := Vector3.INF
-var _fit := []               # per door: { door, pin, hole, pin_at, hole_at, side }
+var _fit := []               # per door: { door, pin, hole, pin_at, hole_at, out }
 var _aim := {}
 var _until := 0
 var _rattle := 0
@@ -89,19 +89,38 @@ static func _add(to: Node3D, m: Mesh, at := Vector3.ZERO) -> void:
 # Everything is worked out from the door's own shape: where its handle is, how thick it is there and how high the ledge is.
 func _place(o: VehicleOpening) -> void:
 	var tm := o.call("_own_triangles") as TriangleMesh
+	# Which way is outside: away from the middle of the car, straight through the door. Doors at the back face backwards.
+	var body: AABB = car.get("_body_box") if car.get("_body_box") is AABB else AABB()
+	var at := o.base * o.handle
+	var f := { door = o, out = Vector3(signf(at.x), 0, 0) }
+	_fit.append(f)
 	if tm == null:
 		return
-	var h := o.handle
-	var side := signf((o.base * h).x)         # which side of the car
-	var out := signf((o.base.basis.inverse() * Vector3(side, 0, 0)).x)      # and which way that is for the door, some are built turned round
-	var size := AABB()
-	var first := true
-	for b: Array in o._boxes:
-		var a: AABB = (b[1] as Transform3D) * AABB((b[0] as Vector3) * -0.5, b[0])
-		size = a if first else size.merge(a)
-		first = false
+	var faces := tm.get_faces()
+	var size := AABB(faces[0], Vector3.ZERO)
+	for v in faces:
+		size = size.expand(v)
+	# Everything below looks along the door's x axis. A door that's thin the other way, like one that slides, is turned first.
+	var turn := Basis()
+	if size.size.z < size.size.x:
+		turn = Basis(Vector3.UP, PI * 0.5)
+		for i in faces.size():
+			faces[i] = turn * faces[i]
+		tm = TriangleMesh.new()
+		if not tm.create_from_faces(faces):
+			return
+		size = Transform3D(turn, Vector3.ZERO) * size
+	var h := turn * o.handle
+	var through := (o.base.basis * turn.inverse() * Vector3.RIGHT).normalized()
+	through.y = 0.0
+	var mid := body.get_center()
+	var out := signf(through.dot((at - mid) * Vector3(1, 0, 1)))
+	if out == 0.0:
+		out = 1.0
+	f.out = (through * out).normalized()
 	var hinge := -signf(h.z - size.get_center().z)      # towards the hinge, along the door
-	var f := { door = o, side = side }
+	if hinge == 0.0:
+		hinge = 1.0
 	var p := _parts()
 	# Outside: the keyhole.
 	var key := _under_window(tm, h, out, out, hinge, [0.055, 0.07, 0.085, 0.10, 0.12, 0.15, 0.18])
@@ -115,7 +134,7 @@ func _place(o: VehicleOpening) -> void:
 		_add(core, p.slot, Vector3(0, 0.0036, 0))
 		hole.add_child(core)
 		o.add_child(hole)
-		hole.transform = _facing(key)
+		hole.transform = Transform3D(turn.inverse(), Vector3.ZERO) * _facing(key)
 		f.hole = hole
 	# Inside: a knob on the panel under the window, towards the back edge of the door.
 	var spot := _under_window(tm, h, out, -out, hinge, [0.04, 0.055, 0.07, 0.09, 0.12, 0.15])
@@ -130,9 +149,8 @@ func _place(o: VehicleOpening) -> void:
 		_add(stem, p.ball, Vector3(0, 0.024, 0))
 		pin.add_child(stem)
 		o.add_child(pin)
-		pin.transform = _facing(spot)
+		pin.transform = Transform3D(turn.inverse(), Vector3.ZERO) * _facing(spot)
 		f.pin = pin
-	_fit.append(f)
 
 static func _facing(spot: Array) -> Transform3D:
 	var n: Vector3 = spot[1]
@@ -213,7 +231,7 @@ func _inside(eye: Vector3) -> bool:
 	var at := car.to_local(eye)
 	for f: Dictionary in _fit:
 		var o: VehicleOpening = f.door
-		if o.mounted and o.amount < 0.5 and (at.x - (o.base * o.handle).x) * float(f.side) > -0.03:
+		if o.mounted and o.amount < 0.5 and (at - o.base * o.handle).dot(f.out) > -0.03:
 			return false
 	return true
 
@@ -301,10 +319,34 @@ func shot(from: Vector3, dir: Vector3, at: Vector3) -> bool:
 	_burst(best)
 	return true
 
+# The shot lock nearest to this line, for the hammer that fixes it.
+func broken_on(from: Vector3, to: Vector3) -> Dictionary:
+	var best := {}
+	var bd := 0.13
+	for f: Dictionary in _fit:
+		var o: VehicleOpening = f.door
+		if not o.mounted or not broken.has(str(o.name)):
+			continue
+		for p: Vector3 in ([(f.hole as Node3D).global_position] if f.has("hole") else []) + ([(f.pin as Node3D).global_position] if f.has("pin") else []) + [o.global_transform * o.handle]:
+			var d := Geometry3D.get_closest_point_to_segment(p, from, to).distance_to(p)
+			if d < bd:
+				bd = d
+				best = { lock = self, door = str(o.name), at = p }
+	return best
+
+func mend(door: String) -> void:
+	if not broken.has(door):
+		return
+	_claim()
+	broken.erase(door)
+	for f: Dictionary in _fit:
+		if str(f.door.name) == door:
+			_noise(f.door, 1.3)
+
 func _burst(f: Dictionary) -> void:
 	var o: VehicleOpening = f.door
 	var at: Vector3 = (f.hole as Node3D).global_position if f.has("hole") else o.global_transform * o.handle
-	var out: Vector3 = (f.hole as Node3D).global_basis.y if f.has("hole") else car.global_basis.x * float(f.side)
+	var out: Vector3 = (f.hole as Node3D).global_basis.y if f.has("hole") else car.global_basis * (f.out as Vector3)
 	if ResourceLoader.exists(SPARKS):
 		(load(SPARKS) as GDScript).call("burst", get_tree().current_scene, at + out * 0.01, out, 1.0)
 	_noise(o, 0.45)
