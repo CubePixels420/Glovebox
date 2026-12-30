@@ -696,4 +696,4 @@ Police: call off the chase	Полиция: отменить погоню
 Right click: sights	Правая кнопка: прицел
 Right click: zoom with the dot	Правая кнопка: приближение с точкой
 Police chases	Погони полиции
-How many minutes the police keep chasing you once they've seen you. Every time you shoot somebody it starts again.	Сколько минут полиция гонится за тобой, когда заметила. С каждым новым выстрелом в человека отсчёт начинается заново.
+How many minutes the police keep chasing you once they've seen you, however far you get. Every time you shoot somebody it starts again.	Сколько минут полиция гонится за тобой, когда заметила, как бы далеко ты ни уехал. С каждым новым выстрелом в человека отсчёт начинается заново.

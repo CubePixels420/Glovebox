@@ -46,6 +46,7 @@
 - Police: spawn a police car, a police car with an officer, or an officer on foot. Dev, Events has buttons to park one down the road, have them chase you and call it off. The Police multiplier in the World settings goes up to 5 and more of them can be around at once. Middle mouse button with a gun switches between the sights and the dot, and no longer loosens your grip on it.
 - Police cars have real black and white paint now instead of a shell that floated around the car. You can look out through the windshield banner from inside
 - The police chase you for 20 minutes (5 to 60 in the settings) and come up behind you again when you leave them far behind. Bullets go in through the back window and through seats, trim and whatever lies in the car
+- Police chases last 5 minutes (1 to 60 in the settings) and getting far away doesn't end them, not even off the road. Grenades, rockets and the rocket launcher are much rarer finds
 
 ## 1.7, December 29, 2026
 
