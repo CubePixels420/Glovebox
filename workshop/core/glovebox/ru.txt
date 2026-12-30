@@ -654,3 +654,17 @@ Slot 7	Ячейка 7
 Slot 8	Ячейка 8
 Dust storm strength	Сила пыльных бурь
 1 is the full thing: you can hardly see the front of your car. Lower is easier to drive in and lighter on the computer.	1 — полная сила: едва видно капот. Меньше — легче ехать и легче компьютеру.
+Police along the road	Полиция у дороги
+How many police cars are parked along the road. 1 is one every one and a half to three kilometers, 0 is none.	Сколько полицейских машин стоит у дороги. 1 — одна на полтора-три километра, 0 — ни одной.
+Park a police car	Поставить полицейскую машину
+Puts a parked police car beside the road ahead of you. Only the host can.	Ставит полицейскую машину у дороги впереди тебя. Может только хозяин игры.
+A police car is parked a bit further down the road.	Полицейская машина стоит чуть дальше по дороге.
+You shot somebody. The police are looking for you.	Ты кого-то застрелил. Полиция ищет тебя.
+The police heard you shoot.	Полиция услышала выстрел.
+The police have seen you. Stop, or get away.	Полиция тебя заметила. Остановись или уезжай.
+The police have given up looking for you.	Полиция перестала тебя искать.
+You got away from the police.	Ты ушёл от полиции.
+Aim down sights	Целиться через прицел
+Hold the right mouse button with a gun to look down its sights. Off: the right mouse button zooms in like in the normal game.	Держи правую кнопку мыши с оружием, чтобы смотреть через прицел. Выключено: правая кнопка приближает, как в обычной игре.
+One hand on the wheel	Одна рука на руле
+At the wheel with a gun in your hand, your left hand stays on the steering wheel.	За рулём с оружием левая рука остаётся на руле.

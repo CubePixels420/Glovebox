@@ -1,0 +1,555 @@
+extends Node
+# Police cars parked along the road, each with an officer in it. The host runs them, for everybody. They stay where they are, unless
+# somebody comes near who shot a person in the last five minutes.
+
+const MAN := "res://addons/tld_items/tld_munkas.tscn"
+const PEACEFUL := preload("res://addons/tld_items/tld_peaceful.gd")
+const LIVING := preload("res://addons/tld_items/tld_living.gd")
+const Livery := preload("livery.gd")
+const Dress := preload("dress.gd")
+const CAR := "res://addons/tld_items/cars/car05_full.tscn"
+const KEY := "glovebox_police"
+const WANTED := 300.0        # seconds
+const SPOTS := 150.0         # metres at which they notice somebody who's wanted
+const NEAR_SHOT := 30.0      # whoever fires this close to one of them doesn't have to hit anybody
+const LOSES := 300.0         # further away than this for a while and they've lost him
+const GONE := 650.0
+const PASSED := 450.0        # one that's parked goes when everybody is this far away
+const LEFT := 120.0          # seconds a car may stand about with nobody to it
+
+var glovebox: Node
+var often := 1.0
+var rows: Array[Dictionary] = []     # { car, man, pilot, still, at, far }
+var wanted := {}             # peer: { until, lost, chased }
+var _farmers: Node
+var _officer: PackedScene
+var _plain: PackedScene
+var Cruiser: GDScript
+var _t := 0.0
+var _place_t := 0.0
+var _marks: Array[float] = []   # where along the road there was one
+var _gap := randf_range(1500.0, 3000.0)
+var _health := {}            # person: how he was
+var _gun: Node               # the game's node for guns
+var _shots: Array[AudioStreamPlayer3D] = []
+
+func _ready() -> void:
+	var here := (get_script() as Script).resource_path.get_base_dir()
+	_farmers = get_node_or_null(^"/root/Glovebox/farmers")
+	if _farmers == null or _farmers.get("Man") == null or not ResourceLoader.exists(CAR):
+		glovebox.say("The police need the farmers mod, so there won't be any.")
+		return
+	Cruiser = load(here.path_join("cruiser.gd")) as GDScript
+	# The farmers' script sits at the path of the game's own. For a moment it goes back to its own, or the officer would be built on a second copy of it.
+	var man: GDScript = _farmers.get("Man")
+	var was := man.resource_path
+	man.take_over_path("res://glovebox/mods/farmers/man.gd")
+	var Officer := load(here.path_join("officer.gd")) as GDScript
+	man.take_over_path(was)
+	if Cruiser == null or Officer == null or not Cruiser.can_instantiate() or not Officer.can_instantiate():
+		glovebox.say("The police didn't load.")
+		Cruiser = null
+		return
+	_plain = load(MAN)
+	var one := _plain.instantiate()
+	one.set_script(Officer)
+	_officer = PackedScene.new()
+	_officer.pack(one)
+	one.free()
+	glovebox.add_slider("world/police", "Police along the road", "How many police cars are parked along the road. 1 is one every one and a half to three kilometers, 0 is none.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, "World")
+	glovebox.add_tool("Park a police car", func() -> void: get_node(^"/root/Core").call("toast", "A police car is parked a bit further down the road." if send() else "There's no room beside the road here. Try again a bit further on."), "Puts a parked police car beside the road ahead of you. Only the host can.")
+	var net := _net()
+	if net:
+		net.connect(&"big_message", _heard)
+
+func car_added(car: Node) -> void:
+	if car.scene_file_path != CAR:
+		return
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if is_instance_valid(car) and car.is_inside_tree() and not car.has_node(^"GloveboxPolice"):
+		var l := Livery.new()
+		l.name = "GloveboxPolice"
+		l.car = car
+		car.add_child(l)
+
+func _net() -> Node:
+	return get_node_or_null(^"/root/Net")
+
+func _online() -> bool:
+	return _net() != null and bool(_net().call("is_online"))
+
+func _host() -> bool:
+	return not _online() or bool(_net().call("is_server"))
+
+func _my_id() -> int:
+	return int(_net().call("my_id")) if _online() else 0
+
+func peer_of(p: Node) -> int:
+	var e := p.get_node_or_null(^"NetEntity")
+	return int(e.get("player_peer")) if e and _online() else 0
+
+# Guests aren't in the game's group of players, so they're looked up by their number.
+func _players() -> Array[Node3D]:
+	var out: Array[Node3D] = _farmers.call("_players")
+	if _online():
+		for peer: int in (_net().get("players") as Dictionary):
+			var p := _net().call("player_node", peer) as Node3D
+			if p and p.is_inside_tree() and not out.has(p):
+				out.append(p)
+	return out
+
+func player_of(peer: int) -> Node3D:
+	for p in _players():
+		if peer_of(p) == peer:
+			return p
+	return _net().call("player_node", peer) as Node3D if peer != 0 and _online() else null
+
+# ---------- who is wanted ----------
+
+# The gun code calls this in the game of whoever fired, when his bullet hits a person.
+func shot_somebody(o: Node) -> void:
+	var n := o
+	while n and not n.is_in_group(&"player") and not n.is_in_group(&"tld_munkas") and not n.has_node(^"HumanModel") and not _is_ours(n):
+		n = n.get_parent()
+	if n == null:
+		return
+	if _host():
+		accuse(_my_id())
+	else:
+		_net().call("send_big", 1, KEY, ["shot"])
+
+# A police car with its officer still about.
+func _is_ours(n: Node) -> bool:
+	var badge := n.get_node_or_null(^"GloveboxPolice")
+	return badge != null and badge.on and not n.has_meta(&"claimed")
+
+func accuse(peer: int, why := "You shot somebody. The police are looking for you.") -> void:
+	if often <= 0.0 or not _host() or Cruiser == null or PEACEFUL.on():
+		return
+	var had: bool = wanted.has(peer)
+	wanted[peer] = { until = Time.get_ticks_msec() / 1000.0 + WANTED, lost = 0.0, chased = had and wanted[peer].chased }
+	if not had:
+		_tell(peer, why)
+
+func acquit(peer: int, why: String) -> void:
+	if wanted.erase(peer) and why != "":
+		_tell(peer, why)
+
+func _tell(peer: int, text: String) -> void:
+	if peer == _my_id():
+		get_node(^"/root/Core").call("toast", text)
+	elif _online():
+		_net().call("send_big", peer, KEY, ["say", text])
+
+func _heard(sender: int, kind: String, v: Variant) -> void:
+	if kind != KEY or not v is Array or v.is_empty():
+		return
+	if v[0] is String and v[0] == "shot" and _host():
+		accuse(sender)
+	elif sender == 1 and v[0] is String and v[0] == "say" and v.size() == 2 and v[1] is String:
+		get_node(^"/root/Core").call("toast", (v[1] as String).left(120))
+	elif sender == 1 and v[0] is String and v[0] == "bang" and v.size() == 3 and v[1] is Vector3 and v[2] is Vector3 and get_tree().current_scene:
+		var sc := get_tree().current_scene as Node3D
+		show_shot(FloatingOrigin.to_local_of(sc, v[1]), FloatingOrigin.to_local_of(sc, v[2]))
+
+# Without the gun code's help, and for guests who don't have Glovebox: somebody drops in health right after somebody fired.
+func _look_for_crimes() -> void:
+	for m: Node in get_tree().get_nodes_in_group(&"tld_munkas"):
+		var h := float(m.get("health"))
+		var had: float = _health.get(m.get_instance_id(), h)
+		_health[m.get_instance_id()] = h
+		if h > had - 0.9:
+			continue
+		var fired := _just_fired()
+		var best: Node3D = null
+		var off := 0.35
+		for p: Node3D in fired:
+			var to: Vector3 = (m as Node3D).global_position + Vector3.UP * 1.1 - p.call("eye_position")
+			var a: float = to.angle_to(-(p.call("look_basis") as Basis).z)
+			if a < off or fired.size() == 1 and a < 1.2:
+				off = a
+				best = p
+		if best:
+			accuse(peer_of(best))
+	if _health.size() > 60:
+		_health.clear()
+	# Firing at a police car, or right next to one.
+	if rows.is_empty():
+		return
+	for p in _just_fired():
+		var eye: Vector3 = p.call("eye_position")
+		var dir := -(p.call("look_basis") as Basis).z
+		for r: Dictionary in rows:
+			if not is_instance_valid(r.man) or r.man.is_dead() or not is_instance_valid(r.car):
+				continue
+			var at := (r.car as Node3D).global_position + Vector3.UP * 0.3
+			var d := eye.distance_to(at)
+			if d < NEAR_SHOT or d < SPOTS and Geometry3D.get_closest_point_to_segment(at, eye, eye + dir * SPOTS).distance_to(at) < 1.6:
+				accuse(peer_of(p), "The police heard you shoot.")
+
+# Who has pulled a trigger in the last half second.
+func _just_fired() -> Array[Node3D]:
+	var now := Time.get_ticks_msec() / 1000.0
+	var out: Array[Node3D] = []
+	var all := []
+	for p in _players():
+		var it := p.get_node_or_null(^"Interactor")
+		if it and is_instance_valid(it.get("held")):
+			all.append([it.get("held"), p])
+	if _online():
+		for e: Node in (_net().get("entities") as Dictionary).values():
+			var b: Variant = e.get("body")
+			if is_instance_valid(b) and b is RigidBody3D and b.has_meta(&"fa_fired_t"):
+				all.append([b, player_of(int(e.get("owner_peer")))])
+	for a: Array in all:
+		if a[1] != null and (a[0] as Node).has_meta(&"fa_fired_t") and now - float((a[0] as Node).get_meta(&"fa_fired_t")) < 0.6 and not out.has(a[1]):
+			out.append(a[1])
+	return out
+
+# ---------- on the road ----------
+
+# One beside the road ahead of the player here, by hand.
+func send() -> bool:
+	if not _host() or Cruiser == null or _farmers.call("_road") == null or alive() >= 2:
+		return false
+	for p in _players():
+		if p.get("remote") == true:
+			continue
+		var w := FloatingOrigin.to_world_of(p, p.global_position)
+		var s: float = _farmers.call("_along", w, int(p.get_instance_id()))
+		var l: Array = _farmers.call("_line", s)
+		if Vector2(l[0].x - w.x, l[0].z - w.z).length() > 60.0:
+			return false
+		var on := 1.0 if (l[1] as Vector3).dot(-(p.call("look_basis") as Basis).z) >= 0.0 else -1.0
+		return _park_at(s, on, [70.0, 90.0, 110.0, 130.0, 50.0], p, false)
+	return false
+
+# While somebody travels, there's one every now and then, far enough ahead that nobody sees it appear.
+func _place() -> void:
+	if alive() >= 2:
+		return
+	var all: Array[float] = []
+	for p in _players():
+		var w := FloatingOrigin.to_world_of(p, p.global_position)
+		var s: float = _farmers.call("_along", w, int(p.get_instance_id()))
+		all.append(s)
+		if _marks.is_empty():
+			_marks.append(s - randf_range(0.0, 1000.0))
+		var l: Array = _farmers.call("_line", s)
+		var v: Vector3 = _farmers.call("_moving", p)
+		if v.length() < 2.0 or Vector2(l[0].x - w.x, l[0].z - w.z).length() > 60.0:
+			continue
+		var on := 1.0 if (l[1] as Vector3).dot(v) >= 0.0 else -1.0
+		if _marks.any(func(m: float) -> bool: return absf(m - (s + on * 350.0)) < _gap / often):
+			continue
+		if _park_at(s, on, [400.0, 375.0, 350.0, 325.0, 300.0], p, true):
+			return
+	_marks = _marks.filter(func(m: float) -> bool: return all.any(func(s: float) -> bool: return absf(m - s) < 6000.0))
+
+func _park_at(s: float, on: float, far: Array, p: Node3D, hide: bool) -> bool:
+	var seen: Variant = null
+	var at := 0.0
+	var way := on if randf() < 0.5 else -on
+	for d: float in far:
+		var xf: Variant = _verge(s + on * d, way, p)
+		if xf == null:
+			continue
+		if seen == null or hide and bool(_farmers.call("_hidden", xf)):
+			seen = xf
+			at = s + on * d
+			if not hide or bool(_farmers.call("_hidden", xf)):
+				break
+	if seen == null or not _put(seen):
+		return false
+	_marks.append(at)
+	_gap = randf_range(1500.0, 3000.0)
+	return true
+
+# A place beside the road, off the lane, level, with nothing on it.
+func _verge(s: float, way: float, p: Node3D) -> Variant:
+	var l: Array = _farmers.call("_line", s)
+	var dir := (l[1] as Vector3) * way
+	var at := FloatingOrigin.to_local_of(p, (l[0] as Vector3) + dir.cross(Vector3.UP).normalized() * 6.0)
+	var side := dir.cross(Vector3.UP).normalized()
+	var space := p.get_world_3d().direct_space_state
+	var ys: Array[float] = []
+	for o: Vector3 in [dir * 1.6 + side * 0.8, dir * 1.6 - side * 0.8, dir * -1.6 + side * 0.8, dir * -1.6 - side * 0.8]:
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at + o + Vector3.UP * 8.0, at + o + Vector3.DOWN * 12.0, Layers.WORLD))
+		if hit.is_empty() or (hit.normal as Vector3).y < 0.9:
+			return null
+		ys.append((hit.position as Vector3).y)
+	if ys.max() - ys.min() > 0.6:
+		return null
+	at.y = ys.max() + 0.9
+	var q := PhysicsShapeQueryParameters3D.new()
+	var b := BoxShape3D.new()
+	b.size = Vector3(2.6, 1.2, 6.0)
+	q.shape = b
+	q.transform = Transform3D(Basis.looking_at(dir, Vector3.UP), at + Vector3.UP * 0.6)
+	q.collision_mask = Layers.WORLD | Layers.VEHICLES | Layers.PROPS | Layers.CHARACTERS
+	return null if not space.intersect_shape(q, 1).is_empty() else Transform3D(Basis.looking_at(dir, Vector3.UP), at)
+
+func alive() -> int:
+	return rows.filter(func(r: Dictionary) -> bool: return is_instance_valid(r.man) and not r.man.is_dead()).size()
+
+func _put(xf: Transform3D) -> bool:
+	var car: Node3D = _farmers.call("_make", CAR, xf, { wear = 0, paint = 7 })
+	if car == null:
+		return false
+	# The game makes a farmer. Here, and only here, he gets an officer's head. The others only see how he looks.
+	_officer.take_over_path(MAN)
+	var man: Node3D = _farmers.call("_make", MAN, xf.translated_local(Vector3(-1.6, 0, 0)), { glovebox_police = true })
+	_plain.take_over_path(MAN)
+	if man == null or not man.has_method("on_duty"):
+		_farmers.call("_away", car)
+		_farmers.call("_away", man)
+		return false
+	man.set("mod", self)
+	man.set_meta(&"glovebox_police", true)
+	car.set_meta(&"glovebox_police", true)
+	for n: Node in [car, man]:
+		n.set_meta(&"keep_physics", true)
+	var pilot: Node3D = Cruiser.new()
+	pilot.name = "OfficerAtTheWheel"
+	pilot.car = car
+	pilot.man = man
+	pilot.farmers = _farmers
+	car.add_child(pilot)
+	man.pilot = pilot
+	car.set("fuel", 25.0 if car.get("fuel_cap") == null else float(car.get("fuel_cap")) * 0.7)
+	if "oil_cap" in car:
+		car.set("oil", float(car.get("oil_cap")))
+	man.sit(car)
+	pilot.park()
+	rows.append({ car = car, man = man, pilot = pilot, still = 0.0, at = car.global_position, far = 0.0 })
+	return true
+
+func _process(dt: float) -> void:
+	_t -= dt
+	if _t > 0.0 or Cruiser == null:
+		return
+	_t = 0.25
+	var sc := get_tree().current_scene
+	if sc == null or sc.get("menu_mode") == true:
+		rows.clear()
+		wanted.clear()
+		_marks.clear()
+		return
+	_put_on()
+	if not _host():
+		return
+	if _farmers.call("_road") == null:
+		rows.clear()
+		return
+	_look_for_crimes()
+	var now := Time.get_ticks_msec() / 1000.0
+	for peer: int in wanted.keys():
+		var p := player_of(peer)
+		if p == null or LIVING.dead(self, p) or PEACEFUL.on() or often <= 0.0:
+			acquit(peer, "")
+		elif now > wanted[peer].until:
+			acquit(peer, "The police have given up looking for you.")
+	for r: Dictionary in rows.duplicate():
+		_watch(r, 0.25)
+	for peer: int in wanted.keys():
+		_shake_off(peer, 0.25)
+	_place_t -= 0.25
+	if _place_t <= 0.0 and often > 0.0:
+		_place_t = 1.5
+		_place()
+
+# Whom this officer is after now: the nearest one who's wanted and close enough, and then he stays on him.
+func quarry_for(man: Node3D, now: Node3D) -> Node3D:
+	if now and is_instance_valid(now) and wanted.has(peer_of(now)):
+		return now
+	var best: Node3D = null
+	var near := SPOTS
+	for peer: int in wanted:
+		var p := player_of(peer)
+		if p and p.global_position.distance_to(man.global_position) < near:
+			near = p.global_position.distance_to(man.global_position)
+			best = p
+	return best
+
+func _watch(r: Dictionary, dt: float) -> void:
+	var lives: bool = is_instance_valid(r.man) and not r.man.is_dead()
+	if not is_instance_valid(r.car):
+		if lives and _far_from_all(r.man) > 80.0:
+			_farmers.call("_away", r.man)
+			lives = false
+		if not lives:
+			rows.erase(r)
+		return
+	var car := r.car as RigidBody3D
+	var badge := car.get_node_or_null(^"GloveboxPolice")
+	if badge and not badge.on:
+		badge.call("be", true, false)
+	# Somebody else at the wheel: it's his now.
+	var at: Variant = car.call("driver")
+	if at != null and not (lives and is_same(at, r.man)):
+		car.remove_meta(&"keep_physics")
+		car.set_meta(&"claimed", true)
+		if badge and badge.siren:
+			badge.call("be", true, false)
+		if is_instance_valid(r.pilot):
+			r.pilot.queue_free()
+		if lives:
+			r.man.pilot = null
+			r.man.car = null
+			r.car = null
+		else:
+			rows.erase(r)
+		return
+	var gap := _far_from_all(car)
+	var waits: bool = lives and is_instance_valid(r.pilot) and r.pilot.parked
+	r.far = r.far + dt if car.freeze and gap > 250.0 and not waits else 0.0
+	if gap > (PASSED if waits else GONE) or r.far > 4.0:
+		_farmers.call("_away", car)
+		if lives:
+			_farmers.call("_away", r.man)
+		rows.erase(r)
+		return
+	if not lives:
+		if badge and badge.siren:
+			badge.call("be", true, false)
+		if is_instance_valid(r.pilot):
+			r.pilot.queue_free()
+	r.still = 0.0 if car.global_position.distance_to(r.at) > 1.5 or lives and r.man.global_position.distance_to(car.global_position) < 80.0 else r.still + dt
+	if r.still == 0.0:
+		r.at = car.global_position
+	if r.still > LEFT:
+		_farmers.call("_away", car)
+		if lives:
+			_farmers.call("_away", r.man)
+		rows.erase(r)
+		return
+	if not lives:
+		return
+	# In the dark and in a dust storm he drives with his lights on.
+	_farmers.call("_lamps", car, r.man if at != null and not waits else null)
+	if waits and car.get("lights_on") == true:
+		car.set("lights_on", false)
+	var q := quarry_for(r.man, r.man.quarry)
+	r.man.quarry = q
+	if badge and badge.siren != (q != null):
+		badge.call("be", true, q != null)
+	if q == null:
+		return
+	var w: Dictionary = wanted[peer_of(q)]
+	if not w.chased:
+		w.chased = true
+		_tell(peer_of(q), "The police have seen you. Stop, or get away.")
+
+# Everybody who was after him is far behind, or gone from the road: after a while he's free.
+func _shake_off(peer: int, dt: float) -> void:
+	var w: Dictionary = wanted[peer]
+	var p := player_of(peer)
+	if not w.chased or p == null:
+		return
+	var near := INF
+	for o: Dictionary in rows:
+		if is_instance_valid(o.man) and not o.man.is_dead():
+			near = minf(near, o.man.global_position.distance_to(p.global_position))
+	w.lost = w.lost + dt if near > LOSES else 0.0
+	if w.lost > 20.0:
+		acquit(peer, "You got away from the police.")
+
+func _far_from_all(n: Node3D) -> float:
+	var gap := INF
+	for p in _players():
+		gap = minf(gap, p.global_position.distance_to(n.global_position))
+	return gap
+
+func officer_died(man: Node3D) -> void:
+	var near: Node3D = null
+	for p in _players():
+		if p.global_position.distance_to(man.global_position) < 60.0 and (near == null or p.global_position.distance_to(man.global_position) < near.global_position.distance_to(man.global_position)):
+			near = p
+	if near:
+		accuse(peer_of(near))
+	# He can't be shaken off any more. The next one has to see you first.
+	for peer: int in wanted:
+		wanted[peer].chased = rows.any(func(r: Dictionary) -> bool: return is_instance_valid(r.man) and not is_same(r.man, man) and not r.man.is_dead() and r.man.quarry != null and peer_of(r.man.quarry) == peer)
+
+# For the button that clears the road: everything of theirs that no player has taken.
+func clear() -> int:
+	var n := 0
+	for r: Dictionary in rows:
+		if is_instance_valid(r.man) and not r.man.is_dead():
+			_farmers.call("_away", r.man)
+		if is_instance_valid(r.car):
+			_farmers.call("_away", r.car)
+			n += 1
+	rows.clear()
+	return n
+
+# ---------- how they look and sound ----------
+
+# Everybody's game dresses the officers it can see.
+func _put_on() -> void:
+	for m: Node in get_tree().get_nodes_in_group(&"tld_munkas"):
+		if m.has_node(^"GloveboxOfficer"):
+			continue
+		var e := m.get_node_or_null(^"NetEntity")
+		var d: Variant = e.get("spawn_data") if e else null
+		if m.has_meta(&"glovebox_police") or d is Dictionary and d.has("glovebox_police"):
+			var x := Dress.new()
+			x.name = "GloveboxOfficer"
+			x.man = m
+			m.add_child(x)
+
+func guns() -> Node:
+	if not is_instance_valid(_gun) and get_tree().current_scene:
+		_gun = get_tree().current_scene.find_child("Firearm", true, false)
+	return _gun
+
+func bang(from: Vector3, to: Vector3) -> void:
+	show_shot(from, to)
+	if _online():
+		var sc := get_tree().current_scene as Node3D
+		_net().call("send_big", 0, KEY, ["bang", FloatingOrigin.to_world_of(sc, from), FloatingOrigin.to_world_of(sc, to)])
+
+func show_shot(from: Vector3, to: Vector3) -> void:
+	var sc := get_tree().current_scene
+	var f := guns()
+	if f == null or from.distance_to(to) < 0.3:
+		return
+	var a := AudioStreamPlayer3D.new()
+	var path := str((f.get("SOUNDS") as Dictionary).get("revolver", {}).get("shot", "")) if f.get("SOUNDS") is Dictionary else ""
+	if path != "" and ResourceLoader.exists(path):
+		a.stream = load(path)
+	a.unit_size = 14.0
+	a.max_distance = 400.0
+	if AudioServer.get_bus_index(&"Effects") >= 0:
+		a.bus = &"Effects"
+	var l := OmniLight3D.new()
+	l.light_color = Color(1.0, 0.8, 0.5)
+	l.light_energy = 5.0
+	l.omni_range = 6.0
+	var t := MeshInstance3D.new()
+	var b := BoxMesh.new()
+	b.size = Vector3(0.012, 0.012, minf(from.distance_to(to), 9.0))
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1.0, 0.85, 0.5, 0.75)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	b.material = m
+	t.mesh = b
+	t.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for n: Node3D in [a, l, t]:
+		sc.add_child(n)
+		n.global_position = from
+	var dir := (to - from).normalized()
+	t.look_at_from_position(from + dir * b.size.z * 0.5, to, Vector3.UP if absf(dir.y) < 0.98 else Vector3.RIGHT)
+	t.set_meta(&"tld_no_wear", true)
+	if a.stream:
+		a.finished.connect(a.queue_free)
+		a.play()
+	else:
+		a.queue_free()
+	var w := create_tween()
+	w.tween_property(t, "global_position", to - dir * b.size.z * 0.5, minf(from.distance_to(to) / 400.0, 0.12))
+	w.tween_callback(t.queue_free)
+	get_tree().create_timer(0.07).timeout.connect(l.queue_free)

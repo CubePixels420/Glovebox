@@ -41,6 +41,7 @@
 - Someone without Glovebox who flies in your game lands back where he took off, every time he tries. Glovebox settings, When someone flies without permission: tell me, kick them, or put them back. More Russian.
 - Fixed: settings with several choices were blank on the Glovebox page. Someone without Glovebox who flies in your game lands back where he took off, every time he tries: settings, When someone flies without permission. More Russian.
 - New: right click with a gun looks down its sights instead of the dot. Behind the wheel your left hand stays on the steering wheel while your right hand holds the gun. Two switches in the settings: Aim down sights, One hand on the wheel.
+- New: police. Their cars stand parked along the road with an officer inside and stay there. If you shot somebody in the last five minutes they come after you with lights and siren until you get away, five minutes pass or the officer dies. They're bad shots, a hit costs 30 health. How many: settings, World. Tools: Park a police car.
 
 ## 1.7, December 29, 2026
 
