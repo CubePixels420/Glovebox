@@ -16,6 +16,7 @@
 - New: supercharger and turbocharger for every engine. Take the engine out, hold the part, look at the engine and click. One supercharger and two turbos fit on one engine. R takes them off again. The supercharger whines, the turbo whistles, and its valve blows off when you let go of the gas.
 - New: save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars.
 - Turbo and supercharger: real recordings now, three blow-offs from a twin turbo car and the whine of a supercharged V8. The turbo's old whistle is gone.
+- The supercharger's whine is lower and deeper.
 
 ## 1.7, December 29, 2026
 
