@@ -1,5 +1,5 @@
 extends RigidBody3D
-# The box, the loose speaker and the amplifier. You carry them like anything else, and the left mouse button puts them down anywhere:
+# The box, the loose speaker and the amplifier. You carry them like anything else, and G puts them down anywhere:
 # trunk, back seat, truck bed, roof. They stay there and drive along. sound.gd works out what's in which car.
 
 const Look := preload("look.gd")

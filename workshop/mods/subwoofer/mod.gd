@@ -18,9 +18,9 @@ func _ready() -> void:
 		b.free()
 		p.take_over_path(DIR + k + ".tscn")
 		_scenes.append(p)
-	for i: Array in [["Subwoofer in a ported box", "box_sub", "box", "Put it anywhere in a car with the left mouse button: trunk, back seat, truck bed. It plays the bass of the car's radio, once there's an amplifier in the same car.", 0.45, ["Amplifier"]],
-			["Amplifier", "amp", "amp", "Powers the subwoofers in the car it's in. Put it anywhere in there with the left mouse button. The knob is the gain: how loud the bass is.", 0.35, []],
-			["Subwoofer", "sub", "sub", "Just the speaker. Hold it, look at an empty box and click to put it in.", 0.15, []],
+	for i: Array in [["Subwoofer in a ported box", "box_sub", "box", "Put it anywhere in a car with G: trunk, back seat, truck bed. It plays the bass of the car's radio, once there's an amplifier in the same car.", 0.45, ["Amplifier"]],
+			["Amplifier", "amp", "amp", "Powers the subwoofers in the car it's in. Put it anywhere in there with G. The knob is the gain: how loud the bass is.", 0.35, []],
+			["Subwoofer", "sub", "sub", "Just the speaker. Hold it, look at an empty box and press G to put it in.", 0.15, []],
 			["Ported sub box, empty", "box", "box", "Needs a subwoofer in it.", 0.1, []]]:
 		glovebox.add_item(i[0], DIR + i[1] + ".tscn", i[3], "Vehicle parts")
 		glovebox.items[-1]["picture"] = DIR + i[2] + ".png"
@@ -32,6 +32,10 @@ func _ready() -> void:
 	s.set_script(load(DIR + "sound.gd"))
 	s.name = "Sound"
 	add_child(s)
+	var k := Node.new()
+	k.set_script(load(DIR + "safe.gd"))
+	k.name = "Safe"
+	add_child(k)
 	var r := load(DIR + "radio.gd") as GDScript if ResourceLoader.exists(RADIO) else null
 	if r and r.can_instantiate():
 		r.take_over_path(RADIO)
