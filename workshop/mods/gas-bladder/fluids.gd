@@ -56,6 +56,20 @@ func gas_target(kind: String) -> Array:
 		return []
 	return [c, maxf(float(liq.get("size", 0.0)) - float(liq.get("amount", 0.0)), 0.0), (c as Node3D).global_position + Vector3.UP * 0.2]
 
+# An open fuel tank you aim at, for pee. The same list as above.
+func pee_target() -> Array:
+	var f := _aimed_filler()
+	if f.is_empty() or not (f[0] as Object).has_method("fill_at"):
+		return []
+	var g: Array = f[1]
+	return [f[0], maxf(float(g[5]) - float(g[4]), 0.0), g[1]] if g[0] == "fuel" and bool(g[2]) else []
+
+# What this engine runs on, so pee does too.
+func burns(car: Object) -> String:
+	if car.has_method("diesel_engine"):
+		return "diesel" if bool(car.call("diesel_engine")) else "fuel"
+	return "diesel" if car.get("_burns_diesel") == true else "fuel"
+
 func gas_into(what: Node, kind: String, litres: float) -> void:
 	if what.has_method("fill_at"):
 		what.call("fill_at", "fuel", kind, litres)

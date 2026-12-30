@@ -2,7 +2,9 @@ extends "res://addons/tld_items/tld_needs.gd"
 # The game's own needs, plus gas in the pee bar. The gas comes out first, and it's still gas.
 
 static var gas_on := true
+static var pee_on := true      # engines run on pee
 const SHADE := { "fuel": Color(0.45, 0.85, 0.25), "diesel": Color(0.55, 0.36, 0.12) }
+const OILY := 0.03           # what a two-stroke wants in it
 const EVERY := 0.05          # litres at a time go into the tank or onto the ground
 
 var gas := {}                # kind: litres
@@ -60,7 +62,8 @@ func _pee_on(dt: float) -> void:
 			break
 	_colour(kind)
 	if kind == "":
-		_flush()
+		_flush_gas()
+		_pee_in_tank(litres)
 		return
 	litres = minf(litres, float(gas[kind]))
 	gas[kind] = float(gas[kind]) - litres
@@ -77,11 +80,48 @@ func _pee_on(dt: float) -> void:
 	if float(_out[kind]) >= EVERY or gas_litres() <= 0.0005:
 		_give(kind, fl, to)
 
+# Ordinary pee, aimed at an open fuel tank: it goes in, and the engine takes it for what it burns.
+var _tank_l := 0.0
+var _tank_to: Array = []
+func _pee_in_tank(litres: float) -> void:
+	var fl := _fluids() if pee_on else null
+	var to: Array = fl.call("pee_target") if fl else []
+	if to.is_empty() or float(to[1]) <= 0.001:
+		_give_pee(fl)
+		return
+	_pee_l = 0.0             # it's in the tank, not on the ground
+	_tank_l += litres
+	_tank_to = to
+	if _stream:
+		var from := _stream.global_position
+		var way := (to[2] as Vector3) - from
+		way.y = 0.0
+		if way.length() > 0.05:
+			_stream.global_transform = Transform3D(Basis.looking_at(way.normalized()), from)
+	if _tank_l >= EVERY:
+		_give_pee(fl)
+	if not _said_pee:
+		_said_pee = true
+		Core.toast("Filling the tank with pee. The engine runs on it.")
+
+var _said_pee := false
+func _give_pee(fl: Node) -> void:
+	if fl and _tank_l > 0.0 and not _tank_to.is_empty() and is_instance_valid(_tank_to[0]):
+		var a := minf(_tank_l, float(_tank_to[1]))
+		var car := _tank_to[0] as Node
+		var oil := a * OILY if car.has_method("two_stroke") and bool(car.call("two_stroke")) else 0.0
+		fl.call("gas_into", car, fl.call("burns", car), a - oil)
+		if oil > 0.0:
+			fl.call("gas_into", car, "oil", oil)
+	_tank_l = 0.0
+	_tank_to = []
+
 func _pee_off() -> void:
 	super()
-	_flush()
+	_give_pee(_fluids())
+	_flush_gas()
 
-func _flush() -> void:
+func _flush_gas() -> void:
 	for k: String in _out.keys():
 		if float(_out[k]) > 0.0:
 			var fl := _fluids()
