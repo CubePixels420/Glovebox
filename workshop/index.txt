@@ -1,14 +1,14 @@
 glovebox-workshop	1
-core	1.8.2
+core	1.8.3
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	a44885e6ee3a6aa7cb50efec14450c34ea799abd7d9a862ff8f3c8ea5dfa422c	8822
+corefile	core	glovebox/loader.gd	1bc9e2db3288969d99cd153f6dc2680f4f62971b4fd0a78c092b9c6b4f6296a8	8822
 corefile	core	glovebox/menu.gd	d9d914aa95c20358fd5b7cdcc039de4dffb1c39a9bb1705391bef781969e5d43	24222
-corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
-corefile	core	glovebox/ru.txt	5b140a799b3acb2ae6dbe63038c639cbe984e6d94c093baa378566b4f5b1ccbc	63659
+corefile	core	glovebox/rights.gd	b8ba7c7db6a56663b0c9c72cebd731f68f079a050ad89a77ccc333180f412c62	22411
+corefile	core	glovebox/ru.txt	b0aebfedef4861f88b6122094f4dbe9529edad62a8d5e4d4db7c2420b86a9937	67231
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
@@ -313,6 +313,7 @@ change	1.8, December 29, 2026	New: a GLOVEBOX banner for the top of the windshie
 change	1.8, December 29, 2026	Fixed: the driver bot no longer says he's stuck in a sloping tunnel, and he gives enough gas to get going uphill.
 change	1.8, December 29, 2026	Fixed: shooting from a moving car, or at one, hits what you aim at. Before, the bullet landed up to half a metre off at speed, so drivers behind a window couldn't be hit.
 change	1.8, December 29, 2026	The windshield banner is a good deal thicker on every car except the Peel.
+change	1.8, December 29, 2026	Someone without Glovebox who flies in your game lands back where he took off, every time he tries. Glovebox settings, When someone flies without permission: tell me, kick them, or put them back. More Russian.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

@@ -38,6 +38,7 @@
 - Fixed: the driver bot no longer says he's stuck in a sloping tunnel, and he gives enough gas to get going uphill.
 - Fixed: shooting from a moving car, or at one, hits what you aim at. Before, the bullet landed up to half a metre off at speed, so drivers behind a window couldn't be hit.
 - The windshield banner is a good deal thicker on every car except the Peel.
+- Someone without Glovebox who flies in your game lands back where he took off, every time he tries. Glovebox settings, When someone flies without permission: tell me, kick them, or put them back. More Russian.
 
 ## 1.7, December 29, 2026
 
