@@ -668,3 +668,15 @@ Aim down sights	Целиться через прицел
 Hold the right mouse button with a gun to look down its sights. Off: the right mouse button zooms in like in the normal game.	Держи правую кнопку мыши с оружием, чтобы смотреть через прицел. Выключено: правая кнопка приближает, как в обычной игре.
 One hand on the wheel	Одна рука на руле
 At the wheel with a gun in your hand, your left hand stays on the steering wheel.	За рулём с оружием левая рука остаётся на руле.
+Hand grenade	Ручная граната
+Rocket launcher	Гранатомёт
+Rocket	Ракета
+Hold the left button: the pin comes out, and the longer you hold the further it goes. Let go to throw. It goes off after four seconds. The right button puts the pin back.	Держи левую кнопку: чека выдернута, и чем дольше держишь, тем дальше летит. Отпусти, чтобы бросить. Взрыв через четыре секунды. Правая кнопка возвращает чеку.
+Left click fires. R loads a rocket you look at or have in your inventory. Hold the right button to aim along the sights.	Левая кнопка стреляет. R заряжает ракету, на которую смотришь или которая в инвентаре. Держи правую кнопку, чтобы целиться.
+For the rocket launcher. One shot.	Для гранатомёта. Один выстрел.
+Explosions hurt cars	Взрывы повреждают машины
+Pick up: hand grenade	Взять: ручная граната
+Pick up: rocket	Взять: ракета
+Pick up: rocket launcher	Взять: гранатомёт
+Empty. Look at a rocket and press R	Пусто. Посмотри на ракету и нажми R
+No rocket here. Look at one, or have one in your inventory	Здесь нет ракеты. Посмотри на неё или держи в инвентаре
