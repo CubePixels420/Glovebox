@@ -98,7 +98,6 @@ func _input(event: InputEvent) -> void:
 			fire(holder())
 	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 		get_viewport().set_input_as_handled()
-		_right = event.is_pressed()
 	elif InputMap.has_action(&"tld_reload") and event.is_action_pressed(&"tld_reload", false):
 		get_viewport().set_input_as_handled()
 		load_one(holder())
@@ -185,17 +184,22 @@ func _process(dt: float) -> void:
 		_aim = 0.0
 		return
 	hint("launcher", "Left click fires, R loads, hold the right button to aim")
+	# Asked for, not waited for: something else may have taken the click itself.
+	_right = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and Core.mouse_should_be_captured()
 	_aim = move_toward(_aim, 1.0 if _right and _load_t < 0.0 else 0.0, dt * 5.0)
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or not who.has_method("carry_basis"):
 		return
 	var eye := Transform3D(who.call("carry_basis"), who.call("eye_position"))
+	# The camera sways a little in a car, and what counts is what you see through the sights.
+	if eye.origin.distance_to(cam.global_position) < 0.6:
+		eye = cam.global_transform.orthonormalized()
 	var k := smoothstep(0.0, 1.0, _aim)
 	var low := sin(PI * clampf(_load_t / LOAD, 0.0, 1.0)) if _load_t >= 0.0 else 0.0
 	var rel := Transform3D(Basis.from_euler(Vector3(0.10 * _kick * _kick - 0.30 * low, 0.16 * low, lerpf(-0.05, 0.0, k))),
 			HIP.lerp(AIM, k) + Vector3(-0.03 * low, -0.05 * low, 0.07 * _kick * _kick))
 	global_transform = eye * rel
-	set_meta(&"carried_rel", rel)
+	set_meta(&"carried_rel", Transform3D(who.call("carry_basis"), who.call("eye_position")).affine_inverse() * global_transform)
 	_hands(who)
 
 # Both hands on it. In a car you drive the left one stays on the wheel.

@@ -49,7 +49,7 @@ file	driver-bot	pilot.gd	96e1693949df74aa1ded8440e3ec4b0890a26ffabd63e8133866722
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
-mod	explosives	1.3	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
+mod	explosives	1.4	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part	explosives
 file	explosives	boom.ogg	50667a682edd810092c0990b331af1b4caf4755b3d58dc4add3f094e2449b1ad	35175
 file	explosives	boom_far.ogg	429843f4422dcec9e195cfdb6c780de171932afe90863dd844d90857f5fc2e90	21091
@@ -62,12 +62,12 @@ file	explosives	grenade.png	01f440b5a239545f6e33206da911852f0d7ddbd8dc12f77acfc8
 file	explosives	hurt.gd	a09b11a8fd6a93c5a75f4effd3235e088b7824f1277ec939fc33111994bcc633	10035
 file	explosives	item.gd	02f6fed766858d61ada9316d5d02a7819d3b79f505974748ddc467d436dedee9	3757
 file	explosives	launch.ogg	758ad8f5ba4a5de720faff6536de99b422e7493e05a5d3a272c5731f3822a9e0	15167
-file	explosives	launcher.gd	dc235fc9ea93849086ceda1fa7aaa4b524d50dbd63731f6a664c4a29daef9bc3	7449
+file	explosives	launcher.gd	389c7e4f6bfd922530ef2a9a4e8f7abdf45a2433b2e1ba92b45638080e188a83	7881
 file	explosives	launcher.glb	e168ba266aa524c4baaeb248166748c0aafa8b5d12aec000509eda0bd2d0dc2f	149668
 file	explosives	launcher.png	7778ccdc59924c153929958810444790e76749606413de75e5abe9491eaf8e36	28508
 file	explosives	load.ogg	da126e98f0b792b0dfc7a33f66b1e2b022e54bc85d280ebb7edbd5c6f3a581a7	8638
 file	explosives	mod.gd	76414134c6930a8f3ca68329efa80df3b08167b98557f9c93b6a71200a2e6aee	8162
-file	explosives	mod.txt	c9085f26f340f96c7d936dae06a69f9027c1e354f742f229c08996d8d5a9ec4f	260
+file	explosives	mod.txt	3af16ced89590ddf7ff0633e6749ee3c3ee474279e82c77962d31258e626e8ca	260
 file	explosives	ping.ogg	3727a1d05845039a10f07ffb9365e1ce773d3456b60d42d84941e21dc426eb43	7476
 file	explosives	puff.png	049338d64172ca8639f52ae572a71d8170a3b119813561558be34ae0479d0919	240939
 file	explosives	ring.ogg	c78a03bf8740330bd978759d3f97adc73f676174c2313efca844199f9cf23e34	20084
@@ -180,14 +180,14 @@ file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a893
 file	locks	locks.gd	bcd665e678fc92d3fdd57d0de6f7eef9c963bf8afe1831ed3a1e551afc542562	17492
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
 file	locks	mod.txt	f17c8f1b2a179eb7baaaaacc7ac9380c54c7eaefcff73fdb50cbffb010e8c519	357
-mod	loose-guns	1.8	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
+mod	loose-guns	1.9	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
 file	loose-guns	ammo_box.jpg	48c1a8efe805c4498df58323c494209d0f49d0c642b3740c8901502d8e03bcbf	96466
-file	loose-guns	firearm.gd	3b27ff6cae8255221b0d0961023e794e17d332d0044363845825622cc2b5e859	18345
+file	loose-guns	firearm.gd	4c7758712befaa762f9fac953bde87c835a71a19317b99558058c3da3d754ba2	20391
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	f2e46adfe0e2738d791cf5795aa54426e69cb57756db24e792ff998ad6385e60	3923
-file	loose-guns	mod.txt	ee61b7620b13e8847083d876f28d8d0c13ddc08c102e83a7803cd61bad31601b	280
+file	loose-guns	mod.txt	38f644eb25e915e02989052ce236f6fe75bbfa645e6e20fd4c11158ae86421c1	280
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -376,6 +376,8 @@ change	1.8, December 29, 2026	The rocket launcher's front sight is attached to i
 change	1.8, December 29, 2026	Undo after deleting a car brings back that same car with its parts, paint, fuel and mods, and everything that was in it or on it
 change	1.8, December 29, 2026	The RV can be cleaned inside and out with the wire brush or the sponge, and spray paint works on it
 change	1.8, December 29, 2026	Saving a car works: the folder for it couldn't be made in the real game. It saves the car you look at, with everything that lies in it, and shows a picture of it in the list
+change	1.8, December 29, 2026	The rocket launcher's sights stay in the middle in a car too, and aiming works from the first click
+change	1.8, December 29, 2026	Your hands hold the machine pistol by its grip and handguard
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

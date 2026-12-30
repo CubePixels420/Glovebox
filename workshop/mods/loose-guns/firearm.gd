@@ -24,6 +24,52 @@ func _pose(b: RigidBody3D, dt: float) -> void:
 		_hands(b, _grip(b, "RHPos", Vector3.ZERO))
 
 # Backwards along the barrel, which is how the game asks for it.
+# The game only shows the fingers how to close on the revolver. On the long guns it puts the wrist where the palm should be, so the
+# hand reached out past the grip. Each one: the middle of the grip, which way it runs down, and the middle of the wood in front.
+const GRIPS := {
+	"geppityu": [Vector3(0, -0.058, 0.208), Vector3(0, -1, 0.18), Vector3(0, 0.004, -0.10)],
+}
+const WRAP := [1.25, 1.40, 1.0]
+const TRIGGER := [0.40, 0.95, 0.70]
+const PULLED := [0.52, 1.20, 0.90]
+
+func _hands(b: RigidBody3D, grip: Vector3) -> void:
+	super(b, grip)
+	var g: Array = GRIPS.get(str(_w(b).get("kind", "")), [])
+	var gp := get_parent().get_node_or_null(^"Grab/Grip")
+	if g.is_empty() or gp == null:
+		return
+	var bb := b.global_basis.orthonormalized()
+	var down := (bb * (g[1] as Vector3)).normalized()
+	var fwd := -bb.z
+	fwd = (fwd - down * fwd.dot(down)).normalized()
+	var right := bb.x
+	var pull := 1.0 if _pulling else 0.0
+	var index := []
+	for j in 3:
+		index.append(lerpf(TRIGGER[j], PULLED[j], pull))
+	var mid := b.to_global(g[0])
+	var poses := { r = [mid + right * 0.030 - fwd * 0.066 + down * 0.012, (fwd - right * 0.08).normalized(), -right, index, WRAP, 0.5] }
+	if not (_r_down or _fr(b) > 0.05):
+		var at := b.to_global(g[2])
+		poses.l = [at - right * 0.034 - fwd * 0.058 - bb.y * 0.036, (fwd + right * 0.12 + bb.y * 0.16).normalized(), (right + bb.y * 0.45).normalized(), WRAP, WRAP, 0.45]
+	var si := player.find_children("*", "CharacterStandIn", true, false)
+	var hands: Array = si[0].get("hands") if not si.is_empty() else []
+	for i in 2:
+		var side := "r" if i == 1 else "l"
+		if not poses.has(side) or i == 0 and _left_busy():
+			poses.erase(side)
+			continue
+		var p: Vector3 = poses[side][0]
+		(player.get("hand_anchor") as Array)[i] = b
+		(player.get("hand_local") as Array)[i] = b.to_local(p)
+		if i < hands.size() and is_instance_valid(hands[i]):
+			(hands[i] as Node3D).global_position = p
+		poses[side] = (poses[side] as Array).slice(1)
+	gp.set("hands", 2)
+	gp.set("poses", poses)
+	gp.set("poses_frame", Engine.get_process_frames())
+
 func cam_fwd() -> Vector3:
 	var b := _loose()
 	return b.global_basis.z.normalized() if b else super()
