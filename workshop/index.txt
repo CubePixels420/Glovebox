@@ -49,7 +49,7 @@ file	driver-bot	pilot.gd	96e1693949df74aa1ded8440e3ec4b0890a26ffabd63e8133866722
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
-mod	explosives	1.2	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
+mod	explosives	1.3	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part	explosives
 file	explosives	boom.ogg	50667a682edd810092c0990b331af1b4caf4755b3d58dc4add3f094e2449b1ad	35175
 file	explosives	boom_far.ogg	429843f4422dcec9e195cfdb6c780de171932afe90863dd844d90857f5fc2e90	21091
@@ -63,11 +63,11 @@ file	explosives	hurt.gd	a09b11a8fd6a93c5a75f4effd3235e088b7824f1277ec939fc331119
 file	explosives	item.gd	02f6fed766858d61ada9316d5d02a7819d3b79f505974748ddc467d436dedee9	3757
 file	explosives	launch.ogg	758ad8f5ba4a5de720faff6536de99b422e7493e05a5d3a272c5731f3822a9e0	15167
 file	explosives	launcher.gd	dc235fc9ea93849086ceda1fa7aaa4b524d50dbd63731f6a664c4a29daef9bc3	7449
-file	explosives	launcher.glb	0c7b2c6dbee8ce9798dd40bcfd028a613d160f8f33c508ca9cbde0936d313711	147844
+file	explosives	launcher.glb	e168ba266aa524c4baaeb248166748c0aafa8b5d12aec000509eda0bd2d0dc2f	149668
 file	explosives	launcher.png	7778ccdc59924c153929958810444790e76749606413de75e5abe9491eaf8e36	28508
 file	explosives	load.ogg	da126e98f0b792b0dfc7a33f66b1e2b022e54bc85d280ebb7edbd5c6f3a581a7	8638
 file	explosives	mod.gd	76414134c6930a8f3ca68329efa80df3b08167b98557f9c93b6a71200a2e6aee	8162
-file	explosives	mod.txt	fbf581c19261231e5380a4a96cf1a309c45618063ea40341e9574d9850b92d84	260
+file	explosives	mod.txt	c9085f26f340f96c7d936dae06a69f9027c1e354f742f229c08996d8d5a9ec4f	260
 file	explosives	ping.ogg	3727a1d05845039a10f07ffb9365e1ce773d3456b60d42d84941e21dc426eb43	7476
 file	explosives	puff.png	049338d64172ca8639f52ae572a71d8170a3b119813561558be34ae0479d0919	240939
 file	explosives	ring.ogg	c78a03bf8740330bd978759d3f97adc73f676174c2313efca844199f9cf23e34	20084
@@ -369,6 +369,7 @@ change	1.8, December 29, 2026	Police chases last 5 minutes (1 to 60 in the setti
 change	1.8, December 29, 2026	A driver who's shot dead stays in his seat: he hangs over the wheel and the car goes wherever his weight and his foot take it. Pull him out if you want the car. Farmers come on a motorbike now and then
 change	1.8, December 29, 2026	In a police car H turns the lights and siren on and off. It has no horn any more
 change	1.8, December 29, 2026	You can see through the rocket launcher's sights: the back one is an open notch instead of a solid plate, with the same slight zoom as the other guns and without the dot
+change	1.8, December 29, 2026	The rocket launcher's front sight is attached to its post
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

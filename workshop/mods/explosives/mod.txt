@@ -1,5 +1,5 @@
 name=Grenades and rocket launcher
-version=1.2
+version=1.3
 author=CubePixels420
 about=Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part=yes

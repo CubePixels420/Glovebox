@@ -50,6 +50,7 @@
 - A driver who's shot dead stays in his seat: he hangs over the wheel and the car goes wherever his weight and his foot take it. Pull him out if you want the car. Farmers come on a motorbike now and then
 - In a police car H turns the lights and siren on and off. It has no horn any more
 - You can see through the rocket launcher's sights: the back one is an open notch instead of a solid plate, with the same slight zoom as the other guns and without the dot
+- The rocket launcher's front sight is attached to its post
 
 ## 1.7, December 29, 2026
 
