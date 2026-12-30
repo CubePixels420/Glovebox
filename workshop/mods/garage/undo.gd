@@ -191,7 +191,8 @@ func back(all: Array) -> void:
 		if not k.has("car") and not done.has(k.path):
 			_again(k, Transform3D(Basis(k.rot as Quaternion), _local(k.pos)), done)
 
-func _car_back(k: Dictionary, done: Dictionary) -> void:
+# With "fresh" it's another car from the same record, so nothing in the world is taken for one of its things.
+func _car_back(k: Dictionary, done: Dictionary, fresh := false) -> void:
 	var sc := get_tree().current_scene as Node3D
 	var xf := Transform3D(Basis(k.rot as Quaternion), _local(k.pos))
 	var d: Dictionary = (k.car as Dictionary).duplicate(true)
@@ -199,7 +200,7 @@ func _car_back(k: Dictionary, done: Dictionary) -> void:
 	var car := garage.call("put", d, xf) as RigidBody3D
 	if car == null:
 		return
-	if not _online() and not sc.has_node(NodePath(str(k.name))):
+	if not fresh and not _online() and not sc.has_node(NodePath(str(k.name))):
 		car.name = k.name          # its loose parts and its welds know it by that
 	car.reset_physics_interpolation()
 	var now := str(sc.get_path_to(car))
@@ -208,7 +209,7 @@ func _car_back(k: Dictionary, done: Dictionary) -> void:
 	for r: Dictionary in k.things:
 		if done.has(r.path):
 			continue
-		var b := sc.get_node_or_null(NodePath(str(r.path))) as RigidBody3D
+		var b := sc.get_node_or_null(NodePath(str(r.path))) as RigidBody3D if not fresh else null
 		var at: Transform3D = xf * (r.rel as Transform3D)
 		if b and not b.is_queued_for_deletion():
 			if not _lies_about(b, xf.origin):
@@ -220,6 +221,9 @@ func _car_back(k: Dictionary, done: Dictionary) -> void:
 		elif r.has("ride"):
 			continue
 		else:
+			if fresh and r.has("thing"):
+				r = r.duplicate(true)
+				r.thing.id = _new_id(str(r.thing.id))
 			b = _again(r, at, done, k.path, now)
 			if b == null:
 				continue
@@ -261,6 +265,18 @@ func _settle(car: RigidBody3D, held: Array, k: Dictionary, done: Dictionary) -> 
 	if torch and is_instance_valid(car):
 		for a: String in k.welds:
 			torch.call("_put", str(done.get(a, a)), _moved(str(k.welds[a][0]), done), k.welds[a][1])
+
+# Items are known by their names. A copy gets one of its own, in the same form.
+func _new_id(was: String) -> String:
+	var things := Things.of(get_tree().current_scene)
+	var made := RegEx.create_from_string("^(.+)_m\\d+_\\d+_\\d+$").search(was)
+	if made and things:
+		return str(things.call("new_id", made.get_string(1)))
+	var out := was
+	while things and things.has_node(NodePath(out)):
+		var loot := RegEx.create_from_string("^(.+_)\\d{10}$").search(was)
+		out = loot.get_string(1) + str(randi_range(1000000000, 2147483000)) if loot else str(things.call("new_id", was))
+	return out
 
 static func _moved(p: String, done: Dictionary) -> String:
 	for was: String in done:

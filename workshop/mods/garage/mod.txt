@@ -1,5 +1,5 @@
 name=Saved cars
-version=1.1
+version=1.2
 author=CubePixels420
-about=Save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
+about=Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
 part=yes

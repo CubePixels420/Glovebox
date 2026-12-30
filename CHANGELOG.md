@@ -53,6 +53,7 @@
 - The rocket launcher's front sight is attached to its post
 - Undo after deleting a car brings back that same car with its parts, paint, fuel and mods, and everything that was in it or on it
 - The RV can be cleaned inside and out with the wire brush or the sponge, and spray paint works on it
+- Saving a car works: the folder for it couldn't be made in the real game. It saves the car you look at, with everything that lies in it, and shows a picture of it in the list
 
 ## 1.7, December 29, 2026
 

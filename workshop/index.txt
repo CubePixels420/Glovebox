@@ -1,14 +1,14 @@
 glovebox-workshop	1
-core	1.8.9
+core	1.8.10
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	2101af56cc4fcbe496bccffe0bc9c288d0da61faef58bdac115909c859da6f72	8822
+corefile	core	glovebox/loader.gd	7f75026217a2321e533f0bbf178d58dde7e6439ec674126d8621490a9e9ac5ce	8823
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	721835404ad10925710d55ff86c139a57fd8a71faeb8c91aebe2b53beedab607	73390
+corefile	core	glovebox/ru.txt	8f1c41d641d49dcb99a70e982d6de77ea0ab79a16996c9607820e310c444aab7	74003
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
@@ -141,11 +141,12 @@ file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f
 file	fps-boost	mod.gd	dab05f0e9ad9185fe6975ded1f50f53337dbf68d2680edc1951c4f8cb4e1b0e1	13181
 file	fps-boost	mod.txt	3dbf331378467408a3d7220af7ef71f87f2eaa101b199a7c7b3ffde8a159df33	237
 file	fps-boost	rest.gd	649191a4b7b2488af7e4cecdc2b2c24e566dd62e6c8acc037213bc4741cc2ed9	3311
-mod	garage	1.1	Saved cars	CubePixels420	Save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
+mod	garage	1.2	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
 part	garage
-file	garage	mod.gd	51f5a4f2b74dd38ce373a797a9cc798953edbaa7bcbee3432cc2813f4d578a2a	10585
-file	garage	mod.txt	bc465945d80254ed65336b3075f56c97b2d657713b9a4aba5ffdbb6a05b5e4c7	279
-file	garage	undo.gd	bcfdb5343da0cd5dece5b47ba16344f745314652ae4486e02222fed9a2149a28	15138
+file	garage	mod.gd	a44b08dd3306e0bdebfa34d73c986a1b63f39a16bca13b803ef3c6cd60c5c985	13911
+file	garage	mod.txt	11975aefb38846fcc61a148530f6c205999d0bb7e35c8494a3f441b9cadcfbe6	355
+file	garage	shot.gd	8491ce5d224f451eb70a78167b5103de790b3719a05bcbf29ebe1daa14054a09	3246
+file	garage	undo.gd	d8dd6c4556d348e97315f4770e77d5435f98a4c2a1885693d14d29400a57c5aa	15985
 mod	gas-bladder	1.1	Gas bladder	CubePixels420	Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back. Engines run on pee too: aim at an open fuel tank.
 part	gas-bladder
 file	gas-bladder	fluids.gd	1393d8313e205cad294485b59675ce1cd29f85770d87a678deaf08ba548b3864	3600
@@ -374,6 +375,7 @@ change	1.8, December 29, 2026	You can see through the rocket launcher's sights: 
 change	1.8, December 29, 2026	The rocket launcher's front sight is attached to its post
 change	1.8, December 29, 2026	Undo after deleting a car brings back that same car with its parts, paint, fuel and mods, and everything that was in it or on it
 change	1.8, December 29, 2026	The RV can be cleaned inside and out with the wire brush or the sponge, and spray paint works on it
+change	1.8, December 29, 2026	Saving a car works: the folder for it couldn't be made in the real game. It saves the car you look at, with everything that lies in it, and shows a picture of it in the list
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
