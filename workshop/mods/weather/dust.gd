@@ -42,6 +42,9 @@ var _lit := 0.6              # how light it is
 var _seen := Vector3.INF
 var _going := Vector3.ZERO
 var _gust := 0.0
+var _under := 0.0            # 1 deep in a tunnel: no storm in there
+var _under_t := 0.0
+var _under_to := 0.0
 
 func _ready() -> void:
 	process_priority = 200       # after the game has set its own fog and light for this frame
@@ -153,9 +156,36 @@ func _process(dt: float) -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	# Mostly it rages. Now and then a wall of sand comes through on top of that, or it lets up for a moment.
 	_gust = clampf(0.55 + 0.26 * sin(t * 0.41) + 0.18 * sin(t * 1.07 + 1.3) + 0.35 * pow(maxf(sin(t * 0.13 + 0.7), 0.0), 6.0), 0.0, 1.2)
+	_tunnel(dt)
 	_blow(dt)
 	_haze(dt)
 	_hear(dt)
+
+# How far into a tunnel you are. It blows in a little at the mouth and it's clear after some thirty metres.
+func _tunnel(dt: float) -> void:
+	_under_t -= dt
+	if _under_t <= 0.0:
+		_under_t = 0.12
+		_under_to = 0.0
+		var cam := get_viewport().get_camera_3d()
+		var road := get_tree().current_scene.get_node_or_null(^"Road")
+		if cam and road and road.get("tunnels") == true and road.has_method("_tunnels_in") and road.has_method("_nearest") and road.get("_started") != false:
+			var w := FloatingOrigin.to_world_of(cam, cam.global_position)
+			var s := float(road.call("_nearest", 779777, w)) * 100.0
+			var l: Array = []
+			for i in 4:
+				var k := floori(s / 100.0)
+				l = road.call("_line", k, s / 100.0 - float(k))
+				var dir := ((l[1] as Vector3) * Vector3(1, 0, 1)).normalized()
+				s += clampf(((w - (l[0] as Vector3)) * Vector3(1, 0, 1)).dot(dir), -60.0, 60.0)
+			var off := (w - (l[0] as Vector3)) * Vector3(1, 0, 1)
+			if off.length() < 9.0 and absf(w.y - (l[0] as Vector3).y) < 9.0:
+				for t: Array in road.call("_tunnels_in", s - 40.0, s + 40.0):
+					_under_to = maxf(_under_to, clampf((minf(s - float(t[0]), float(t[1]) - s) + 3.0) / 28.0, 0.0, 1.0))
+	_under = move_toward(_under, _under_to, dt * 0.9)
+
+func inside() -> float:
+	return _under
 
 # ---------- what flies about ----------
 
@@ -169,7 +199,7 @@ func _blow(dt: float) -> void:
 	if dt > 0.0 and _seen != Vector3.INF and c.distance_to(_seen) < 20.0:
 		_going = _going.lerp((c - _seen) / dt * Vector3(1, 0, 1), 1.0 - exp(-4.0 * dt))
 	_seen = c
-	var k := smoothstep(0.25, 1.0, level)
+	var k := smoothstep(0.25, 1.0, level) * (1.0 - _under)
 	var ahead := _going.limit_length(45.0)
 	_grains.global_position = c - wind * 14.0 + ahead * 0.8
 	_clouds.global_position = c - wind * 22.0 + ahead * 1.6
@@ -209,7 +239,7 @@ func _ground(c: Vector3, dt: float) -> float:
 func _physics_process(_dt: float) -> void:
 	if level < 0.3 or strong <= 0.0:
 		return
-	var k := smoothstep(0.3, 1.0, level) * strong
+	var k := smoothstep(0.3, 1.0, level) * strong * (1.0 - _under)
 	for v: Node in get_tree().get_nodes_in_group(&"vehicle"):
 		var b := v as RigidBody3D
 		if b == null or b.freeze or b.sleeping or v.get("_remote") == true or not v.has_method("driver") or v.call("driver") == null:
@@ -311,7 +341,7 @@ func _haze(dt: float) -> void:
 	if follows:
 		var vd := float(terrain.get("view_distance"))
 		_fog_was = Vector2(vd * 0.5, vd)
-	var k := smoothstep(0.0, 1.0, level)
+	var k := smoothstep(0.0, 1.0, level) * (1.0 - _under)
 	# Distances shrink evenly to the eye when they shrink by the same factor, not by the same metres.
 	var sees := lerpf(SEES.x * 1.5, SEES.y, clampf(strong, 0.0, 1.0)) * (1.45 - 0.62 * _gust)
 	var far := _fog_was.y * pow(sees / maxf(_fog_was.y, sees), k)
@@ -346,7 +376,7 @@ func _hear(dt: float) -> void:
 			a.bus = bus
 		if a.stream and not a.playing:
 			a.play()
-	var k := smoothstep(0.0, 1.0, level)
+	var k := smoothstep(0.0, 1.0, level) * (1.0 - 0.88 * _under)
 	var in_car: float = mod.within
 	# Shut the door and it's a different world: the wind drops away, and there's only sand ticking on the metal.
 	_howl.volume_db = linear_to_db(maxf(k, 0.0001)) + lerpf(-1.0, 6.0, clampf(_gust, 0.0, 1.0)) * k - 10.0 * in_car

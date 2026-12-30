@@ -29,10 +29,11 @@ part	car-paint
 file	car-paint	coat.gd	82dffbeceee0336ad130b17cc26c223d5c3a9ed6a485365eb05f6d321d98b495	3526
 file	car-paint	mod.gd	072473df0b4648c761196fe92d29b73fc0a08ad3e4f294ce84eaaed133e45bc5	2846
 file	car-paint	mod.txt	18ca35795a3780aad762093b3eba3ddebcc62bbedb3f46ff97ebd94a476be707	178
-mod	crash	1.3	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
+mod	crash	1.4	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
 part	crash
-file	crash	mod.gd	88fd82a94e1dbd2a16f770bfebde02d6b332b797c4916f74a27fdb130dff319c	9453
-file	crash	mod.txt	fd026aafcfd31cca5ea281113e485072d5f80a561cba83ecb1320ea00b4935eb	189
+file	crash	mod.gd	44cf2698a3a75be7d5c11161bb4cd9567de4e0f1d2afa50418af0a2a7294359b	9693
+file	crash	mod.txt	9abee5dd439dfd1f023adca9acf0b58069371e0330f5ed3611f66fb4f632055b	189
+file	crash	witness.gd	ee3c12c42738054000e04e2fb2883de9c3b7b56203a4ea6148abbd52933e1462	3314
 mod	doors	1.3	Hand doors	CubePixels420	Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.
 part	doors
 file	doors	mod.gd	6cb5626e4b0d3182f04bbdd58e046616f213acaeaeade0820a00571b8e719dee	5171
@@ -48,11 +49,11 @@ file	driver-bot	pilot.gd	31abde8e6486423d104c8bd97261f5e4d23f4606d4e19c932c32bd9
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	4121019d3657bf8b0a11423988c90eccdfd1262abc2f330657378f0cc9d38650	7232
-mod	farmers	1.2	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
+mod	farmers	1.3	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
 part	farmers
 file	farmers	man.gd	87588f12ed9431d1a604badf8f6d4302251d9a44dcef465475d4d265c1ee4a9b	12029
-file	farmers	mod.gd	60a2248872b7eba51a87c42e600a58478856eb1f2776c2f13fadfde867118158	22634
-file	farmers	mod.txt	1355fdd2b035b12ebb813339afab23602a7b4c32c3595bccbdf62c806c11a200	393
+file	farmers	mod.gd	723b117262067970938d4f011616b0fe518f1f9859eb87f4ca278c68e282a489	26527
+file	farmers	mod.txt	adfd56e9355ea2107d2ed1b4941c68ea0fbd76be5074cbe8d66d93b2e1917e4f	393
 file	farmers	wheel.gd	be3a05f7080437b1783fb9ef595ad6a5e90c8e56252d803d353c93dfd006c21a	2748
 mod	fast-parts	3.1	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
@@ -125,12 +126,12 @@ file	hornet-spray	mod.txt	bb11d01b98abb4500dfdde6bbb1701e03830ca8acb7286c1ab6c8c
 mod	hose-mod	1.17	Hose Mod	CubePixels420 with Codex	Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
 file	hose-mod	mod.gd	ea32949248e62e86459138bc0a403a43246abfe01c840b491b3b932c48a24885	17717
 file	hose-mod	mod.txt	e1ce83aa043f3537fc4e105c71ed4d8f561dbbbba7cc465f256f35f93156e41b	197
-mod	interiors	1.6	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	1.7	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
 file	interiors	mod.gd	c9a09ab04ee7f9406a91cab9866a7625f9051f33752b1b1938cda4df35e344c8	2336
-file	interiors	mod.txt	2b1f6bfadcd23710310621aca165ffa0fd756b6a9f889b22bb1fc185265f85fb	162
-file	interiors	parts.gd	24b27bf03ef0623cf70f20f66d98720a5750710acb41fd315eed6a4248a18cea	16645
+file	interiors	mod.txt	3d1641b050967c7f5d0f38509492047941045b4418c2973bcbfa00dccce31e45	162
+file	interiors	parts.gd	023277985dccf84279ccce0e46c692c086f0c65862eb88db1810211ae1e282b8	16803
 file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec652442533ec55d	1646
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
@@ -141,13 +142,14 @@ file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a893
 file	locks	locks.gd	d8ce43a162d8534ae634fc32dbd8f4cf43460c7d2c7a4e5023da2eb68d3038f8	15989
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
 file	locks	mod.txt	e93bd29904a4b4c4cbf6b0a3636417f49a7003910737583a7b7a60e098f20eea	368
-mod	loose-guns	1.4	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
+mod	loose-guns	1.5	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
-file	loose-guns	firearm.gd	9aaf088fed3003523fcd5ab5dec82c051c6dc4b9ce5f7389d85d236fb15ca875	13542
+file	loose-guns	ammo_box.jpg	48c1a8efe805c4498df58323c494209d0f49d0c642b3740c8901502d8e03bcbf	96466
+file	loose-guns	firearm.gd	793ebe777f300a503a0f39334dc3ffb110266d3e126ac7fb278aee935685bd12	16101
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
-file	loose-guns	mod.gd	269d5ff57f4cace4484384a0911fa57952e62950891815a08e3d279e4c734479	922
-file	loose-guns	mod.txt	184be46ccdb3d78fa130226374bb674ca75d7332304fd2ccff1c5e084c0f1651	280
+file	loose-guns	mod.gd	f2e46adfe0e2738d791cf5795aa54426e69cb57756db24e792ff998ad6385e60	3923
+file	loose-guns	mod.txt	13287f440a020402a11163b92b6b9ded944c61745a3fef409691c23d0105dbd2	280
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -225,13 +227,13 @@ file	underglow	kit.gd	c11de32af13ccbfa86420baf7e2e372636fe2b0541274a727f95de2f72
 file	underglow	mod.gd	9ac8466ae3814865039db01de1ea003cb60e3e26255cffea0a60a3f3d7c6280f	2424
 file	underglow	mod.txt	96659336f8589ad035d250ac41bd7e1a7501eb044e8c534f64f4afdc030b2d23	269
 file	underglow	remote.gd	2e7e3c4539b2fcc92562ce4c61e81b222270366154ddde156b31e11b6ef7ab88	6862
-mod	weather	1.2	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
+mod	weather	1.3	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part	weather
 file	weather	cabin.gd	a6e273053effe287f661b3d2de03f84e3eb370a56a424487e8c98946c52169f2	2924
-file	weather	dust.gd	c3714317ad766ca40035d2e0c05ccabf14f1dcbf68092da6c548e3467d74c9d5	13995
+file	weather	dust.gd	2312ddbfe276269ac6ca68100d5b9900b34eb913cae0b38b45466af69d31cfbc	15452
 file	weather	grit.ogg	28011f0c6e27a934fa6b29061ce19d069f33c6361e075b65bea4cf8d53e3faaa	170372
 file	weather	mod.gd	0da4c8be32fafc44321c4d608752226f96b6ba108b177847e80d0d1d666b5a25	8576
-file	weather	mod.txt	de59eea2a3b3b07adf987e5d3da29c56cca80fab83804755346e58d165a3d9ce	256
+file	weather	mod.txt	ca50677206a0173162b0bcb2088c7e595a6ac5f64724336a092d2cce4559ec3e	256
 file	weather	roof.ogg	045a9050b9a4815e44f59df3edfa2b2ef973ed1e535aa0960c8509c9d83ef916	164544
 file	weather	wind.ogg	4efad73910f2c29725c15bbcec6f33c6f9b1c4462cfc70db90ff172c1b36eb69	343957
 mod	weld-torch	1.1	Welding torch	CubePixels420	A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
@@ -283,6 +285,7 @@ change	1.8, December 29, 2026	Farmers drive all kinds of cars now, with things i
 change	1.8, December 29, 2026	The driver bot keeps clear of farmers and other cars: he follows slow ones at a distance, overtakes when nothing is coming, goes round parked ones and pulls over for cars coming the other way.
 change	1.8, December 29, 2026	Fixed: the tow rope comes off. Look at the rope or at either hook and press F, and it's in your hand.
 change	1.8, December 29, 2026	Fixed: shooting a car doesn't push it or turn it over. The stututu starts with the turbo's squeal, and a quick tap on the gas gives a short one.
+change	1.8, December 29, 2026	NPC cars go away when nobody has moved them for two minutes. Sit at the wheel and the car is yours and stays. Tools has a Clear NPC cars button, and they drive with their lights on at night and in dust storms. Shooting a driver in the head through the windshield kills him. The machine pistol has one ammo box with four magazines in it. Dust storms stop at the mouth of a tunnel. The log says what was going on when a car loses a door or a window.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

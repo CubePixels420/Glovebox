@@ -196,7 +196,8 @@ func _at_cars(mine: Node3D, b: RigidBody3D, from: Vector3, dir: Vector3, energy:
 			if from.distance_to(p) < stop and glass:
 				glass.call("strike", p - dir * 0.15, p + dir * 0.03, 1.0)
 		if man != null:
-			_hit(man, from + dir * stop, -dir, dir, energy)
+			# In the head is dead, with any gun.
+			_hit(man, from + dir * stop, -dir, dir, energy * (20.0 if s.get("head", false) else 1.0))
 			return null
 		if tire != null:
 			var flats := get_node_or_null(^"/root/Glovebox/flat-tires")
@@ -213,6 +214,7 @@ func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictiona
 	var out: Dictionary = { t = INF, wheel = null, man = null, man_t = INF, panes = [], box = false, out = 0.0 }
 	var to := from + dir * most
 	var seen := _shown(car)
+	var holes: Array[Vector3] = []       # where it goes through a window, whether there's still glass in it or not
 	var whole := AABB(car.global_position - Vector3.ONE * 0.5, Vector3.ONE) if seen.is_empty() else seen[0][1] as AABB
 	for e: Array in seen:
 		whole = whole.merge(e[1])
@@ -228,6 +230,7 @@ func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictiona
 			at = (p.at as Vector3) + dir * 0.03
 			if car.is_ancestor_of(p.mi):
 				out.panes.append(p.at)
+		holes = _windows(glass, car, from, to)
 	var hit_mesh: MeshInstance3D = null
 	for e: Array in seen:
 		if not (e[1] as AABB).intersects_segment(from, to):
@@ -251,19 +254,27 @@ func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictiona
 				if VehiclePart.is_tyre(hit_mesh) or Vector2(l.y, l.z).length() > float(w.radius) * 0.7:
 					out.wheel = w
 				break
+	# Once it's in through a window the wheel, the mirror and the dashboard don't save him.
+	var through := false
+	for h: Vector3 in holes:
+		through = through or from.distance_to(h) < float(out.t) + 0.03
 	# Whoever sits in there. Players are the game's own business.
 	for o: Variant in (car.get("occupants") if car.get("occupants") is Array else []):
 		if not is_instance_valid(o) or not o is Node3D or o.is_in_group(&"player") or not o.has_method("shot") or not o.has_method("eye_position_physics"):
 			continue
 		var eye: Vector3 = o.call("eye_position_physics")
 		var up := car.global_basis.y.normalized()
-		for part: Array in [[eye, eye + up * 0.02, 0.16], [eye - up * 0.28, eye - up * 0.68, 0.22]]:
+		var head: Vector3 = o.call("head_center") if o.has_method("head_center") else Vector3.INF
+		if not head.is_finite():
+			head = eye
+		for part: Array in [[head - up * 0.05, head + up * 0.06, 0.15], [eye - up * 0.28, eye - up * 0.68, 0.22]]:
 			var pts := Geometry3D.get_closest_points_between_segments(from, to, part[0], part[1])
 			if pts[0].distance_to(pts[1]) < float(part[2]):
 				var t := maxf(from.distance_to(pts[0]) - float(part[2]) * 0.7, 0.0)
-				if t < out.man_t and t < out.t + 0.12:
+				if t < out.man_t and (through or t < out.t + 0.12):
 					out.man_t = t
 					out.man = o
+					out.head = part[2] < 0.2
 	if out.t < INF and out.man == null:
 		return out
 	# Past the box the game has for it.
@@ -277,6 +288,25 @@ func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictiona
 		out.box = true
 		p = (hit.position as Vector3) + dir * 0.02
 	out.out = from.distance_to(p)
+	return out
+
+static func _windows(glass: Node, car: Node3D, from: Vector3, to: Vector3) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	if not glass.has_method("_islands_of") or not glass.has_method("_seg_tris"):
+		return out
+	for r: Variant in glass.get("_meshes"):
+		var mi := (r as WeakRef).get_ref() as MeshInstance3D if r is WeakRef else null
+		if mi == null or not car.is_ancestor_of(mi):
+			continue
+		var inv := mi.global_transform.affine_inverse()
+		var a := inv * from
+		var b := inv * to
+		for p: Variant in glass.call("_islands_of", mi):
+			if not ((p as Dictionary).aabb as AABB).grow(0.02).intersects_segment(a, b):
+				continue
+			var t := float(glass.call("_seg_tris", a, b, mi, p))
+			if t <= 1.0:
+				out.append(from.lerp(to, t))
 	return out
 
 static func _inside_person(n: Node, car: Node) -> bool:
@@ -322,3 +352,36 @@ func _out_of(car: Node3D, b: RigidBody3D, from: Vector3, dir: Vector3) -> Vector
 		if from.distance_to(out) < from.distance_to(pane.at):
 			out = (pane.at as Vector3) + dir * 0.03
 	return out
+
+# ---------- the machine pistol's ammo box ----------
+
+const MAG := 30
+const BOX := MAG * 4
+
+# A fresh magazine out of the box, and what was left in the old one goes back in.
+func _swap_mag(b: RigidBody3D, box: Node3D) -> void:
+	var left := _ammo(b) if _has_mag(b) else 0
+	var take := mini(MAG - left, box_rounds(box))
+	if take <= 0:
+		return
+	box.set_meta(&"fa_rounds", box_rounds(box) - take)
+	b.set_meta(&"fa_ammo", left + take)
+	b.set_meta(&"fa_mag", true)
+	_play(_sounds(b).get("reload", ""), b.global_position, -4.0)
+	_send_state(b, true)
+	_send_box(box)
+
+func prompt_text() -> String:
+	var b := _held()
+	if b == null or str(_w(b).get("kind", "")) != "geppityu":
+		return super()
+	var tips: Array[String] = []
+	var box := _box_in_view(b)
+	if box and box_rounds(box) <= 0:
+		tips.append("Empty")
+	if box == null or box_rounds(box) <= 0:
+		box = _box_in_slots(b)
+	if box and _ammo(b) < MAG:
+		tips.append(Controls.hint("{tld_reload}  Reload (%d rounds in the box)") % box_rounds(box))
+	tips.append(Controls.hint("{tld_hand}  Fire (%d)") % _ammo(b) if _ammo(b) > 0 or box else Controls.hint("Look at a box of its ammo and press {tld_reload} to load"))
+	return "   ".join(tips)

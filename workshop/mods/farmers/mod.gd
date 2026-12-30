@@ -24,6 +24,11 @@ var _was := {}
 var _t := 0.0
 var _load: Array = []
 var _load_t := 0.0
+const STAYS := 120.0         # seconds an NPC's car may stand in one place before it's taken away
+const LEFT := "glovebox_npc_cars"
+const CLEAR := "glovebox_npc_clear"
+var npc: Array[Dictionary] = []      # every car a farmer came in that no player has claimed: { car, at, still, things }
+var _npc_load: Array = []
 
 func _ready() -> void:
 	var here := (get_script() as Script).resource_path.get_base_dir()
@@ -39,13 +44,17 @@ func _ready() -> void:
 	Loot = load(LOOT) as GDScript if ResourceLoader.exists(LOOT) else null
 	glovebox.add_slider("world/farmers", "Farmers on the road", "How often one drives along the road near you, also when you stay in one place. 1 is every few minutes, 0 is never.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, PAGE)
 	glovebox.add_tool("Send a farmer", func() -> void: _toast("He's on his way." if send(true) else "There's no room on the road here. Try again a bit further on."), "Puts a farmer in a car on the road ahead of you. Only the host can.")
+	glovebox.add_tool("Clear NPC cars", clear_all, "Takes away every car farmers and police came in, and them too. Cars somebody has sat in at the wheel stay.")
 	var saves := get_node_or_null(^"/root/Saves")
 	if saves:
 		saves.connect(&"collecting", _save)
 		saves.connect(&"opening", func(extra: Dictionary) -> void:
 			var l: Variant = extra.get(KEY, [])
 			_load = (l as Array).duplicate(true) if l is Array else []
-			_load_t = 40.0)
+			_load_t = 40.0
+			npc.clear()
+			var c: Variant = extra.get(LEFT, [])
+			_npc_load = (c as Array).duplicate() if c is Array else [])
 
 	if _net():
 		_net().connect(&"big_message", _heard)
@@ -59,6 +68,11 @@ func bang(car: Node3D, at: Vector3) -> void:
 		_net().call("send_big", 0, BANG, [str(get_tree().current_scene.get_path_to(car)), at])
 
 func _heard(sender: int, kind: String, value: Variant) -> void:
+	if kind == CLEAR and _host():
+		var rights := get_node_or_null(^"/root/Glovebox/Rights")
+		if rights and bool(rights.call("lets", sender, "spawn")):
+			clear_all()
+		return
 	if kind != BANG or sender != 1 or not value is Array or value.size() != 2 or not value[0] is String or not value[1] is Vector3 or get_tree().current_scene == null:
 		return
 	var c := get_tree().current_scene.get_node_or_null(NodePath(value[0])) as Vehicle
@@ -120,6 +134,7 @@ func _process(dt: float) -> void:
 		return
 	if not _load.is_empty():
 		_bring_back()
+	_count_down()
 	for r: Dictionary in rows.duplicate():
 		_watch(r)
 	# He turns up after some driving, not after some time.
@@ -337,7 +352,84 @@ func _join(car: Node3D, man: Node3D, speed: float, rolling: bool) -> void:
 	car.set("engine_on", true)
 	if rolling:
 		(car as RigidBody3D).linear_velocity = -car.global_basis.z * speed / 3.6 * 0.6
+	if not npc.any(func(n: Dictionary) -> bool: return is_same(n.car, car)):
+		npc.append({ car = car, at = car.global_position, still = 0.0, things = [] })
 	rows.append({ car = car, man = man, pilot = pilot, full = not rolling, used = false, speed = speed, left = 0.0, loot = randi_range(2, 5) if rolling else 0, tries = 0, things = [] })
+
+# ---------- cars that are left behind ----------
+
+# A car nobody moves for two minutes is taken away. Whoever sits down at the wheel owns it from then on.
+func _count_down() -> void:
+	for e: Variant in _npc_load.duplicate():
+		var c := get_tree().current_scene.get_node_or_null(NodePath(str(e)))
+		if c is RigidBody3D and c.is_in_group(&"vehicle"):
+			_npc_load.erase(e)
+			if not npc.any(func(n: Dictionary) -> bool: return is_same(n.car, c)):
+				npc.append({ car = c, at = c.global_position, still = 0.0, things = [] })
+	for n: Dictionary in npc.duplicate():
+		var car: Variant = n.car
+		if not is_instance_valid(car):
+			npc.erase(n)
+			continue
+		var r := _row_of(car)
+		if not r.is_empty():
+			n.things = r.things
+		var at: Variant = car.call("driver")
+		if at != null and not at.is_in_group(&"tld_munkas"):
+			npc.erase(n)             # claimed
+			continue
+		_lamps(car, at)
+		var riders: bool = (car.get("occupants") as Array).any(func(o: Variant) -> bool: return is_instance_valid(o) and not o.is_in_group(&"tld_munkas"))
+		var fights: bool = not r.is_empty() and is_instance_valid(r.man) and not r.man.is_dead() and not r.man.at_wheel() and r.man.doing == r.man.Do.CHASE
+		if (car as Node3D).global_position.distance_to(n.at) > 1.0 or riders or fights:
+			n.at = (car as Node3D).global_position
+			n.still = 0.0
+			continue
+		n.still += 0.5
+		if n.still >= STAYS:
+			_remove(n)
+
+func _row_of(car: Node) -> Dictionary:
+	for r: Dictionary in rows:
+		if is_same(r.car, car):
+			return r
+	return {}
+
+func _remove(n: Dictionary) -> void:
+	var r := _row_of(n.car)
+	if not r.is_empty():
+		if is_instance_valid(r.man) and not r.man.is_dead():
+			_away(r.man)
+		rows.erase(r)
+	npc.erase(n)
+	_gone({ car = n.car, things = n.things })
+
+func clear_all() -> void:
+	if not _host():
+		_net().call("send_big", 1, CLEAR, true)
+		return
+	var many := npc.size()
+	for n: Dictionary in npc.duplicate():
+		if is_instance_valid(n.car):
+			_remove(n)
+	npc.clear()
+	var police := get_node_or_null(^"/root/Glovebox/police")
+	if police and police.has_method("clear"):
+		var got: Variant = police.call("clear")
+		many += int(got) if got is int else 0
+	_toast("%d NPC cars taken away." % many if many != 1 else "1 NPC car taken away.")
+
+# Lights on at night and in a dust storm, for as long as he's at the wheel.
+func _lamps(car: Node, at: Variant) -> void:
+	if at == null or not "lights_on" in car:
+		return
+	var sc := get_tree().current_scene
+	var day := sc.get_node_or_null(^"DayNight")
+	var weather := get_node_or_null(^"/root/Glovebox/weather")
+	var dust: Variant = weather.get("dust") if weather else null
+	var dark: bool = day != null and day.has_method("is_night") and bool(day.call("is_night")) or is_instance_valid(dust) and float(dust.get("level")) > 0.35
+	if car.get("lights_on") != dark:
+		car.set("lights_on", dark)
 
 # Every half second for each of them.
 func _watch(r: Dictionary) -> void:
@@ -544,6 +636,7 @@ func _gone(r: Dictionary) -> void:
 # ---------- saves ----------
 
 func _save(extra: Dictionary) -> void:
+	extra[LEFT] = npc.filter(func(n: Dictionary) -> bool: return is_instance_valid(n.car)).map(func(n: Dictionary) -> String: return str(n.car.name))
 	extra[KEY] = rows.filter(func(r: Dictionary) -> bool: return is_instance_valid(r.car) and is_instance_valid(r.man) and r.man.at_wheel()).map(func(r: Dictionary) -> Array: return [str(r.car.name), str(r.man.name), r.speed])
 
 func _bring_back() -> void:

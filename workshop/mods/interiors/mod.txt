@@ -1,5 +1,5 @@
 name=Interiors
-version=1.6
+version=1.7
 author=CubePixels420
 about=Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part=yes

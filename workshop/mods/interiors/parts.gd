@@ -458,9 +458,13 @@ class Reach extends Node:
 		var sat := not far and car.has_method("seat_of") and int(car.call("seat_of", me)) >= 0
 		var eye := car.global_transform.affine_inverse() * (me.call("eye_position") as Vector3 if me.has_method("eye_position") else me.global_position + Vector3.UP * 1.6)
 		for e: Array in panes:
+			if not is_instance_valid(e[1]) or not is_instance_valid(e[0]):
+				continue
 			var o := e[1] as VehicleOpening
 			var at := o.transform * (e[0] as Node3D).position
 			var inside := sat or absf(eye.x) < absf(at.x) - 0.02 or o.amount > 0.35
 			(e[0] as Area3D).collision_layer = Layers.INTERACT if o.mounted and not far and inside else 0
 		for e: Array in lids:
+			if not is_instance_valid(e[1]) or not is_instance_valid(e[0]):
+				continue
 			(e[0] as Area3D).collision_layer = Layers.INTERACT if (e[1] as VehicleMount).mounted and not far else 0
