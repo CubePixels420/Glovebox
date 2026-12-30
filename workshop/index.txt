@@ -29,10 +29,10 @@ part	car-paint
 file	car-paint	coat.gd	82dffbeceee0336ad130b17cc26c223d5c3a9ed6a485365eb05f6d321d98b495	3526
 file	car-paint	mod.gd	072473df0b4648c761196fe92d29b73fc0a08ad3e4f294ce84eaaed133e45bc5	2846
 file	car-paint	mod.txt	18ca35795a3780aad762093b3eba3ddebcc62bbedb3f46ff97ebd94a476be707	178
-mod	crash	1.4	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
+mod	crash	1.5	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
 part	crash
-file	crash	mod.gd	44cf2698a3a75be7d5c11161bb4cd9567de4e0f1d2afa50418af0a2a7294359b	9693
-file	crash	mod.txt	9abee5dd439dfd1f023adca9acf0b58069371e0330f5ed3611f66fb4f632055b	189
+file	crash	mod.gd	e4fc0a0c6ad2ba4044e54066cb4434e90c23cdf3038f3f2a40d5c8807d2d6828	11174
+file	crash	mod.txt	9a860c025933cd8102f2ab1d368b55c983c03e91a700a8153f0fef837651ebd1	189
 file	crash	witness.gd	ee3c12c42738054000e04e2fb2883de9c3b7b56203a4ea6148abbd52933e1462	3314
 mod	doors	1.3	Hand doors	CubePixels420	Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.
 part	doors
@@ -286,6 +286,7 @@ change	1.8, December 29, 2026	The driver bot keeps clear of farmers and other ca
 change	1.8, December 29, 2026	Fixed: the tow rope comes off. Look at the rope or at either hook and press F, and it's in your hand.
 change	1.8, December 29, 2026	Fixed: shooting a car doesn't push it or turn it over. The stututu starts with the turbo's squeal, and a quick tap on the gas gives a short one.
 change	1.8, December 29, 2026	NPC cars go away when nobody has moved them for two minutes. Sit at the wheel and the car is yours and stays. Tools has a Clear NPC cars button, and they drive with their lights on at night and in dust storms. Shooting a driver in the head through the windshield kills him. The machine pistol has one ammo box with four magazines in it. Dust storms stop at the mouth of a tunnel. The log says what was going on when a car loses a door or a window.
+change	1.8, December 29, 2026	Fixed: getting in, getting out or shutting the door of a car that stands still can't knock its doors off or break its windows.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
