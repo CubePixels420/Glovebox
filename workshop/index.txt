@@ -164,12 +164,13 @@ file	hornet-spray	mod.txt	bb11d01b98abb4500dfdde6bbb1701e03830ca8acb7286c1ab6c8c
 mod	hose-mod	1.17	Hose Mod	CubePixels420 with Codex	Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
 file	hose-mod	mod.gd	ea32949248e62e86459138bc0a403a43246abfe01c840b491b3b932c48a24885	17717
 file	hose-mod	mod.txt	e1ce83aa043f3537fc4e105c71ed4d8f561dbbbba7cc465f256f35f93156e41b	197
-mod	interiors	1.8	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	1.9	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
+file	interiors	lamp.gd	a68e77eb160f2ca2ee3fc6ef2f5956636d4aeed97a5677f2e78e89bfd3f01da6	5066
 file	interiors	loads.gd	a2136ed0a6476d6f8fead9d2edae583b567d7ca5c610c1b65fbe7cca4b863727	1696
-file	interiors	mod.gd	62a187c05866a77f5bed2e89dcc9096ba2cc3c86818142b80a7187ecbd1836af	2718
-file	interiors	mod.txt	848951c978895853fd45c93adcc2491c34589a9889a35f8795efcebf04e5aa4d	162
+file	interiors	mod.gd	3fea6ee2ddb2411d397bc1c13132cc583db13f6ea3ee9814be3f10fbd3aa8eee	2796
+file	interiors	mod.txt	ee31f94e753f90b0cc6aa9fc3572cf75d1c3f8a2269b6e83163ec61dd28510e1	162
 file	interiors	parts.gd	023277985dccf84279ccce0e46c692c086f0c65862eb88db1810211ae1e282b8	16803
 file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec652442533ec55d	1646
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
@@ -285,7 +286,7 @@ file	spoilers	mod.gd	6928a34937bcd11381c0a1776fb81402676e223ccc232ee60281f4be253
 file	spoilers	mod.txt	506aefa2e6076ca573f6d3f3db51bf246088f6c6233aa4d8f1a2713ffb984d17	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.2	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.3	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
@@ -294,12 +295,12 @@ file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e67
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
 file	subwoofer	mod.gd	f11445c544807de006b7636c5197e2f40eaf8134d1ca58f4c05891e78a4a9a2c	5688
-file	subwoofer	mod.txt	4b32a3e6f107a778653b08c3bce820473012eeb2f4d35ef76a8f9e5c9c3d1547	363
+file	subwoofer	mod.txt	a887c56f3ff0a5645cd4dcb42ca00d8109537ae1125924c63d8594d20feda690	363
 file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
 file	subwoofer	radio.gd	e1d16024c4efe95891b17fd35ac82d0ab3d052248f5775caba9f99b8f614ce12	6554
 file	subwoofer	rattle.ogg	eaede59cef6f4258ada8f153c84bbaab64df9a8a1023f9c98f94e8e24d466469	62694
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
-file	subwoofer	sound.gd	07be7720c0f16610fae1f084450deff6ae066ae5300683e579316e3e7017d281	13637
+file	subwoofer	sound.gd	cad236b560b466729f93139e6f46cd5b540573ed31af50fb5e298d2e6cd6e500	17656
 file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d6588366	243240
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
@@ -376,6 +377,7 @@ change	1.9.1, December 30, 2026	Subwoofer 1.2: a lot more bass with the gain all
 change	1.9.1, December 30, 2026	Car paint 1.2: a toy car look for the Peel P50 (red with a yellow roof), and a button that takes all the rust off the car you look at. Window banner 1.3: E puts it on too, the windshield is easier to aim at, and it tells you when the windshield is broken. Spoilers 1.3: a spoiler on a car that was just brought back keeps looking for its place until it has it.
 change	1.9.1, December 30, 2026	Glovebox 1.8.17: the owner, the co-owner and the VIP have their own colored tag in front of their name in every game. It goes by the Steam account, so nobody else can have one.
 change	1.9.1, December 30, 2026	Explosives 1.5, iron sights 1.3: the rocket launcher stays firmly on your shoulder. Tab or the middle mouse button no longer makes it jump around and lock your view while you aim. Saved cars 1.3: a car you bring back can't stay hanging in the air. Glovebox 1.8.18: another player no longer flickers in and out of the ground on your screen when the ground there is different on their computer.
+change	1.9.1, December 30, 2026	Subwoofer 1.3: every box you add makes it louder, the bass gets dirtier the further you turn the gain up, and it's strong at low gain too. Car radios are louder, and from outside you hear them much better and clearer when a door, a window, the trunk or the soft top is open. Interiors 1.9: the inside lamp in the convertible Beetle works now. Look at it and press E. So do the one in the starter car and the second one at the back of the van.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
