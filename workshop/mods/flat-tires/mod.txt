@@ -1,5 +1,0 @@
-name=Flat tires
-version=1.0
-author=CubePixels420
-about=Shoot a tire and it goes flat: that corner sinks, the car drags to that side and it grips a lot less. Everybody sees it, and it's saved. To fix it, take the wheel or the tire off and put one on.
-part=yes
