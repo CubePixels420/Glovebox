@@ -1,14 +1,14 @@
 glovebox-workshop	1
-core	1.8.3
+core	1.8.4
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	1bc9e2db3288969d99cd153f6dc2680f4f62971b4fd0a78c092b9c6b4f6296a8	8822
+corefile	core	glovebox/loader.gd	410cb6754c317691c02a71b292f090918518ddf2eb49e839a1782f44b3e62a15	8822
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	85c4c080cff635d8f777eac56efd99152bf7958fbb516ed37d86ad0a3e340879	67540
+corefile	core	glovebox/ru.txt	6cbc4ef2ddc750d417a15c33eba7acd658f98a1a06fc98c9f25bf49cf2eedb24	69408
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
@@ -175,6 +175,16 @@ file	peel	mod.txt	671191a14ce3b5be0dc60e2ff7a1a548626cb1fe802dd20a2b40f9672c55e5
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
+mod	police	1.0	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren until you get away. They're bad shots, but a hit costs 30 health.
+part	police
+file	police	cruiser.gd	cb24bebf646f4e9ebdf2f4d5be293f501d5cd2199cd3fa1722cdf3755de64b3e	7729
+file	police	dress.gd	1f55635b1cc6ceceaeaaab093ff0434d28e895e1268a40058ede783c9bb1234b	4670
+file	police	livery.gd	266c3ad04ec356cec108005e8622fe93f925678d1689e8d9219444034678891f	8956
+file	police	mod.gd	1e058d20e55c18682a7cf0c94d9f05c5817473475ce5dd1f9c5818d1fc8beacf	21222
+file	police	mod.txt	0c7fbbda17695171dc43164487ac822a4d2762c358398dbfb5576498d694f6db	312
+file	police	officer.gd	9ae9441d772b093aa36892feaa5cd348c57f3c2fa8e0ce3d76ac73e27a554a32	8198
+file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
+file	police	word.png	943d7eb7843026a609eb447f652cdf8ff5675aafd5a7ffcfbe801001f49b3d49	9807
 mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off.
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
@@ -320,6 +330,7 @@ change	1.8, December 29, 2026	The windshield banner is a good deal thicker on ev
 change	1.8, December 29, 2026	Someone without Glovebox who flies in your game lands back where he took off, every time he tries. Glovebox settings, When someone flies without permission: tell me, kick them, or put them back. More Russian.
 change	1.8, December 29, 2026	Fixed: settings with several choices were blank on the Glovebox page. Someone without Glovebox who flies in your game lands back where he took off, every time he tries: settings, When someone flies without permission. More Russian.
 change	1.8, December 29, 2026	New: right click with a gun looks down its sights instead of the dot. Behind the wheel your left hand stays on the steering wheel while your right hand holds the gun. Two switches in the settings: Aim down sights, One hand on the wheel.
+change	1.8, December 29, 2026	New: police. Their cars stand parked along the road with an officer inside and stay there. If you shot somebody in the last five minutes they come after you with lights and siren until you get away, five minutes pass or the officer dies. They're bad shots, a hit costs 30 health. How many: settings, World. Tools: Park a police car.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
