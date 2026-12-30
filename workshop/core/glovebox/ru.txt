@@ -715,3 +715,24 @@ Pick up: nitrous refill tank (%d%)	Взять: бак для заправки NO
 Much quicker off the line, and you hear it.	Намного быстрее разгон, и это слышно.
 A higher top speed in every gear once it spins, with a blow-off valve when you let go of the gas, and fire from the exhaust on the rev limiter.	Когда раскрутится, максимальная скорость выше на каждой передаче, при сбросе газа шипит клапан, а на отсечке из выхлопа вылетает пламя.
 A nitrous bottle for the floor on the passenger side of any car. Turn the valve: it purges out of the side of the hood, and from then on it blows in when you floor it. More power, and more revs in every gear. A full bottle lasts five minutes with the valve open. Fill it up again with a refill tank.	Баллон закиси азота на пол со стороны пассажира в любой машине. Откройте вентиль: газ продуется сбоку из-под капота и дальше идёт в мотор, когда вы жмёте газ в пол. Больше мощности и оборотов на каждой передаче. С открытым вентилем полного баллона хватает на пять минут. Заправляется из бака.
+Subwoofer in a ported box	Сабвуфер в коробе с фазоинвертором
+Put it anywhere in a car with the left mouse button: trunk, back seat, truck bed. It plays the bass of the car's radio, once there's an amplifier in the same car.	Поставьте левой кнопкой мыши куда угодно в машине: багажник, заднее сиденье, кузов. Играет басы магнитолы, если в этой же машине есть усилитель.
+Amplifier	Усилитель
+Powers the subwoofers in the car it's in. Put it anywhere in there with the left mouse button. The knob is the gain: how loud the bass is.	Питает сабвуферы в своей машине. Поставьте его там куда угодно левой кнопкой мыши. Ручка GAIN задаёт громкость баса.
+Subwoofer	Сабвуфер
+Just the speaker. Hold it, look at an empty box and click to put it in.	Только динамик. Держите его, посмотрите на пустой короб и щёлкните, чтобы вставить.
+Ported sub box, empty	Короб для сабвуфера, пустой
+Needs a subwoofer in it.	В него нужен сабвуфер.
+Pick up: subwoofer box	Взять: короб с сабвуфером
+Pick up: empty subwoofer box	Взять: пустой короб
+Pick up: subwoofer	Взять: сабвуфер
+Pick up: amplifier	Взять: усилитель
+Take the subwoofer out of the box	Вынуть сабвуфер из короба
+My music	Моя музыка
+Open the music folder	Открыть папку с музыкой
+Look again	Проверить ещё раз
+No songs in it yet.	Там пока нет песен.
+1 song in it.	Там 1 песня.
+%d songs in it.	Песен там: %d.
+Put mp3, ogg or wav files in the folder. In a car, turn the radio on and scroll its tuning knob all the way down. Stop for a moment, then keep scrolling: every step is the next song. Everyone you play with hears it.	Положите в папку файлы mp3, ogg или wav. В машине включите магнитолу и прокрутите ручку настройки до самого низа. Подождите секунду и крутите дальше: каждый шаг включает следующую песню. Её слышат все, с кем вы играете.
+Your music folder is empty. Put mp3, ogg or wav files in glovebox/music in the game's folder.	Папка с музыкой пуста. Положите файлы mp3, ogg или wav в glovebox/music в папке игры.
