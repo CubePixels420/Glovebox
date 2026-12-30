@@ -51,6 +51,8 @@
 - In a police car H turns the lights and siren on and off. It has no horn any more
 - You can see through the rocket launcher's sights: the back one is an open notch instead of a solid plate, with the same slight zoom as the other guns and without the dot
 - The rocket launcher's front sight is attached to its post
+- Undo after deleting a car brings back that same car with its parts, paint, fuel and mods, and everything that was in it or on it
+- The RV can be cleaned inside and out with the wire brush or the sponge, and spray paint works on it
 
 ## 1.7, December 29, 2026
 

@@ -11,6 +11,7 @@ const Beds := preload("beds.gd")
 const Stow := preload("stow.gd")
 const Loft := preload("loft.gd")
 const Canopy := preload("canopy.gd")
+const Wear := preload("wear.gd")
 const DONOR := "res://assets/items/cars/full/car07_full/car07_full.tscn"
 const KILOS := 2700.0
 const INSIDE := AABB(Vector3(-1.12, 0.05, -2.5), Vector3(2.24, 2.4, 6.0))
@@ -106,6 +107,76 @@ func _after() -> void:
 	add_child(climb)
 	var inside: Array[AABB] = [INSIDE]
 	cargo_zones = inside
+	_own_wear()
+
+# ---------- dirt, rust and paint ----------
+
+func _apply_wear() -> void:
+	var saved := _cond_saved.duplicate()
+	super()
+	_own_wear()
+	for piece: String in saved:
+		set_condition(piece, saved[piece])
+	Paintwork.show_all(self)
+
+# The RV's own panels, walls and furniture come after what the game has found, so older saves still fit.
+func _own_wear() -> void:
+	if not is_instance_valid(fit):
+		return
+	for piece: String in _cond:
+		if (_cond[piece] as Array).any(Wear.ours):
+			return
+	for mi: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		if mi.mesh == null or not mi.has_meta(&"tld_no_wear"):
+			continue
+		var piece := _cond_piece(mi)
+		if get_node_or_null(NodePath(piece)) is VehicleWheel:
+			continue
+		for i in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(i)
+			if not Wear.takes(m):
+				continue
+			if not _cond.has(piece):
+				_cond[piece] = []
+			(_cond[piece] as Array).append([mi, i, Wear.tip_of(m), Wear.START, m.resource_name in Wear.PAINT])
+			mi.set_surface_override_material(i, Wear.made(m as BaseMaterial3D, Wear.START))
+
+func _slot_mat(s: Array, level: int, piece := "") -> Material:
+	if not Wear.ours(s):
+		return super(s, level, piece)
+	var m := Wear.made((s[0] as MeshInstance3D).mesh.surface_get_material(int(s[1])) as BaseMaterial3D, level)
+	if bool(s[4]) and Paintwork.shows(str(s[2]), level):
+		Paintwork.set_albedo(m, Paintwork.colour(self, piece, str(s[2]), Paintwork.albedo(m)))
+	return m
+
+# Everything in here comes clean: the wire brush, the sponge and the spray each take off one step at a time.
+func _targets(piece: String, tool: String) -> PackedInt32Array:
+	var slots: Array = _cond.get(piece, [])
+	if not slots.any(Wear.ours):
+		return super(piece, tool)
+	var worst := -1
+	for s: Array in slots:
+		worst = maxi(worst, int(s[3]))
+	var out := PackedInt32Array()
+	for s: Array in slots:
+		out.append(int(s[3]) - 1 if int(s[3]) == worst and worst > 0 and (tool == "brush" or worst < 3) else -1)
+	return out
+
+# The game lays a second copy of the whole mesh over it for every surface while you rub. With this many that would be slow.
+func preview(piece: String, tool: String, f: float) -> void:
+	var slots: Array = _cond.get(piece, [])
+	var own := slots.filter(Wear.ours)
+	if own.is_empty():
+		super(piece, tool, f)
+		return
+	var to := _targets(piece, tool) if tool != "" and f > 0.001 else PackedInt32Array()
+	for i in slots.size():
+		var s: Array = slots[i]
+		if not Wear.ours(s) or not is_instance_valid(s[0]):
+			continue
+		var m := (s[0] as MeshInstance3D).get_surface_override_material(int(s[1])) as ShaderMaterial
+		if m:
+			m.set_shader_parameter(&"wear", lerpf(float(s[3]), float(to[i]), clampf(f, 0.0, 1.0)) if i < to.size() and to[i] >= 0 else float(s[3]))
 
 func _look_box(_body: Node3D) -> AABB:
 	return AABB(at(-1.15, 3.3, 0.45), Vector3(2.3, 2.57, 6.9))

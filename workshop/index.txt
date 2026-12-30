@@ -141,10 +141,11 @@ file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f
 file	fps-boost	mod.gd	dab05f0e9ad9185fe6975ded1f50f53337dbf68d2680edc1951c4f8cb4e1b0e1	13181
 file	fps-boost	mod.txt	3dbf331378467408a3d7220af7ef71f87f2eaa101b199a7c7b3ffde8a159df33	237
 file	fps-boost	rest.gd	649191a4b7b2488af7e4cecdc2b2c24e566dd62e6c8acc037213bc4741cc2ed9	3311
-mod	garage	1.0	Saved cars	CubePixels420	Save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars.
+mod	garage	1.1	Saved cars	CubePixels420	Save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
 part	garage
-file	garage	mod.gd	bc36bbe6a9c0bd7824733ff7e97c206b965804b3f56ed59db3b2b87791b94ebd	9377
-file	garage	mod.txt	a9926251be60b695b7d12e6bc866ab3891ffe3356a3527dc6b8d25950f99ccb3	196
+file	garage	mod.gd	51f5a4f2b74dd38ce373a797a9cc798953edbaa7bcbee3432cc2813f4d578a2a	10585
+file	garage	mod.txt	bc465945d80254ed65336b3075f56c97b2d657713b9a4aba5ffdbb6a05b5e4c7	279
+file	garage	undo.gd	bcfdb5343da0cd5dece5b47ba16344f745314652ae4486e02222fed9a2149a28	15138
 mod	gas-bladder	1.1	Gas bladder	CubePixels420	Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back. Engines run on pee too: aim at an open fuel tank.
 part	gas-bladder
 file	gas-bladder	fluids.gd	1393d8313e205cad294485b59675ce1cd29f85770d87a678deaf08ba548b3864	3600
@@ -223,13 +224,13 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.6	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.7	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	awning.jpg	0cee1a20e290eba8f79090b3e8e74b15ace84541d0b660b32a5bd54c9cc3898e	172769
 file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
 file	rv	canopy.gd	4319f92152b59fc3f9bfc34804497b952efc6cc2fed591f667624892abfff9d5	7366
-file	rv	car.gd	a066c003dce0f11523237b0f449bad71dd9c8a323ffe1110076aa8abbc14f6bf	13811
+file	rv	car.gd	7a4f91465819c5c5bf789ebcfddcf98f64ad05dc8fca905f4b8d1ab7ace4c856	16603
 file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
 file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
 file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
@@ -239,7 +240,7 @@ file	rv	fit.gd	e8c15a2295c04825df6f0f37d8d69a4de27a44b5cbf3806904f23e00d6901acc	
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
 file	rv	mod.gd	e4909937ea28a9e1199aa11a51fb11fc66b1b57075888ff333b49d75b7558932	1368
-file	rv	mod.txt	1113c1d7d8f1ad936f487f5e0a20740a27e9d2eef8f8bc5ddd65f8b7301010f7	341
+file	rv	mod.txt	f031d70310e9e8435504e4513377164ca8e35609258e9e60ff114ec479b34e31	341
 file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	8071a819add27c58029457edf89225f5d6614eab469d72fe0eb7f58b509297b4	6752788
@@ -247,6 +248,7 @@ file	rv	rv.json	f5435800d9b30642ff43db3a4bcc349a1a163392e00001eebcf976788f94d931
 file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	72326
 file	rv	stow.gd	b17ba8d12f3c2c9eda158707cf5fdc0d2161d2f7c2ad06f82df57ba6ac648479	15047
 file	rv	toilet.gd	e76416706f261b25d1051e422c628c7326ef434006ce05fe18d910bcff83cb83	7407
+file	rv	wear.gd	63b6a3eb8b9d90b150dd43dfe7c3a0bc34fdd0125db367e02acc5536501a8d14	5134
 mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
@@ -370,6 +372,8 @@ change	1.8, December 29, 2026	A driver who's shot dead stays in his seat: he han
 change	1.8, December 29, 2026	In a police car H turns the lights and siren on and off. It has no horn any more
 change	1.8, December 29, 2026	You can see through the rocket launcher's sights: the back one is an open notch instead of a solid plate, with the same slight zoom as the other guns and without the dot
 change	1.8, December 29, 2026	The rocket launcher's front sight is attached to its post
+change	1.8, December 29, 2026	Undo after deleting a car brings back that same car with its parts, paint, fuel and mods, and everything that was in it or on it
+change	1.8, December 29, 2026	The RV can be cleaned inside and out with the wire brush or the sponge, and spray paint works on it
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
