@@ -60,7 +60,7 @@ It isn't in this repo and must not be added to it. `tools/peek/Peek.cs` copies t
 ## Before you commit
 
 1. Raise `version=` in the `mod.txt` of every mod you changed.
-2. Add a line to the top section of `CHANGELOG.md`.
+2. Add a line to the top section of `CHANGELOG.md`. If the idea came from a player and not from the owner, end the line with `(suggested by Name)`.
 3. Run `python3 tools/publish.py`. It checks the mods and rewrites `workshop/index.txt` and the zip in `download/`.
 4. Try it in the game: copy `workshop/mods/my-mod` to `The Long Drive/glovebox/mods/`, start the game, and read `glovebox/log.txt`.
 5. Commit all of it together.
