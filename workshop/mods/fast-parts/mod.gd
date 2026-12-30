@@ -22,7 +22,7 @@ func _ready() -> void:
 	glovebox.add_panel(_spacers, "Wheel spacers")
 	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast. Runs on petrol, diesel or a mix.", "", 0.0)
 	for k: String in ["sc", "tb"]:
-		_add(["Supercharger", "Turbocharger"][int(k == "tb")], func() -> Dictionary: return Boost.data(k), ["Always pushes, and you hear it. ", "Pushes the most once it spins, with a blow-off valve when you let go of the gas. An engine takes two. "][int(k == "tb")] + "Take an engine out of a car, hold this, look at the engine and press F. Then put the engine back in. To take it off again, look at it and press F.", "", 1.0, "", false)
+		_add(["Supercharger", "Turbocharger"][int(k == "tb")], func() -> Dictionary: return Boost.data(k), ["Much quicker off the line, and you hear it. ", "A higher top speed in every gear once it spins, with a blow-off valve when you let go of the gas, and fire from the exhaust on the rev limiter. An engine takes two. "][int(k == "tb")] + "Take an engine out of a car, hold this, look at the engine and press F. Then put the engine back in. To take it off again, look at it and press F.", "", 1.0, "", false)
 	for v: Array in [["red", "The classic one: a long pssshh."], ["blue", "Short and sharp."], ["gold", "Long and open, through a trumpet."], ["black", "Two heads: pss-pshhh."]]:
 		var k := "v%d" % (["red", "blue", "gold", "black"].find(v[0]) + 1)
 		_add("Blow-off valve, %s" % v[0], func() -> Dictionary: return Boost.data(k), v[1] + " Hold it, look at an engine with a turbo on it that's out of the car, and press F. Look at the valve and press F to take it off: without one the turbo goes stu-tu-tu-tu.", "", 0.8, "", false)

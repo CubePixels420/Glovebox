@@ -58,6 +58,7 @@
 - Your hands hold the machine pistol by its grip and handguard
 - Bar stools, wheels and other things with many parts no longer make the car they lie in stop dead or shake
 - RV: no sun glare through the walls, a much quieter engine inside, and open windows let the outside and the wind in. Dust storms last one to two minutes.
+- Superchargers make a car quicker, turbos raise the top speed in every gear. With a turbo the exhaust shoots flames on the rev limiter. An RV keeps its pace after an engine swap.
 
 ## 1.7, December 29, 2026
 

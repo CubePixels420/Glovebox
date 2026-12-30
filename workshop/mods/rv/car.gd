@@ -289,14 +289,6 @@ func _tune(n: int, com: Node3D) -> void:
 	third_person_height = 2.0
 	steer_speed = 1.7
 
-func _engine() -> void:
-	super()
-	if works == null or works.get("engine_mount") == null:
-		return
-	# Heavier and as smooth as a brick: the same engine gets it to about 130.
-	air_drag = 2.4
-	max_speed = minf(max_speed, 38.0)
-
 # The game guesses from the wheel's outline which way it turns, and with this one it guesses wrong: it wobbled.
 func _build_steering(old: Node3D, colliders: Array) -> void:
 	super(old, colliders)

@@ -87,18 +87,19 @@ file	farmers	mod.gd	c3e4bced442aff6827d293a4a3464c40a73fb400a677a880670d6fbe078f
 file	farmers	mod.txt	2ddcd25cbffe21bf3821831624031fc3fcb6a3617b90f02cbf6dc77e133d2aa2	393
 file	farmers	slump.gd	b0c17f1e30a047df0584551e16c2e730427b7ef3c8aa6046d34bfd4627249b07	7235
 file	farmers	wheel.gd	be3a05f7080437b1783fb9ef595ad6a5e90c8e56252d803d353c93dfd006c21a	2748
-mod	fast-parts	3.1	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	3.2	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
-file	fast-parts	boost.gd	1ef32e7d010fd72459b573ee4a57a93c0407ce96f907a22d00bf33e8e28692f1	22160
+file	fast-parts	boost.gd	c4d945b19d05895bca6eae95f3183e2533b637e6eaf48eea84f3cb4ae409097d	27614
 file	fast-parts	fitting.gd	c49fd70db907ec98a4ed760168bee911b8e6d027ebd64b2b85c5cc8e31ef1079	11921
+file	fast-parts	flames.gd	c297ad84b7f71aaed79a9276a2621f38993a60ec74e91deec5c641ded86754e1	5787
 file	fast-parts	flutter_long1.ogg	9ded20a08670c215932d32f7b26e9f564107fd4b532b9495f669198fd3b3fa58	21496
 file	fast-parts	flutter_long2.ogg	e949d4848a9e9b2b5930a75e4f0d0a69bcc8b0e8fd01a70d74f72a76ce3abcca	23238
 file	fast-parts	flutter_mid1.ogg	52f2ede37cf74390d3d1d9ec28ca6826714fb887fc5ed10769f23eefd31268d0	15115
 file	fast-parts	flutter_mid2.ogg	69359675c7630514f4405310a1e21cd47cbae6fff2657c72872197f06d9b6117	15741
 file	fast-parts	flutter_short1.ogg	7df5313a87c75e308c707fca6b1efc228496e2ca19418eb703c44964e32b4904	10819
 file	fast-parts	flutter_short2.ogg	098a28ef9c77371f57a26a67bcf5429890aebda71e596abc67ee9dad807dc2db	11535
-file	fast-parts	mod.gd	0d2544af567b9e8520782c4b30c608998ffa5ee15be70ecea4cd0dad826f1928	9396
-file	fast-parts	mod.txt	690caf67f18823367ce1814b278624636169041d7188aab99a93d5a4dd736ea2	607
+file	fast-parts	mod.gd	bfba99ef9f8667f606985f00256e209efb8ad08df0bde39b50fe3a2c537e7891	9471
+file	fast-parts	mod.txt	35a100d57f2aae276362267fe745f914c3bcff87fc8a5fe4544bae9373f4437a	607
 file	fast-parts	parts.gd	f8ac90620c42d54e1c80fab8dbef24084bdfd2b1923330d8eced2779b7cfa751	23932
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
@@ -226,13 +227,13 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.8	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.9	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	awning.jpg	0cee1a20e290eba8f79090b3e8e74b15ace84541d0b660b32a5bd54c9cc3898e	172769
 file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
 file	rv	canopy.gd	4319f92152b59fc3f9bfc34804497b952efc6cc2fed591f667624892abfff9d5	7366
-file	rv	car.gd	7642cb5a3f0bfacccbeff554db32df1d9fb7a3f41d084e1c37318fd987de7999	17359
+file	rv	car.gd	9a303d1712a5f9a93b1f2c8c322a9e577150352906672bf7a918bb96f18c46db	17134
 file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
 file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
 file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
@@ -244,7 +245,7 @@ file	rv	hush.gd	69267f2366b01dc65cc470ce7acbd4da317992aef4ebc1a229d83ff7e9c68f10
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
 file	rv	mod.gd	555c8f3ed50cacdbeac0e342da062ad27101643edd6e1d22472de28b5198cf28	1474
-file	rv	mod.txt	ad636be5b93d55394880f28549afb3ea103c24a10091484b4b2644ac93f99a2e	341
+file	rv	mod.txt	2684ad30e18abdc6a32d84bf9ddd3a8226f463a3c84dc645b097c23bc9fa8547	341
 file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	8071a819add27c58029457edf89225f5d6614eab469d72fe0eb7f58b509297b4	6752788
@@ -383,6 +384,7 @@ change	1.8, December 29, 2026	The rocket launcher's sights stay in the middle in
 change	1.8, December 29, 2026	Your hands hold the machine pistol by its grip and handguard
 change	1.8, December 29, 2026	Bar stools, wheels and other things with many parts no longer make the car they lie in stop dead or shake
 change	1.8, December 29, 2026	RV: no sun glare through the walls, a much quieter engine inside, and open windows let the outside and the wind in. Dust storms last one to two minutes.
+change	1.8, December 29, 2026	Superchargers make a car quicker, turbos raise the top speed in every gear. With a turbo the exhaust shoots flames on the rev limiter. An RV keeps its pace after an engine swap.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
