@@ -189,12 +189,15 @@ file	underglow	kit.gd	c11de32af13ccbfa86420baf7e2e372636fe2b0541274a727f95de2f72
 file	underglow	mod.gd	9ac8466ae3814865039db01de1ea003cb60e3e26255cffea0a60a3f3d7c6280f	2424
 file	underglow	mod.txt	96659336f8589ad035d250ac41bd7e1a7501eb044e8c534f64f4afdc030b2d23	269
 file	underglow	remote.gd	2e7e3c4539b2fcc92562ce4c61e81b222270366154ddde156b31e11b6ef7ab88	6862
-mod	weather	1.0	Weather	CubePixels420	Rain and its splashes stay outside when you're in a closed car, and it sounds like rain on the roof.
+mod	weather	1.1	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part	weather
 file	weather	cabin.gd	a6e273053effe287f661b3d2de03f84e3eb370a56a424487e8c98946c52169f2	2924
-file	weather	mod.gd	a7ca04fb000b0abe7d1227dc6b8ff864595e8666e254aa1b69570f4aa79abf75	7044
-file	weather	mod.txt	1a55010c98a61d00dfe47ccea2f3736335bbbd06258181b799928736eb4c23c6	162
+file	weather	dust.gd	4c5e0e4bf40965b711f750a9f4aa41dafc8bc2517b4af928b401948317ae3b27	11773
+file	weather	grit.ogg	28011f0c6e27a934fa6b29061ce19d069f33c6361e075b65bea4cf8d53e3faaa	170372
+file	weather	mod.gd	0442a1a78a52476f4347a4cdcdde70c12482488426528ba9c6807066f689491a	8316
+file	weather	mod.txt	49db40f411d6c2f002e117349c9cf2795f7ee8f31fb6a2a5bed3e678111c5775	256
 file	weather	roof.ogg	045a9050b9a4815e44f59df3edfa2b2ef973ed1e535aa0960c8509c9d83ef916	164544
+file	weather	wind.ogg	4efad73910f2c29725c15bbcec6f33c6f9b1c4462cfc70db90ff172c1b36eb69	343957
 mod	weld-torch	1.0	Welding torch	CubePixels420	A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
 file	weld-torch	flame.wav	6ca5fa3f24ca662c7a2608c27074ac73ba13dba7cfdd95b35ff3847018eb7d36	44144
 file	weld-torch	mod.gd	66e60c8fa72b8b73135e1cf1a6084fb8552858baeac5776f086b0bdc83dd81c5	13107
@@ -232,6 +235,7 @@ change	1.8, December 29, 2026	New: save a car with its parts, engine, paint, den
 change	1.8, December 29, 2026	Turbo and supercharger: real recordings now, three blow-offs from a twin turbo car and the whine of a supercharged V8. The turbo's old whistle is gone.
 change	1.8, December 29, 2026	The supercharger's whine is lower and deeper.
 change	1.8, December 29, 2026	New: farmers drive along the road now. They stop for nobody. Spin one out by hitting the side of his back end, or get in front and brake. When his car stands still he gets out and fights you. Win and the car and his stuff are yours. How often: settings, World page. Tools, Send a farmer calls one.
+change	1.8, December 29, 2026	New: dust storms. Brown haze, blowing sand and howling wind outside. Shut the car door and it's calm: no dust in the air, and only sand ticking on the metal. How often: settings, World page. Tools, Dust storm starts or ends one.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
