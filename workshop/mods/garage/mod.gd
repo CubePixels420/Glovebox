@@ -13,9 +13,38 @@ var _name := ""
 
 func _ready() -> void:
 	glovebox.add_panel(_panel, PAGE)
+	_better_undo.call_deferred()
 	var net := get_node_or_null(^"/root/Net")
 	if net:
 		net.connect(&"big_message", _message)
+
+# The game's own tools keep doing what they do, except that they remember more of what they delete.
+var _tools: Node
+
+func _better_undo() -> void:
+	var menu := get_node_or_null(^"/root/Menu")
+	var tools: Node = menu.get("dev_tools") if menu else null
+	if tools == null or (tools.get_script() as Script).resource_path != "res://addons/alapok_menu/dev_tools.gd":
+		return
+	var better := load((get_script() as Script).resource_path.get_base_dir().path_join("undo.gd")) as GDScript
+	if better == null or not better.can_instantiate():
+		glovebox.say("The game's undo has changed, so it stays as it is.")
+		return
+	var was := {}
+	for p: Dictionary in tools.get_property_list():
+		if int(p.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			was[p.name] = tools.get(p.name)
+	tools.set_script(better)
+	for n: String in was:
+		tools.set(n, was[n])
+	tools.set("garage", self)
+	_tools = tools
+
+func car_added(car: Node) -> void:
+	if car is RigidBody3D:
+		car.tree_exiting.connect(func() -> void:
+			if is_instance_valid(_tools) and is_instance_valid(car):
+				_tools.call("going", car))
 
 func _net() -> Node:
 	return get_node_or_null(^"/root/Net")
@@ -135,6 +164,10 @@ func bring(n: String) -> void:
 		_net().call("send_big", 1, ASK, [d, FloatingOrigin.to_world_of(cam, at + Vector3.UP * 0.9), turn])
 
 func _message(sender: int, kind: String, value: Variant) -> void:
+	if kind == "glovebox_undo":
+		if is_instance_valid(_tools):
+			_tools.call("heard", sender, value)
+		return
 	if kind != ASK or not _host() or not value is Array or value.size() != 3 or not value[0] is Dictionary or not value[1] is Vector3 or not value[2] is Quaternion:
 		return
 	var rights := glovebox.get_node_or_null("Rights")
