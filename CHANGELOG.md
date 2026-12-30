@@ -26,6 +26,7 @@
 - RV: the awning has worn cloth, its switch sits on the light panel inside and the one outside is gone, and the roof hatch has a proper lid. Supercharger: a new whine, cut from a real one, with its roar and air. Take the blow-off valve off a turbo and it goes stu-tu-tu-tu.
 - Glovebox's menu, items, tools and messages are in Russian on a Russian computer. Pick Auto, English or Russian in the menu's settings.
 - Locked cars can't be opened, or lose their doors, from outside any more: shoot the lock, or break the windshield and climb in. Bullets go through car windows both ways and pop tires: a flat one drags and grips less until you change the wheel or tire. Dust storms are far thicker, darker, faster and louder, and push your car about. How strong is on the World page.
+- Farmers drive all kinds of cars now, with things in the trunk. They come past when you stand still by the road as well. Sit in a car and an angry one runs round to your door and opens it, unless it's locked. Shoot out his tires and he slows down, two and he gets out.
 
 ## 1.7, December 29, 2026
 

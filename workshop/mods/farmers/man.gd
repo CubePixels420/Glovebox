@@ -1,5 +1,5 @@
 extends "res://addons/tld_items/tld_munkas.gd"
-# The game's farmer, who can drive as well. On foot he's exactly the one from the game.
+# The game's farmer, who can drive as well. On foot he's the one from the game, except that he knows how a car door works.
 
 const NEAR := 10.0           # closer than this and in his way: you're the one who stopped him
 const PATIENCE := 1.2        # seconds he has to stand still before he gets out
@@ -17,6 +17,14 @@ var _stood := 0.0
 var _calm := 0.0
 var _honk := 0.0
 
+const SEATED := preload("res://addons/tld_items/tld_seated_hit.gd")
+const ARM_LONG := 1.75       # from his eyes to yours, when nothing is in between
+const FAST := 2.5            # a car that drives faster than this he just runs after
+const CORNER := 0.75         # how far he stays off a car he runs round
+const LIMP := 35.0           # km/h on a flat tire
+var _knock := 0.0
+var _pull := 0.0
+
 func at_wheel() -> bool:
 	return mode == Mode.SEATED and is_instance_valid(seat)
 
@@ -25,9 +33,179 @@ func _think(dt: float) -> void:
 		if pilot and is_instance_valid(car):
 			_drive(dt)
 		return
+	var shut := _his_car(_target) if doing == Do.CHASE else null
+	if shut and _target.global_position.distance_to(global_position) < LOSE and not LIVING.dead(self, _target):
+		_at_car(dt, shut)
+		return
 	super(dt)
 	if pilot and is_instance_valid(car):
 		_back_to_car(dt)
+
+# ---------- you sit in a car ----------
+
+# The car somebody sits in, when it's one with a body round him.
+static func _his_car(who: Variant) -> Node3D:
+	if not is_instance_valid(who) or not who is CharacterController or who.mode != Mode.SEATED or not is_instance_valid(who.seat):
+		return null
+	var v: Variant = who.seat.get("vehicle")
+	return v as Node3D if is_instance_valid(v) and v is Vehicle and not SEATED.in_open(v) else null
+
+# Which door is yours: the one for your seat, or else the nearest one.
+static func _door_of(v: Node3D, n: int) -> int:
+	var i := int(v.call("own_door", n))
+	if i >= 0:
+		return i
+	var at: Vector3 = v.get("seats")[n].position if n >= 0 else Vector3.ZERO
+	var best := 3.0
+	var all: Array = v.get("openings")
+	for k in all.size():
+		var o := all[k] as VehicleOpening
+		if o == null or not o.blocks_when_closed or o.handle == Vector3.ZERO or o.has_meta(&"lid"):
+			continue
+		var d := (o.base * o.handle).distance_to(at)
+		if d < best:
+			best = d
+			i = k
+	return i
+
+func _at_car(dt: float, v: Node3D) -> void:
+	_t -= dt
+	_hit_t -= dt
+	_talk_t -= dt
+	_knock -= dt
+	_pull -= dt
+	intent.move = Vector2.ZERO
+	intent.sprint = false
+	if _act != Act.NONE:
+		_act_end()
+	pitch = lerpf(pitch, 0.0, 1.0 - exp(-2.5 * dt))
+	if _talk_t <= 0.0:
+		_talk_t = randf_range(TALK_EVERY.x, TALK_EVERY.y)
+		_say("chase")
+	if (v as RigidBody3D).linear_velocity.length() > FAST:
+		_go_to(_target.global_position, true)
+		return
+	var n := int(v.call("seat_of", _target))
+	var i := _door_of(v, n)
+	var o: VehicleOpening = v.get("openings")[i] if i >= 0 else null
+	var gone := o == null or not o.mounted
+	var open := gone or o.amount > 0.55
+	var me := v.to_local(global_position)
+	var sit: Vector3 = v.to_local(_target.global_position)
+	var goal := sit
+	if o:
+		var h := o.base * o.handle
+		var out := signf(h.x) if absf(h.x) > 0.3 else signf(sit.x)
+		# Shut, he stands by the handle. Open, he steps into the gap, right beside you.
+		goal = Vector3(h.x + out * (0.42 if open else 0.62), 0.0, lerpf(h.z, sit.z, 0.85) if open else h.z)
+		# Never closer than his belly allows.
+		var body: AABB = v.get("_body_box")
+		goal.x = maxf(goal.x, body.end.x + 0.36) if out > 0.0 else minf(goal.x, body.position.x - 0.36)
+	else:
+		goal = v.to_local(v.call("exit_position", maxi(n, 0)))
+	var there := Vector2(goal.x - me.x, goal.z - me.z).length() < (0.7 if open else 0.45)
+	var eye := eye_position_physics()
+	var his: Vector3 = _target.eye_position_physics()
+	var locks := v.get_node_or_null(^"GloveboxLocks")
+	var locked := o != null and locks != null and (locks.get("locked") as Dictionary).has(str(o.name))
+	# Through the open door. When it's locked, through a window that's down or broken.
+	if there and eye.distance_to(his) < ARM_LONG and (open or locked and _free(v, eye, his)):
+		_turn_to(his)
+		if _hit_t <= 0.0:
+			_hit_t = HIT_EVERY
+			_say("attack")
+			_hit(_target)
+		return
+	if not there:
+		_step_to(v, me, goal)
+		return
+	_turn_to(v.to_global(o.base * o.handle) if o else his)
+	if open:
+		if gone and _hit_t <= 0.0 and eye.distance_to(his) < ARM_LONG + 0.5:
+			_hit_t = HIT_EVERY
+			_say("attack")
+			_hit(_target)
+		return
+	if not locked and _pull <= 0.0 and o.target < 0.9:
+		_pull = 1.1          # pull it shut again and he needs a moment
+		v.call("set_opening", i, 1.0)
+	elif locked and _knock <= 0.0:
+		_knock = randf_range(0.5, 1.1)
+		if _talk_t < 3.0:
+			_talk_t = randf_range(4.0, 7.0)
+			_say("attack")
+		_bang_on(v, o)
+
+# Nothing in between, no glass either.
+func _free(v: Node3D, from: Vector3, to: Vector3) -> bool:
+	if v.call("in_the_way", from, to):
+		return false
+	var glass := get_tree().current_scene.get_node_or_null(^"Glass")
+	return glass == null or not glass.has_method("_find") or (glass.call("_find", from, to) as Dictionary).is_empty()
+
+func _bang_on(v: Node3D, o: VehicleOpening) -> void:
+	var at := o.base * o.handle + Vector3(0, 0.25, 0)
+	var farmers := get_node_or_null(^"/root/Glovebox/farmers")
+	if farmers:
+		farmers.call("bang", v, at)
+
+# To a place beside the car, round its corners and not through it.
+func _step_to(v: Node3D, me: Vector3, goal: Vector3) -> void:
+	var b: AABB = v.get("_body_box")
+	var r := Rect2(b.position.x, b.position.z, b.size.x, b.size.z)
+	var from := Vector2(me.x, me.z)
+	var to := Vector2(goal.x, goal.z)
+	var walls := r.grow(0.32)
+	# The goal itself is right against the car: go by the point straight out from it.
+	var side := signf(to.x) if absf(to.x) > 0.05 else 1.0
+	var beside := Vector2(maxf(to.x, r.end.x + 0.4) if side > 0.0 else minf(to.x, r.position.x - 0.4), to.y)
+	var next := to
+	if _crosses(walls, from, beside):
+		var best := INF
+		var wide := r.grow(CORNER)
+		var all := [wide.position, Vector2(wide.end.x, wide.position.y), wide.end, Vector2(wide.position.x, wide.end.y)]
+		for i in 4:
+			var c: Vector2 = all[i]
+			if _crosses(walls, from, c):
+				continue
+			var rest := INF
+			if not _crosses(walls, c, beside):
+				rest = c.distance_to(beside)
+			else:
+				for k: int in [1, 3]:
+					var c2: Vector2 = all[(i + k) % 4]
+					if not _crosses(walls, c2, beside):
+						rest = minf(rest, c.distance_to(c2) + c2.distance_to(beside))
+			# At a corner already: on to the next one.
+			if from.distance_to(c) < 0.5:
+				if is_finite(rest):
+					for k: int in [1, 3]:
+						var c2: Vector2 = all[(i + k) % 4]
+						if not _crosses(walls, c2, beside) and c.distance_to(c2) + c2.distance_to(beside) <= rest + 0.01:
+							best = 0.0
+							next = c2
+				continue
+			var d := from.distance_to(c) + rest
+			if d < best:
+				best = d
+				next = c
+	_go_to(v.to_global(Vector3(next.x, me.y, next.y)), from.distance_to(to) > 1.2)
+
+static func _crosses(r: Rect2, a: Vector2, b: Vector2) -> bool:
+	# A line from inside the edge outwards doesn't count, or he'd never get off a car he stands against.
+	if r.has_point(a):
+		a += (a - r.get_center()).normalized() * 0.4
+		if r.has_point(a):
+			return false
+	for i in 9:
+		if r.has_point(a.lerp(b, (i + 0.5) / 9.0)):
+			return true
+	return false
+
+func _flats() -> int:
+	var f := car.get_node_or_null(^"GloveboxFlats") if is_instance_valid(car) else null
+	var l: Variant = f.get("flat") if f else null
+	return (l as Dictionary).size() if l is Dictionary else 0
 
 func _drive(dt: float) -> void:
 	intent.move = pilot.intent.move
@@ -66,8 +244,14 @@ func _drive(dt: float) -> void:
 		var flat := v * Vector3(1, 0, 1)
 		if absf(flat.signed_angle_to(-car.global_basis.z, Vector3.UP)) > SPIN:
 			pilot.spun = true
+	# With one tire shot out he limps on, with two he's had enough.
+	var flats := _flats()
+	if flats > 0:
+		_rage()
+		pilot.box.speed = minf(pilot.box.speed, LIMP)
+		pilot.halt = flats > 1
 	# Only when he can't go any further does he get out.
-	var slow := v.length() < 0.8 and gap < (AWAY if _dizzy > 0.0 or pilot.spun else NEAR)
+	var slow := v.length() < 0.8 and gap < (INF if flats > 1 else AWAY if _dizzy > 0.0 or pilot.spun else NEAR)
 	_stood = _stood + dt if slow else maxf(_stood - dt * 2.0, 0.0)
 	_honk -= dt
 	var ahead := side.z < -1.0 and absf(side.x) < 2.0 and gap < 22.0
@@ -108,7 +292,7 @@ func _back_to_car(dt: float) -> void:
 		_calm = 0.0
 		return
 	_calm += dt
-	if _calm < 4.0:
+	if _calm < 4.0 or _flats() > 1:
 		return
 	var door: Vector3 = car.call("exit_position", 0)
 	if door.distance_to(global_position) > 1.6 and _calm < 60.0:
