@@ -37,7 +37,12 @@ static func mod_of(n: Variant) -> String:
 	if not is_instance_valid(n) or not n is VehiclePart:
 		return ""
 	var s := str((n as VehiclePart).data.get("source", ""))
-	return s.get_slice("|make_mod:", 1) if s.contains("|make_mod:") else ""
+	return s.get_slice("|make_mod:", 1).get_slice("-", 0) if s.contains("|make_mod:") else ""
+
+# The valve a loose turbo has on it.
+static func valve_on(n: Node) -> int:
+	var s := str((n as VehiclePart).data.get("source", "")).get_slice("|make_mod:", 1)
+	return Boost.valve([s.get_slice("-", 1)] if s.contains("-") else [])
 
 static func is_engine(n: Node) -> bool:
 	return n is VehiclePart and (bool((n as VehiclePart).data.get("engine", false)) or str((n as VehiclePart).data.get("engine_kind", "")) != "")
@@ -135,7 +140,7 @@ func look(from: Vector3, dir: Vector3, _most: float) -> float:
 		if _off == "":
 			return INF
 	elif _slot(_what, has) == "":
-		_why = "It has two already" if _what == "tb" else "It has one already"
+		_why = "It has two already" if _what == "tb" else "It has that one already" if _what == "sc" or "tb" in has or "t2" in has else "It needs a turbo first"
 		return INF
 	_at = p
 	_spot.global_position = _place
@@ -148,7 +153,7 @@ func words() -> String:
 		return ""
 	if _what != "":
 		return "Put the %s on" % str(Boost.NAMES[_what]).to_lower()
-	return "Take the %s off" % str(Boost.NAMES[_off.replace("t2", "tb")]).to_lower() if _off != "" else ""
+	return "Take the %s off" % str(Boost.NAMES["v%d" % maxi(Boost.valve(mods_on(_at)), 1) if _off == "vv" else _off]).to_lower() if _off != "" else ""
 
 func put_on() -> bool:
 	if _at == null or not is_instance_valid(_at) or _what == "":
@@ -176,19 +181,23 @@ static func _piece(p: VehiclePart, has: Array, from: Vector3, dir: Vector3) -> S
 	var turbos := 0
 	for m: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
 		var n := str(m.name)
-		if m.mesh == null or not n.contains("Blow") and not n.contains("Turbo"):
+		if m.mesh == null or not n.contains("Blow") and not n.contains("Turbo") and (not n.contains("Valve") or n.contains("Cap")):
 			continue
 		if n.contains("Turbo"):
 			mid += p.to_local(m.global_transform * m.get_aabb().get_center()).x
 			turbos += 1
 		var inv := m.global_transform.affine_inverse()
-		var at: Variant = m.get_aabb().grow(0.01).intersects_ray(inv * from, (inv.basis * dir).normalized())
-		if at is Vector3 and from.distance_to(m.global_transform * (at as Vector3)) < minf(near, REACH):
-			near = from.distance_to(m.global_transform * (at as Vector3))
+		var small := n.contains("Valve")
+		var at: Variant = m.get_aabb().grow(0.012 if small else 0.0).intersects_ray(inv * from, (inv.basis * dir).normalized())
+		# The valve is in front of the turbo's own box from most sides, not from all.
+		if at is Vector3 and from.distance_to(m.global_transform * (at as Vector3)) - (0.22 if small else 0.0) < minf(near, REACH):
+			near = from.distance_to(m.global_transform * (at as Vector3)) - (0.22 if small else 0.0)
 			hit = m
-	_far = near
+	_far = near + (0.22 if hit != null and str(hit.name).contains("Valve") else 0.0)
 	if hit == null:
 		return ""
+	if str(hit.name).contains("Valve"):
+		return "vv"
 	if str(hit.name).contains("Blow"):
 		return "sc" if "sc" in has else ""
 	if not "t2" in has or not "tb" in has:
@@ -210,6 +219,8 @@ func _process(dt: float) -> void:
 static func _slot(what: String, has: Array) -> String:
 	if what == "tb" and "tb" in has:
 		return "" if "t2" in has else "t2"
+	if what.begins_with("v"):
+		return what if ("tb" in has or "t2" in has) and Boost.valve(has) != int(what.trim_prefix("v")) else ""
 	return "" if what in has else what
 
 func _say(text: String, at := Vector3.ZERO) -> void:
@@ -253,12 +264,15 @@ func _do(a: String, what: String, b: String) -> void:
 	var p := sc.get_node_or_null(NodePath(a)) as VehiclePart
 	var off := what.begins_with("-")
 	var k := what.trim_prefix("-")
-	if p == null or not is_engine(p) or not Boost.NAMES.has(k):
+	if p == null or not is_engine(p) or not Boost.NAMES.has(k) and k != "vv":
 		return
 	var has := mods_on(p)
 	var item := sc.get_node_or_null(NodePath(b)) if b != "" else null
+	var was := Boost.valve(has)
+	var turbos := int("tb" in has) + int("t2" in has)
+	var give := ""               # what comes off
 	if off:
-		if not k in has:
+		if k == "vv" and (turbos == 0 or was == 0) or k != "vv" and not k in has:
 			return
 	else:
 		if mod_of(item) != k:
@@ -267,10 +281,19 @@ func _do(a: String, what: String, b: String) -> void:
 		if k == "":
 			return
 	var base := Boost.base_of(str(p.data.get("source", "")), str(p.data.get("engine_kind", "")))
-	if off:
+	var now := was
+	if k.begins_with("v"):
+		give = "v%d" % was if was > 0 else ""
+		now = 0 if off else int(k.trim_prefix("v"))
+	elif off:
 		has.erase(k)
+		give = k if k == "sc" else "tb" if was == 1 else "tb-v%d" % was
 	else:
+		if k != "sc" and turbos == 0:
+			now = valve_on(item)
 		has.append(k)
+	has = has.filter(func(m: String) -> bool: return not m.begins_with("v"))
+	has.append("v%d" % now)
 	var src := Boost.source(has, base)
 	_dress(p, src)
 	var net := _net()
@@ -279,27 +302,31 @@ func _do(a: String, what: String, b: String) -> void:
 		(ent.get("spawn_data") as Dictionary)["source"] = src
 	if _online():
 		net.call("send_big", 0, KEY, [a, src])
-	if off:
-		var at := p.global_transform.translated(Vector3.UP * 0.7)
-		if _online():
-			net.call("spawn", Boost.PART, at, 1, Boost.data(k.replace("t2", "tb")))
-		else:
-			var n := (load(Boost.PART) as PackedScene).instantiate() as Node3D
-			n.call("setup", Boost.data(k.replace("t2", "tb")))
-			var nm := "Boost_%s" % k
-			var i := 2
-			while sc.has_node(NodePath(nm)):
-				nm = "Boost_%s_%d" % [k, i]
-				i += 1
-			n.name = nm
-			sc.add_child(n)
-			n.global_transform = at
-	else:
+	if give != "":
+		_give(p, give)
+	if not off:
 		var e2: Node = net.call("entity_of", item) if net else null
 		if _online() and e2:
 			net.call("despawn", int(e2.get("net_id")))
 		else:
 			item.queue_free()
+
+func _give(p: VehiclePart, what: String) -> void:
+	var sc := get_tree().current_scene
+	var at := p.global_transform.translated(Vector3.UP * 0.7)
+	if _online():
+		_net().call("spawn", Boost.PART, at, 1, Boost.data(what))
+		return
+	var n := (load(Boost.PART) as PackedScene).instantiate() as Node3D
+	n.call("setup", Boost.data(what))
+	var nm := "Boost_%s" % what
+	var i := 2
+	while sc.has_node(NodePath(nm)):
+		nm = "Boost_%s_%d" % [what, i]
+		i += 1
+	n.name = nm
+	sc.add_child(n)
+	n.global_transform = at
 
 func _dress(p: VehiclePart, src: String) -> void:
 	p.data["source"] = src

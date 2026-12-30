@@ -1,6 +1,7 @@
 extends Node
 # The supercharger and the turbo. They go on an engine that's out of the car, any engine, and stay on it from then on.
-# What an engine has on it is written into the name of its looks, like: make_boost:sc+tb;car03engine
+# What an engine has on it is written into the name of its looks, like: make_boost:sc+tb+v3;car03engine
+# v1 to v4 is the blow-off valve on its turbos, v0 is none. Nothing written means the red one.
 # One copy of this sits on every car for the push, the sound and the spinning. The functions at the top are for the mod.
 
 const SELF := "res://glovebox/mods/fast-parts/boost.gd"
@@ -9,7 +10,7 @@ const ENGINES := "res://addons/tld_items/tld_engines.gd"
 const PART := "res://addons/tld_items/car01_part.tscn"
 const DIR := "res://glovebox/mods/fast-parts/"
 const ALL := ["sc", "tb", "t2"]           # one supercharger and two turbos at most, the second turbo is on the other side
-const NAMES := { "sc": "Supercharger", "tb": "Turbocharger", "t2": "Turbocharger" }
+const NAMES := { "sc": "Supercharger", "tb": "Turbocharger", "t2": "Turbocharger", "v1": "Blow-off valve, red", "v2": "Blow-off valve, blue", "v3": "Blow-off valve, gold", "v4": "Blow-off valve, black" }
 const KILOS := { "sc": 24.0, "tb": 14.0 }
 const PUSH := { "sc": 0.45, "tb": 0.65, "t2": 0.50 }    # how much more engine
 const MARK := "|make_boost:"
@@ -25,6 +26,13 @@ static var _sounds := {}
 static func on_it(src: String) -> Array:
 	return Array(src.get_slice(MARK, 1).get_slice(";", 0).split("+", false)) if src.contains(MARK) else []
 
+# Which blow-off valve is on it, 0 when there's none.
+static func valve(mods: Array) -> int:
+	for m: String in mods:
+		if m.begins_with("v"):
+			return clampi(int(m.trim_prefix("v")), 0, 4)
+	return 1
+
 static func base_of(src: String, kind: String) -> String:
 	if src.contains(MARK):
 		return src.get_slice(";", 1)
@@ -36,12 +44,17 @@ static func base_of(src: String, kind: String) -> String:
 
 static func source(mods: Array, base: String) -> String:
 	var m := ALL.filter(func(k: String) -> bool: return k in mods)
+	if ("tb" in m or "t2" in m) and valve(mods) != 1:
+		m.append("v%d" % valve(mods))
 	if m.is_empty():
 		return "maker:res://glovebox/mods/fast-parts/parts.gd|make_engine:fast" if base == "fast" else "maker:%s|make:%s" % [ENGINES, base]
 	return "maker:%s%s%s;%s" % [SELF, MARK, "+".join(m), base]
 
+# A loose turbo can have another valve than the red one: tb-v3
 static func data(what: String) -> Dictionary:
-	return { type = "glovebox_other", title = NAMES[what], mass = KILOS[what], source = "maker:%s|make_mod:%s" % [SELF, what], boxes = [[Vector3(0.24, 0.38, 0.56) if what == "sc" else Vector3(0.44, 0.36, 0.2), Transform3D()]] }
+	var k := what.get_slice("-", 0)
+	var size := Vector3(0.24, 0.38, 0.56) if k == "sc" else Vector3(0.44, 0.36, 0.2) if k == "tb" else Vector3(0.11, 0.08, 0.08)
+	return { type = "glovebox_other", title = NAMES[k], mass = KILOS.get(k, 1.5), source = "maker:%s|make_mod:%s" % [SELF, what], boxes = [[size, Transform3D()]] }
 
 # ---------- looks ----------
 
@@ -110,12 +123,21 @@ static func home_frame(_what: String) -> Transform3D:
 static func make_mod(into: Node3D, what: String) -> void:
 	if what == "sc":
 		_add(into, ["Blower", "SpinBlow", "BlowFilter"], Transform3D(Basis(), -Vector3(0, 0.155, -0.06)))
+	elif what.begins_with("tb"):
+		var at := Transform3D(Basis(), -Vector3(0.035, 0.05, 0))
+		_add(into, ["Turbo", "SpinTurbo"], at)
+		_valve(into, at, valve([what.get_slice("-", 1)] if what.contains("-") else []), false)
 	else:
-		_add(into, ["Turbo", "SpinTurbo"], Transform3D(Basis(), -Vector3(0.035, 0.05, 0)))
+		_add(into, ["Valve%d" % valve([what])], Transform3D(Basis.from_scale(Vector3.ONE * 1.15), -(VALVE + Vector3(0.035, 0, 0)) * 1.15))
+
+# The valve sits on a stub on the turbo's outlet. Without one there's a plate on it.
+static func _valve(into: Node3D, turbo: Transform3D, n: int, mirror: bool) -> void:
+	_add(into, ["Valve%d" % n if n > 0 else "ValveCap"], turbo.translated_local(Vector3(0, 0, -2.0 * VALVE.z)) if mirror else turbo)
 
 const V8_HAT := Vector3(0, 0.325, 0)
-const LID := { "Hat": Vector3(0.080, 0.036, 0), "BlowHat": Vector3(0.082, 0.306, 0.0075) }     # where a pipe goes in, on the right
-const PORT := Vector3(0.075, 0.175, -0.109)      # where the air leaves the turbo, upwards
+const LID := { "Hat": Vector3(0.080, 0.028, 0), "BlowHat": Vector3(0.082, 0.298, 0.0075) }     # where a pipe goes in, on the right
+const PORT := Vector3(0.075, 0.150, -0.109)      # where the air leaves the turbo, upwards
+const VALVE := Vector3(0.115, 0.134, -0.109)
 const AXLE := Vector3(0, 0.106, -0.350)    # the blower's pulley
 
 static func make_boost(into: Node3D, what: String) -> void:
@@ -159,6 +181,8 @@ static func make_boost(into: Node3D, what: String) -> void:
 	var r := Transform3D(fwd, side)
 	var l := Transform3D(fwd, left)
 	var tight := _tight(into)
+	# Low over the engine: just clear of its top, and up beside the blower when there is one.
+	var over := (0.335 if base == "fast" else maxf(top.y + 0.04 * k, side.y + (PORT.y + 0.06) * k)) if not tight else INF
 	if tight:
 		# No room beside the engine in there: they stand on it, facing the front.
 		var f := Basis(Vector3.UP, PI * 0.5) * Basis.from_scale(Vector3.ONE * 0.5)
@@ -168,10 +192,12 @@ static func make_boost(into: Node3D, what: String) -> void:
 	var lid: Vector3 = LID["BlowHat" if blown else "Hat"]
 	if "tb" in mods:
 		_add(into, ["Turbo", "SpinTurbo"], r)
-		_pipe(into, r, hat, lid)
+		_valve(into, r, valve(mods), false)
+		_pipe(into, r, hat, lid, over, false)
 	if "t2" in mods:
 		_add(into, ["Turbo" if tight else "TurboLeft", "SpinTurbo"], l)
-		_pipe(into, l, hat, lid * Vector3(-1, 1, 1), not tight)
+		_valve(into, l, valve(mods), not tight)
+		_pipe(into, l, hat, lid * Vector3(-1, 1, 1), over, not tight)
 
 # How far an engine really sticks out in its middle: right, up, left. Its box counts every hose and fan too.
 static var _edges := {}
@@ -226,25 +252,44 @@ static func _made(into: Node3D, name: String, st: SurfaceTool, paint: Material, 
 		into.add_child(m, true)
 	return mesh
 
-# The pipe from a turbo up and over into the lid, with a blue sleeve at each end.
-static func _pipe(into: Node3D, turbo: Transform3D, hat: Transform3D, lid: Vector3, mirror := false) -> void:
+# The pipe from a turbo into the lid, close to the engine, with a blue sleeve at each end.
+static func _pipe(into: Node3D, turbo: Transform3D, hat: Transform3D, lid: Vector3, over: float, mirror: bool) -> void:
 	var a := turbo * (PORT * (Vector3(1, 1, -1) if mirror else Vector3.ONE))
 	var up := turbo.basis.y.normalized()
 	var b := hat * lid
-	var out := (hat.basis * Vector3(signf(lid.x), 0.12, 0)).normalized()
-	var far := a.distance_to(b)
-	var c1 := a + up * maxf(far * 0.4, b.y - a.y + far * 0.08)
-	var c2 := b + out * far * 0.42
-	b -= out * 0.01
-	var pts: Array[Vector3] = []
-	for i in 19:
-		pts.append(a.bezier_interpolate(c1, c2, b, i / 18.0))
-	var ra := 0.031 * turbo.basis.x.length()
-	var rb := 0.029 * hat.basis.x.length()
+	var out := (hat.basis * Vector3(signf(lid.x), 0, 0)).normalized()
+	var ra := 0.0255 * turbo.basis.x.length()
+	var rb := 0.024 * hat.basis.x.length()
+	var corners: Array[Vector3] = [a]
+	var bend := 2.3 * rb
+	var high := b.y - over
+	if is_finite(over) and high > bend * 1.6:
+		var near := b + out * bend * 1.9
+		corners.append(Vector3(a.x, over, a.z))
+		corners.append(Vector3(near.x, over, near.z))
+		corners.append(near)
+	elif b.y - a.y > bend * 0.5:
+		corners.append(Vector3(a.x, b.y, a.z))
+	else:
+		corners.append(a + up * bend)
+	corners.append(b - out * 0.01)
+	var pts := _round_off(corners, bend)
 	var mesh := _made(into, "ChargePipe", _hose(pts, ra, rb), _paint("Turbo", "x_polish"))
 	var blue := _paint("Turbo", "x_blue")
-	_made(into, "", _hose([a - up * 0.5 * ra, a + up * 0.9 * ra], ra * 1.17, ra * 1.17), blue, mesh)
-	_made(into, "", _hose([b + out * 0.012, b + out * (0.012 + 1.4 * rb)], rb * 1.18, rb * 1.18), blue, mesh)
+	_made(into, "", _hose([a - up * 0.5 * ra, a + up * 0.8 * ra], ra * 1.17, ra * 1.17), blue, mesh)
+	_made(into, "", _hose([b + out * 0.008, b + out * (0.008 + 1.3 * rb)], rb * 1.18, rb * 1.18), blue, mesh)
+
+static func _round_off(c: Array[Vector3], bend: float) -> Array[Vector3]:
+	var out: Array[Vector3] = [c[0]]
+	for i in range(1, c.size() - 1):
+		var r := minf(bend, minf(c[i].distance_to(c[i - 1]), c[i].distance_to(c[i + 1])) * 0.48)
+		var p := c[i] + (c[i - 1] - c[i]).normalized() * r
+		var q := c[i] + (c[i + 1] - c[i]).normalized() * r
+		for k in 8:
+			var t := k / 7.0
+			out.append(p.lerp(c[i], t).lerp(c[i].lerp(q, t), t))
+	out.append(c[-1])
+	return out
 
 static func _hose(pts: Array[Vector3], ra: float, rb: float) -> SurfaceTool:
 	const N := 14
@@ -317,6 +362,9 @@ static func _tight(n: Node) -> bool:
 
 static func sound(file: String, loop: bool) -> AudioStream:
 	if not _sounds.has(file):
+		if file.ends_with(".ogg"):
+			_sounds[file] = AudioStreamOggVorbis.load_from_file(DIR + file) if FileAccess.file_exists(DIR + file) else null
+			return _sounds[file]
 		var s := AudioStreamWAV.load_from_file(DIR + file) if FileAccess.file_exists(DIR + file) else null
 		if s and loop:
 			s.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -464,12 +512,20 @@ func _hear(r: float, gas: float, d: float) -> void:
 	elif is_instance_valid(_whine) and _whine.playing:
 		_whine.stop()
 
+# Each valve has its own sound in three versions. Without one the air slams back through the turbo: stu-tu-tu-tu,
+# as soon as there's a good recording of that in here (flutter1.ogg to flutter3.ogg).
+var _last_blow := 0
 func _blow_off(k: float) -> void:
 	if not is_instance_valid(_blow):
-		_blow = _speaker("", false, 7.0)
-	_blow.stream = sound("bov%d.wav" % randi_range(1, 3), false)
-	_blow.pitch_scale = randf_range(0.94, 1.06)
-	_blow.volume_db = lerpf(-11.0, -2.0, clampf(k, 0.0, 1.0))
+		_blow = _speaker("", false, 12.0)
+		_blow.max_db = 6.0
+	var n := valve(mods)
+	_last_blow = (_last_blow + randi_range(0, 1)) % 3 + 1
+	_blow.stream = sound("valve%d_%d.ogg" % [n, _last_blow] if n > 0 else "flutter%d.ogg" % _last_blow, false)
+	if _blow.stream == null:
+		return
+	_blow.pitch_scale = randf_range(0.97, 1.05)
+	_blow.volume_db = lerpf(-4.0, 5.0, clampf(k, 0.0, 1.0))
 	_blow.play()
 
 func _quiet() -> void:
