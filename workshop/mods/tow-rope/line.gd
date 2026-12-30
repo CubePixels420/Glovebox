@@ -321,6 +321,24 @@ var _floor_look := 0.0
 func sag() -> float:
 	return minf(_drop, maxf(-_floor - 0.05, 0.0))
 
+# The rope the way it hangs, from hook to hook.
+func curve() -> PackedVector3Array:
+	var out := PackedVector3Array()
+	if not both():
+		return out
+	var a := at(0)
+	var b := at(1)
+	var mid := (a.y + b.y) * 0.5
+	for k in 9:
+		var t := k / 8.0
+		var q := a.lerp(b, t)
+		var straight := q.y
+		q.y -= _drop * 4.0 * t * (1.0 - t)
+		if _floor > -INF:
+			q.y = maxf(q.y, minf(mid + _floor + 0.02, straight))
+		out.append(q)
+	return out
+
 func _build() -> bool:
 	var m: Node3D = rope.get_script().call("model")
 	if m == null:
