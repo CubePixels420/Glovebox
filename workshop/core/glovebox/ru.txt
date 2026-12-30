@@ -118,7 +118,7 @@ On top	На крышу
 Get a game's mods when I join it	Скачивать моды игры при входе
 When you join a game with mods you don't have, Glovebox downloads them from its own mods without asking first.	Если вы заходите в игру с модами, которых у вас нет, Glovebox скачает их из своих модов и не будет спрашивать.
 People without Glovebox	Игроки без Glovebox
-They can play along, but they don't see the mods. Tell them: they get a chat message with the link. Keep them out: they get a pop-up with the link instead.	Они могут играть вместе с вами, но не видят моды. «Сказать»: они получат сообщение со ссылкой в чате. «Не пускать»: вместо этого появится окно со ссылкой.
+They can play along, but they don't see the mods. Tell them: they get a chat message with the link. Keep them out: they get a pop-up with the link instead. Hold them at the start: they sit in a parked car until they come back with Glovebox.	Они могут играть вместе с вами, но не видят моды. «Сказать»: они получат сообщение со ссылкой в чате. «Не пускать»: вместо этого появится окно со ссылкой. «Держать на старте»: они сидят в припаркованной машине, пока не вернутся с Glovebox.
 Tell them	Сказать
 Say nothing	Молчать
 Keep them out	Не пускать
@@ -749,3 +749,17 @@ Makes the body, doors, rims and everything else of the car you look at like new.
 Toy car look (Peel P50)	Игрушечная машинка (Peel P50)
 Red with a yellow roof, like the little plastic car you had as a kid. Look at a Peel P50.	Красная с жёлтой крышей, как пластиковая машинка из детства. Посмотрите на Peel P50.
 That look is only for the Peel P50.	Эта раскраска только для Peel P50.
+Hold them at the start	Держать на старте
+%s doesn't have Glovebox and is held at the start.	У игрока %s нет Glovebox, он ждёт на старте.
+Car speakers	Автомобильные колонки
+Speakers and flat speaker boxes. Put them in a car and its radio plays louder and clearer. They don't need an amplifier. The low bass is still the subwoofer's job.	Динамики и плоские короба для них. Поставьте их в машину, и магнитола будет играть громче и чище. Усилитель не нужен. За низкий бас по-прежнему отвечает сабвуфер.
+Speaker box, flat	Плоский короб с динамиками
+Two speakers in a flat box. It makes the car's radio louder and clearer, without an amplifier. Press F at an open trunk and it goes in by itself, or put it anywhere in a car with G: behind the seats, on the rear shelf, against a door.	Два динамика в плоском коробе. Магнитола играет громче и чище, усилитель не нужен. Нажмите F у открытого багажника, и он встанет сам, или поставьте куда угодно в машине клавишей G: за сиденья, на заднюю полку, к двери.
+Car speaker	Автомобильный динамик
+Just one speaker. Hold it, look at a flat speaker box with room in it and press F. You can also put it straight onto a door with G.	Один динамик. Держите его, посмотрите на плоский короб со свободным местом и нажмите F. Можно и сразу на дверь клавишей G.
+Flat speaker box, empty	Плоский короб, пустой
+Has room for two car speakers.	В него помещаются два динамика.
+Pick up: car speaker	Взять: динамик
+Pick up: speaker box	Взять: короб с динамиками
+Pick up: empty speaker box	Взять: пустой короб для динамиков
+Take the speaker out of the box	Вынуть динамик из короба
