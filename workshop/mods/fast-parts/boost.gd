@@ -266,7 +266,7 @@ func _hear(r: float, gas: float, d: float) -> void:
 		if not is_instance_valid(_whine):
 			_whine = _speaker("whine.wav", true, 5.0)
 		if _whine.stream:
-			_whine.pitch_scale = clampf(0.08 + r * 1.17, 0.2, 1.6)      # it hangs on a belt, so it goes up and down with the engine
+			_whine.pitch_scale = clampf(0.06 + r * 0.66, 0.15, 0.9)      # it hangs on a belt, so it goes up and down with the engine
 			_whine.volume_db = linear_to_db(clampf(0.05 + r * 0.35 + gas * r * 0.75, 0.0, 1.0)) - 7.0
 			if not _whine.playing:
 				_whine.play()
