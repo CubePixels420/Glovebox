@@ -1,12 +1,14 @@
 glovebox-workshop	1
-core	1.8.1
+core	1.8.2
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
+corefile	core	glovebox/lang.gd	315556e5ef8bfbe9abb1f57a2982dbf30addddc9f73c2055e715e7a5693b12c5	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	58f615f5f75dc4b183cf2862ae67a0e68fb7a2be89671cf559c33dc4ddcdafeb	8638
-corefile	core	glovebox/menu.gd	6421ecbe3afca195d1a7e19a19b5d5167fc780e53c8869c12bbf33de3b731420	23960
+corefile	core	glovebox/loader.gd	a44885e6ee3a6aa7cb50efec14450c34ea799abd7d9a862ff8f3c8ea5dfa422c	8822
+corefile	core	glovebox/menu.gd	d9d914aa95c20358fd5b7cdcc039de4dffb1c39a9bb1705391bef781969e5d43	24222
 corefile	core	glovebox/rights.gd	0256f0e975c13cea12fd30192c3c9e5f62b474ca735be580caa36d02a4462dcc	20007
+corefile	core	glovebox/ru.txt	f89a95c0e4679f3ff67ec7c27098dd98f67eee2af13a49058103a8d7c915b35a	221
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
@@ -46,46 +48,19 @@ file	driver-bot	pilot.gd	88b5c5ff8d60381f4d1b5ac5d7bacb9a19cf2625eed0fd9ab9c28d0
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	4121019d3657bf8b0a11423988c90eccdfd1262abc2f330657378f0cc9d38650	7232
-mod	farmers	1.0	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
+mod	farmers	1.1	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
 part	farmers
-file	farmers	man.gd	d85f1f867235fe91a2bcc4c5d5694bd3ed5d5fef05b90e197138ab9ba19ba3a4	5002
-file	farmers	mod.gd	7602cf35be9ce645fd5c5e1abc0c43f187330afa5c2f5ab6769846bba22a33d0	13302
-file	farmers	mod.txt	2997c253dd735c5f5191e4de785814b6259b2202049d36d80ba537285fb8a7b9	393
+file	farmers	man.gd	3ba0dc7113443e0cedd2c056174bf5555af1f1a5901de942011e3206665c4eba	11819
+file	farmers	mod.gd	e0d7b3edb2b07faace41543979d006551a0e3bc670e8aec6a48c5c1cf4088e01	17227
+file	farmers	mod.txt	ed9dda757fb971e0572ed27a91eaca9ae6dd39ac44fdd5ac703cb29d2200bda9	393
 file	farmers	wheel.gd	3554bd29d142add5e0b46de4e1e9e99bd42553340a0d10998e2131d9d3213211	2692
-mod	fast-parts	2.9	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
-part	fast-parts
-file	fast-parts	boost.gd	eeb7faf183f78f5b5ee2a292e4d7d46d07fe9fd0bb47bf360f2e0118f77f8d3e	21495
-file	fast-parts	fitting.gd	c49fd70db907ec98a4ed760168bee911b8e6d027ebd64b2b85c5cc8e31ef1079	11921
-file	fast-parts	mod.gd	fee93040a99f89fcbfd45601c0ebd6dc2dea3202e7be32867f9a6a49c6d20cea	9355
-file	fast-parts	mod.txt	18693cb708f085e7e7b0562d11eb5fa0185f9e4174d1dbb0ed3c290bab24c7a7	607
-file	fast-parts	parts.gd	f8ac90620c42d54e1c80fab8dbef24084bdfd2b1923330d8eced2779b7cfa751	23932
-file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
-file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
-file	fast-parts	valve1_1.ogg	e4303ee12e8c956a3cb57ad9a1dcca87c63d19b850e696dbb567da62f01fa347	29429
-file	fast-parts	valve1_2.ogg	a8bf694ca695b017ab0d2fbb27d0175c3600f3686ec4b17d8fddf8a32fa8a774	35007
-file	fast-parts	valve1_3.ogg	ce53dc13f045a125423b2286bcc3775334438c768762f34533c2d8691585357b	34992
-file	fast-parts	valve2_1.ogg	3aac218f9a1dc0130f6d9e2211c3737ff959c1d1883d782822e3b05f17ad6cf7	13095
-file	fast-parts	valve2_2.ogg	574e5e70ae29fa489e0175dcf46a39fc2bfaeeecbe337e27b28b0a3b4698fbd0	13272
-file	fast-parts	valve2_3.ogg	ccb94e2a9abe092ca2619caf7ffd6dae3dbab8c19e0f28009941a5fade970ed8	13075
-file	fast-parts	valve3_1.ogg	951b6a6ce438011c224a1202e0f1ad5f1d04e723d138749b5f141f3b0a80da7a	29267
-file	fast-parts	valve3_2.ogg	cf1ed3647cf8bf954dd14214d885e9ea49dabc4cd69bb8780b77ab648e2d8407	34877
-file	fast-parts	valve3_3.ogg	e484d230350407be0b30457095653f0c27620e75089bab1b25e20afdf49eaf3e	33774
-file	fast-parts	valve4_1.ogg	1985486c810ef14df7790cdcec7cef6acf66f001eb86ec388265f754213f2581	34773
-file	fast-parts	valve4_2.ogg	421873505d8f6a1986a0b3f76c83901c46457efd39e5e7276bd0957f5af54553	34692
-file	fast-parts	valve4_3.ogg	21ded6649ee8cbbf11856d3e7854f25d69197486a3e2216912b769057561a051	30025
-file	fast-parts	wheels.glb	ccb74b84f8f0ab9c71e4a8e94383ceb3eeca911ff5f35c7e8b4b230e0852a4c6	1261836
-file	fast-parts	whine.wav	1f447afc7f3194666f105017ad79138fb209e16dbf5092aa175c992de8087de5	503146
-file	fast-parts	pictures/big-rig-show-wheel.png	437951e0131d771d25b4f0bd5c2d1fffc99753d42a11b4c5470d0dceca66321a	113531
-file	fast-parts	pictures/blow-off-valve-black.png	87d63809b2b8efc944dbe5b9607930b0bb43c793e4e8fc012cff99afaed1d3d9	31771
-file	fast-parts	pictures/blow-off-valve-blue.png	b94dd5532daab304db3ef2dd8a8e81c8365bffeacdec17924773df11f083b443	38773
-file	fast-parts	pictures/blow-off-valve-gold.png	5bbc6fa272c9e9f7768bffc254eec7efec8ea9e732cb2c03846bc5f6f3234d5d	40668
-file	fast-parts	pictures/blow-off-valve-red.png	43e097358fb93c7e9e2753bfa4a25faf69379cb181912c4ac7332c1ba3ec8105	32735
-file	fast-parts	pictures/fast-engine.png	52b0e24695e90c7b5777043ba7ba8f3e4ea8bd8492ceb083ffc996fac908ceb0	72129
-file	fast-parts	pictures/high-grip-wheel.png	dacec2590a76523083184f6acfe60a8f7b8da87ef2b81a160091e2450fb89cba	42393
-file	fast-parts	pictures/nt03-wheel-semi-slick.png	4d68830a8606c52c453238c4058b04b1577bbcca24221679dc4163ab98fbe91c	106230
-file	fast-parts	pictures/supercharger.png	def1ed95799a0d7e54360c80868f6a255973ec5221b34239ae2427e8e891972c	49839
-file	fast-parts	pictures/turbocharger.png	f3556b7ca8898b3992dd07dc0b89dea3ceec4b1f9cb2a69379404034286a004f	35272
-file	fast-parts	pictures/wheel-spacer.png	403d0be5f5f16db9a3c3f64f469476b610d4fda6a456e7807e8e84b211da83b4	50480
+mod	flat-tires	1.0	Flat tires	CubePixels420	Shoot a tire and it goes flat: that corner sinks, the car drags to that side and it grips a lot less. Everybody sees it, and it's saved. To fix it, take the wheel or the tire off and put one on.
+part	flat-tires
+file	flat-tires	flats.gd	8ab1a2fed5b04a77bfb656909c1a3e5acd005f7bc35908d8009621630f415123	5470
+file	flat-tires	mod.gd	6aceb92a63ec7fd5d948093d7df3aa7421edd08214c8eb9bb6b55091f7883585	801
+file	flat-tires	mod.txt	8cd29c8ffd37a3f391307b4bc3f2e1e7fb788e1169f98cb24eced25ca252eca8	259
+file	flat-tires	pop.wav	85f001fad1290f759c1900c0eb1e7348ab5075a1d7a7691af14edbbe1718edb6	132344
+file	flat-tires	slap.wav	f64288da71fbdaa4a13772651acc9f277923d7bff17963006e6049574cddd2d9	14156
 mod	fps-boost	1.4	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
 part	fps-boost
 file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f69a2ebde	6661
@@ -124,13 +99,13 @@ part	locks
 file	locks	locks.gd	da5e233bdca44661e1e117f061153f1960d5a8842b8631205dca46a230f43ed1	13431
 file	locks	mod.gd	aab62246228779e7ff5b7a817831c4abe4eaf04185289e1507dca80ff07034ec	675
 file	locks	mod.txt	df333842a89e1f81d9ade0dce717cc08ec9592d287f091343b3c2f606e8e13e2	251
-mod	loose-guns	1.2	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
+mod	loose-guns	1.3	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
-file	loose-guns	firearm.gd	b7db46f31e5de84d03d24cd95e24879316f1769cf8d005067085a37d878f0954	4966
+file	loose-guns	firearm.gd	625f6dd819f8ad152c5c5440b3710189bae1b9e4c29eacd9637fafab779e6943	12726
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	269d5ff57f4cace4484384a0911fa57952e62950891815a08e3d279e4c734479	922
-file	loose-guns	mod.txt	b9ea1aae6e21ba7f4188a537d69bf7be491bf8e63552be9bcbcd29c0e5e048b0	212
+file	loose-guns	mod.txt	aeae0d6d0b8496701608fdbadf72dd86d43880b95f02c859c48bc9257cbb0f18	280
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -155,29 +130,6 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.5	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
-file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
-file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
-file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
-file	rv	canopy.gd	6a8435ba843a129c2f7296289f93904db53cc4daa77eef3f3b52f16b7a029bb6	6301
-file	rv	car.gd	d3a896f82b973ebda38bde5276ff495aa0b06a9d1fca00d38b2a9b20cd884734	13813
-file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
-file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
-file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
-file	rv	extinguisher.glb	4338caf75f6686232b55ad2e6114b348539526353dbe62c7cc693422d9ada5aa	366732
-file	rv	extinguisher.png	02f56941dd10717d8b6e69d9231144caf99aa6d8361eaa231c371d91c092550a	43518
-file	rv	fit.gd	eff458f0cbe12bd85aa1c7790f499281b5dd59ebcd32f0964abf196ccbaebe0f	20706
-file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
-file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
-file	rv	mod.gd	e4909937ea28a9e1199aa11a51fb11fc66b1b57075888ff333b49d75b7558932	1368
-file	rv	mod.txt	9d679a4b1386e371f8d5646a50d069efe0c649a570f207087e5c171c8d0aca71	341
-file	rv	model.gd	1c7daf42bf5a637e2a32092cdff9baf702056f6a8784f02e73d6918ea78b38ef	2299
-file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
-file	rv	rv.glb	6e3e6f2b37a92772ad3effeaeaa3d8d430b7d7c38c612390844d6007a777cc5d	6729572
-file	rv	rv.json	f5435800d9b30642ff43db3a4bcc349a1a163392e00001eebcf976788f94d931	9464
-file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	72326
-file	rv	stow.gd	b17ba8d12f3c2c9eda158707cf5fdc0d2161d2f7c2ad06f82df57ba6ac648479	15047
-file	rv	toilet.gd	e76416706f261b25d1051e422c628c7326ef434006ce05fe18d910bcff83cb83	7407
 mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
@@ -258,6 +210,7 @@ change	1.8, December 29, 2026	New: door locks on every car. A keyhole by the han
 change	1.8, December 29, 2026	Fixed: shooting out of your own car no longer flings it, and the bullet goes out through the window. New: the supercharger is remodelled as a real roots blower with two carburettors, without the snail on it. Turbos and superchargers go on a loose engine with F and the wrench, and come off with F. Put two turbos on one after the other: they pick their own side and the pipes connect by themselves. Weld torch: hold the middle mouse button to turn things, like every other item.
 change	1.8, December 29, 2026	Turbos face the front of the engine now and sit a little higher. The second one is a mirror image on the other side.
 change	1.8, December 29, 2026	Turbos: four different blow-off valves (red, blue, gold, black), each with its own sound, a lot louder than before. Put one on or take it off with F. The pipes to the turbos lie low over the engine now.
+change	1.8, December 29, 2026	RV: the awning has worn cloth, its switch sits on the light panel inside and the one outside is gone, and the roof hatch has a proper lid. Supercharger: a new whine, cut from a real one, with its roar and air. Take the blow-off valve off a turbo and it goes stu-tu-tu-tu.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
