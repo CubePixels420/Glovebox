@@ -17,6 +17,7 @@
 - Explosives 1.5, iron sights 1.3: the rocket launcher stays firmly on your shoulder. Tab or the middle mouse button no longer makes it jump around and lock your view while you aim. Saved cars 1.3: a car you bring back can't stay hanging in the air. Glovebox 1.8.18: another player no longer flickers in and out of the ground on your screen when the ground there is different on their computer.
 - Subwoofer 1.3: every box you add makes it louder, the bass gets dirtier the further you turn the gain up, and it's strong at low gain too. Car radios are louder, and from outside you hear them much better and clearer when a door, a window, the trunk or the soft top is open. Interiors 1.9: the inside lamp in the convertible Beetle works now. Look at it and press E. So do the one in the starter car and the second one at the back of the van.
 - Interiors 2.0: the Targonca has a place for a radio on its dashboard. Any radio out of another car fits.
+- New: car speakers and flat speaker boxes. Put them in a car (F at an open trunk, G anywhere else) and its radio plays louder and clearer, without an amplifier. The subwoofer still does the low bass. Glovebox 1.8.19: the setting for people without Glovebox can hold them at the start, in a parked car, until they come back with it.
 
 ## 1.8, December 29, 2026
 

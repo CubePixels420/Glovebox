@@ -26,7 +26,9 @@ var _note: Label
 
 func _ready() -> void:
 	glovebox.add_switch(SETTING, "Get a game's mods when I join it", "When you join a game with mods you don't have, Glovebox downloads them from its own mods without asking first.", false, func(on: bool) -> void: _always = on)
-	glovebox.add_choice("without", "People without Glovebox", "They can play along, but they don't see the mods. Tell them: they get a chat message with the link. Keep them out: they get a pop-up with the link instead.", ["Tell them", "Say nothing", "Keep them out"], 0, func(i: int) -> void: _policy = i)
+	glovebox.add_choice("without", "People without Glovebox", "They can play along, but they don't see the mods. Tell them: they get a chat message with the link. Keep them out: they get a pop-up with the link instead. Hold them at the start: they sit in a parked car until they come back with Glovebox.", ["Tell them", "Say nothing", "Keep them out", "Hold them at the start"], 0, func(i: int) -> void:
+		_policy = i
+		_hold_them.call_deferred())
 	var net := _net()
 	if net == null:
 		return
@@ -37,6 +39,11 @@ func _ready() -> void:
 		has.clear()
 		without.clear()
 		_close())
+
+func _hold_them() -> void:
+	var h := get_node_or_null(^"../Hold")
+	if h:
+		h.set("on", _policy == 3)
 
 func _net() -> Node:
 	return get_node_or_null(^"/root/Net")
@@ -89,6 +96,9 @@ func _tell(p: int) -> void:
 	if _policy == 2:
 		_toast("%s doesn't have Glovebox and was sent to get it." % who)
 		net.call("kick", p, "This game needs Glovebox (free): github.com/%s" % REPO)
+		return
+	if _policy == 3:
+		_toast("%s doesn't have Glovebox and is held at the start." % who)
 		return
 	_toast("%s doesn't have Glovebox, so they can't see your mods." % who)
 	var chat := get_node_or_null(^"/root/Chat")
