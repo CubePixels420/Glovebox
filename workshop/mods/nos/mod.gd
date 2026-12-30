@@ -22,7 +22,7 @@ func _ready() -> void:
 	_scene.pack(t)
 	t.free()
 	_scene.take_over_path(TANK)
-	glovebox.add_item("NOS bottle", func() -> Dictionary: return { scene = PART, data = Place.data(1.0) }, "Goes on the floor on the passenger side of any car. Turn the valve to open it: it purges through the hood, and then it blows in when you floor it. More power and more revs in every gear, for about two minutes flat out.", "Vehicle parts")
+	glovebox.add_item("NOS bottle", func() -> Dictionary: return { scene = PART, data = Place.data(1.0) }, "Goes on the floor on the passenger side of any car. Turn the valve to open it: it purges out of the side of the hood, and then it blows in when you floor it. More power and more revs in every gear. With the valve open a full bottle lasts five minutes, so close it when you don't need it.", "Vehicle parts")
 	glovebox.items[-1]["picture"] = DIR + "bottle.png"
 	glovebox.items[-1]["found"] = { chance = 0.45, with = ["Nitrous refill tank"] }
 	glovebox.add_item("Nitrous refill tank", TANK, "Fills NOS bottles. Hold it, look at a bottle and keep the left mouse button down. Enough for three.", "Vehicle parts")

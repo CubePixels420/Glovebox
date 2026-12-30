@@ -5,7 +5,7 @@ extends Node3D
 const Look := preload("look.gd")
 const Place := preload("place.gd")
 const NOS := &"glovebox_nos"
-const LASTS := 130.0         # seconds flat out from one bottle
+const LASTS := 300.0         # seconds from one bottle with the valve open: 1 percent every three
 const PURGE := 0.012         # what a purge takes
 const BURSTS := [[0.02, 0.23], [0.36, 0.57], [0.72, 1.90]]     # when it blows, the same as in the sound
 const TURN := "res://assets/shared/sounds/teker.ogg"
@@ -26,6 +26,7 @@ var _hose: MeshInstance3D
 var _made_for := Vector3.INF
 var _nozzle: Node3D
 var _jet: CPUParticles3D
+var _way := Basis()
 var _purge := -1.0
 var _hiss: AudioStreamPlayer3D
 var _psh: AudioStreamPlayer3D
@@ -196,7 +197,7 @@ func _process(dt: float) -> void:
 	level = move_toward(level, want, dt * (4.0 if want > level else 7.0))
 	_tell()
 	if car.get("_remote") != true:
-		if level > 0.0:
+		if open and fill() > 0.0:
 			# Whoever drives says how much is left.
 			_own -= dt
 			if _own <= 0.0:
@@ -205,7 +206,7 @@ func _process(dt: float) -> void:
 					if c.has_method("take_control"):
 						c.call("take_control")
 			var was := fill()
-			mount.set("fill", maxf(was - level * dt / LASTS, 0.0))
+			mount.set("fill", maxf(was - dt / LASTS, 0.0))
 			if was > 0.0 and fill() <= 0.0 and _mine():
 				get_node(^"/root/Core").call("toast", "The NOS bottle is empty.")
 		_write -= dt
@@ -267,6 +268,8 @@ func _blow(dt: float) -> void:
 	var on := false
 	for b: Array in BURSTS:
 		on = on or _purge >= float(b[0]) and _purge < float(b[1])
+	var x := _nozzle.get_global_transform_interpolated()
+	_jet.global_transform = Transform3D(car.global_basis.orthonormalized() * _way, x.origin + car.global_basis.y * 0.012)
 	_jet.emitting = on
 	_psh.global_position = _nozzle.global_position
 	if _purge > 2.6:
@@ -366,7 +369,8 @@ func _build() -> void:
 	add_child(_hose)
 	_put_nozzle(to)
 
-# A nozzle in the middle of the hood, near its back edge. Cars without a hood get it on whatever is over the engine.
+# A flat nozzle by the gap between the hood and the fender, on the driver's side near the back. It blows out to that side.
+# Cars without a hood get it on whatever is over the engine.
 func _put_nozzle(engine: Vector3) -> void:
 	var hood: Node3D = null
 	for o: Variant in car.get("openings"):
@@ -392,18 +396,30 @@ func _put_nozzle(engine: Vector3) -> void:
 			z = b.end.z - b.size.z * 0.24
 			area = b.grow(0.02)
 	var tris: Array = mount.call("triangles", area, hood if hood else null)
-	var cx := area.get_center().x if hood else engine.x if float(mount.get("small")) >= 1.0 else 0.0
+	var side := -1.0
+	var seats: Array = car.get("seats")
+	if not seats.is_empty() and is_instance_valid(seats[0]) and car.to_local((seats[0] as Node3D).global_position).x > 0.05:
+		side = 1.0
+	var mid := area.get_center().x if hood else engine.x if float(mount.get("small")) >= 1.0 else 0.0
+	var half := (area.size.x * 0.5 - 0.03) if hood else 0.18 if float(mount.get("small")) < 1.0 else 0.4
+	# From the edge inwards until there's something to sit on.
+	var cx := mid + side * half
 	var top := -INF
-	var near := -INF
-	for h: float in Place.heights(tris, cx, z):
-		top = maxf(top, h)
-	for h: float in Place.heights(tris, cx, z + 0.05):
-		near = maxf(near, h)
+	var slope := 0.0
+	for i in 14:
+		var at := mid + side * (half - i * 0.02)
+		var y := _top(tris, at, z)
+		var y2 := _top(tris, at - side * 0.03, z)
+		if y > -INF and y2 > -INF and absf(y2 - y) < 0.05:
+			cx = at
+			top = y
+			slope = atan2(y - y2, 0.03 * side)
+			break
 	if top == -INF:
-		top = engine.y + 0.3
-		near = top
+		top = maxf(_top(tris, mid, z), engine.y + 0.3)
+		cx = mid
 	var n := Look.add(self, "Nozzle")
-	var spot := Transform3D(Basis(Vector3.RIGHT, -atan2(near - top, 0.05) if near > -INF and absf(near - top) < 0.05 else 0.0) * Basis.from_scale(Vector3.ONE * 1.35), Vector3(cx, top - 0.001, z))
+	var spot := Transform3D(Basis(Vector3.BACK, slope) * Basis.from_scale(Vector3(0.75, 0.20, 1.10)), Vector3(cx, top - 0.0005, z))      # hardly sticks out
 	n.name = "NosNozzle"
 	n.visibility_range_end = 40.0
 	if hood:
@@ -414,8 +430,15 @@ func _put_nozzle(engine: Vector3) -> void:
 		n.transform = spot
 	_jet = _smoke()
 	n.add_child(_jet)
-	_jet.transform = Transform3D(Basis(Vector3.RIGHT, -0.42 if car.scene_file_path.ends_with("/rv.tscn") else 0.10), Vector3(0, 0.034, 0))     # clear of the bunk
+	_jet.top_level = true
+	_way = Basis(Vector3.BACK, -side * 1.02)      # out to the side, and up a bit
 	_nozzle = n
+
+func _top(tris: Array, x: float, z: float) -> float:
+	var y := -INF
+	for h: float in Place.heights(tris, x, z):
+		y = maxf(y, h)
+	return y
 
 class Knob extends Node3D:
 	var rig: Node
