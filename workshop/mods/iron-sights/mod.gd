@@ -95,6 +95,12 @@ func _process(dt: float) -> void:
 	if gun.is_empty() or not is_instance_valid(me) or cam == null:
 		_k = 0.0
 		_w = 0.0
+		# The rocket launcher does its own aiming. Only the slight zoom and the dot that goes are the same.
+		var tube := _launcher() if aim_on and cam else []
+		if not tube.is_empty():
+			_zoom(tube[0])
+			_dot(smoothstep(0.0, 1.0, float((tube[1] as Node).get("_aim"))))
+			return
 		_zoom(null)
 		_dot(0.0)
 		return
@@ -118,6 +124,16 @@ func _process(dt: float) -> void:
 		b.set_meta(&"carried_rel", (from.call("_eye_xf", cam.global_transform) as Transform3D).affine_inverse() * xf)
 		from.call("_hands", b, from.call("_grip", b, "RHPos", Vector3.ZERO))
 	_drive(from, b, me, dt)
+
+func _launcher() -> Array:
+	for p: Node in get_tree().get_nodes_in_group(&"player"):
+		if p.get("remote") == true:
+			continue
+		var it := p.get_node_or_null(^"Interactor")
+		var h: Variant = it.get("held") if it else null
+		if is_instance_valid(h) and h.has_method("load_one") and "_aim" in h:
+			return [p, h]
+	return []
 
 # Where the gun is when both its sights are exactly on the middle of the screen.
 static func _aimed(cam: Transform3D, kind: String, recoil: float) -> Transform3D:
