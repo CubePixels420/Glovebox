@@ -16,12 +16,15 @@ const KEYS := { &"dev_delete": "delete", &"dev_undo": "spawn", &"spawn_again": "
 var glovebox: Node
 var guard := true
 var kick := false
+var back := true
 var data := {}               # { "*": what everybody may, id or name: { name, may } }
 var mine: Array = []         # what I may, in somebody else's game
 var limited := false         # the host has Glovebox and has said so
 var _taken := {}
 var _t := 0.0
 var _fly := {}               # peer -> how long he has been flying
+var _stood := {}             # peer -> where he last stood, in the world, and which way
+var _fetching := {}
 var _listed_at := -10000
 var _listed := {}
 var _told := {}
@@ -58,7 +61,9 @@ func _ready() -> void:
 	glovebox.add_switch("guard_spawns", "Limit what others can do", "The game has a hidden dev mode that anyone who joins can turn on. In your games they only get what you tick on Glovebox > Players.", true, func(on: bool) -> void:
 		guard = on
 		_send_all())
-	glovebox.add_choice("flying", "When someone flies without permission", "People with Glovebox just stop flying. This is for people without it.", ["Tell me", "Kick them"], 0, func(i: int) -> void: kick = i == 1)
+	glovebox.add_choice("flying", "When someone flies without permission", "People with Glovebox just stop flying. This is for people without it. Put them back: they land where they took off, every time they try.", ["Tell me", "Kick them", "Put them back"], 2, func(i: int) -> void:
+		kick = i == 1
+		back = i == 2)
 	_doorman()
 	var net := _net()
 	if net:
@@ -69,6 +74,8 @@ func _ready() -> void:
 			limited = false
 			mine = []
 			_fly.clear()
+			_stood.clear()
+			_fetching.clear()
 			_told.clear()
 			_shut())
 
@@ -230,9 +237,15 @@ func _watch() -> void:
 		var who: Variant = _net().call("player_node", p) if p != 1 else null
 		if not is_instance_valid(who) or lets(p, "fly") or int(who.get("mode")) != CharacterController.Mode.NOCLIP:
 			_fly.erase(p)
+			if p != 1 and is_instance_valid(who) and who is Node3D and not _fetching.has(p) and int(who.get("mode")) == CharacterController.Mode.WALK and _on_ground(who):
+				_stood[p] = [FloatingOrigin.to_world_of(who, who.global_position), who.global_rotation.y]
 			continue
 		var was: float = _fly.get(p, 0.0)
 		_fly[p] = was + 0.25
+		if back:
+			if was >= 0.25 and not _fetching.has(p) and _stood.has(p):
+				_put_back(p)
+			continue
 		if was < 2.0 and was + 0.25 >= 2.0:
 			var n := name_of(p)
 			if kick:
@@ -240,6 +253,43 @@ func _watch() -> void:
 				_net().call("kick", p, "Flying isn't allowed in this game.")
 			else:
 				_toast("%s is flying. You can kick them on Glovebox > Players." % n)
+
+func _on_ground(who: Node3D) -> bool:
+	var q := PhysicsRayQueryParameters3D.create(who.global_position + Vector3.UP * 0.3, who.global_position + Vector3.DOWN * 0.6, Layers.WORLD | Layers.VEHICLES)
+	if who is CollisionObject3D:
+		q.exclude = [(who as CollisionObject3D).get_rid()]
+	return not who.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+
+# Where somebody is, his own game decides. But who sits where, the host does. So he gets a bicycle under him where he took off,
+# which ends his flying, and then it's gone again. That works on every player, also without Glovebox.
+const BIKE := "res://addons/tld_items/tld_bike.tscn"
+func _put_back(p: int) -> void:
+	var net := _net()
+	if not ResourceLoader.exists(BIKE):
+		return
+	_fetching[p] = true
+	var at: Array = _stood[p]
+	var bike: Variant = net.call("spawn", BIKE, Transform3D(Basis(Vector3.UP, float(at[1])), FloatingOrigin.to_local_of(self, at[0]) + Vector3.UP * 0.4), 1, {})
+	if bike is RigidBody3D and bike.has_method("server_set_seat"):
+		if not _told.has("fly%d" % p):
+			_told["fly%d" % p] = true
+			_toast("%s tried to fly and was put back." % name_of(p))
+		await get_tree().create_timer(0.7).timeout      # so his game has it too
+		var who: Variant = net.call("player_node", p) if online() else null
+		if is_instance_valid(bike) and is_instance_valid(who):
+			bike.call("server_set_seat", who, 0)
+			await get_tree().create_timer(0.8).timeout
+			if is_instance_valid(bike) and is_instance_valid(who):
+				bike.call("server_set_seat", who, -1)
+			await get_tree().create_timer(0.5).timeout
+	if is_instance_valid(bike):
+		var ent: Variant = net.call("entity_of", bike) if online() else null
+		if ent:
+			net.call("despawn", int(ent.net_id))
+		else:
+			bike.queue_free()
+	_fly.erase(p)
+	_fetching.erase(p)
 
 # ---------- in somebody else's game ----------
 

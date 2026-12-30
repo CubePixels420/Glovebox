@@ -73,7 +73,6 @@ Hitboxes, wireframe, markers and the other developer settings	Хитбоксы, 
 Limit what others can do	Ограничить других игроков
 The game has a hidden dev mode that anyone who joins can turn on. In your games they only get what you tick on Glovebox > Players.	В игре есть скрытый режим разработчика, и его может включить любой, кто зашёл. В ваших играх им доступно только то, что вы отметили на странице Glovebox > Игроки.
 When someone flies without permission	Если кто-то летает без разрешения
-People with Glovebox just stop flying. This is for people without it.	Игроки с Glovebox просто перестают летать. Это для тех, у кого его нет.
 Tell me	Сказать мне
 Kick them	Выгнать
 %s tried to delete something and wasn't allowed to.	%s пытается что-то удалить, но это запрещено.
@@ -547,7 +546,7 @@ That's too far. The rope is %d metres long.	Слишком далеко. Дли�
 The rope isn't that long. It came off the car.	Трос не такой длинный. Он соскочил с машины.
 Left click: hook it on the front	Левая кнопка: зацепить спереди
 Left click: hook it on the hitch	Левая кнопка: зацепить за фаркоп
-Hold it, look at the front of a car and click, then at the hitch of another car and click again. Then drive. Pick the rope up to take it off.	Возьмите в руки, посмотрите на перед машины и щёлкните, потом на фаркоп другой машины и щёлкните ещё раз. И поезжайте. Чтобы снять, поднимите трос.
+Hold it, look at the front of a car and click, then at the hitch of another car and click again. Then drive. To take it off, look at the rope or a hook and press F.	Возьмите в руки, посмотрите на перед машины и щёлкните, потом на фаркоп другой машины и щёлкните ещё раз. И поезжайте. Чтобы снять, посмотрите на трос или крюк и нажмите F.
 A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.	Буксировочный трос на пять метров. Прицепите его к переду одной машины и к фаркопу другой и поезжайте. Пустая машина сама рулит за вами и тормозит, или в неё может сесть друг.
 # underglow
 Underglow	Подсветка днища
@@ -624,3 +623,32 @@ Modded cars and items	Машины и вещи из модов
 The RV, the Peel and things from the mods turn up at buildings, garages and gas stations. 1 is about as often as the game's own, 0 is never. The high-grip wheels and the fast engine only come from this menu.	Дом на колёсах, Peel и вещи из модов попадаются у зданий, в гаражах и на заправках. 1: примерно так же часто, как обычные, 0: никогда. Цепкие колёса и быстрый двигатель есть только в этом меню.
 Choose how often buildings, towers and shacks turn up along the road, and find the modded cars and items out in the world. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.	Выберите, как часто вдоль дороги встречаются здания, вышки и хижины, и находите машины и вещи из модов прямо в мире. Настройте до начала нового мира. Все, кто заходит, получают мир хоста, и этот мод нужен им тоже.
 %s...	%s...
+# December 29, second round
+People with Glovebox just stop flying. This is for people without it. Put them back: they land where they took off, every time they try.	Игроки с Glovebox просто перестают летать. Это для тех, у кого его нет. Возвращать: они приземляются там, откуда взлетели, каждый раз.
+Put them back	Возвращать на место
+%s tried to fly and was put back.	%s пытался летать и был возвращён на место.
+Clear NPC cars	Убрать машины NPC
+Takes away every car farmers and police came in, and them too. Cars somebody has sat in at the wheel stay.	Убирает все машины фермеров и полиции вместе с ними. Машины, за рулём которых кто-то сидел, остаются.
+Climb in	Залезть внутрь
+Engines run on pee	Моторы работают на моче
+Open the fuel cap, aim at it and pee. It goes in the tank and the engine burns it.	Открой крышку бака, прицелься и писай. Всё попадает в бак, и мотор на этом работает.
+Filling the tank with pee. The engine runs on it.	Бак заполняется мочой. Мотор на ней работает.
+Hold it, look at a broken window and click. The first tap puts the glass back, the second one takes the cracks away. It fixes shot door locks too.	Возьми в руку, посмотри на разбитое окно и нажми. Первый удар возвращает стекло, второй убирает трещины. Чинит и простреленные замки.
+Left click: fix the lock	Левая кнопка: починить замок
+Pick up: window hammer	Взять: молоток для стёкол
+Windshield banner	Полоса на лобовое стекло
+Hold it, look at a windshield and press F or click. It goes across the top, like on a race car. Look at it and press F to take it off.	Возьми в руку, посмотри на лобовое стекло и нажми F или кнопку мыши. Полоса ляжет сверху, как на гоночной машине. Чтобы снять, посмотри на неё и нажми F.
+Pick up: windshield banner	Взять: полоса на лобовое стекло
+Put the banner on	Наклеить полосу
+Take the banner off	Снять полосу
+Locked. It only opens from inside	Заперто. Открывается только изнутри
+You can only lock it from inside	Запереть можно только изнутри
+The lock is broken	Замок сломан
+Minivan, solid partition	Фургон с глухой перегородкой
+The minivan with no windows at all behind the front seats: a solid wall, solid sides and solid doors. The wall comes off like any other part.	Фургон совсем без окон позади передних сидений: глухая стенка, глухие борта и двери. Стенка снимается, как любая деталь.
+Extra slots	Дополнительные ячейки
+More places in your inventory, on the keys after 4. If you take one away while there's something in it, it stays until that's out.	Больше мест в инвентаре, на клавишах после 4. Если убрать занятую ячейку, она останется, пока ты не вынешь вещь.
+Slot 5	Ячейка 5
+Slot 6	Ячейка 6
+Slot 7	Ячейка 7
+Slot 8	Ячейка 8
