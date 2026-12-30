@@ -1,5 +1,5 @@
 name=Weather
-version=1.0
+version=1.1
 author=CubePixels420
-about=Rain and its splashes stay outside when you're in a closed car, and it sounds like rain on the roof.
+about=Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part=yes

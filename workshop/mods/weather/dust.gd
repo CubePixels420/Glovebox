@@ -1,0 +1,338 @@
+extends Node
+# Dust storms. The host says when one comes, everybody with Glovebox sees the same one. Outside you can hardly see and the wind
+# howls. Inside a closed car there's no dust in the air and the storm sounds far away.
+
+const BUS := &"GloveboxWeather"
+const KEY := "glovebox_dust"
+const SAND := Color(0.80, 0.61, 0.41)
+const SEES := 60.0           # metres you can see in the thick of it
+const RISE := 45.0           # seconds until it's here
+const FALL := 35.0
+const LASTS := Vector2(240.0, 480.0)
+const EVERY := Vector2(1500.0, 3000.0)      # seconds of play between two of them
+const GRAINS := 4500
+const CLOUDS := 130
+const CURVE := 0.62          # the haze starts close by
+
+var mod: Node                # mod.gd: knows the cars and holds the shader
+var often := 1.0
+var blowing := false
+var level := 0.0
+var left := 0.0
+var wind := Vector3(1, 0, 0.3)
+var next := randf_range(600.0, 2400.0)
+var _grains: GPUParticles3D
+var _clouds: GPUParticles3D
+var _air: Node3D
+var _howl: AudioStreamPlayer
+var _grit: AudioStreamPlayer
+var _fogged := false
+var _fog_was := Vector2.ZERO
+var _sky_was := 1.0
+var _curve_was := 1.0
+var _env: Environment
+var _find_t := 0.0
+var _light: DirectionalLight3D
+var _day: Node               # the game's clock, sun and sky
+var _lit := 0.6              # how light it is
+var _seen := Vector3.INF
+var _going := Vector3.ZERO
+var _gust := 0.0
+
+func _ready() -> void:
+	process_priority = 200       # after the game has set its own fog and light for this frame
+	_howl = _player("wind.ogg", BUS)
+	_grit = _player("grit.ogg", &"Master")
+	var net := get_node_or_null(^"/root/Net")
+	if net:
+		net.connect(&"big_message", _heard)
+		net.connect(&"welcomed", func(peer: int) -> void:
+			if _host() and blowing:
+				_tell(peer))
+	var saves := get_node_or_null(^"/root/Saves")
+	if saves:
+		saves.connect(&"collecting", func(extra: Dictionary) -> void: extra[KEY] = [blowing, left, wind, next])
+		saves.connect(&"opening", func(extra: Dictionary) -> void:
+			var d: Variant = extra.get(KEY)
+			blowing = false
+			level = 0.0
+			if d is Array and d.size() == 4 and d[2] is Vector3:
+				blowing = bool(d[0])
+				left = float(d[1])
+				wind = d[2]
+				next = float(d[3])
+				level = 1.0 if blowing else 0.0)
+
+func _player(file: String, bus: StringName) -> AudioStreamPlayer:
+	var a := AudioStreamPlayer.new()
+	var f := (get_script() as Script).resource_path.get_base_dir().path_join(file)
+	if FileAccess.file_exists(f):
+		var s := AudioStreamOggVorbis.load_from_file(f)
+		if s:
+			s.loop = true
+			a.stream = s
+	a.volume_db = -80.0
+	a.set_meta(&"bus", bus)
+	add_child(a)
+	return a
+
+func _online() -> bool:
+	var n := get_node_or_null(^"/root/Net")
+	return n != null and bool(n.call("is_online"))
+
+func _host() -> bool:
+	return not _online() or bool(get_node(^"/root/Net").call("is_server"))
+
+func _tell(peer := 0) -> void:
+	if _online() and _host():
+		get_node(^"/root/Net").call("send_big", peer, KEY, [blowing, left, wind, level])
+
+func _heard(sender: int, kind: String, value: Variant) -> void:
+	if kind != KEY:
+		return
+	if value is String and _host():
+		# Somebody who may spawn things presses the button.
+		var rights := get_node_or_null(^"/root/Glovebox/Rights")
+		if rights and bool(rights.call("lets", sender, "spawn")):
+			toggle()
+	elif sender == 1 and value is Array and value.size() == 4 and value[2] is Vector3 and (value[2] as Vector3).is_finite():
+		blowing = bool(value[0])
+		left = float(value[1])
+		wind = value[2]
+		level = maxf(level, clampf(float(value[3]), 0.0, 1.0))
+
+func toggle() -> void:
+	if not _host():
+		get_node(^"/root/Net").call("send_big", 1, KEY, "toggle")
+		return
+	if blowing:
+		stop()
+	else:
+		start()
+
+func start() -> void:
+	blowing = true
+	left = randf_range(LASTS.x, LASTS.y)
+	var a := randf() * TAU
+	wind = Vector3(cos(a), 0.0, sin(a))
+	_tell()
+
+func stop() -> void:
+	blowing = false
+	next = randf_range(EVERY.x, EVERY.y)
+	_tell()
+
+func _raining() -> bool:
+	return mod.weather != null and is_instance_valid(mod.weather) and (str(mod.weather.get("kind")) != "" or str(mod.weather.get("pending")) != "")
+
+func _process(dt: float) -> void:
+	var sc := get_tree().current_scene
+	if sc == null or sc.get("menu_mode") == true or mod.weather == null or not is_instance_valid(mod.weather):
+		_clear()
+		return
+	if _host() and not get_tree().paused:
+		if blowing:
+			left -= dt
+			if left <= 0.0 or _raining():
+				stop()
+		elif often > 0.0:
+			next -= dt * often
+			if next <= 0.0:
+				if _raining():
+					next = 300.0
+				else:
+					start()
+	level = move_toward(level, 1.0 if blowing else 0.0, dt / (RISE if blowing else FALL))
+	if level <= 0.0:
+		_clear()
+		return
+	var t := Time.get_ticks_msec() / 1000.0
+	_gust = 0.5 + 0.28 * sin(t * 0.37) + 0.22 * sin(t * 0.93 + 1.3)
+	_blow(dt)
+	_haze(dt)
+	_hear(dt)
+
+# ---------- what flies about ----------
+
+func _blow(dt: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	if _air == null or not is_instance_valid(_air):
+		_make()
+	var c := cam.global_position
+	if dt > 0.0 and _seen != Vector3.INF and c.distance_to(_seen) < 20.0:
+		_going = _going.lerp((c - _seen) / dt * Vector3(1, 0, 1), 1.0 - exp(-4.0 * dt))
+	_seen = c
+	var k := smoothstep(0.25, 1.0, level)
+	var ahead := _going.limit_length(45.0)
+	_grains.global_position = c - wind * 14.0 + ahead * 0.8
+	_clouds.global_position = c - wind * 22.0 + ahead * 1.6
+	_grains.emitting = k > 0.02
+	_clouds.emitting = k > 0.02
+	_grains.amount_ratio = clampf(k * (0.55 + 0.45 * _gust), 0.05, 1.0)
+	_clouds.amount_ratio = clampf(k, 0.1, 1.0)
+	var tint := _tint()
+	for e: Array in [[_grains, 0.75], [_clouds, 0.42]]:
+		var m := ((e[0] as GPUParticles3D).draw_pass_1 as QuadMesh).material as ShaderMaterial
+		m.set_shader_parameter("tint", Color(tint.r, tint.g, tint.b, float(e[1]) * k))
+
+func _make() -> void:
+	_air = Node3D.new()
+	_air.name = "GloveboxDust"
+	get_tree().current_scene.add_child(_air)
+	_grains = _some(GRAINS, 1.9, Vector3(20, 5, 20), Vector2(15.0, 24.0), Vector2(0.75, 0.02), Vector2(0.4, 1.5), true)
+	_clouds = _some(CLOUDS, 4.4, Vector3(24, 6, 34), Vector2(8.0, 14.0), Vector2(9.0, 5.5), Vector2(0.5, 1.7), false)
+
+func _some(count: int, life: float, room: Vector3, fast: Vector2, size: Vector2, scale: Vector2, thin: bool) -> GPUParticles3D:
+	var p := GPUParticles3D.new()
+	p.top_level = true
+	p.amount = count
+	p.lifetime = life
+	p.fixed_fps = 0
+	p.local_coords = false
+	p.emitting = false
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.visibility_aabb = AABB(Vector3(-110, -30, -110), Vector3(220, 60, 220))
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = room
+	pm.direction = wind + Vector3(0, 0.02, 0)
+	pm.spread = 5.0
+	pm.initial_velocity_min = fast.x
+	pm.initial_velocity_max = fast.y
+	pm.gravity = Vector3(0, -0.5 if thin else 0.0, 0)
+	pm.scale_min = scale.x
+	pm.scale_max = scale.y
+	var g := Gradient.new()       # in and out softly
+	g.set_color(0, Color(1, 1, 1, 0))
+	g.set_color(1, Color(1, 1, 1, 0))
+	g.add_point(0.2, Color.WHITE)
+	g.add_point(0.75, Color.WHITE)
+	var gt := GradientTexture1D.new()
+	gt.gradient = g
+	pm.color_ramp = gt
+	var v := Gradient.new()       # some darker than the haze, some lighter, or you wouldn't see them in it
+	v.set_color(0, Color(0.62, 0.58, 0.54))
+	v.set_color(1, Color(1.35, 1.35, 1.35) if not thin else Color(1.7, 1.65, 1.55))
+	var vt := GradientTexture1D.new()
+	vt.gradient = v
+	vt.use_hdr = true
+	pm.color_initial_ramp = vt
+	p.process_material = pm
+	var m := ShaderMaterial.new()
+	m.shader = mod.get("_shader")
+	m.set_shader_parameter("look", _soft())
+	m.set_shader_parameter("along", wind if thin else Vector3.ZERO)
+	m.set_shader_parameter("fades", 3.0 if thin else 7.0)
+	mod.call("also", m)
+	var q := QuadMesh.new()
+	q.size = size
+	q.material = m
+	p.draw_pass_1 = q
+	_air.add_child(p)
+	return p
+
+static func _soft() -> Texture2D:
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	g.add_point(0.45, Color(1, 1, 1, 0.45))
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(1.0, 0.5)
+	t.width = 64
+	t.height = 64
+	return t
+
+# ---------- how far you see ----------
+
+# Sand in the light there is: bright by day, nearly black at night.
+func _tint() -> Color:
+	return Color(SAND.r * _lit, SAND.g * _lit, SAND.b * _lit)
+
+func _haze(dt: float) -> void:
+	_find_t -= dt
+	if _find_t <= 0.0 or _env == null:
+		_find_t = 2.0
+		var sc := get_tree().current_scene
+		var we := sc.find_child("WorldEnvironment", true, false) as WorldEnvironment
+		_env = we.environment if we else null
+		_day = sc.get_node_or_null(^"DayNight")
+		_light = _day.get("sun") as DirectionalLight3D if _day else null
+	if _env == null:
+		return
+	var follows := false
+	var terrain := get_tree().get_first_node_in_group(&"alapok_terrain")
+	if terrain and "fog_override" in terrain and bool(terrain.get("fog_follows_view_distance")):
+		follows = true
+	if not _fogged:
+		_fogged = true
+		_fog_was = Vector2(_env.fog_depth_begin, _env.fog_depth_end)
+		_sky_was = _env.fog_sky_affect
+		_curve_was = _env.fog_depth_curve
+	if follows:
+		var vd := float(terrain.get("view_distance"))
+		_fog_was = Vector2(vd * 0.5, vd)
+	var k := smoothstep(0.0, 1.0, level)
+	# Distances shrink evenly to the eye when they shrink by the same factor, not by the same metres.
+	var far := _fog_was.y * pow(SEES * (1.12 - 0.3 * _gust) / maxf(_fog_was.y, SEES), k)
+	var begin := lerpf(minf(_fog_was.x, far * 0.4), 3.0, k)
+	_env.fog_depth_begin = begin
+	_env.fog_depth_end = far
+	if follows:
+		terrain.set("fog_override", Vector2(begin, far))
+	_env.fog_sky_affect = lerpf(_sky_was, 1.0, k)
+	_env.fog_depth_curve = lerpf(_curve_was, CURVE, k)
+	# The game writes its light anew every frame, so this only ever tints that frame.
+	if _day == null or not is_instance_valid(_day):
+		_env.fog_light_color = _tint()
+		return
+	_lit = clampf(_env.fog_light_color.get_luminance() * 1.4, 0.03, 0.9)
+	_env.fog_light_color = _env.fog_light_color.lerp(_tint(), k)
+	_env.ambient_light_color = _env.ambient_light_color.lerp(Color(1.0, 0.80, 0.58) * _env.ambient_light_color.get_luminance() * 1.1, k * 0.7)
+	if _light and is_instance_valid(_light):
+		_light.light_energy *= 1.0 - 0.72 * k
+	# Far away the game mixes the sky into the haze. In a storm there's only sand. It looks for this value next time.
+	var air := float(_day.get("_aerial_set")) if _day.get("_aerial_set") != null else -1.0
+	if air >= 0.0:
+		_env.fog_aerial_perspective = air * (1.0 - k)
+		_day.set("_aerial_set", _env.fog_aerial_perspective)
+
+# ---------- what you hear ----------
+
+func _hear(dt: float) -> void:
+	for a: AudioStreamPlayer in [_howl, _grit]:
+		var bus: StringName = a.get_meta(&"bus")
+		if AudioServer.get_bus_index(bus) >= 0 and a.bus != bus:
+			a.bus = bus
+		if a.stream and not a.playing:
+			a.play()
+	var k := smoothstep(0.0, 1.0, level)
+	var in_car: float = mod.within
+	# Shut the door and it's a different world: the wind drops away, and there's only sand ticking on the metal.
+	_howl.volume_db = linear_to_db(maxf(k, 0.0001)) - 3.0 - 9.0 * in_car
+	_grit.volume_db = linear_to_db(maxf(k * in_car * (0.4 + 0.6 * _gust), 0.0001)) - 15.0
+
+func _clear() -> void:
+	if _howl.playing:
+		_howl.stop()
+		_grit.stop()
+	if is_instance_valid(_air):
+		_air.queue_free()
+	_air = null
+	_seen = Vector3.INF
+	if _fogged:
+		_fogged = false
+		if _env:
+			_env.fog_depth_begin = _fog_was.x
+			_env.fog_depth_end = _fog_was.y
+			_env.fog_sky_affect = _sky_was
+			_env.fog_depth_curve = _curve_was
+		var terrain := get_tree().get_first_node_in_group(&"alapok_terrain")
+		if terrain and "fog_override" in terrain:
+			terrain.set("fog_override", Vector2(-1, -1))
+	_env = null
+	level = 0.0 if not blowing else level

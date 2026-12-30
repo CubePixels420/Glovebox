@@ -3,6 +3,7 @@ extends Node
 # on the seats. Here nothing is drawn inside a closed car, and rain sounds like rain on a roof when you're in one.
 
 const Cabin := preload("cabin.gd")
+const Dust := preload("dust.gd")
 const MOST := 8              # cars at once, the nearest ones
 const REACH := 60.0
 const BUS := &"GloveboxWeather"
@@ -11,14 +12,22 @@ render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform sampler2D look : source_color, hint_default_white;
 uniform bool upright = false;
+uniform vec3 along = vec3(0.0);      // streaks lie this way
+uniform float fades = 0.0;           // closer than this it gets thinner
 uniform int cars = 0;
 uniform mat4 inside[8];
 varying vec3 at;
+varying float thin;
 void vertex() {
 	mat4 m = MODEL_MATRIX;
 	vec3 big = vec3(length(m[0].xyz), length(m[1].xyz), length(m[2].xyz));
 	vec3 x = upright ? normalize(cross(vec3(0.0, 1.0, 0.0), INV_VIEW_MATRIX[2].xyz)) : INV_VIEW_MATRIX[0].xyz;
 	vec3 y = upright ? vec3(0.0, 1.0, 0.0) : INV_VIEW_MATRIX[1].xyz;
+	if (dot(along, along) > 0.01) {
+		x = normalize(along);
+		y = normalize(cross(x, m[3].xyz - CAMERA_POSITION_WORLD));
+	}
+	thin = fades > 0.0 ? smoothstep(fades * 0.25, fades, distance(m[3].xyz, CAMERA_POSITION_WORLD)) : 1.0;
 	at = m[3].xyz + x * VERTEX.x * big.x + y * VERTEX.y * big.y;
 	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(at, 1.0);
 }
@@ -31,7 +40,7 @@ void fragment() {
 	}
 	vec4 c = tint * texture(look, UV) * COLOR;
 	ALBEDO = c.rgb;
-	ALPHA = c.a;
+	ALPHA = c.a * thin;
 }
 """
 
@@ -39,7 +48,9 @@ var glovebox: Node
 var on := true
 var sound := true
 var weather: Node
+var dust: Node
 var mats: Array[ShaderMaterial] = []
+var others: Array = []       # more materials like these, as weak references
 var plain: Array = []        # [mesh, the game's own material]
 var near: Array[Node3D] = []
 var within := 0.0            # 1 when the camera is in a closed car
@@ -53,6 +64,15 @@ func _ready() -> void:
 		on = yes
 		_dress())
 	glovebox.add_switch("weather/sound", "Rain sounds softer in a car", "With the doors and windows shut you hear the rain on the roof, and the storm outside is muffled.", true, func(yes: bool) -> void: sound = yes)
+	dust = Dust.new()
+	dust.name = "Dust"
+	dust.mod = self
+	add_child(dust)
+	glovebox.add_slider("weather/dust", "Dust storms", "How often one comes. 1 is about every half hour to hour of playing, 0 is never. A closed car keeps the dust out.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: dust.often = v, "World")
+	glovebox.add_tool("Dust storm", func() -> void:
+		var was: bool = dust.blowing
+		dust.toggle()
+		get_node(^"/root/Core").call("toast", "The storm dies down." if was else "A dust storm is coming. Get in a car."), "Starts a dust storm, or ends the one that's blowing.")
 	_shader = Shader.new()
 	_shader.code = DRAW
 	_roof = AudioStreamPlayer.new()
@@ -102,9 +122,8 @@ func _dress() -> void:
 
 # Anything else that's weather can be kept out too.
 func also(m: ShaderMaterial) -> void:
-	if not m in mats:
-		mats.append(m)
-		plain.append([QuadMesh.new(), null])
+	others = others.filter(func(o: WeakRef) -> bool: return o.get_ref() != null)
+	others.append(weakref(m))
 
 # ---------- where it's dry ----------
 
@@ -118,7 +137,7 @@ func _process(dt: float) -> void:
 		_hear(dt, 0.0)
 		return
 	var wet := float(weather.get("level")) if weather.get("level") is float else 0.0
-	if wet <= 0.001 and within <= 0.0:
+	if wet <= 0.001 and dust.level <= 0.0 and within <= 0.0:
 		_hear(dt, 0.0)
 		return
 	var cam := get_viewport().get_camera_3d()
@@ -143,7 +162,7 @@ func _process(dt: float) -> void:
 	var n := boxes.size()
 	while boxes.size() < MOST:
 		boxes.append(Projection())
-	for m in mats:
+	for m: ShaderMaterial in mats + others.map(func(o: WeakRef) -> Variant: return o.get_ref()).filter(func(x: Variant) -> bool: return x != null):
 		m.set_shader_parameter("cars", n)
 		m.set_shader_parameter("inside", boxes)
 	within = move_toward(within, hit, dt * 3.0)
