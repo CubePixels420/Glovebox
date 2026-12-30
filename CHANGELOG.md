@@ -42,6 +42,7 @@
 - Fixed: settings with several choices were blank on the Glovebox page. Someone without Glovebox who flies in your game lands back where he took off, every time he tries: settings, When someone flies without permission. More Russian.
 - New: right click with a gun looks down its sights instead of the dot. Behind the wheel your left hand stays on the steering wheel while your right hand holds the gun. Two switches in the settings: Aim down sights, One hand on the wheel.
 - New: police. Their cars stand parked along the road with an officer inside and stay there. If you shot somebody in the last five minutes they come after you with lights and siren until you get away, five minutes pass or the officer dies. They're bad shots, a hit costs 30 health. How many: settings, World. Tools: Park a police car.
+- New: hand grenades and a rocket launcher, under Weapons and out in the world. Grenade: hold the left button and let go to throw, it goes off after four seconds. Launcher: left click fires, R loads a rocket, right click aims. Explosions hurt people, break windows, pop tires and tear parts off cars. Switch: Explosions hurt cars.
 
 ## 1.7, December 29, 2026
 

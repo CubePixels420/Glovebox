@@ -1,14 +1,14 @@
 glovebox-workshop	1
-core	1.8.4
+core	1.8.5
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	410cb6754c317691c02a71b292f090918518ddf2eb49e839a1782f44b3e62a15	8822
+corefile	core	glovebox/loader.gd	0c4627e2784411d4c07bb7fdc21ca958c68654aa1a1e35fbb9ece178ddbd6b98	8822
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	6cbc4ef2ddc750d417a15c33eba7acd658f98a1a06fc98c9f25bf49cf2eedb24	69408
+corefile	core	glovebox/ru.txt	52da46773650e7f1312d61677a73cadcd3f89a88bf75c6561045121657ba2ecf	70888
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
@@ -49,6 +49,32 @@ file	driver-bot	pilot.gd	96e1693949df74aa1ded8440e3ec4b0890a26ffabd63e8133866722
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
+mod	explosives	1.0	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
+part	explosives
+file	explosives	boom.ogg	50667a682edd810092c0990b331af1b4caf4755b3d58dc4add3f094e2449b1ad	35175
+file	explosives	boom_far.ogg	429843f4422dcec9e195cfdb6c780de171932afe90863dd844d90857f5fc2e90	21091
+file	explosives	flight.gd	ce653a20cf29c628921786ea380cf4481258351e3cf37301d7566301640789b4	2419
+file	explosives	fly.ogg	7d4f9c624accb56b61ba9aff7a19f0269f939f3f1bf4f29af4598a70712d4259	18494
+file	explosives	fx.gd	dc1fb53f5e80b8ca7f983078dccf6defa1799c584a377a9ea602c1e45f4558cf	11947
+file	explosives	grenade.gd	23703f5b671e9caacf3683f3320bd223963244e5c64ffc4de916a929b4ca3865	5310
+file	explosives	grenade.glb	8ecd53d63a0350cf7ded50f04b72f574d636ce7f8b0272801b15aa7723d21ac9	115880
+file	explosives	grenade.png	01f440b5a239545f6e33206da911852f0d7ddbd8dc12f77acfc8309d8a4130b3	44405
+file	explosives	hurt.gd	a09b11a8fd6a93c5a75f4effd3235e088b7824f1277ec939fc33111994bcc633	10035
+file	explosives	item.gd	02f6fed766858d61ada9316d5d02a7819d3b79f505974748ddc467d436dedee9	3757
+file	explosives	launch.ogg	758ad8f5ba4a5de720faff6536de99b422e7493e05a5d3a272c5731f3822a9e0	15167
+file	explosives	launcher.gd	dc235fc9ea93849086ceda1fa7aaa4b524d50dbd63731f6a664c4a29daef9bc3	7449
+file	explosives	launcher.glb	18378b4dc9fe209d218df3e50c06a59c18b1abd5a4ba07291a80b866e91b8778	133264
+file	explosives	launcher.png	7778ccdc59924c153929958810444790e76749606413de75e5abe9491eaf8e36	28508
+file	explosives	load.ogg	da126e98f0b792b0dfc7a33f66b1e2b022e54bc85d280ebb7edbd5c6f3a581a7	8638
+file	explosives	mod.gd	4fadf36d402214b7085991db7ff88e333e7d3714dc15959b5db96bef5020966c	8205
+file	explosives	mod.txt	3c279aef503d45a3fa552eef91fac8988ee7772256feee795ac432ee835802d5	260
+file	explosives	ping.ogg	3727a1d05845039a10f07ffb9365e1ce773d3456b60d42d84941e21dc426eb43	7476
+file	explosives	puff.png	049338d64172ca8639f52ae572a71d8170a3b119813561558be34ae0479d0919	240939
+file	explosives	ring.ogg	c78a03bf8740330bd978759d3f97adc73f676174c2313efca844199f9cf23e34	20084
+file	explosives	rocket.gd	4ca2dd5b30fca1cf0edf1efe2c7cdab8f272a0482b1a8145bd73a29271c9ccab	1188
+file	explosives	rocket.glb	d7abdf21f849405ad9b9163479f4453e9cc3e364ec46917f790d89a995ef5298	70760
+file	explosives	rocket.png	209433ed85ee873d18c44eb6cb47aae8fedd5722ded32d8e82efbee11e7ff763	28855
+file	explosives	scorch.png	ca3b68d93b306d27955ad2f8125f98b83b991b78287476a585e7300e7d685559	45640
 mod	extra-slots	1.0	Extra slots	CubePixels420	More places in your inventory, on the keys after 4. One extra from the start, up to four with the slider in the settings.
 part	extra-slots
 file	extra-slots	hud.gd	0b682db45bf42d884c8ce743c6806f35b1e94ce56529b08d95704edfef01ed3d	11213
@@ -331,6 +357,7 @@ change	1.8, December 29, 2026	Someone without Glovebox who flies in your game la
 change	1.8, December 29, 2026	Fixed: settings with several choices were blank on the Glovebox page. Someone without Glovebox who flies in your game lands back where he took off, every time he tries: settings, When someone flies without permission. More Russian.
 change	1.8, December 29, 2026	New: right click with a gun looks down its sights instead of the dot. Behind the wheel your left hand stays on the steering wheel while your right hand holds the gun. Two switches in the settings: Aim down sights, One hand on the wheel.
 change	1.8, December 29, 2026	New: police. Their cars stand parked along the road with an officer inside and stay there. If you shot somebody in the last five minutes they come after you with lights and siren until you get away, five minutes pass or the officer dies. They're bad shots, a hit costs 30 health. How many: settings, World. Tools: Park a police car.
+change	1.8, December 29, 2026	New: hand grenades and a rocket launcher, under Weapons and out in the world. Grenade: hold the left button and let go to throw, it goes off after four seconds. Launcher: left click fires, R loads a rocket, right click aims. Explosions hurt people, break windows, pop tires and tear parts off cars. Switch: Explosions hurt cars.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
