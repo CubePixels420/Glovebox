@@ -5,6 +5,7 @@ const CAR := "res://addons/tld_items/tld_car.gd"
 const Parts := preload("parts.gd")
 const Steps := preload("steps.gd")
 const Loads := preload("loads.gd")
+const Lamp := preload("lamp.gd")
 
 var glovebox: Node
 var opts := { gloveboxes = true, windows = true, seats = true }
@@ -31,6 +32,8 @@ func car_added(car: Node) -> void:
 		g.name = "GloveboxLoads"
 		g.car = car
 		car.add_child(g)
+	if car is Node3D:
+		Lamp.fit(car as Node3D)
 	var got: Dictionary = Parts.fit(car, opts)
 	glovebox.once(str(got), "%s: %s" % [str(car.get("kind")) if "kind" in car else "starter car", got])
 	if str(car.get("kind")) == "bus02_full":

@@ -15,7 +15,9 @@ var _t := 0.0
 var _links: Array = []       # { box, amp, car, player, wires, was }
 var _phase := 0.0
 var _high: AudioEffectHighPassFilter
+var _wall: AudioEffectLowPassFilter
 var _push: AudioEffectAmplify
+var _clear: AudioEffectEQ6
 var _dirt: AudioEffectDistortion
 var _soft: AudioEffectDistortion
 var _top: AudioEffectHardLimiter
@@ -25,6 +27,7 @@ var _growl: AudioEffectDistortion
 var _stop: AudioEffectHardLimiter
 var _duck: AudioEffectAmplify
 var _noise: AudioStream
+var _air := 1.0              # 0: you're outside and it's all shut
 var _hits := 0.0             # the bass right now, quick up and a bit slower down
 
 func _ready() -> void:
@@ -48,13 +51,19 @@ func _ready() -> void:
 	_high.resonance = 0.7
 	_high.db = AudioEffectFilter.FILTER_12DB
 	AudioServer.add_bus_effect(t, _high)
+	_wall = AudioEffectLowPassFilter.new()         # what doors and glass let through
+	_wall.cutoff_hz = 20000.0
+	_wall.resonance = 0.4
+	AudioServer.add_bus_effect(t, _wall)
 	_push = AudioEffectAmplify.new()
 	AudioServer.add_bus_effect(t, _push)
+	_clear = AudioEffectEQ6.new()                  # separate speakers: what the car's own small ones lose at the top
+	AudioServer.add_bus_effect(t, _clear)
 	_dirt = AudioEffectDistortion.new()
 	_dirt.mode = AudioEffectDistortion.MODE_WAVESHAPE
 	_dirt.keep_hf_hz = 16000.0
 	AudioServer.add_bus_effect(t, _dirt)
-	AudioServer.set_bus_effect_enabled(t, 2, false)
+	AudioServer.set_bus_effect_enabled(t, 4, false)
 	var i := _bus(BUS, ALL)
 	_low = AudioEffectLowPassFilter.new()
 	_low.cutoff_hz = 92.0
@@ -107,26 +116,94 @@ func _mix(dt: float) -> void:
 					best = r
 	var loud := smoothstep(0.45, 1.0, float(best.get("volume")) / 10.0) if best else 0.0
 	var gain := -1.0
+	var many := 0
 	for l: Dictionary in _links:
 		if best and is_same(l.radio, best.get("_ch")) and is_instance_valid(l.amp):
 			gain = maxf(gain, float(l.amp.gain))
-	var full := smoothstep(0.55, 1.0, gain)
+			many += 1
+	# How hard the bass works, with the gain and with every box that's added. 1 is one box with the gain all the way up.
+	var hard := power(gain, many)
+	var full := smoothstep(0.45, 1.15, hard)
+	var dirty := smoothstep(0.2, 1.5, hard)
 	var k := 1.0 - exp(-dt * 6.0)
-	var g := clampf(gain, 0.0, 1.0)
-	_high.cutoff_hz = 20.0 if gain < 0.0 else lerpf(100.0, 150.0, full)
-	_push.volume_db = lerpf(_push.volume_db, 3.0 * loud - 6.5 * full, k)
-	_dirt.drive = 0.22 * loud + 0.33 * full
-	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(THIN), 2, _dirt.drive > 0.02)
-	_soft.drive = 0.45 * clampf(gain * 1.3, 0.0, 1.0)
+	var spk := 1.0 - pow(0.62, float(best.get_parent().get_meta(&"glovebox_speakers", 0))) if best and best.get_parent() else 0.0
+	_high.cutoff_hz = 20.0 if gain < 0.0 else lerpf(100.0, 155.0, full)
+	_push.volume_db = lerpf(_push.volume_db, 3.0 * loud + 6.0 * spk - (3.5 if gain >= 0.0 else 0.0) - (4.5 + 2.0 * dirty) * full * (1.0 - 0.45 * spk) - 7.0 * maxf(hard - 1.0, 0.0), k)
+	_clear.set_band_gain_db(3, 2.0 * spk)
+	_clear.set_band_gain_db(4, 5.5 * spk)
+	_clear.set_band_gain_db(5, 7.0 * spk)
+	var air := 1.0
+	if best:
+		air = maxf(float(best.get_meta(&"glovebox_open", 1.0)), 1.0 if inside_of(best.get_parent(), cam) else 0.0)
+	_air = lerpf(_air, air, 1.0 - exp(-dt * 5.0))
+	_wall.cutoff_hz = lerpf(800.0, 20000.0, _air * _air)
+	_dirt.drive = (0.22 * loud + 0.45 * dirty) * (1.0 - 0.75 * spk)
+	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(THIN), 4, _dirt.drive > 0.02)
+	_soft.drive = 0.5 * clampf(hard, 0.0, 1.0)
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(ALL), 0, _soft.drive > 0.02)
-	_low.cutoff_hz = lerpf(92.0, 140.0, full)
-	_amp.volume_db = lerpf(-2.0, 16.0, g)
-	_growl.drive = lerpf(0.0, 0.8, full)
-	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(BUS), 3, full > 0.02)
-	_stop.ceiling_db = lerpf(-9.0, -0.5, g)
+	_low.cutoff_hz = lerpf(92.0, 160.0, dirty)
+	_amp.volume_db = lerpf(9.0, 28.0, hard / 1.5)
+	_growl.drive = 0.92 * dirty
+	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(BUS), 3, dirty > 0.01)
+	_stop.ceiling_db = lerpf(-5.0, -0.3, clampf(hard / 1.2, 0.0, 1.0))
 	if _duck:
 		var inside := 1.0 - smoothstep(2.0, 7.0, near)
 		_duck.volume_db = lerpf(_duck.volume_db, -(9.0 * loud + 5.0 * full) * inside, k)
+
+static func power(gain: float, many: int) -> float:
+	return clampf(gain + 0.18 * log(maxf(many, 1)) / log(2.0) * smoothstep(0.0, 0.3, gain), 0.0, 1.5) if gain > 0.0 else 0.0
+
+# ---------- how far you hear it ----------
+
+static func inside_of(car: Node, cam: Camera3D) -> bool:
+	if cam == null or not car is Node3D or not car.get("_body_box") is AABB:
+		return false
+	if car.has_method("_local_occupant") and car.call("_local_occupant") != null:
+		return true
+	var box := (car.get("_body_box") as AABB).grow(0.05)
+	box.size.y += 0.3            # what's measured ends at the top of the doors on some cars
+	return box.has_point((car as Node3D).get_global_transform_interpolated().affine_inverse() * cam.global_position)
+
+# How open a car is, from 0 to 1: its doors, its windows, the trunk and the soft top. What's been taken off is wide open.
+static func openness(car: Node) -> float:
+	if car.has_method("windows_open"):
+		return float(car.call("windows_open"))
+	var sum := 0.0
+	for o: Variant in car.get("openings") if car.get("openings") is Array else []:
+		if not is_instance_valid(o):
+			continue
+		var n := (str(o.name) + " " + str(o.get("title"))).to_lower()
+		var how: float = 1.0 if o.get("mounted") == false else clampf(float(o.get("amount")) * 1.6, 0.0, 1.0)
+		if n.contains("tank") or n.contains("visor") or n.contains("glove"):
+			continue
+		if n.contains("top") or n.contains("door") or n.contains("dr "):
+			sum += how
+			for w in (o as Node).get_children():
+				if str(w.name).begins_with("Spot_glovebox_window") and w.get("amount") != null:
+					sum += clampf(float(w.get("amount")), 0.0, 1.0) * 0.6
+		elif n.contains("roof"):
+			sum += how * 0.5
+		elif n.contains("trunk") or n.contains("gate") or n.contains("hatch"):
+			sum += how * 0.45
+	return clampf(sum, 0.0, 1.0)
+
+# Louder than the game has them, and from outside it depends on what's open.
+func _carry(dt: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	for r: Node in get_tree().get_nodes_in_group(RADIOS):
+		if not r.has_meta(&"glovebox_bus") or r.get("on") != true:
+			continue
+		var car := r.get_parent()
+		var open := move_toward(float(r.get_meta(&"glovebox_open", 0.0)), openness(car), dt * 3.0)
+		r.set_meta(&"glovebox_open", open)
+		var far := 6.0 if inside_of(car, cam) else lerpf(3.5, 11.0, open)
+		for n: String in ["_ch", "_ch2", "_static"]:
+			var p := r.get(n) as AudioStreamPlayer3D
+			if p:
+				p.unit_size = lerpf(p.unit_size, far, 1.0 - exp(-dt * 6.0))
+				p.max_distance = lerpf(55.0, 160.0, open)
+				p.max_db = 6.0
+				p.attenuation_filter_cutoff_hz = 12000.0
 
 # The car something is in: stuck to it, lying in its trunk, or just inside its shape.
 func car_of(b: Node3D) -> Node3D:
@@ -161,6 +238,7 @@ func _process(dt: float) -> void:
 	var peak := clampf(db_to_linear(maxf(AudioServer.get_bus_peak_volume_left_db(i, 0), AudioServer.get_bus_peak_volume_right_db(i, 0))), 0.0, 1.0)
 	_hits = maxf(peak, _hits - dt * 5.0)
 	if _amp:
+		_carry(dt)
 		_mix(dt)
 	_phase = fmod(_phase + dt * 47.0 * TAU, TAU * 1000.0)
 	for l: Dictionary in _links:
@@ -286,7 +364,10 @@ func _play(l: Dictionary, peak: float) -> void:
 	var hit := peak * clampf(gain * 1.3, 0.0, 1.0)
 	l.box.cone.position = Vector3(0, 0, sin(_phase) * 0.011 * hit)
 	l.amp.light(true, 1.0 if gain > 0.85 and peak > 0.6 else 0.0)
-	_shake(l, smoothstep(0.72, 1.0, gain) * smoothstep(0.2, 0.85, _hits))
+	_shake(l, smoothstep(0.72, 1.0, power(gain, _in(l.car))) * smoothstep(0.2, 0.85, _hits) * (0.75 + 0.25 * _in(l.car)))
+
+func _in(car: Node) -> int:
+	return _links.filter(func(l: Dictionary) -> bool: return is_same(l.car, car)).size()
 
 func _thin(l: Dictionary, ch: AudioStreamPlayer3D) -> void:
 	l.radio = ch
