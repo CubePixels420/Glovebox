@@ -74,11 +74,10 @@ func _car_of(o: Variant) -> Node3D:
 	return null
 
 func _hit(o: Node, at: Vector3, normal: Vector3, dir: Vector3, energy: float) -> void:
-	if o is RigidBody3D and o != null:
-		var car := _my_car()
-		if car and _car_of(o) == car and not o.has_method("shot") and not o.has_method("hurt"):
-			_hit_fx(HIT_HARD, at, dir, 0.0)
-			return
+	# A bullet makes a hole in a car, it doesn't move one. The game's shove is strong enough to turn it over.
+	if o is RigidBody3D and _car_of(o) != null and not o.has_method("shot") and not o.has_method("hurt"):
+		_hit_fx(HIT_HARD, at, dir, 0.0)
+		return
 	super(o, at, normal, dir, energy)
 
 const OUT := 3.5

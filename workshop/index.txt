@@ -54,15 +54,18 @@ file	farmers	man.gd	87588f12ed9431d1a604badf8f6d4302251d9a44dcef465475d4d265c1ee
 file	farmers	mod.gd	60a2248872b7eba51a87c42e600a58478856eb1f2776c2f13fadfde867118158	22634
 file	farmers	mod.txt	1355fdd2b035b12ebb813339afab23602a7b4c32c3595bccbdf62c806c11a200	393
 file	farmers	wheel.gd	be3a05f7080437b1783fb9ef595ad6a5e90c8e56252d803d353c93dfd006c21a	2748
-mod	fast-parts	3.0	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	3.1	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
-file	fast-parts	boost.gd	a7e9c0d7c4c267770d4207ba48b228945733930f4c13ea97771f2efbb9275d32	22093
+file	fast-parts	boost.gd	1ef32e7d010fd72459b573ee4a57a93c0407ce96f907a22d00bf33e8e28692f1	22160
 file	fast-parts	fitting.gd	c49fd70db907ec98a4ed760168bee911b8e6d027ebd64b2b85c5cc8e31ef1079	11921
-file	fast-parts	flutter1.ogg	418dbd93d3faaf1e00bcfdd16c9f21c9ba5ddaca85ed1d8ac84bb2aafc9caef3	24160
-file	fast-parts	flutter2.ogg	81a7e2956dfa870eed5c706ba31aa5e8e7a45901113c287b0ce3373d18ea5e2d	21365
-file	fast-parts	flutter3.ogg	f26a893cea8456e9376d8be72129d951efe66c82bce90202987fe7f82085720b	27608
+file	fast-parts	flutter_long1.ogg	9ded20a08670c215932d32f7b26e9f564107fd4b532b9495f669198fd3b3fa58	21496
+file	fast-parts	flutter_long2.ogg	e949d4848a9e9b2b5930a75e4f0d0a69bcc8b0e8fd01a70d74f72a76ce3abcca	23238
+file	fast-parts	flutter_mid1.ogg	52f2ede37cf74390d3d1d9ec28ca6826714fb887fc5ed10769f23eefd31268d0	15115
+file	fast-parts	flutter_mid2.ogg	69359675c7630514f4405310a1e21cd47cbae6fff2657c72872197f06d9b6117	15741
+file	fast-parts	flutter_short1.ogg	7df5313a87c75e308c707fca6b1efc228496e2ca19418eb703c44964e32b4904	10819
+file	fast-parts	flutter_short2.ogg	098a28ef9c77371f57a26a67bcf5429890aebda71e596abc67ee9dad807dc2db	11535
 file	fast-parts	mod.gd	0d2544af567b9e8520782c4b30c608998ffa5ee15be70ecea4cd0dad826f1928	9396
-file	fast-parts	mod.txt	003c6e199f130b88167d351405802a86a35b0af6c600435d8794df5bb0d03d2f	607
+file	fast-parts	mod.txt	690caf67f18823367ce1814b278624636169041d7188aab99a93d5a4dd736ea2	607
 file	fast-parts	parts.gd	f8ac90620c42d54e1c80fab8dbef24084bdfd2b1923330d8eced2779b7cfa751	23932
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
@@ -138,13 +141,13 @@ file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a893
 file	locks	locks.gd	d8ce43a162d8534ae634fc32dbd8f4cf43460c7d2c7a4e5023da2eb68d3038f8	15989
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
 file	locks	mod.txt	e93bd29904a4b4c4cbf6b0a3636417f49a7003910737583a7b7a60e098f20eea	368
-mod	loose-guns	1.3	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
+mod	loose-guns	1.4	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
-file	loose-guns	firearm.gd	c6ef80d09e12aead8693fcb5a9b42a8e8a4f683d445926e92f6a65eaa19ea4ec	13483
+file	loose-guns	firearm.gd	9aaf088fed3003523fcd5ab5dec82c051c6dc4b9ce5f7389d85d236fb15ca875	13542
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	269d5ff57f4cace4484384a0911fa57952e62950891815a08e3d279e4c734479	922
-file	loose-guns	mod.txt	aeae0d6d0b8496701608fdbadf72dd86d43880b95f02c859c48bc9257cbb0f18	280
+file	loose-guns	mod.txt	184be46ccdb3d78fa130226374bb674ca75d7332304fd2ccff1c5e084c0f1651	280
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -279,6 +282,7 @@ change	1.8, December 29, 2026	Locked cars can't be opened, or lose their doors, 
 change	1.8, December 29, 2026	Farmers drive all kinds of cars now, with things in the trunk. They come past when you stand still by the road as well. Sit in a car and an angry one runs round to your door and opens it, unless it's locked. Shoot out his tires and he slows down, two and he gets out.
 change	1.8, December 29, 2026	The driver bot keeps clear of farmers and other cars: he follows slow ones at a distance, overtakes when nothing is coming, goes round parked ones and pulls over for cars coming the other way.
 change	1.8, December 29, 2026	Fixed: the tow rope comes off. Look at the rope or at either hook and press F, and it's in your hand.
+change	1.8, December 29, 2026	Fixed: shooting a car doesn't push it or turn it over. The stututu starts with the turbo's squeal, and a quick tap on the gas gives a short one.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
