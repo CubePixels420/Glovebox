@@ -37,6 +37,7 @@
 - New: a GLOVEBOX banner for the top of the windshield, like race cars have. Hold it, look at a windshield and press F. The van with the solid partition has no windows at all behind the front seats now. Car doors only lock from inside.
 - Fixed: the driver bot no longer says he's stuck in a sloping tunnel, and he gives enough gas to get going uphill.
 - Fixed: shooting from a moving car, or at one, hits what you aim at. Before, the bullet landed up to half a metre off at speed, so drivers behind a window couldn't be hit.
+- The windshield banner is a good deal thicker on every car except the Peel.
 
 ## 1.7, December 29, 2026
 
