@@ -716,11 +716,11 @@ Much quicker off the line, and you hear it.	Намного быстрее раз
 A higher top speed in every gear once it spins, with a blow-off valve when you let go of the gas, and fire from the exhaust on the rev limiter.	Когда раскрутится, максимальная скорость выше на каждой передаче, при сбросе газа шипит клапан, а на отсечке из выхлопа вылетает пламя.
 A nitrous bottle for the floor on the passenger side of any car. Turn the valve: it purges out of the side of the hood, and from then on it blows in when you floor it. More power, and more revs in every gear. A full bottle lasts five minutes with the valve open. Fill it up again with a refill tank.	Баллон закиси азота на пол со стороны пассажира в любой машине. Откройте вентиль: газ продуется сбоку из-под капота и дальше идёт в мотор, когда вы жмёте газ в пол. Больше мощности и оборотов на каждой передаче. С открытым вентилем полного баллона хватает на пять минут. Заправляется из бака.
 Subwoofer in a ported box	Сабвуфер в коробе с фазоинвертором
-Put it anywhere in a car with the left mouse button: trunk, back seat, truck bed. It plays the bass of the car's radio, once there's an amplifier in the same car.	Поставьте левой кнопкой мыши куда угодно в машине: багажник, заднее сиденье, кузов. Играет басы магнитолы, если в этой же машине есть усилитель.
+Put it anywhere in a car with G: trunk, back seat, truck bed. It plays the bass of the car's radio, once there's an amplifier in the same car.	Поставьте клавишей G куда угодно в машине: багажник, заднее сиденье, кузов. Играет басы магнитолы, если в этой же машине есть усилитель.
 Amplifier	Усилитель
-Powers the subwoofers in the car it's in. Put it anywhere in there with the left mouse button. The knob is the gain: how loud the bass is.	Питает сабвуферы в своей машине. Поставьте его там куда угодно левой кнопкой мыши. Ручка GAIN задаёт громкость баса.
+Powers the subwoofers in the car it's in. Put it anywhere in there with G. The knob is the gain: how loud the bass is.	Питает сабвуферы в своей машине. Поставьте его там куда угодно клавишей G. Ручка GAIN задаёт громкость баса.
 Subwoofer	Сабвуфер
-Just the speaker. Hold it, look at an empty box and click to put it in.	Только динамик. Держите его, посмотрите на пустой короб и щёлкните, чтобы вставить.
+Just the speaker. Hold it, look at an empty box and press G to put it in.	Только динамик. Держите его, посмотрите на пустой короб и нажмите G, чтобы вставить.
 Ported sub box, empty	Короб для сабвуфера, пустой
 Needs a subwoofer in it.	В него нужен сабвуфер.
 Pick up: subwoofer box	Взять: короб с сабвуфером

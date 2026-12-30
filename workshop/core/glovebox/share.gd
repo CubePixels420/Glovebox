@@ -7,7 +7,7 @@ const REPO := "CubePixels420/Glovebox"
 const SETTING := "get_mods"
 const KINDS := ["gd", "txt", "cfg", "md", "glb", "png", "jpg", "ogg", "wav", "json"]
 const MOST := 60 * 1024 * 1024
-const PATIENCE := 10.0       # seconds in the world before somebody counts as not having Glovebox
+const PATIENCE := 30.0       # seconds in the world before somebody counts as not having Glovebox
 const TAG := "[G] "          # in front of the name of everybody who has it, for everyone to see
 
 var glovebox: Node
@@ -124,7 +124,8 @@ func _answer(all: bool) -> void:
 	var p := multiplayer.get_remote_sender_id()
 	if not _hosting() or not (_net().get("players") as Dictionary).has(p):
 		return
-	without.erase(p)
+	if without.erase(p):
+		glovebox.say("%s does have Glovebox, their game just took longer." % bare(str(_net().call("player_name_of", p))))
 	if not has.has(p):
 		has[p] = true
 		_tags()

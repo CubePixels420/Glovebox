@@ -1,15 +1,15 @@
 glovebox-workshop	1
-core	1.8.13
+core	1.8.14
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	8b3970dd231ebe926c9e6b3b1732e288164c1ca59b5dbbc3521867e654b3c61b	8823
+corefile	core	glovebox/loader.gd	6964b83de1a282944ce224ad9a793f37db93d8228a1eb0ecf8e53e040a812098	8823
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	952746511c9fc4166c84421e109962089181d25f588aa65b545ea301d734a44c	79886
-corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
+corefile	core	glovebox/ru.txt	b898637fde62efcdaa026c543b7fb58bd9f5558c072813713255dc80f1fd9958	79816
+corefile	core	glovebox/share.gd	332f07ac1da9d59cb4ed32403a7c066a3b0f23d674893e26cd3b697175417a5f	12772
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part	air-lift
@@ -282,21 +282,22 @@ file	spoilers	mod.gd	6928a34937bcd11381c0a1776fb81402676e223ccc232ee60281f4be253
 file	spoilers	mod.txt	8c612cad0e1ac1a567f873ed40a637e30a02c221ff013dd5445b60821abb3d4d	295
 file	spoilers	place.gd	98f4a3d180e128ec97d0f8eadaf407d43831a06e99db9bf230936f39cb2775f2	7164
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.0	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.1	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
 file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e673d3173a	71068
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
-file	subwoofer	mod.gd	83223ec8ba48bad9ec421c21eafdf26d39269faab8795949d54745dac5e5fe46	5316
-file	subwoofer	mod.txt	d96cf09de89c1977cdc94451bb8337a6918c0342ed7c8fedc2b2b817a8c5a522	363
-file	subwoofer	music.gd	048415cad71f3f861e43322a1454cd561241b596723743cfd3d354ad59f345ed	8604
-file	subwoofer	radio.gd	6efcd28c356f8a5764d09b77a319ea6073652cc815194766fa9a37f0097f92d8	6449
+file	subwoofer	mod.gd	6a4763a0ce30a83633d2668e354a163b2b29aac4c3d249cf28b7a1393c167d38	5367
+file	subwoofer	mod.txt	c9f1d2b43c52e79cb982b20d1e651a0ba2a773742844670c7857d3c30b89dca7	363
+file	subwoofer	music.gd	dffa9946e39098248e5ca42838e2ad9abd29655eaf1143b75e3b66b6a25ce980	12582
+file	subwoofer	radio.gd	f2afc41f1b4600efac44ff4ee5e86f674092f931c9c5b18e4f2d2502cecd2b35	6483
+file	subwoofer	safe.gd	0fdc29bc3d5738f4a9444ea6c877ea20aa7f952170ac8fe4339fe18b922e6768	1456
 file	subwoofer	sound.gd	a6eb247c3281bfff4c30756d85894ff20b64545e3bb4f0d037214fcb8823437b	8973
 file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d6588366	243240
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
-file	subwoofer	thing.gd	4db28addbfa2d265053b12cabe8450df54f671f01e431599920141445684f0e6	8108
+file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
 mod	tow-rope	1.1	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
 file	tow-rope	line.gd	735fd22d3d677a1937e4e1c0cffa88b50562e5cdfeefbf0fe93b68da422505a3	12648
 file	tow-rope	mod.gd	7be580c328c5aa7c9cd0bde3f8bc0ec09e63285f656ba3bd5a0885d8123c3e09	861
@@ -365,6 +366,7 @@ change	1.9.1, December 30, 2026	The app is in Russian on a Russian computer. Pic
 change	1.9.1, December 30, 2026	New: NOS. Put the bottle on the floor on the passenger side of any car and turn the valve: it purges through the hood. Then it gives more power and more revs in every gear when you floor it, for about two minutes. Fill it up again with a nitrous refill tank.
 change	1.9.1, December 30, 2026	NOS: the purge comes out by the gap on the driver's side of the hood now, from a nearly flat nozzle. With the valve open the bottle loses 1 percent every three seconds.
 change	1.9.1, December 30, 2026	New: a subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car. All the way up, the trunk shakes. New: your own music on the car radio, from the glovebox/music folder. Tune all the way down and keep scrolling. Everyone you play with hears it.
+change	1.9.1, December 30, 2026	Subwoofer 1.1: songs for the others are sent slowly enough that the game doesn't lag, start after a few seconds and always arrive; closing the trunk on a box can't throw the car away any more; the texts name the right key (G) for putting things down. Glovebox gives slow computers more time before it says somebody doesn't have it.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

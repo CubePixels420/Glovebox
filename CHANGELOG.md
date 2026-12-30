@@ -10,6 +10,7 @@
 - New: NOS. Put the bottle on the floor on the passenger side of any car and turn the valve: it purges through the hood. Then it gives more power and more revs in every gear when you floor it, for about two minutes. Fill it up again with a nitrous refill tank.
 - NOS: the purge comes out by the gap on the driver's side of the hood now, from a nearly flat nozzle. With the valve open the bottle loses 1 percent every three seconds.
 - New: a subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car. All the way up, the trunk shakes. New: your own music on the car radio, from the glovebox/music folder. Tune all the way down and keep scrolling. Everyone you play with hears it.
+- Subwoofer 1.1: songs for the others are sent slowly enough that the game doesn't lag, start after a few seconds and always arrive; closing the trunk on a box can't throw the car away any more; the texts name the right key (G) for putting things down. Glovebox gives slow computers more time before it says somebody doesn't have it.
 
 ## 1.8, December 29, 2026
 

@@ -164,7 +164,8 @@ func _process(dt: float) -> void:
 	if not mine and m.call("online") and not (get_node(^"/root/Net").get("players") as Dictionary).has(int(tape.who)):
 		_change_tape({})       # they've left, and their music with them
 		return
-	var s: AudioStream = m.call("song", tape.id, int(tape.who))
+	var at := _now() - float(tape.start)
+	var s: AudioStream = m.call("song", tape.id, int(tape.who), at)
 	if s == null:
 		if mine:
 			tape.start = _now()          # it begins when it's been read
@@ -177,14 +178,13 @@ func _process(dt: float) -> void:
 			_ch.stop()
 		return
 	_quiet = 0
-	var at := _now() - float(tape.start)
 	if at >= s.get_length():
 		if mine:
 			_start(int(tape.at) + 1)
 		elif _ch.playing:
 			_ch.stop()
 		return
-	if _playing != tape.id or not _ch.playing or absf(_ch.get_playback_position() - at) > 1.0:
+	if _playing != tape.id or not _ch.playing or not is_same(_ch.stream, s) or absf(_ch.get_playback_position() - at) > 1.0:
 		_ch.stream = s
 		_ch.play(maxf(at, 0.0))
 		if _playing != tape.id and mine and _online():
