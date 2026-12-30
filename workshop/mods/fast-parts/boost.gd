@@ -149,7 +149,6 @@ var _look: Variant = null
 var _t := 0.0
 var _gas := 0.0
 var _whine: AudioStreamPlayer3D
-var _whistle: AudioStreamPlayer3D
 var _blow: AudioStreamPlayer3D
 var _angle := 0.0
 
@@ -267,33 +266,22 @@ func _hear(r: float, gas: float, d: float) -> void:
 		if not is_instance_valid(_whine):
 			_whine = _speaker("whine.wav", true, 5.0)
 		if _whine.stream:
-			_whine.pitch_scale = 0.35 + r * 1.25
+			_whine.pitch_scale = clampf(0.08 + r * 1.17, 0.2, 1.6)      # it hangs on a belt, so it goes up and down with the engine
 			_whine.volume_db = linear_to_db(clampf(0.05 + r * 0.35 + gas * r * 0.75, 0.0, 1.0)) - 7.0
 			if not _whine.playing:
 				_whine.play()
 	elif is_instance_valid(_whine) and _whine.playing:
 		_whine.stop()
-	if ("tb" in mods or "t2" in mods) and not far and spool > 0.03:
-		if not is_instance_valid(_whistle):
-			_whistle = _speaker("spool.wav", true, 4.0)
-		if _whistle.stream:
-			_whistle.pitch_scale = 0.45 + spool * 0.75 - (0.06 if "tb" in mods and "t2" in mods else 0.0)
-			_whistle.volume_db = linear_to_db(clampf(spool * spool * 0.9, 0.0001, 1.0)) - 9.0
-			if not _whistle.playing:
-				_whistle.play()
-	elif is_instance_valid(_whistle) and _whistle.playing:
-		_whistle.stop()
 
 func _blow_off(k: float) -> void:
 	if not is_instance_valid(_blow):
 		_blow = _speaker("", false, 7.0)
-	_blow.stream = sound("bov%d.wav" % (3 if k < 0.6 else [1, 2, 3, 1].pick_random()), false)
+	_blow.stream = sound("bov%d.wav" % randi_range(1, 3), false)
 	_blow.pitch_scale = randf_range(0.94, 1.06)
-	_blow.volume_db = lerpf(-8.0, 1.0, clampf(k, 0.0, 1.0))
+	_blow.volume_db = lerpf(-11.0, -2.0, clampf(k, 0.0, 1.0))
 	_blow.play()
 
 func _quiet() -> void:
 	spool = 0.0
-	for a: Variant in [_whine, _whistle]:
-		if is_instance_valid(a) and a.playing:
-			a.stop()
+	if is_instance_valid(_whine) and _whine.playing:
+		_whine.stop()
