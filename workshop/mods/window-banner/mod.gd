@@ -15,6 +15,7 @@ var glovebox: Node
 var _scene: PackedScene      # keeps it known to the game under that name
 var _spot: Node3D
 var _car: Node3D             # what you look at
+var _no_glass := false       # and its windshield is gone
 
 # What the player looks at: a windshield with a banner in his hands, or one that's on. The game does the wrench and F.
 class Spot extends Node3D:
@@ -36,7 +37,7 @@ class Spot extends Node3D:
 	func take_off_press(_by: Node) -> void:
 		mod.call("take_off")
 	func use_press(_by: Node) -> void:
-		pass
+		mod.call("put_on")       # E does it too: with something in your hands it's the key you try first
 
 func _ready() -> void:
 	var r := RigidBody3D.new()
@@ -49,7 +50,7 @@ func _ready() -> void:
 	_scene.pack(r)
 	r.free()
 	_scene.take_over_path(SCENE)
-	glovebox.add_item("Windshield banner", SCENE, "Hold it, look at a windshield and press F or click. It goes across the top, like on a race car. Look at it and press F to take it off.", "Vehicle parts")
+	glovebox.add_item("Windshield banner", SCENE, "Hold it, look at a windshield and press E, F or click. It goes across the top, like on a race car. Look at it and press F to take it off.", "Vehicle parts")
 	glovebox.items[-1]["picture"] = DIR + "banner.png"
 	glovebox.items[-1]["found"] = { chance = 0.5 }
 	_spot = Spot.new()
@@ -95,6 +96,7 @@ func holding() -> Node:
 
 func look(from: Vector3, dir: Vector3, most: float) -> float:
 	_car = null
+	_no_glass = false
 	var me := _me()
 	var it := me.get_node_or_null(^"Interactor") if me else null
 	if it == null:
@@ -123,23 +125,35 @@ func _pane_at(car: Node3D, b: Node, from: Vector3, dir: Vector3) -> float:
 	if g == null:
 		return INF
 	var best := INF
+	var beside := INF
+	var out := car.global_transform.affine_inverse()
+	var a := out * from
+	var way := (out.basis * dir).normalized()
 	for e: Dictionary in Pane.find(car, g):
 		var mi := e.mi as MeshInstance3D
+		# A bit beside the glass counts too, it's a thin slanted thing to hit from the side of a car.
+		var at: Variant = (e.b as AABB).grow(0.16).intersects_ray(a, way)
+		if at is Vector3 and a.distance_to(at) < REACH - 0.3:
+			beside = minf(beside, maxf(a.distance_to(at), 0.15))
 		if not mi.is_visible_in_tree() or Banner.gone(g, mi, e.i):
+			_no_glass = beside < INF
 			continue
 		var inv := mi.global_transform.affine_inverse()
 		var t := float(g.call("_seg_tris", inv * from, inv * (from + dir * REACH), mi, (g.call("_islands_of", mi) as Array)[e.i]))
 		if t < INF:
 			best = minf(best, t * REACH)
-	return best
+	return best if best < INF else beside + 0.3 if beside < INF else INF
 
 func words() -> String:
-	return "" if not is_instance_valid(_car) else "Put the banner on" if holding() else "Take the banner off"
+	return "" if not is_instance_valid(_car) else "The windshield is broken" if holding() and _no_glass else "Put the banner on" if holding() else "Take the banner off"
 
 func put_on() -> bool:
 	var item := holding()
 	if item == null or not is_instance_valid(_car):
 		return false
+	if _no_glass:
+		get_node(^"/root/Core").call("toast", "This car's windshield is broken. Fix it first, for example with a window hammer.")
+		return true
 	_me().get_node(^"Interactor").call("drop")
 	_ask(_car, true, item)
 	return true
