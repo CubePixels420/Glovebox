@@ -52,26 +52,39 @@ file	farmers	man.gd	d85f1f867235fe91a2bcc4c5d5694bd3ed5d5fef05b90e197138ab9ba19b
 file	farmers	mod.gd	7602cf35be9ce645fd5c5e1abc0c43f187330afa5c2f5ab6769846bba22a33d0	13302
 file	farmers	mod.txt	2997c253dd735c5f5191e4de785814b6259b2202049d36d80ba537285fb8a7b9	393
 file	farmers	wheel.gd	3554bd29d142add5e0b46de4e1e9e99bd42553340a0d10998e2131d9d3213211	2692
-mod	fast-parts	2.8	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger and turbochargers for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	2.9	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
-file	fast-parts	boost.gd	d1eb6e81fcf7677ba6e7570f701f9bf4f064ae0269d92582f29590bcad7491a0	18656
-file	fast-parts	bov1.wav	358c06589556d3cb6f2755626a47a34c7d4b2744f013b2c159d7eb0c0d2c1a78	203256
-file	fast-parts	bov2.wav	48dbce978c8f7d6fe6c5ce058dae85331866ed178d1917e911e4a47544e1cb69	247358
-file	fast-parts	bov3.wav	6d1067d55b6079426748bf1077f789ef8097806698dbd55e5beaf69d051f708f	247358
-file	fast-parts	fitting.gd	33cfc8d33395172dd0872b21b5a0bd161960b458c64d27d25314ed9fe466f3a2	10439
-file	fast-parts	mod.gd	92654be3ced94481713efaf36f867838065fc4c74d63d9cf11fa20a4820af4ed	8871
-file	fast-parts	mod.txt	7fef0e054461b1e4c217aa422d6a0c6ebe898245eb5d2256a9bc7ca2d06daf7b	585
+file	fast-parts	boost.gd	eeb7faf183f78f5b5ee2a292e4d7d46d07fe9fd0bb47bf360f2e0118f77f8d3e	21495
+file	fast-parts	fitting.gd	c49fd70db907ec98a4ed760168bee911b8e6d027ebd64b2b85c5cc8e31ef1079	11921
+file	fast-parts	mod.gd	fee93040a99f89fcbfd45601c0ebd6dc2dea3202e7be32867f9a6a49c6d20cea	9355
+file	fast-parts	mod.txt	18693cb708f085e7e7b0562d11eb5fa0185f9e4174d1dbb0ed3c290bab24c7a7	607
 file	fast-parts	parts.gd	f8ac90620c42d54e1c80fab8dbef24084bdfd2b1923330d8eced2779b7cfa751	23932
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
-file	fast-parts	v8.glb	952f6bd61e3c47fdccf8ca82c0903f55d4c549a791d4acde5ea1f734a9978ba7	1819796
+file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
+file	fast-parts	valve1_1.ogg	e4303ee12e8c956a3cb57ad9a1dcca87c63d19b850e696dbb567da62f01fa347	29429
+file	fast-parts	valve1_2.ogg	a8bf694ca695b017ab0d2fbb27d0175c3600f3686ec4b17d8fddf8a32fa8a774	35007
+file	fast-parts	valve1_3.ogg	ce53dc13f045a125423b2286bcc3775334438c768762f34533c2d8691585357b	34992
+file	fast-parts	valve2_1.ogg	3aac218f9a1dc0130f6d9e2211c3737ff959c1d1883d782822e3b05f17ad6cf7	13095
+file	fast-parts	valve2_2.ogg	574e5e70ae29fa489e0175dcf46a39fc2bfaeeecbe337e27b28b0a3b4698fbd0	13272
+file	fast-parts	valve2_3.ogg	ccb94e2a9abe092ca2619caf7ffd6dae3dbab8c19e0f28009941a5fade970ed8	13075
+file	fast-parts	valve3_1.ogg	951b6a6ce438011c224a1202e0f1ad5f1d04e723d138749b5f141f3b0a80da7a	29267
+file	fast-parts	valve3_2.ogg	cf1ed3647cf8bf954dd14214d885e9ea49dabc4cd69bb8780b77ab648e2d8407	34877
+file	fast-parts	valve3_3.ogg	e484d230350407be0b30457095653f0c27620e75089bab1b25e20afdf49eaf3e	33774
+file	fast-parts	valve4_1.ogg	1985486c810ef14df7790cdcec7cef6acf66f001eb86ec388265f754213f2581	34773
+file	fast-parts	valve4_2.ogg	421873505d8f6a1986a0b3f76c83901c46457efd39e5e7276bd0957f5af54553	34692
+file	fast-parts	valve4_3.ogg	21ded6649ee8cbbf11856d3e7854f25d69197486a3e2216912b769057561a051	30025
 file	fast-parts	wheels.glb	ccb74b84f8f0ab9c71e4a8e94383ceb3eeca911ff5f35c7e8b4b230e0852a4c6	1261836
 file	fast-parts	whine.wav	1f447afc7f3194666f105017ad79138fb209e16dbf5092aa175c992de8087de5	503146
 file	fast-parts	pictures/big-rig-show-wheel.png	437951e0131d771d25b4f0bd5c2d1fffc99753d42a11b4c5470d0dceca66321a	113531
-file	fast-parts	pictures/fast-engine.png	ca19f75637d446f694430e77053fdacf2abca018ea492eff850e5316018cd090	72133
+file	fast-parts	pictures/blow-off-valve-black.png	87d63809b2b8efc944dbe5b9607930b0bb43c793e4e8fc012cff99afaed1d3d9	31771
+file	fast-parts	pictures/blow-off-valve-blue.png	b94dd5532daab304db3ef2dd8a8e81c8365bffeacdec17924773df11f083b443	38773
+file	fast-parts	pictures/blow-off-valve-gold.png	5bbc6fa272c9e9f7768bffc254eec7efec8ea9e732cb2c03846bc5f6f3234d5d	40668
+file	fast-parts	pictures/blow-off-valve-red.png	43e097358fb93c7e9e2753bfa4a25faf69379cb181912c4ac7332c1ba3ec8105	32735
+file	fast-parts	pictures/fast-engine.png	52b0e24695e90c7b5777043ba7ba8f3e4ea8bd8492ceb083ffc996fac908ceb0	72129
 file	fast-parts	pictures/high-grip-wheel.png	dacec2590a76523083184f6acfe60a8f7b8da87ef2b81a160091e2450fb89cba	42393
 file	fast-parts	pictures/nt03-wheel-semi-slick.png	4d68830a8606c52c453238c4058b04b1577bbcca24221679dc4163ab98fbe91c	106230
-file	fast-parts	pictures/supercharger.png	11a476022ef7702b1fff2e169dee39d68463fab76b7b97f2e2840678dc73c746	49840
-file	fast-parts	pictures/turbocharger.png	164ad8c84ce049188f67c0869c925199320753a20408dedc6658d0e0cec5a6e8	35969
+file	fast-parts	pictures/supercharger.png	def1ed95799a0d7e54360c80868f6a255973ec5221b34239ae2427e8e891972c	49839
+file	fast-parts	pictures/turbocharger.png	f3556b7ca8898b3992dd07dc0b89dea3ceec4b1f9cb2a69379404034286a004f	35272
 file	fast-parts	pictures/wheel-spacer.png	403d0be5f5f16db9a3c3f64f469476b610d4fda6a456e7807e8e84b211da83b4	50480
 mod	fps-boost	1.4	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
 part	fps-boost
@@ -244,6 +257,7 @@ change	1.8, December 29, 2026	New: dust storms. Brown haze, blowing sand and how
 change	1.8, December 29, 2026	New: door locks on every car. A keyhole by the handle outside, a knob under the window inside. The driver's one locks all doors. Whoever locked it has the key. From inside the handle always opens.
 change	1.8, December 29, 2026	Fixed: shooting out of your own car no longer flings it, and the bullet goes out through the window. New: the supercharger is remodelled as a real roots blower with two carburettors, without the snail on it. Turbos and superchargers go on a loose engine with F and the wrench, and come off with F. Put two turbos on one after the other: they pick their own side and the pipes connect by themselves. Weld torch: hold the middle mouse button to turn things, like every other item.
 change	1.8, December 29, 2026	Turbos face the front of the engine now and sit a little higher. The second one is a mirror image on the other side.
+change	1.8, December 29, 2026	Turbos: four different blow-off valves (red, blue, gold, black), each with its own sound, a lot louder than before. Put one on or take it off with F. The pipes to the turbos lie low over the engine now.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
