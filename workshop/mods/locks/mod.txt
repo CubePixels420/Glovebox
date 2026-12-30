@@ -1,5 +1,5 @@
 name=Door locks
-version=1.1
+version=1.2
 author=CubePixels420
 about=Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. From outside you can only lock it, not unlock it, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
 part=yes
