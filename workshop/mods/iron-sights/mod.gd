@@ -95,8 +95,9 @@ func _process(dt: float) -> void:
 	if gun.is_empty() or not is_instance_valid(me) or cam == null:
 		_k = 0.0
 		_w = 0.0
-		# The rocket launcher does its own aiming. Only the slight zoom and the dot that goes are the same.
-		var tube := _launcher() if aim_on and cam else []
+		# The rocket launcher does its own aiming, also with the sights switched off: it always gets the slight zoom, or you'd look
+		# through its sights four times as close and hardly be able to turn.
+		var tube := _launcher() if cam else []
 		if not tube.is_empty():
 			_zoom(tube[0])
 			_dot(smoothstep(0.0, 1.0, float((tube[1] as Node).get("_aim"))))

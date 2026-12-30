@@ -14,6 +14,7 @@
 - Subwoofer 1.2: a lot more bass with the gain all the way up, with a bit of distortion and a trunk lid you hear rattling; a radio on full is louder than the car; F puts the box or amplifier flush into an open trunk and a loose speaker into an empty box, and a click puts them down instead of throwing them; an amplifier on a loose box can't throw the car away when the trunk shuts; you're told when somebody's Glovebox is too old to hear your songs.
 - Car paint 1.2: a toy car look for the Peel P50 (red with a yellow roof), and a button that takes all the rust off the car you look at. Window banner 1.3: E puts it on too, the windshield is easier to aim at, and it tells you when the windshield is broken. Spoilers 1.3: a spoiler on a car that was just brought back keeps looking for its place until it has it.
 - Glovebox 1.8.17: the owner, the co-owner and the VIP have their own colored tag in front of their name in every game. It goes by the Steam account, so nobody else can have one.
+- Explosives 1.5, iron sights 1.3: the rocket launcher stays firmly on your shoulder. Tab or the middle mouse button no longer makes it jump around and lock your view while you aim. Saved cars 1.3: a car you bring back can't stay hanging in the air. Glovebox 1.8.18: another player no longer flickers in and out of the ground on your screen when the ground there is different on their computer.
 
 ## 1.8, December 29, 2026
 
