@@ -7,6 +7,10 @@ var boxing: Node
 var fighter: Node
 
 func _ready() -> void:
+	var f := Node.new()
+	f.set_script(load("res://glovebox/mods/punching/fingers.gd"))
+	f.name = "Fingers"
+	add_child(f)
 	glovebox.add_switch("punching", "Punching", "Off: left click never throws a punch. It still opens doors and works switches.", true, func(v: bool) -> void:
 		on = v
 		_apply())
