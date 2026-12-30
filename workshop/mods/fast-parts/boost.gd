@@ -12,7 +12,12 @@ const DIR := "res://glovebox/mods/fast-parts/"
 const ALL := ["sc", "tb", "t2"]           # one supercharger and two turbos at most, the second turbo is on the other side
 const NAMES := { "sc": "Supercharger", "tb": "Turbocharger", "t2": "Turbocharger", "v1": "Blow-off valve, red", "v2": "Blow-off valve, blue", "v3": "Blow-off valve, gold", "v4": "Blow-off valve, black" }
 const KILOS := { "sc": 24.0, "tb": 14.0 }
-const PUSH := { "sc": 0.45, "tb": 0.65, "t2": 0.50 }    # how much more engine
+# A blower pushes from the first metre and does nothing for the top. A turbo wakes up late and makes the car faster than it ever was.
+const PUSH := { "sc": 0.95, "tb": 0.30, "t2": 0.22 }    # how much more engine
+const FAR := { "tb": 0.22, "t2": 0.16 }                 # how much higher the top speed is, in every gear
+const NOS := &"glovebox_nos"                            # the nos mod says here how hard it's blowing, 0 to 1
+const NOS_PUSH := 0.85
+const NOS_REVS := 0.22
 const MARK := "|make_boost:"
 const NEAR := 25.0
 const TURNS := { "SpinCrank": 1.0, "SpinPump": 1.45, "SpinSteer": 2.2, "SpinAlt": 2.5, "SpinBlow": 1.6, "SpinLow": 1.0 }
@@ -408,15 +413,73 @@ func engine_changed() -> void:
 	_look = null
 	_set_force = -1.0
 	_set_power = -1.0
-	if not mods.is_empty() and "top_speed" in car:
-		car.set("top_speed", float(car.get("top_speed")) * 1.2)
+	_reach()
 	set_physics_process(true)
 	set_process(true)
 
 func more() -> float:
-	return (PUSH.sc if "sc" in mods else 0.0) + ((PUSH.tb if "tb" in mods else 0.0) + (PUSH.t2 if "t2" in mods else 0.0)) * spool
+	# How fast it's going for a car like this. Weak ones run out of breath long before the speed they could do.
+	var fast := absf(float(car.call("forward_speed")))
+	var v := clampf(maxf(fast / maxf(float(car.get("max_speed")), 5.0), (fast - 6.0) / 14.0 * 0.85 if fast < 20.0 else 0.85), 0.0, 1.0)
+	var out := float(PUSH.sc) * (1.0 - 0.75 * smoothstep(0.30, 0.95, v)) if "sc" in mods else 0.0
+	# The faster it goes, the more air there is to push away.
+	out += ((PUSH.tb if "tb" in mods else 0.0) + (PUSH.t2 if "t2" in mods else 0.0)) * spool * (1.0 + 2.6 * smoothstep(0.2, 0.9, v))
+	return out + NOS_PUSH * _nos()
+
+func _nos() -> float:
+	return clampf(float(car.get_meta(NOS, 0.0)), 0.0, 1.0)
+
+var _own := {}               # what the car had before: name: [its own, what we made of it]
+
+# How fast it can go and how high it revs. The game works from the numbers on the car, so they're changed there, and put back.
+func _reach() -> void:
+	var far := 1.0 + (FAR.tb if "tb" in mods else 0.0) + (FAR.t2 if "t2" in mods else 0.0)
+	var revs := 1.0 + (NOS_REVS if _nos() > 0.0 else 0.0)
+	for n: String in ["max_speed", "top_speed"]:
+		if n in car:
+			var now := float(car.get(n))
+			var o: Array = _own.get(n, [now, now])
+			if now != float(o[1]):
+				o[0] = now      # somebody else changed it: that's the car's own now
+			var want := float(o[0]) * far * revs
+			if want != now:
+				car.set(n, want)
+				want = float(car.get(n))
+			o[1] = want
+			_own[n] = o
+	var works: Variant = car.get("works")
+	if works == null or not is_instance_valid(works):
+		return
+	_swap(works, "engine_info", [["max_rpm", revs]])
+	_swap(works, "base", [["diff", 1.0 / far], ["shift", revs]])      # it changes gear later too
+
+# The game shares these lists between all cars of a kind, so this one gets a copy with its own numbers in it.
+func _swap(works: Object, what: String, change: Array) -> void:
+	var now: Variant = works.get(what)
+	if not now is Dictionary:
+		return
+	var o: Array = _own.get(what, [])
+	var ours := not o.is_empty() and is_same(now, o[0])
+	var plain := change.all(func(c: Array) -> bool: return float(c[1]) == 1.0)
+	if ours and o[1] == change or not ours and plain:
+		return
+	var d := (now as Dictionary) if ours else (now as Dictionary).duplicate()
+	var had: Dictionary = o[2] if ours else {}
+	for c: Array in change:
+		var key := str(c[0])
+		if not had.has(key):
+			had[key] = d.get(key)
+			if key == "diff" and float(d.get(key, 0.0)) <= 0.0 and car.has_method("_gearing"):
+				had[key] = (car.call("_gearing") as Dictionary).diff      # it's written somewhere else for some cars
+		if had[key] is Array:
+			d[key] = (had[key] as Array).map(func(v: Variant) -> float: return float(v) * float(c[1]))
+		elif had[key] != null:
+			d[key] = float(had[key]) * float(c[1])
+	works.set(what, d)
+	_own[what] = [d, change, had]
 
 func _physics_process(_dt: float) -> void:
+	_reach()
 	if car.get("_remote") == true:
 		return
 	# The game keeps the engine's own numbers and works from those. When it or the fast engine changes them, start from there.
@@ -428,7 +491,7 @@ func _physics_process(_dt: float) -> void:
 		_force = now
 	if not is_equal_approx(nowp, _set_power):
 		_power = nowp
-	if mods.is_empty():
+	if mods.is_empty() and _nos() <= 0.0:
 		if _set_force >= 0.0:
 			car.set(f, _force)
 			car.set(p, _power)
@@ -450,7 +513,7 @@ func _process(dt: float) -> void:
 		_quiet()
 		return
 	var runs := bool(car.get("engine_on"))
-	var rpm := float(car.get("rpm")) if car.get("rpm") != null else 0.0
+	var rpm := revs()
 	var r := clampf(rpm / 5500.0, 0.0, 1.3) if runs else 0.0
 	var gas := absf(float(car.call("pedal_input"))) if car.has_method("pedal_input") else absf(float(car.get("throttle_input")))
 	if not runs:
@@ -466,6 +529,7 @@ func _process(dt: float) -> void:
 	else:
 		spool = 0.0
 	_gas = maxf(gas, _gas - dt * 6.0) if gas < _gas else gas
+	_fire(runs and turbos > 0 and gas > 0.6, rpm, turbos)
 	var cam := get_viewport().get_camera_3d()
 	var d := cam.global_position.distance_to(_mount.global_position) if cam else INF
 	if d < NEAR and not _spin.is_empty() and r > 0.0:
@@ -480,6 +544,59 @@ func _process(dt: float) -> void:
 					if str(n.name).begins_with(key):
 						n.rotation.z = -_angle * float(TURNS[key])
 	_hear(r, gas, d)
+
+# The starter car doesn't count its revs, only how it sounds.
+func revs() -> float:
+	if car.get("rpm") != null:
+		return float(car.get("rpm"))
+	var s := car.get_node_or_null(^"Sounds")
+	return float(s.get("_rev_s")) * 5500.0 if s and s.get("_rev_s") != null else 0.0
+
+# How high it can rev right now. In neutral the game stops short of the red.
+func limit() -> float:
+	var info: Variant = (car.get("works") as Object).get("engine_info") if car.get("works") != null else null
+	var top := float((info as Dictionary).get("max_rpm", 5500.0)) if info is Dictionary else 5500.0
+	var idle := float((info as Dictionary).get("idle_rpm", 800.0)) if info is Dictionary else 0.0
+	var hand := bool(car.get("by_hand") == true)
+	var shift: Variant = car.get("shift")
+	var free: bool = int(car.get("gear")) == 0 or shift != null and float(shift.get("clutch")) > 0.5
+	if car.get("rpm") == null:
+		return top * (0.84 if hand and free or float(car.call("rev_shown")) > 0.0 else 0.97)
+	if free or float(car.get("rev_input")) > 0.0 and not hand:
+		return (idle + (top - idle) * (0.85 if hand else 0.5)) * 0.97
+	return top * 0.965
+
+var _flames: Node3D
+var _on := false
+var _burst := 0.0
+var _gear := 0
+func _fire(gas: bool, rpm: float, turbos: int) -> void:
+	var top := limit()
+	# An automatic never lets it scream: there it spits when it changes up, and when the car can't go any faster.
+	var g := int(car.get("gear")) if car.get("gear") != null else 0
+	if g > _gear and _gear > 0 and gas and spool > 0.4 and car.get("by_hand") != true:
+		_burst = 0.24
+	_gear = g
+	_burst -= get_process_delta_time()
+	var flat_out := float(car.call("forward_speed")) > float(car.get("max_speed")) * (0.94 if _on else 0.965)
+	_on = gas and (rpm > top * (0.9 if _on else 1.0) or flat_out or _burst > 0.0)
+	if not _on:
+		if is_instance_valid(_flames):
+			_flames.set("hot", false)
+		return
+	if not is_instance_valid(_flames):
+		_flames = Node3D.new()
+		_flames.name = "Flames"
+		_flames.set_script(load(DIR + "flames.gd"))
+		_flames.set("car", car)
+		add_child(_flames)
+	_flames.set("big", 1.0 if turbos == 1 else 1.3)
+	_flames.set("hot", true)
+	# The limiter cuts the spark for a moment every time, and you hear the revs bounce.
+	if int(_flames.get("banged")) > 0:
+		_flames.set("banged", 0)
+		if car.get("_remote") != true and car.get("rpm") != null:
+			car.set("rpm", rpm - top * randf_range(0.02, 0.05))
 
 func _find_spin() -> void:
 	var l: Variant = _mount.get("_look") if _mount and is_instance_valid(_mount) else null
@@ -543,6 +660,9 @@ func _blow_off(k: float) -> void:
 
 func _quiet() -> void:
 	spool = 0.0
+	_on = false
+	if is_instance_valid(_flames):
+		_flames.set("hot", false)
 	for s: Variant in [_whine, _whine_fast]:
 		if is_instance_valid(s) and s.playing:
 			s.stop()

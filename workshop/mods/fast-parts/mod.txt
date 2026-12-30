@@ -1,5 +1,5 @@
 name=Fast engine, grip wheels and spacers
-version=3.1
+version=3.2
 author=CubePixels420
 about=A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part=yes
