@@ -1,0 +1,5 @@
+name=Door locks
+version=1.0
+author=CubePixels420
+about=Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. Whoever locked it has the key, everybody else stays out.
+part=yes
