@@ -23,6 +23,8 @@ const HOLD := [
 	["wheel", 0.6], ["kerek", 0.6],
 ]
 const OTHER := 0.5
+const CALM := 2.0          # seconds after getting in, out or shutting a door
+const SLOW := 12.0         # km/h; faster than this it's driving, and everything counts
 const WORN := [1.0, 0.8, 0.6, 0.4, 0.2]
 
 var glovebox: Node
@@ -79,6 +81,7 @@ func _watch(car: RigidBody3D) -> void:
 		was[id] = { at = car.global_position, v = [[t, v]], top = 0.0 }   # new, or moved by loading or towing
 		return
 	w.at = car.global_position
+	_calm(car, w)
 	var past: Array = w.v
 	past.append([t, v])
 	while past.size() > 2 and t - float(past[1][0]) >= WINDOW:
@@ -96,6 +99,30 @@ func _watch(car: RigidBody3D) -> void:
 		past.clear()
 		past.append([t, v])
 		crashed(car, full)
+
+# Somebody gets in or out of a car that stands still, shuts its door, or it changes hands between two players: whatever that does
+# to it for a moment, it's not a crash. Neither for its parts nor for the game's own rule about windows.
+func _calm(car: RigidBody3D, w: Dictionary) -> void:
+	var now := [car.get("occupants").map(func(o: Variant) -> bool: return is_instance_valid(o)) if car.get("occupants") is Array else []]
+	for o: Variant in car.get("openings") if car.get("openings") is Array else []:
+		now.append(is_instance_valid(o) and float(o.amount) > 0.02)
+	var before: Variant = w.get("state")
+	w["state"] = now
+	if before != null and before == now:
+		if car.linear_velocity.length() * 3.6 > SLOW and t > float(w.get("calm", 0.0)):
+			w["rolls"] = t
+		return
+	if t - float(w.get("rolls", -9.0)) < 1.0:
+		return
+	w["calm"] = t + CALM
+	w["quiet"] = maxf(float(w.get("quiet", 0.0)), t + CALM)
+	w["top"] = 0.0
+	var glass := get_tree().current_scene.get_node_or_null(^"Glass") if get_tree().current_scene else null
+	for c in glass.get_children() if glass else []:
+		if c.has_method("struck") and c.get("_was") is Dictionary:
+			var g: Dictionary = (c.get("_was") as Dictionary).get(car.get_instance_id(), {})
+			if not g.is_empty():
+				g.quiet = maxf(float(g.quiet), float(c.get("_t")) + CALM)
 
 func crashed(car: RigidBody3D, kmh: float) -> void:
 	last = [witness.get("_now"), kmh]
