@@ -23,6 +23,7 @@
 - Fixed: shooting out of your own car no longer flings it, and the bullet goes out through the window. New: the supercharger is remodelled as a real roots blower with two carburettors, without the snail on it. Turbos and superchargers go on a loose engine with F and the wrench, and come off with F. Put two turbos on one after the other: they pick their own side and the pipes connect by themselves. Weld torch: hold the middle mouse button to turn things, like every other item.
 - Turbos face the front of the engine now and sit a little higher. The second one is a mirror image on the other side.
 - Turbos: four different blow-off valves (red, blue, gold, black), each with its own sound, a lot louder than before. Put one on or take it off with F. The pipes to the turbos lie low over the engine now.
+- RV: the awning has worn cloth, its switch sits on the light panel inside and the one outside is gone, and the roof hatch has a proper lid. Supercharger: a new whine, cut from a real one, with its roar and air. Take the blow-off valve off a turbo and it goes stu-tu-tu-tu.
 
 ## 1.7, December 29, 2026
 

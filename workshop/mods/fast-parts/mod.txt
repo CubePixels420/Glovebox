@@ -1,6 +1,0 @@
-name=Fast engine, grip wheels and spacers
-version=2.9
-author=CubePixels420
-about=A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
-part=yes
-credits=NT03 rim: Enkei Nt03+m Wheels by flathat3d, sketchfab.com/flathat3d, CC BY 4.0, made lighter for the game. Blow-off valve and supercharger: real recordings by Pole Position and Pursuit Sound from the Sonniss GameAudioGDC bundle 2020, cut and cleaned up for this mod

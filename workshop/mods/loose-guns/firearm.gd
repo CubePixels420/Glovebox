@@ -40,6 +40,13 @@ func _ray(b: RigidBody3D, from: Vector3, dir: Vector3, energy: float, first: boo
 	var car := _my_car()
 	if car:
 		from = _out_of(car, b, from, dir)
+	for i in 4:
+		var next: Variant = _at_cars(car, b, from, dir, energy)
+		if next == null:
+			return           # it hit a tire or somebody in a car
+		if (next as Vector3).is_equal_approx(from):
+			break
+		from = next          # in at one window and out at another
 	super(b, from, dir, energy, first)
 
 # ---------- shooting from inside your own car ----------
@@ -75,7 +82,199 @@ func _hit(o: Node, at: Vector3, normal: Vector3, dir: Vector3, energy: float) ->
 	super(o, at, normal, dir, energy)
 
 const OUT := 3.5
-static var _tris := {}
+const FAR := 250.0
+
+# What can be seen of a car and where, looked up once for all the pellets of a shot: [mesh, its box]
+static var _lists := {}
+static func _shown(car: Node3D) -> Array:
+	var now := Engine.get_process_frames()
+	var had: Array = _lists.get(car.get_instance_id(), [])
+	if not had.is_empty() and had[0] == now:
+		return had[1]
+	if _lists.size() > 40:
+		_lists.clear()
+	var out := []
+	for m: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
+		if m.mesh != null and m.is_visible_in_tree() and not _is_air(m) and not _inside_person(m, car):
+			out.append([m, (m.global_transform * m.mesh.get_aabb()).grow(0.01)])
+	_lists[car.get_instance_id()] = [now, out]
+	return out
+
+# Its triangles in metres: some meshes are drawn tiny and blown up, and those can't be searched as they are.
+static func _solid(m: MeshInstance3D) -> TriangleMesh:
+	var sc := m.global_basis.get_scale()
+	if absf(sc.x) < 1e-6 or absf(sc.y) < 1e-6 or absf(sc.z) < 1e-6:
+		return null
+	return VehicleMount._tri_mesh(m.mesh, sc)
+
+# The places where a line goes through a mesh, near to far.
+static func _through(m: MeshInstance3D, from: Vector3, to: Vector3) -> Array:
+	var out := []
+	var t := _solid(m)
+	if t == null:
+		return out
+	var x := Transform3D(m.global_basis * Basis.from_scale(Vector3.ONE / m.global_basis.get_scale()), m.global_position)
+	var inv := x.affine_inverse()
+	var a := inv * from
+	var z := inv * to
+	var on := (z - a).normalized() * 0.004
+	for i in 8:
+		if a.distance_squared_to(z) < 0.0001:
+			break
+		var hit := t.intersect_segment(a, z)
+		if hit.is_empty():
+			break
+		out.append(x * (hit.position as Vector3))
+		a = (hit.position as Vector3) + on
+	return out
+
+# Getting a car's triangles takes a moment. While you hold a gun that's done bit by bit for the cars around you,
+# so that the first shot doesn't stutter.
+var _todo := []
+var _done := {}
+var _look_t := 0.0
+func _get_ready(dt: float) -> void:
+	_look_t -= dt
+	if _look_t <= 0.0 and _todo.is_empty():
+		_look_t = 1.5
+		for v: Node in get_tree().get_nodes_in_group(&"vehicle"):
+			if v is Node3D and player is Node3D and (v as Node3D).global_position.distance_to((player as Node3D).global_position) < 70.0:
+				for e: Array in _shown(v as Node3D):
+					var m := e[0] as MeshInstance3D
+					var k := [m.mesh.get_instance_id(), m.global_basis.get_scale().snapped(Vector3.ONE * 0.01)]
+					if not _done.has(k):
+						_done[k] = true
+						_todo.append(m)
+	var t := Time.get_ticks_usec()
+	while not _todo.is_empty() and Time.get_ticks_usec() - t < 1500:
+		var m: Variant = _todo.pop_back()
+		if is_instance_valid(m) and m.is_inside_tree() and m.mesh:
+			_solid(m)
+
+func _process(dt: float) -> void:
+	super(dt)
+	if _held() != null:
+		_get_ready(dt)
+
+# ---------- shooting at cars ----------
+# For the game a car is one closed box. Here a bullet hits what you see: it goes in through the windows and it finds the tires.
+
+func _at_cars(mine: Node3D, b: RigidBody3D, from: Vector3, dir: Vector3, energy: float) -> Variant:
+	var near := []
+	for v: Node in get_tree().get_nodes_in_group(&"vehicle"):
+		if v == mine or not v is Node3D or not (v as Node3D).is_visible_in_tree():
+			continue
+		var c := (v as Node3D).global_position
+		var along := (c - from).dot(dir)
+		if along > -9.0 and along < FAR and (from + dir * maxf(along, 0.0)).distance_to(c) < 9.0:
+			near.append([along, v])
+	if near.is_empty():
+		return from
+	near.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
+	var q := PhysicsRayQueryParameters3D.create(from, from + dir * FAR, Layers.WORLD | Layers.PROPS | Layers.CHARACTERS, [b.get_rid(), (player as CollisionObject3D).get_rid()])
+	var wall := player.get_world_3d().direct_space_state.intersect_ray(q)
+	var most := from.distance_to(wall.position) if not wall.is_empty() else FAR
+	for n: Array in near:
+		var car := n[1] as Node3D
+		var s := _seen_on(car, from, dir, minf(most, float(n[0]) + 12.0))
+		var man: Variant = s.man
+		var tire: Variant = s.wheel
+		var glass := get_tree().current_scene.get_node_or_null(^"Glass")
+		if man == null and tire == null and (s.t < INF or s.panes.is_empty() and not s.box):
+			if s.t < INF:
+				return from      # the bodywork stops it
+			continue
+		var stop: float = s.man_t if man != null else s.t
+		for p: Vector3 in s.panes:
+			if from.distance_to(p) < stop and glass:
+				glass.call("strike", p - dir * 0.15, p + dir * 0.03, 1.0)
+		if man != null:
+			_hit(man, from + dir * stop, -dir, dir, energy)
+			return null
+		if tire != null:
+			var flats := get_node_or_null(^"/root/Glovebox/flat-tires")
+			_mark_all(from + dir * stop, -dir, dir, 0.6)
+			_hit_fx(HIT_HARD, from + dir * stop, dir, 0.0)
+			if flats:
+				flats.call("pop", car, tire)
+			return null
+		return from + dir * minf(s.out, maxf(most - 0.05, 0.0))
+	return from
+
+# The first thing of a car a bullet runs into, and the windows it goes through before that.
+func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictionary:
+	var out: Dictionary = { t = INF, wheel = null, man = null, man_t = INF, panes = [], box = false, out = 0.0 }
+	var to := from + dir * most
+	var glass := get_tree().current_scene.get_node_or_null(^"Glass")
+	if glass and glass.has_method("_find"):
+		var at := from
+		for i in 4:
+			var p: Dictionary = glass.call("_find", at, to)
+			if p.is_empty():
+				break
+			at = (p.at as Vector3) + dir * 0.03
+			if car.is_ancestor_of(p.mi):
+				out.panes.append(p.at)
+	var hit_mesh: MeshInstance3D = null
+	for e: Array in _shown(car):
+		if not (e[1] as AABB).intersects_segment(from, to):
+			continue
+		var m := e[0] as MeshInstance3D
+		for w: Vector3 in _through(m, from, to):
+			if out.panes.any(func(p: Vector3) -> bool: return p.distance_to(w) < 0.05):
+				continue
+			if from.distance_to(w) < out.t:
+				out.t = from.distance_to(w)
+				hit_mesh = m
+			break
+	if hit_mesh:
+		var at: Vector3 = from + dir * float(out.t)
+		for w: Variant in (car.get("wheels") if car.get("wheels") is Array else []):
+			if not is_instance_valid(w) or not w.mounted or w.has_meta(&"no_tyre"):
+				continue
+			var hub: Variant = w.get("hub")
+			if w.is_ancestor_of(hit_mesh) or is_instance_valid(hub) and hub.is_ancestor_of(hit_mesh):
+				var l: Vector3 = w.global_transform.affine_inverse() * at
+				if VehiclePart.is_tyre(hit_mesh) or Vector2(l.y, l.z).length() > float(w.radius) * 0.7:
+					out.wheel = w
+				break
+	# Whoever sits in there. Players are the game's own business.
+	for o: Variant in (car.get("occupants") if car.get("occupants") is Array else []):
+		if not is_instance_valid(o) or not o is Node3D or o.is_in_group(&"player") or not o.has_method("shot") or not o.has_method("eye_position_physics"):
+			continue
+		var eye: Vector3 = o.call("eye_position_physics")
+		var up := car.global_basis.y.normalized()
+		for part: Array in [[eye, eye + up * 0.02, 0.16], [eye - up * 0.28, eye - up * 0.68, 0.22]]:
+			var pts := Geometry3D.get_closest_points_between_segments(from, to, part[0], part[1])
+			if pts[0].distance_to(pts[1]) < float(part[2]):
+				var t := maxf(from.distance_to(pts[0]) - float(part[2]) * 0.7, 0.0)
+				if t < out.man_t and t < out.t + 0.12:
+					out.man_t = t
+					out.man = o
+	# Past the box the game has for it.
+	var space := player.get_world_3d().direct_space_state
+	var p := from
+	for i in 14:
+		var q := PhysicsRayQueryParameters3D.create(p, to, Layers.VEHICLES)
+		var hit := space.intersect_ray(q)
+		if hit.is_empty() or _car_of(hit.collider) != car:
+			break
+		out.box = true
+		p = (hit.position as Vector3) + dir * 0.02
+	out.out = from.distance_to(p)
+	return out
+
+static func _inside_person(n: Node, car: Node) -> bool:
+	while n and n != car:
+		if n is CharacterController:
+			return true
+		n = n.get_parent()
+	return false
+
+# Beams of light and the like don't stop anything.
+static func _is_air(m: MeshInstance3D) -> bool:
+	var mat := m.get_active_material(0) as BaseMaterial3D
+	return mat != null and mat.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA and (mat.blend_mode == BaseMaterial3D.BLEND_MODE_ADD or mat.albedo_color.a < 0.3)
 
 # Where the shot leaves the car, when there's only glass or air in the way. Otherwise where it began.
 func _out_of(car: Node3D, b: RigidBody3D, from: Vector3, dir: Vector3) -> Vector3:
@@ -87,25 +286,13 @@ func _out_of(car: Node3D, b: RigidBody3D, from: Vector3, dir: Vector3) -> Vector
 		pane = glass.call("_find", from, from + dir * OUT)
 		if not pane.is_empty() and not car.is_ancestor_of(pane.mi):
 			pane = {}
-	for m: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
-		if m.mesh == null or not m.is_visible_in_tree() or b.is_ancestor_of(m) or player.is_ancestor_of(m):
+	for e: Array in _shown(car):
+		var m := e[0] as MeshInstance3D
+		if not (e[1] as AABB).intersects_segment(from, from + dir * OUT) or b.is_ancestor_of(m) or player.is_ancestor_of(m):
 			continue
-		var inv := m.global_transform.affine_inverse()
-		var a := inv * from
-		var z := inv * (from + dir * OUT)
-		if not m.mesh.get_aabb().grow(0.01).intersects_segment(a, z):
-			continue
-		if not _tris.has(m.mesh):
-			_tris[m.mesh] = m.mesh.generate_triangle_mesh()
-		var t := _tris[m.mesh] as TriangleMesh
-		var step := a
-		for i in 6:
-			var hit := t.intersect_segment(step, z) if t else {}
-			if hit.is_empty():
-				break
-			if pane.is_empty() or (m.global_transform * (hit.position as Vector3)).distance_to(pane.at) > 0.05:
+		for w: Vector3 in _through(m, from, from + dir * OUT):
+			if pane.is_empty() or w.distance_to(pane.at) > 0.05:
 				return from      # metal
-			step = (hit.position as Vector3) + (z - a).normalized() * 0.004
 	# Past the car's own shape, which doesn't have holes where the windows are.
 	var out := from
 	var space := player.get_world_3d().direct_space_state
