@@ -19,6 +19,7 @@
 - The supercharger's whine is lower and deeper.
 - New: farmers drive along the road now. They stop for nobody. Spin one out by hitting the side of his back end, or get in front and brake. When his car stands still he gets out and fights you. Win and the car and his stuff are yours. How often: settings, World page. Tools, Send a farmer calls one.
 - New: dust storms. Brown haze, blowing sand and howling wind outside. Shut the car door and it's calm: no dust in the air, and only sand ticking on the metal. How often: settings, World page. Tools, Dust storm starts or ends one.
+- New: door locks on every car. A keyhole by the handle outside, a knob under the window inside. The driver's one locks all doors. Whoever locked it has the key. From inside the handle always opens.
 
 ## 1.7, December 29, 2026
 
