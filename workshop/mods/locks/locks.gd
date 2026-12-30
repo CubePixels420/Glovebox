@@ -273,13 +273,13 @@ func get_interact_text() -> String:
 	var which := "all doors" if _driver_door(_aim.f) and _fit.size() > 1 else "the door"
 	if _aim.inside:
 		return ("Unlock " if locked.has(n) else "Lock ") + which
-	return "Locked. It only opens from inside" if locked.has(n) else "Lock %s (you can't unlock it from out here)" % which
+	return "Locked. It only opens from inside" if locked.has(n) else "You can only lock it from inside"
 
 func use_press(_by: Node) -> void:
 	if _aim.is_empty():
 		return
 	var n := str(_aim.f.door.name)
-	if broken.has(n) or not _aim.inside and locked.has(n):
+	if broken.has(n) or not _aim.inside:
 		_noise(_aim.f.door, 0.8)
 		return
 	_turn(_aim.f, not locked.has(n))

@@ -1,5 +1,5 @@
 extends Node
-# The minivan with a wall behind the front seats that has no window. It's the game's own van with the game's own solid
+# The minivan without any window behind the front seats. It's the game's own van with the game's own solid panels and
 # partition, which the game never uses. Which vans have it is written in their paint number, so it's saved, and shared with
 # the other players, like the paint is. People without Glovebox see the ordinary van.
 
@@ -14,7 +14,7 @@ var _want := -10000          # when one was asked for
 func _ready() -> void:
 	if not ResourceLoader.exists(SCENE) or not ResourceLoader.exists(WALL):
 		return
-	glovebox.add_item("Minivan, solid partition", _make, "The minivan with a wall behind the front seats that has no window. The wall comes off like any other part.", "Vehicles")
+	glovebox.add_item("Minivan, solid partition", _make, "The minivan with no windows at all behind the front seats: a solid wall, solid sides and solid doors. The wall comes off like any other part.", "Vehicles")
 	var pic := "res://glovebox/mods/van/van.png"
 	if FileAccess.file_exists(pic):
 		glovebox.items[-1]["picture"] = pic
@@ -47,6 +47,34 @@ func car_added(car: Node) -> void:
 	await get_tree().process_frame
 	if is_instance_valid(car) and car.is_inside_tree() and int(car.get("paint_seed")) >= MARK:
 		wall(car)
+		close(car)
+
+# And nothing to look in through behind the front doors: the game has the body, the side door and the back door without windows too.
+const DIR := "res://assets/shared/meshes/car09_meshes/"
+const CLOSED := { "side_door": "side_door_teli", "rear_door": "rear_door_teli" }
+const GONE := ["side_door_window_inner", "side_door_window_outer", "side_door_rubber", "rear_door_window_inner", "rear_door_window_outer", "rear_door_rubber"]
+static func close(car: Node) -> void:
+	# The body: every van has the game's three sets of side panels, and shows the one its number picks.
+	var sets: Array = car.get("_type_groups") if car.get("_type_groups") is Array else []
+	if not sets.is_empty() and (sets[0] as Array).size() == 3 and car.get("_type_picked") is Dictionary:
+		for k in 3:
+			for n: Variant in sets[0][k][1]:
+				if is_instance_valid(n):
+					(n as Node3D).visible = false
+		for n: Variant in sets[0][2][1]:
+			if is_instance_valid(n):
+				(n as Node3D).visible = true
+		(car.get("_type_picked") as Dictionary)[0] = 2
+		if car.has_method("_type_shapes"):
+			car.call("_type_shapes")
+	for mi: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
+		var was := mi.mesh.resource_path.get_file().get_basename() if mi.mesh else ""
+		if was in GONE:
+			mi.visible = false       # still there, so the panes keep the same numbers for everybody
+		elif CLOSED.has(was) and ResourceLoader.exists(DIR + CLOSED[was] + ".res"):
+			var paint := mi.get_active_material(0)
+			mi.mesh = load(DIR + CLOSED[was] + ".res")
+			mi.set_surface_override_material(0, paint)
 
 # The solid sheet takes the place of the one with the hole, in the same paint, and the glass and its rubber go.
 static func wall(car: Node) -> void:
