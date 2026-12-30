@@ -1,14 +1,14 @@
 glovebox-workshop	1
-core	1.8.8
+core	1.8.9
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	43c333f50f8fa40ea606326f20634caea0736251a78b49cf9e5666c00915aaf5	8822
+corefile	core	glovebox/loader.gd	2101af56cc4fcbe496bccffe0bc9c288d0da61faef58bdac115909c859da6f72	8822
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	35a6acda3aebcbbdb606394b48b183c90d9f693df9fa1a64b6068075b2b14d15	73220
+corefile	core	glovebox/ru.txt	721835404ad10925710d55ff86c139a57fd8a71faeb8c91aebe2b53beedab607	73390
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
@@ -80,11 +80,12 @@ part	extra-slots
 file	extra-slots	hud.gd	0b682db45bf42d884c8ce743c6806f35b1e94ce56529b08d95704edfef01ed3d	11213
 file	extra-slots	mod.gd	3d95fa56a48f398790a9ba0d43a97f312ee1090ca95e57e104d505cf394a6aec	737
 file	extra-slots	mod.txt	95565b8e47f9f5d202063d84d77fb5dbba406644889a4a8e16b4a4429da7aa3f	187
-mod	farmers	1.3	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
+mod	farmers	1.4	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
 part	farmers
-file	farmers	man.gd	87588f12ed9431d1a604badf8f6d4302251d9a44dcef465475d4d265c1ee4a9b	12029
-file	farmers	mod.gd	723b117262067970938d4f011616b0fe518f1f9859eb87f4ca278c68e282a489	26527
-file	farmers	mod.txt	adfd56e9355ea2107d2ed1b4941c68ea0fbd76be5074cbe8d66d93b2e1917e4f	393
+file	farmers	man.gd	e969c5331ef598a4962e3d80ecd267e126e04c9e60680deece32fb24e8aef49a	14382
+file	farmers	mod.gd	c3e4bced442aff6827d293a4a3464c40a73fb400a677a880670d6fbe078f6839	27649
+file	farmers	mod.txt	2ddcd25cbffe21bf3821831624031fc3fcb6a3617b90f02cbf6dc77e133d2aa2	393
+file	farmers	slump.gd	b0c17f1e30a047df0584551e16c2e730427b7ef3c8aa6046d34bfd4627249b07	7235
 file	farmers	wheel.gd	be3a05f7080437b1783fb9ef595ad6a5e90c8e56252d803d353c93dfd006c21a	2748
 mod	fast-parts	3.1	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
@@ -201,16 +202,16 @@ file	peel	mod.txt	671191a14ce3b5be0dc60e2ff7a1a548626cb1fe802dd20a2b40f9672c55e5
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
-mod	police	1.4	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
+mod	police	1.5	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
 part	police
 file	police	car.png	58d72263a7540a850406b9dcb44d4f68a60af01bcd8f721cbee18c721999d4ba	36052
 file	police	cruiser.gd	b57addbb9ccbffea70e20816a99aabd7c7671ac81b87822a3c1b332189e69aed	7982
 file	police	dress.gd	1f55635b1cc6ceceaeaaab093ff0434d28e895e1268a40058ede783c9bb1234b	4670
-file	police	livery.gd	3927bd4ab4f68259f247109de5d52de9debd815ec9b7dc6aaaea57b5004ed865	10425
+file	police	livery.gd	45bc5d3585b7161bcc6ad7386796b6979f80f87e37f559755d2786e71f26bb5c	11194
 file	police	man.png	650465c9256a02dc243a04db2463c5d39d64bd056e5d5c0bdc7552d795d73abd	20139
-file	police	mod.gd	d155ea6f0970302ebfe6a74cd1647c99fb73adc0504f77e5364981a2201ffbea	29391
-file	police	mod.txt	82c7478e372e162139dff385dac20d6d1a6ce86372f135bcc7ff1b8da2b4cddf	369
-file	police	officer.gd	9ae9441d772b093aa36892feaa5cd348c57f3c2fa8e0ce3d76ac73e27a554a32	8198
+file	police	mod.gd	ec8f15973f66f0965f3a0cafe94b9fc0747f83ad3f282f914c0b33d2945f1686	29584
+file	police	mod.txt	554f0d1f7ea97eb0b1d5b90be4326bc5c254c65f41cd3662ba6554b4a2d58506	369
+file	police	officer.gd	1d4d5fc987b9c61344c9857e08ec05e8136e83ca6f9876cc7aabdcfde71e5455	8345
 file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
 file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
 file	police	word.png	a998d97973e83f7d18bebfa18cb62b43734d97ad20aa64f6c7ac6eca7871a8aa	14466
@@ -365,6 +366,8 @@ change	1.8, December 29, 2026	Police: spawn a police car, a police car with an o
 change	1.8, December 29, 2026	Police cars have real black and white paint now instead of a shell that floated around the car. You can look out through the windshield banner from inside
 change	1.8, December 29, 2026	The police chase you for 20 minutes (5 to 60 in the settings) and come up behind you again when you leave them far behind. Bullets go in through the back window and through seats, trim and whatever lies in the car
 change	1.8, December 29, 2026	Police chases last 5 minutes (1 to 60 in the settings) and getting far away doesn't end them, not even off the road. Grenades, rockets and the rocket launcher are much rarer finds
+change	1.8, December 29, 2026	A driver who's shot dead stays in his seat: he hangs over the wheel and the car goes wherever his weight and his foot take it. Pull him out if you want the car. Farmers come on a motorbike now and then
+change	1.8, December 29, 2026	In a police car H turns the lights and siren on and off. It has no horn any more
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

@@ -77,6 +77,24 @@ static var _shader: Shader
 static var _word: Texture2D
 static var _wail: AudioStream
 
+# H turns the lights and the siren on, and off again. The horn is gone.
+func _unhandled_input(e: InputEvent) -> void:
+	if not on or e.is_echo() or not InputMap.has_action(&"vehicle_horn") or not e.is_action_pressed(&"vehicle_horn"):
+		return
+	var d: Variant = car.call("driver")
+	if is_instance_valid(d) and d.is_in_group(&"player") and d.get("remote") != true:
+		be(true, not siren)
+
+func _no_horn() -> void:
+	if not InputMap.has_action(&"glovebox_no_horn"):
+		InputMap.add_action(&"glovebox_no_horn")
+	if "action_horn" in car:
+		car.set("action_horn", &"glovebox_no_horn")
+	var h: Variant = car.get("_horn")
+	if is_instance_valid(h) and h is AudioStreamPlayer3D:
+		(h as AudioStreamPlayer3D).volume_db = -80.0
+		(h as AudioStreamPlayer3D).max_db = -24.0
+
 func _enter_tree() -> void:
 	add_to_group(&"net_sync")
 	add_to_group(&"saveable")
@@ -157,6 +175,7 @@ func _build() -> void:
 	if P == null or not cond is Dictionary or (cond as Dictionary).is_empty():
 		return
 	_built = true
+	_no_horn()
 	if _shader == null:
 		_shader = Shader.new()
 		_shader.code = SKIN

@@ -47,6 +47,8 @@
 - Police cars have real black and white paint now instead of a shell that floated around the car. You can look out through the windshield banner from inside
 - The police chase you for 20 minutes (5 to 60 in the settings) and come up behind you again when you leave them far behind. Bullets go in through the back window and through seats, trim and whatever lies in the car
 - Police chases last 5 minutes (1 to 60 in the settings) and getting far away doesn't end them, not even off the road. Grenades, rockets and the rocket launcher are much rarer finds
+- A driver who's shot dead stays in his seat: he hangs over the wheel and the car goes wherever his weight and his foot take it. Pull him out if you want the car. Farmers come on a motorbike now and then
+- In a police car H turns the lights and siren on and off. It has no horn any more
 
 ## 1.7, December 29, 2026
 

@@ -683,7 +683,7 @@ No rocket here. Look at one, or have one in your inventory	Здесь нет р�
 Police	Полиция
 How many police cars are parked along the road. 1 is one every one and a half to three kilometers, 2 is twice as many, 0 is none.	Сколько полицейских машин стоит у дороги. 1 — одна на полтора-три километра, 2 — вдвое больше, 0 — ни одной.
 Police car	Полицейская машина
-A police car with nobody in it. It's yours.	Пустая полицейская машина. Она твоя.
+A police car with nobody in it. It's yours. H turns the lights and the siren on and off.	Пустая полицейская машина. Она твоя. Клавиша H включает и выключает мигалку и сирену.
 Police car with an officer	Полицейская машина с офицером
 Parked where you look, with an officer in it. He stays there until somebody near him shoots a person.	Стоит там, куда ты смотришь, с офицером внутри. Он ждёт, пока рядом кто-нибудь не выстрелит в человека.
 Police officer	Полицейский
@@ -697,3 +697,4 @@ Right click: sights	Правая кнопка: прицел
 Right click: zoom with the dot	Правая кнопка: приближение с точкой
 Police chases	Погони полиции
 How many minutes the police keep chasing you once they've seen you, however far you get. Every time you shoot somebody it starts again.	Сколько минут полиция гонится за тобой, когда заметила, как бы далеко ты ни уехал. С каждым новым выстрелом в человека отсчёт начинается заново.
+Pull him out	Вытащить его
