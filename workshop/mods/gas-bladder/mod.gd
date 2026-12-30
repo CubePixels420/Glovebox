@@ -17,3 +17,5 @@ func _ready() -> void:
 	glovebox.add_switch("gas_bladder", "Drink gas and pee it back out", "Gas and diesel you drink go into the pee bar instead of hurting you. Aim at an open fuel tank or a can and pee to put it back. Two litres at most.", true, func(on: bool) -> void:
 		for s in ours:
 			s.set("gas_on", on))
+	glovebox.add_switch("pee_fuel", "Engines run on pee", "Open the fuel cap, aim at it and pee. It goes in the tank and the engine burns it.", true, func(on: bool) -> void:
+		ours[0].set("pee_on", on))

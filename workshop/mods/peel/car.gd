@@ -7,7 +7,9 @@ const DONOR := "res://assets/items/cars/full/targonca_full/targonca_full.tscn"
 const KILOS := 150.0
 const TOP := 65.0          # km/h
 const POWER := 7500.0
-const GEARS := [[21.0, "", ""], [12.0, "", ""], [7.2, "", ""]]
+# For its own engine, 6500 rpm at the most. It changes up at about 14, 25 and 38 km/h, and 65 is near the end of the fourth.
+const GEARS := [22.0, 12.5, 8.2, 5.6]
+const REVS := 6500.0
 
 static var _shell: PackedScene
 var _needle: Node3D
@@ -55,6 +57,7 @@ func _after() -> void:
 	use_picks_up = false
 	carry_distance = 1.5
 	_needle = get_node_or_null(^"Body/Needle")
+	visibility_changed.connect(_pocket)
 
 func _rear_driven() -> bool:
 	return true
@@ -63,7 +66,7 @@ func _rear_driven() -> bool:
 func _note_driver(body: Node3D) -> void:
 	var b: Dictionary = (works.get("base") as Dictionary).duplicate()
 	b["handbrake_hand"] = "HandBrakeRot/HandBrake/HandBrakeHandPos"
-	b["gears"] = GEARS
+	b["gears"] = GEARS.map(func(r: float) -> Array: return [r, "", ""])
 	works.set("base", b)
 	var h := body.get_node(^"HandBrakeRot/HandBrake") as Node3D
 	h.set_meta(&"tld_path", "HandBrakeRot/HandBrake")
@@ -73,9 +76,10 @@ func _note_driver(body: Node3D) -> void:
 	works.set("_stick", s)
 	works.set("_stick_from", s.transform)
 	var g: Array = works.get("_gear_at")
-	for a: Array in [[-1.0, 0.0, -0.25], [0.0, 0.0, 0.0], [21.0, 0.18, 0.0], [12.0, -0.18, 0.0], [7.2, 0.18, 0.22]]:
+	for a: Array in [[-1.0, 0.0, -0.25], [0.0, 0.0, 0.0], [1.0, 0.18, 0.0], [2.0, -0.18, 0.0], [3.0, 0.18, 0.22], [4.0, -0.18, 0.22]]:
 		g.append([a[0], s.transform * Transform3D(Basis.from_euler(Vector3(-a[1], 0.0, a[2])), Vector3.ZERO)])
 	super(body)
+	_gears()
 
 func legs_setup() -> Dictionary:
 	var out := super()
@@ -110,6 +114,17 @@ func _engine() -> void:
 		engine_force = minf(engine_force, KILOS * 9.0)
 	_base_force = engine_force
 	_base_power = engine_power
+	_gears()
+
+# Other engines turn slower and go faster. The gears are cut so that the fourth always ends a little above the top speed.
+func _gears() -> void:
+	if works == null or not (works.get("base") as Dictionary).has("handbrake_hand"):
+		return
+	var top_revs := float((works.get("engine_info") as Dictionary).get("max_rpm", REVS))
+	var k := top_revs / REVS * (TOP / 3.6) / maxf(max_speed, 5.0)
+	var b: Dictionary = works.get("base")
+	b["gears"] = GEARS.map(func(r: float) -> Array: return [r * k, "", ""])
+	b["shift"] = [top_revs * 0.4, top_revs * 0.8]
 
 func _add_battery() -> void:
 	super()
@@ -230,6 +245,11 @@ func _physics_process(dt: float) -> void:
 		linear_velocity = linear_velocity.limit_length(5.0)
 		angular_velocity = angular_velocity.limit_length(2.0)
 	_in_hand = has_meta(&"carried_by")
+	# The game only lets go of the roof it stood on when you drive off. Without this it flew back up there after a throw.
+	if has_meta(&"on_deck") and (held or has_meta(&"grabbed_by") or has_meta(&"tld_slot_saved")):
+		leave_deck()
+	if not _remote and not freeze and gravity_scale == 0.0 and not has_meta(&"on_deck"):
+		gravity_scale = 1.0
 	# Swinging it around isn't a car running somebody over, and putting it down isn't a crash.
 	_safe = 2.5 if held else maxf(_safe - dt, 0.0)
 	if (_safe > 0.0) == is_in_group(&"tld_cars"):
@@ -248,6 +268,95 @@ func _physics_process(dt: float) -> void:
 		damping = _soft_damping * sqrt(k)
 		_ride()
 	super(dt)
+	if _away:
+		_pocket()
+	# On a roof or a trailer it goes along with that, also sideways, and its wheels don't roll. For the game that was one long skid.
+	var rides := held or _away or has_meta(&"on_deck")
+	for w in wheels:
+		if rides or driver() == null and w.contact and w.ground_body is Vehicle:
+			w.contact = false
+			w.slip = 0.0
+			w.wheelspin = 0.0
+			w.speed = 0.0
+	_mind_glass(dt)
+
+func leave_deck() -> void:
+	super()
+	if _remote:
+		gravity_scale = 0.0     # another player moves it now
+
+var _away := false
+var _layers := []
+
+# In your pocket. The game makes the car itself pass through everything, but not the parts of it that people and things stand on.
+func _pocket() -> void:
+	var away := has_meta(&"tld_slot_saved") and not visible
+	if away:
+		for o: CollisionObject3D in find_children("*", "CollisionObject3D", true, false):
+			if o.collision_layer != 0:
+				if not _layers.any(func(l: Array) -> bool: return is_same(l[0], o)):
+					_layers.append([o, o.collision_layer])
+				o.collision_layer = 0
+	elif _away:
+		for l: Array in _layers:
+			if is_instance_valid(l[0]):
+				(l[0] as CollisionObject3D).collision_layer = l[1]
+		_layers.clear()
+		for b: Node3D in [ghost, cargo]:
+			if b:
+				b.global_transform = global_transform
+	_away = away
+
+# ---------- the windows ----------
+
+var _calm := 0.0            # how long nothing that happens to it counts as a crash
+var _sat: Variant
+var _door_at := 0.0
+var _fast := 0.0
+var _jump := 0.0
+var _was_v := Vector3.ZERO
+var _glass_t := 0.0
+var _broken := -1
+
+# Getting in, shutting the door or putting it down never breaks the glass, whatever that does to something this light.
+# When windows do break, log.txt gets a line about how.
+func _mind_glass(dt: float) -> void:
+	var who: Variant = driver()
+	var door := _door.amount if is_instance_valid(_door) else 0.0
+	if not is_same(who, _sat) or absf(door - _door_at) > 0.001 or _safe > 0.0:
+		_calm = 1.5
+	_sat = who
+	_door_at = door
+	_calm -= dt
+	_jump = maxf(_jump * (1.0 - dt), (linear_velocity - _was_v).length() * 3.6)
+	_fast = maxf(_fast * (1.0 - dt), linear_velocity.length() * 3.6)
+	_was_v = linear_velocity
+	var sc := get_tree().current_scene
+	var glass := sc.get_node_or_null(^"Glass") if sc else null
+	if glass == null:
+		return
+	if _calm > 0.0 and (absf(throttle_input) < 0.05 or _fast < 25.0):
+		var crash := glass.get_node_or_null(^"Crash")
+		if crash and crash.get("_was") is Dictionary:
+			(crash.get("_was") as Dictionary).erase(get_instance_id())
+	_glass_t -= dt
+	if _glass_t > 0.0:
+		return
+	_glass_t = 0.25
+	var mine := str(sc.get_path_to(self)) + "|"
+	var state: Dictionary = glass.get("_state")
+	var n := 0
+	for k: String in state:
+		if k.begins_with(mine) and int((state[k] as Array)[0]) >= 2:
+			n += 1
+	if n > _broken and _broken >= 0:
+		var g := get_node_or_null(^"/root/Glovebox")
+		if g:
+			var near := get_tree().get_nodes_in_group(&"vehicle").filter(func(o: Node) -> bool: return o != self and o is Node3D and (o as Node3D).global_position.distance_to(global_position) < 6.0).map(func(o: Node) -> String: return str(o.name))
+			var it: Node = who.get_node_or_null(^"Interactor") if who is Node and is_instance_valid(who) else null
+			g.call("say", "[Peel] %d of its windows broke. Fastest just now %.0f km/h, biggest jolt %.0f km/h. %s, door %.2f, %s, weighs %.0f, holding %s, cars near: %s." % [n - maxi(_broken, 0), _fast, _jump,
+				"somebody in it" if who else "nobody in it", door, "door or seat used just before" if _calm > 0.0 else "nothing used just before", mass, str(it.get("held")) if it else "nothing", near])
+	_broken = n
 
 # Standing on a trailer or a truck, it stays where it is, like everything else you put there.
 func _ride() -> void:

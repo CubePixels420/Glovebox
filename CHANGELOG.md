@@ -33,6 +33,7 @@
 - NPC cars go away when nobody has moved them for two minutes. Sit at the wheel and the car is yours and stays. Tools has a Clear NPC cars button, and they drive with their lights on at night and in dust storms. Shooting a driver in the head through the windshield kills him. The machine pistol has one ammo box with four magazines in it. Dust storms stop at the mouth of a tunnel. The log says what was going on when a car loses a door or a window.
 - Fixed: getting in, getting out or shutting the door of a car that stands still can't knock its doors off or break its windows.
 - Every door on every van locks now, the sliding and rear ones too. New: a minivan with a solid wall behind the front seats, in the Vehicles list and out in the world. The window hammer fixes shot door locks.
+- New: an extra inventory slot on key 5, up to four of them with the slider in the settings. Engines run on pee: open the fuel cap, aim at it and pee. Peel P50: four gears and reverse, no squealing on the roof of an RV, it stays off when you throw it off, and in your inventory you no longer bump into it.
 
 ## 1.7, December 29, 2026
 

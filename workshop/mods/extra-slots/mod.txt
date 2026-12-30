@@ -1,0 +1,5 @@
+name=Extra slots
+version=1.0
+author=CubePixels420
+about=More places in your inventory, on the keys after 4. One extra from the start, up to four with the slider in the settings.
+part=yes

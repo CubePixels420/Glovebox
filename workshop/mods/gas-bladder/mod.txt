@@ -1,5 +1,5 @@
 name=Gas bladder
-version=1.0
+version=1.1
 author=CubePixels420
-about=Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back.
+about=Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back. Engines run on pee too: aim at an open fuel tank.
 part=yes
