@@ -1,0 +1,626 @@
+# Russian. English, a tab, the translation. %s and %d stand for anything. Texts that aren't here stay English.
+# menu
+Spawn	Создать
+Tools	Инструменты
+My settings	Мои настройки
+Catalog	Каталог
+Dev	Разработчик
+Players	Игроки
+Mods	Моды
+More	Ещё
+More...	Ещё...
+Delete tool	Удаление
+Closes the menu. Click anything you look at to delete it.	Закрывает меню. Наведите прицел на любой предмет и щёлкните, чтобы удалить его.
+Your settings are available here. To spawn things and use tools, ask the host to tick them for you on Glovebox > Players.	Здесь ваши настройки. Чтобы создавать вещи и пользоваться инструментами, попросите хоста отметить это для вас на странице Glovebox > Игроки.
+Items from your installed mods	Вещи из установленных модов
+No installed mods add items.	Установленные моды не добавляют вещей.
+Open Settings > Glovebox to change your preferences.	Свои настройки меняйте в разделе Settings > Glovebox.
+No installed mods have settings.	У установленных модов нет настроек.
+Weapons	Оружие
+Guns, ammo and things to hit with	Стволы, патроны и всё, чем можно ударить
+Modded	Из модов
+What Glovebox and your mods add	То, что добавляют Glovebox и ваши моды
+Teleport to:	Телепорт к игроку:
+Takes you to them. If they're driving, you get in when there's a free seat.	Переносит вас к игроку. Если он за рулём и есть свободное место, вы окажетесь в машине.
+Couldn't find them.	Игрок не найден.
+All	Всё
+NPC	Существа
+Vehicles	Транспорт
+Vehicle parts	Детали машин
+Props	Предметы
+Search	Поиск
+Undo	Отменить
+Delete aimed	Удалить под прицелом
+Remove spawned	Убрать созданное
+Remove all	Убрать всё
+Sure? Again	Точно? Ещё раз
+Sure?	Точно?
+Removed %d	Убрано: %d
+%s (Modded %s)	%s (мод)
+%s (Modded)	%s (мод)
+%s (vehicles)	%s (транспорт)
+Settings: %s	Настройки: %s
+< Back	< Назад
+Left-click: delete %s	Левая кнопка: удалить %s
+this car	эту машину
+Look at something to delete it	Наведите прицел на то, что нужно удалить
+Someone is sitting in this car	В этой машине кто-то сидит
+Z: bring the last one back     Right-click: put the tool away	Z: вернуть последнее     Правая кнопка: убрать инструмент
+On	Вкл
+Off	Выкл
+after restart	после перезапуска
+Takes effect when the game starts next time.	Сработает при следующем запуске игры.
+Back to default	По умолчанию
+Language	Язык / Language
+Language of Glovebox and its mods. Auto takes the one of your computer. The game itself stays English.	Язык Glovebox и его модов. «Авто» берёт язык компьютера. Сама игра остаётся на английском.
+Auto	Авто
+# rights
+Spawn things, also with the game's own dev menu	Создавать вещи, в том числе через меню разработчика самой игры
+Delete	Удаление
+Delete cars and things	Удалять машины и вещи
+God mode	Бессмертие
+Never get hurt, hungry or tired	Без ран, голода и усталости
+Fly	Полёт
+Fly through everything	Летать сквозь всё
+Teleport	Телепорт
+Go to people, cars and places	Переноситься к людям, машинам и местам
+Game speed	Скорость игры
+Make their own game run slower or faster	Замедлять и ускорять свою игру
+Weather and events	Погода и события
+Start and stop rain, and other events	Включать и выключать дождь и другие события
+Other tools	Другое
+Hitboxes, wireframe, markers and the other developer settings	Хитбоксы, каркас, метки и другие настройки разработчика
+Limit what others can do	Ограничить других игроков
+The game has a hidden dev mode that anyone who joins can turn on. In your games they only get what you tick on Glovebox > Players.	В игре есть скрытый режим разработчика, и его может включить любой, кто зашёл. В ваших играх им доступно только то, что вы отметили на странице Glovebox > Игроки.
+When someone flies without permission	Если кто-то летает без разрешения
+People with Glovebox just stop flying. This is for people without it.	Игроки с Glovebox просто перестают летать. Это для тех, у кого его нет.
+Tell me	Сказать мне
+Kick them	Выгнать
+%s tried to delete something and wasn't allowed to.	%s пытается что-то удалить, но это запрещено.
+%s was flying and got kicked.	%s летал без разрешения и выгнан.
+Flying isn't allowed in this game.	В этой игре летать нельзя.
+%s is flying. You can kick them on Glovebox > Players.	%s летает. Выгнать можно на странице Glovebox > Игроки.
+The host doesn't allow these.	Хост это не разрешает.
+The host doesn't allow %s.	Хост не разрешает это: %s.
+god mode	бессмертие
+flying	полёт
+changing the game speed	скорость игры
+everything in the dev menu. What you may do is on the Glovebox page	не всё в меню разработчика. Что вам можно, видно на странице Glovebox
+What other people may do in your game. It's remembered for everyone you change.	Что другие могут делать в вашей игре. Для каждого, кому вы что-то поменяли, это запоминается.
+Everybody may do everything, because Limit what others can do is off in the settings.	Всем можно всё: в настройках выключено «Ограничить других игроков».
+Everyone else	Все остальные
+%d of %d people here have Glovebox. They have [G] in front of their name.	Glovebox есть у %d из %d игроков. Перед их именем стоит [G].
+%s (has Glovebox)	%s (есть Glovebox)
+%s (no Glovebox)	%s (нет Glovebox)
+Nobody has joined yet. People show up here when they do.	Пока никто не зашёл. Игроки появятся здесь, когда зайдут.
+Everything	Всё
+Nothing	Ничего
+Kick	Выгнать
+Player	Игрок
+Places	Места
+Events	События
+View	Вид
+Developer mode	Режим разработчика
+God mode and flying only work while this is on. It also turns on the dev keys, for example F1 for the game's own dev menu and X to delete what you look at.	Бессмертие и полёт работают, только пока это включено. Ещё включаются клавиши разработчика: например, F1 открывает меню разработчика самой игры, а X удаляет то, на что вы смотрите.
+Turn on developer mode to use these.	Чтобы этим пользоваться, включите режим разработчика.
+Saving	Сохранения
+Undo the last spawn or delete	Отменить последнее создание или удаление
+Open the save folder	Открыть папку сохранений
+Move as usual, jump goes up and crouch goes down.	Двигайтесь как обычно: прыжок поднимает, приседание опускает.
+Restart the world	Перезапустить мир
+To where I look	Туда, куда смотрю
+Back to where I started	Туда, где начал
+No vehicles here	Здесь нет транспорта
+Beside	Рядом
+Inside	Внутрь
+On top	На крышу
+%s, %d m	%s, %d м
+# share
+Get a game's mods when I join it	Скачивать моды игры при входе
+When you join a game with mods you don't have, Glovebox downloads them from its own mods without asking first.	Если вы заходите в игру с модами, которых у вас нет, Glovebox скачает их из своих модов и не будет спрашивать.
+People without Glovebox	Игроки без Glovebox
+They can play along, but they don't see the mods. Tell them: they get a chat message with the link. Keep them out: they get a pop-up with the link instead.	Они могут играть вместе с вами, но не видят моды. «Сказать»: они получат сообщение со ссылкой в чате. «Не пускать»: вместо этого появится окно со ссылкой.
+Tell them	Сказать
+Say nothing	Молчать
+Keep them out	Не пускать
+%s doesn't have Glovebox and was sent to get it.	У игрока %s нет Glovebox, ему предложено его установить.
+%s doesn't have Glovebox, so they can't see your mods.	У игрока %s нет Glovebox, поэтому он не видит ваши моды.
+%s doesn't have all of your mods yet. Their game is asking them to get the rest.	У игрока %s есть не все ваши моды. Его игра предлагает скачать остальные.
+Your %s is older than the host's. Close the game and open Glovebox to update.	У хоста новее: %s. Закройте игру и откройте Glovebox, чтобы обновиться.
+This game uses mods you don't have: %s.	В этой игре есть моды, которых у вас нет: %s.
+Get them from Glovebox? You'll join again by yourself when they're in.	Скачать их из Glovebox? Потом вы сами зайдёте снова.
+Yes	Да
+No	Нет
+Get them and join again	Скачать и зайти снова
+Play without them	Играть без них
+Getting the mods...	Скачиваю моды...
+Got them. Joining again...	Готово. Захожу снова...
+Couldn't get the mods. Check your internet connection and join again.	Не удалось скачать моды. Проверьте интернет и зайдите ещё раз.
+%s isn't one of the Glovebox mods, so ask the host for that mod.	%s: такого мода в Glovebox нет, спросите его у хоста.
+%s has a file that isn't allowed, so nothing was changed.	%s: в моде есть запрещённый файл, поэтому ничего не изменилось.
+Getting %s: %s	Скачиваю %s: %s
+%s didn't arrive in one piece, so nothing was changed. Join again to retry.	%s: скачалось не полностью, поэтому ничего не изменилось. Зайдите ещё раз.
+Couldn't save the mods in the game folder. Get them with the Glovebox app instead.	Не удалось сохранить моды в папку игры. Скачайте их через программу Glovebox.
+# air lift
+Air lift	Пневмоподвеска
+Air lift...	Пневмоподвеска...
+Air lift bag	Пневмоподушка
+Air lift remote	Пульт подвески
+air lift remote	пульт подвески
+Take the wheel off, put this on the hub, then put the wheel back. One for every wheel.	Снимите колесо, наденьте подушку на ступицу и поставьте колесо обратно. Нужна по одной на каждое колесо.
+Hold it. Scroll picks the wheels, the left mouse button lifts and the right one lowers.	Возьмите в руки. Колёсико выбирает колёса, левая кнопка мыши поднимает, правая опускает.
+Put it on the car I'm looking at	Поставить на машину, на которую смотрю
+An air bag at every wheel. The wheels stay on.	По подушке на каждое колесо. Колёса снимать не нужно.
+Take it off that car	Снять с этой машины
+Give me the remote	Дать мне пульт
+Hold the remote: scroll picks the wheels, left mouse button up, right mouse button down. It works on the car you sit in, or the one you look at. At 0, keep the right mouse button down for two seconds to slam it.	Держите пульт: колёсико выбирает колёса, левая кнопка мыши вверх, правая вниз. Работает на машине, в которой вы сидите или на которую смотрите. На нуле держите правую кнопку две секунды, чтобы положить машину на землю.
+Camber: how far the wheels lean. Below zero the tops lean in. It needs no air lift and is only for looks.	Развал: насколько наклонены колёса. Ниже нуля верх колёс смотрит внутрь. Пневмоподвеска для этого не нужна, это только для вида.
+Front	Перед
+Back	Зад
+FRONT	ПЕРЕД
+BACK	ЗАД
+LEFT	ЛЕВО
+RIGHT	ПРАВО
+ALL	ВСЕ
+SLAMMED	НА ЗЕМЛЕ
+SLAM...	ВНИЗ...
+%d cm	%d см
+%s: %d degrees	%s: %d°
+Lean the wheels of the car I'm looking at	Наклонить колёса машины, на которую смотрю
+Stand them up again	Выпрямить их
+Look at a car first.	Сначала посмотрите на машину.
+Done.	Готово.
+That car already has it.	У этой машины уже есть.
+The air lift is on. Use the remote.	Пневмоподвеска стоит. Управляйте пультом.
+The air lift is off.	Пневмоподвеска снята.
+Air lift: scroll picks the wheels, left mouse button up, right mouse button down. Hold down for two seconds at 0 to slam it.	Пневмоподвеска: колёсико выбирает колёса, левая кнопка мыши вверх, правая вниз. На нуле держите две секунды, чтобы положить машину на землю.
+No car with an air lift near you. Put one on from Glovebox > Tools > Air lift.	Рядом нет машины с пневмоподвеской. Поставьте её: Glovebox > Инструменты > Пневмоподвеска.
+Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.	Пневмоподушки, которые поднимают машину, и пульт к ним. Ставьте вручную или одной кнопкой на все колёса машины, на которую смотрите. Пульт поднимает все колёса, перед, зад, одну сторону или одно колесо до 50 см, даже на ходу, или кладёт машину на землю. Ещё есть развал колёс.
+# paint
+Matte	Матовый
+Gloss	Глянец
+Satin	Сатин
+Metallic	Металлик
+Chrome	Хром
+Car paint	Покраска машин
+Car paint...	Покраска машин...
+Paint cars I spawn	Красить машины, которые создаю
+Color	Цвет
+Effects	Эффекты
+Finish	Покрытие
+Paint the car I'm looking at	Покрасить машину, на которую смотрю
+Pick the color and finish of cars you spawn, or repaint any car. Use the settings icon on a car in the spawn list.	Выберите цвет и покрытие для машин, которые создаёте, или перекрасьте любую. Для этого есть значок настроек у машины в списке.
+# crash
+Crash damage	Повреждения при аварии
+Parts fall off in a crash	Детали отлетают при аварии
+Doors, bumpers, wheels and more, like in the old version. In multiplayer the host's switch counts.	Двери, бамперы, колёса и другое, как в старой версии. По сети действует настройка хоста.
+Blood in a crash	Кровь при аварии
+When you hit something at about 80 km/h or more.	Если врезаться примерно на 80 км/ч и быстрее.
+Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.	Врежетесь сильно, и отлетят двери, бамперы и колёса. Ещё сильнее, и будет кровь. По правилам старой версии.
+# doors
+Hand doors	Двери вручную
+Pull doors by hand	Открывать двери рукой
+Hold a door, hood or trunk and move the mouse. Off: a click opens it.	Держите дверь, капот или багажник и двигайте мышь. Выкл: открываются щелчком.
+Doors, hoods and trunks work like in the old versions: hold them and pull with the mouse. A click no longer opens them. They stay where you let go.	Двери, капоты и багажники работают как в старых версиях: держите и тяните мышью. Щелчок их больше не открывает. Где отпустите, там и останутся.
+# driver bot
+Driver bot	Бот-водитель
+Driver bot: %s	Бот-водитель: %s
+Speed (scroll, or hold and move)	Скорость (колёсико, или держите и двигайте)
+Turn around	Развернуться
+Drive on	Ехать дальше
+Stop	Стоп
+Flat out	На полную
+%d km/h	%d км/ч
+Driver bot speed	Скорость бота-водителя
+How fast he goes on a straight road, in km/h, unless you turn the dial on his panel. He slows down for bends by himself. Above 200 he drives as fast as the tyres hold.	С какой скоростью он едет по прямой, в км/ч, если не крутить ручку на его панели. Перед поворотами он тормозит сам. Выше 200 едет так быстро, как держат шины.
+Driver bot stops	Остановки бота-водителя
+How many seconds it waits at each building. 0: it drives past.	Сколько секунд он ждёт у каждого здания. 0: проезжает мимо.
+Put him in an empty driver seat, then get in. On a motorbike, the panel is behind you.	Посадите его на свободное место водителя и садитесь сами. На мотоцикле панель у вас за спиной.
+A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed and a button to turn around. On a motorbike the panel is on the tail.	Робот, который водит за вас. Создайте его, посадите на свободное место водителя и садитесь. Он сам выезжает со двора и по грунтовке на дорогу, едет по ней, на минуту останавливается у каждого здания и едет, только пока в машине кто-то есть. На панели у правого плеча красная кнопка остановки, ручка скорости и кнопка разворота. На мотоцикле панель сзади.
+# farmers
+World	Мир
+Farmers on the road	Фермеры на дороге
+How often one drives along the road near you, also when you stay in one place. 1 is every few minutes, 0 is never.	Как часто фермер проезжает рядом с вами, даже если вы стоите на месте. 1: раз в несколько минут, 0: никогда.
+Send a farmer	Прислать фермера
+He's on his way.	Он уже едет.
+There's no room on the road here. Try again a bit further on.	Здесь на дороге нет места. Попробуйте чуть дальше.
+Puts a farmer in a car on the road ahead of you. Only the host can.	Ставит фермера на машине на дорогу впереди вас. Может только хост.
+Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.	Иногда впереди или навстречу едет фермер. Он ни перед кем не останавливается: разверните его ударом в задний угол или встаньте впереди и тормозите. Тогда он выйдет драться, и если победите вы, машина и всё в ней ваши. Как часто он ездит, задаётся в настройках, раздел «Мир».
+# engine
+Supercharger	Нагнетатель
+Turbocharger	Турбина
+supercharger	нагнетатель
+turbocharger	турбина
+Blow-off valve, %s	Блоу-офф, %s
+blow-off valve, %s	блоу-офф, %s
+red	красный
+blue	синий
+gold	золотой
+black	чёрный
+fast engine	быстрый двигатель
+engine	двигатель
+Take the engine out first	Сначала снимите двигатель
+It has two already	Две уже стоят
+It has one already	Один уже стоит
+It has that one already	Такой уже стоит
+It needs a turbo first	Сначала нужна турбина
+Put the %s on	Поставить: %s
+Take the %s off	Снять: %s
+Pick up: %s	Взять: %s
+Fast engine, grip wheels and spacers	Быстрый двигатель, цепкие колёса и проставки
+A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.	Очень быстрый V8 на любом топливе, нагнетатель, турбины и четыре блоу-оффа для любого двигателя, цепкие колёса трёх видов, колёса NT03 и от тягача, а ещё проставки. Подробности за значками настроек в списке.
+Fast engine	Быстрый двигатель
+Fits any car, like any other engine. Very fast. Runs on petrol, diesel or a mix.	Подходит к любой машине, как обычный двигатель. Очень быстрый. Работает на бензине, дизеле и их смеси.
+Always pushes, and you hear it.	Дует всегда, и это слышно.
+Pushes the most once it spins, with a blow-off valve when you let go of the gas.	Когда раскрутится, дует сильнее всех, а при сбросе газа срабатывает блоу-офф.
+An engine takes two.	На двигатель встают две.
+Take an engine out of a car, hold this, look at the engine and press F. Then put the engine back in. To take it off again, look at it and press F.	Снимите двигатель с машины, возьмите это в руки, посмотрите на двигатель и нажмите F. Потом поставьте двигатель обратно. Чтобы снять, посмотрите на деталь и нажмите F.
+The classic one: a long pssshh.	Классический: долгое «пшшш».
+Short and sharp.	Короткий и резкий.
+Long and open, through a trumpet.	Долгий и открытый, через раструб.
+Two heads: pss-pshhh.	Две головки: «пс-пшшш».
+Hold it, look at an engine with a turbo on it that's out of the car, and press F.	Возьмите в руки, посмотрите на снятый двигатель с турбиной и нажмите F.
+Look at the valve and press F to take it off.	Чтобы снять клапан, посмотрите на него и нажмите F.
+Look at the valve and press F to take it off: without one the turbo goes stu-tu-tu when you let go of the gas.	Чтобы снять клапан, посмотрите на него и нажмите F: без него турбина при сбросе газа делает «сту-ту-ту».
+# wheels
+High-grip wheels	Цепкие колёса
+High-grip wheels...	Цепкие колёса...
+High-grip wheel	Цепкое колесо
+Wheel spacers	Проставки
+Wheel spacers...	Проставки...
+Car (takes its size)	Машина (под её размер)
+Large	Большое
+Bicycle	Велосипед
+Bus or truck	Автобус или грузовик
+For cars, buses, trucks and bicycles. The settings icon has everything: what it's for, the rim, grip, size and width.	Для машин, автобусов, грузовиков и велосипедов. За значком настроек есть всё: для чего оно, диск, сцепление, размер и ширина.
+NT03 wheel	Колесо NT03
+Light twelve spoke rim with semi slick tyres and normal grip. Takes the size of the car you put it on. Rim model by flathat3d.	Лёгкий диск с двенадцатью спицами, полуслик и обычное сцепление. Подстраивается под размер колёс машины. Модель диска: flathat3d.
+Big rig wheel	Колесо от тягача
+Polished rim with a deep lip, a thin tyre and normal grip. Takes the size of the car you put it on.	Полированный диск с глубокой полкой, тонкая шина и обычное сцепление. Подстраивается под размер колёс машины.
+Big rig wheel, bus	Колесо от тягача, автобус
+The same one for buses and trucks.	Такое же для автобусов и грузовиков.
+Wheel spacer	Проставка
+Wheel spacer, %d mm	Проставка, %d мм
+Narrow hub, %d mm	Узкая ступица, %d мм
+Take the wheel off, put this on the hub, then put the wheel back. You can stack up to four.	Снимите колесо, наденьте её на ступицу и поставьте колесо обратно. Можно надеть до четырёх.
+The first one takes the size of the car's own wheels.	Первый вариант берёт размер родных колёс машины.
+For	Для
+The rim and the tyre. Bicycle wheels are always red.	Диск и шина. У велосипеда колёса всегда красные.
+Rim	Диск
+Grip	Сцепление
+Stability	Устойчивость
+Offset %s	Вылет %s
+Grip %s	Сцепление %s
+Stability %s	Устойчивость %s
+Size %s	Размер %s
+Width %s	Ширина %s
+Size	Размер
+Width	Ширина
+Red	Красный
+Red wheel	Красное колесо
+NT03, semi slick	NT03, полуслик
+Big rig show wheel	Колесо от тягача
+fits any car	для любой машины
+Spawn 1	Создать 1
+Spawn 4	Создать 4
+Put on the car I'm looking at	Поставить на машину, на которую смотрю
+Puts high-grip wheels on that car. If it already has them, they get these numbers.	Ставит на эту машину цепкие колёса. Если они уже стоят, они получат эти параметры.
+Offset	Вылет
+%d mm (wheel goes in)	%d мм (колесо внутрь)
+%d mm	%d мм
+Add 1 set	Добавить комплект
+One more on every wheel of the car you're looking at, up to four. The wheels stay on.	Ещё одна на каждое колесо машины, на которую смотрите, до четырёх. Колёса снимать не нужно.
+Remove 1 set	Снять комплект
+Takes the outermost one off every wheel of the car you're looking at.	Снимает крайнюю с каждого колеса машины, на которую смотрите.
+Takes all of them off that car.	Снимает все с этой машины.
+Add and Remove work on the car you're looking at. Every set can have its own offset.	Кнопки работают на машине, на которую смотрите. У каждого комплекта может быть свой вылет.
+Pick an offset first.	Сначала выберите вылет.
+That car has four on every wheel already.	На каждом колесе этой машины уже по четыре.
+All spacers are off.	Все проставки сняты.
+%d on every wheel now.	Теперь на каждом колесе: %d.
+Changed.	Изменено.
+High-grip wheels are on.	Цепкие колёса стоят.
+That car has no wheels on it.	У этой машины нет колёс.
+# flat tires
+Flat tires	Пробитые шины
+Shoot a tire and it goes flat: that corner sinks, the car drags to that side and it grips a lot less. Everybody sees it, and it's saved. To fix it, take the wheel or the tire off and put one on.	Выстрелите в шину, и она спустит: угол машины просядет, её потянет в эту сторону, а держать дорогу она будет намного хуже. Это видят все, и это сохраняется. Чтобы починить, снимите колесо или шину и поставьте обратно либо поставьте другие.
+# fps
+FPS boost	Больше FPS
+Balanced is made to look the same. Most FPS also turns off reflections and sun shafts. Change anything below and it becomes Custom.	«Баланс» выглядит так же, как обычно. «Максимум FPS» ещё и выключает отражения и лучи солнца. Если что-то поменять ниже, станет «Своё».
+Balanced	Баланс
+Most FPS	Максимум FPS
+Custom	Своё
+Car shadows	Тени машин
+Full: the game's own. Simple: small parts and far cars cast less. Off: cars cast no shadow at all, which is the fastest.	Полные: как в игре. Простые: мелкие детали и дальние машины отбрасывают меньше теней. Выкл: машины без теней, это быстрее всего.
+Full	Полные
+Simple	Простые
+Simple car shadows from	Простые тени машин от
+In metres. Cars farther away than this only cast the shadow of their biggest panels. Needs Car shadows on Simple.	В метрах. Дальше этого машины отбрасывают тень только от самых больших панелей. Нужно, чтобы «Тени машин» были простыми.
+Shadow distance	Дальность теней
+In metres. Nothing casts a shadow beyond this. All the way up is the game's own distance.	В метрах. Дальше теней нет. До упора вверх: как в игре.
+Reflections, sun shafts and shading in corners. Cheaper works them out more roughly. Off turns reflections and sun shafts off.	Отражения, лучи солнца и затенение в углах. «Дешевле» считает их грубее. «Выкл» убирает отражения и лучи.
+Cheaper	Дешевле
+Cheaper mirrors	Простые зеркала
+Mirrors skip reflections, fog and shading effects. You can't tell at that size.	В зеркалах нет отражений, тумана и затенения. На таком размере разницы не видно.
+Skip tiny far parts	Не рисовать мелочь вдали
+In pixels. Bolts, handles and other small parts aren't drawn once they look smaller than this. 0 draws them all.	В пикселях. Болты, ручки и другие мелочи не рисуются, когда выглядят меньше этого. 0: рисовать всё.
+Simpler far models	Проще модели вдали
+Higher uses simpler shapes for things far away. 1 is the game's own.	Чем больше, тем проще формы вдали. 1: как в игре.
+Rest things far away	Усыплять дальние вещи
+Cars and items more than 250 metres from everybody are put to sleep when they keep moving about for no reason. They wake up when you come back.	Машины и вещи дальше 250 метров от всех засыпают, если шевелятся без причины. Они проснутся, когда вы вернётесь.
+Check my FPS	Проверить мой FPS
+Finds out what costs the most on your PC. Stand still. It takes about a minute, and the picture flickers.	Узнаёт, что больше всего нагружает ваш компьютер. Стойте на месте. Это займёт около минуты, картинка будет мигать.
+Checking. Stand still for about a minute.	Проверяю. Постойте на месте около минуты.
+Costs the most: %s	Дороже всего: %s
+Nothing stands out.	Ничего особенного.
+%s %s ms	%s %s мс
+Reflections	Отражения
+Sun shafts and fog	Лучи солнца и туман
+Corner shading	Затенение в углах
+Glow	Свечение
+Sun shadows	Тени от солнца
+Mirrors	Зеркала
+Anti-aliasing	Сглаживание
+Write FPS to the log	Писать FPS в журнал
+Once a minute, for finding out what's slow.	Раз в минуту, чтобы понять, что тормозит.
+Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.	Упрощает самое дорогое в картинке там, где это незаметно: тени машин, зеркала, отражения, туман и мелкие детали вдали. Всё можно настроить в игре.
+# garage
+Saved cars	Мои машины
+Saved cars...	Мои машины...
+Look at a car or sit in it first.	Сначала посмотрите на машину или сядьте в неё.
+That one can't be saved.	Эту сохранить нельзя.
+My car %d	Моя машина %d
+You have %d saved cars, that's the most. Delete one first.	Сохранено машин: %d, больше нельзя. Сначала удалите одну.
+Couldn't write the file.	Не удалось записать файл.
+%s is saved again.	%s: сохранена заново.
+%s is saved.	%s: сохранена.
+That file can't be read.	Этот файл не читается.
+You don't have the mod this car is from.	У вас нет мода, из которого эта машина.
+Name	Название
+Save this car	Сохранить эту машину
+The one you sit in, or the one you look at. The same name again replaces the old one.	Ту, в которой сидите, или ту, на которую смотрите. С тем же названием заменит старую.
+Keeps the parts, engine, paint, dirt, dents, fuel and mods. Loose things in the car aren't saved.	Сохраняются детали, двигатель, краска, грязь, вмятины, топливо и моды. Вещи, лежащие в машине, не сохраняются.
+No saved cars yet.	Сохранённых машин пока нет.
+Save a car with its parts, engine, paint, dents, fuel and mods, and spawn it again later in any world. Mod menu, Tools, Saved cars.	Сохраните машину с деталями, двигателем, краской, вмятинами, топливом и модами и создайте её потом в любом мире. Меню модов, «Инструменты», «Мои машины».
+# gas
+Gas bladder	Бензин в пузыре
+Drink gas and pee it back out	Пить бензин и возвращать его
+Gas and diesel you drink go into the pee bar instead of hurting you. Aim at an open fuel tank or a can and pee to put it back. Two litres at most.	Выпитый бензин и дизель попадают в шкалу мочи и не вредят вам. Наведите прицел на открытый бак или канистру, чтобы вернуть топливо. Не больше двух литров.
+The gas is in your pee bar. Aim at an open tank or can and pee to put it back.	Бензин в шкале мочи. Наведите прицел на открытый бак или канистру, чтобы вернуть его.
+Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back.	Выпитый бензин попадает в шкалу мочи и остаётся бензином. Наведите прицел на открытый бак или канистру, чтобы вернуть его.
+# hornets, hose
+Hornet spray	Спрей от шершней
+Spray kills hornets	Спрей убивает шершней
+Spray paint and Jizz-o-nit kill hornets.	Баллончик с краской и Jizz-o-nit убивают шершней.
+Any spray kills hornets. Point the spray paint or the Jizz-o-nit at one and spray.	Шершней убивает любой спрей. Направьте на них баллончик с краской или Jizz-o-nit.
+Hose Mod	Мод «Шланг»
+Tap to show the hose and drain once. It stays visible when empty. Tap again to put it away.	Нажмите, чтобы достать шланг и слить один раз. Пустой он остаётся на виду. Нажмите ещё раз, чтобы убрать.
+Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.	Нажмите клавишу пи-пи, чтобы достать шланг и слить один раз. Нажмите ещё раз, чтобы убрать. Чтобы видеть пустой шланг, у обоих игроков нужна версия 1.16 или новее.
+# interiors
+Interiors	Салон
+Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.	Бардачки открываются и хранят вещи, стёкла опускаются на любую высоту, а задние сиденья минивэна снимаются.
+Gloveboxes open	Бардачки открываются
+Put something in by looking at the open glovebox with it in your hands. Applies to cars that load after you change it.	Чтобы положить вещь, посмотрите с ней в руках на открытый бардачок. Действует на машины, которые появятся после изменения.
+Car windows open	Стёкла машин опускаются
+Hold the window handle and move the mouse. Applies to cars that load after you change it.	Держите ручку стекла и двигайте мышь. Действует на машины, которые появятся после изменения.
+Rear seats come out	Задние сиденья снимаются
+Look at a rear seat and take it out like any other part. Applies to cars that load after you change it.	Посмотрите на заднее сиденье и снимите его, как любую деталь. Действует на машины, которые появятся после изменения.
+Rear seat	Заднее сиденье
+rear seat	заднее сиденье
+Open the glovebox	Открыть бардачок
+Close the glovebox	Закрыть бардачок
+It's too big for the glovebox	Не влезает в бардачок
+The glovebox is full	Бардачок полон
+Put it in the glovebox	Положить в бардачок
+Take out: %s	Достать: %s
+Take out the %s	Снять: %s
+Wind the window (hold and move, or scroll)	Крутить ручку стекла (держите и двигайте, или колёсико)
+Slide the window (hold and move, or scroll)	Сдвинуть стекло (держите и двигайте, или колёсико)
+# locks
+Door locks	Замки на дверях
+Locked. You don't have the key	Заперто. У вас нет ключа
+Unlock %s	Отпереть %s
+Lock %s	Запереть %s
+all doors	все двери
+the door	дверь
+Locked. Use the keyhole by the handle.	Заперто. Откройте через замок у ручки.
+Locked.	Заперто.
+Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. From outside you can only lock it, not unlock it, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.	На каждой двери машины есть замок: кнопка под стеклом внутри и скважина у ручки снаружи. Водительский запирает все двери. Ключ у того, кто запер, остальные не войдут.
+# guns
+Loose guns	Стрельба с рук
+Shoot guns you carry	Стрелять из оружия в руках
+Fire and reload without pressing Tab first. The shot goes where the gun points.	Стреляйте и перезаряжайте без нажатия Tab. Пуля летит туда, куда смотрит ствол.
+Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.	Стреляйте и перезаряжайте, просто держа оружие, без нажатия Tab, как в старых версиях. Оно стреляет туда, куда направлено, и у него есть отдача. Пули пролетают сквозь стёкла машин в обе стороны и пробивают шины.
+# gravity, mirrors, punching, running
+Low gravity	Низкая гравитация
+Cars and loose things fall slowly. In multiplayer, each player needs the same setting.	Машины и вещи падают медленно. По сети у каждого игрока должна стоять такая же настройка.
+A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.	Настройка, с которой машины и вещи падают медленно. Выключена, пока вы её не включите. Заодно это небольшой пример для авторов модов.
+Mirrors and visors	Зеркала и козырьки
+The rear-view mirror turns to the passenger, and sun visors stay where you put them.	Зеркало заднего вида поворачивается к пассажиру, а козырьки остаются там, где вы их оставили.
+Punching switch	Переключатель ударов
+Punching	Удары кулаком
+Off: left click never throws a punch. It still opens doors and works switches.	Выкл: левая кнопка никогда не бьёт. Двери и переключатели по-прежнему работают.
+A setting that turns punching off.	Настройка, которая выключает удары кулаком.
+Running	Бег
+Run faster	Бегать быстрее
+One and a half times as fast.	В полтора раза быстрее.
+You run one and a half times as fast as in the normal game. There's a switch for it in the settings.	Вы бегаете в полтора раза быстрее, чем в обычной игре. Выключатель есть в настройках.
+Scorpion snack	Скорпион на закуску
+Dead scorpions can be eaten. Pick one up and click, like any other food.	Мёртвых скорпионов можно есть. Поднимите и щёлкните, как любую еду.
+# peel
+Peel P50	Peel P50
+The smallest car ever made. One seat, one door, three wheels.	Самая маленькая машина в мире. Одно место, одна дверь, три колеса.
+The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.	Самая маленькая машина в мире. Одно место, одна дверь, три колеса и мопедный мотор рядом с вами. Всё работает как на любой другой машине. По модели «Peel P50 Low Poly» автора alexabbbb со Sketchfab (CC BY 4.0), разрезанной на детали и изменённой.
+# rv
+RV	Дом на колёсах
+A camper with a kitchen, a bathroom and beds. Drive it, or live in it.	Дом на колёсах с кухней, ванной и кроватями. Ездите на нём или живите в нём.
+A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.	Дом на колёсах из 1970-х, на котором можно ездить и в котором можно жить. Кухня, обеденный уголок, диван, работающий туалет и кровати, где можно спать. Открываются все двери, окна, ящики и шкафчики, у двери висит огнетушитель, а двигатель, радиатор, фары, радио, аккумулятор и колёса работают как на любой другой машине.
+Fire extinguisher	Огнетушитель
+fire extinguisher	огнетушитель
+Hold the left mouse button to spray. It cools a hot engine and kills hornets. Hangs in the RV by the door.	Держите левую кнопку мыши, чтобы распылять. Охлаждает горячий двигатель и убивает шершней. Висит в доме на колёсах у двери.
+The fire extinguisher is empty.	Огнетушитель пуст.
+Hang up the fire extinguisher	Повесить огнетушитель
+Lie down	Лечь
+Somebody is lying here	Здесь кто-то лежит
+Get out	Выйти
+Stand up	Встать
+Open the curtain	Открыть занавеску
+Close the curtain	Закрыть занавеску
+Roll the awning in	Свернуть навес
+Roll the awning out	Развернуть навес
+Put the seat down	Опустить сиденье
+Lift the seat	Поднять сиденье
+Turn on the %s	Включить: %s
+Turn off the %s	Выключить: %s
+Turn the %s	Повернуть: %s
+Open the %s	Открыть: %s
+Close the %s	Закрыть: %s
+The %s is full	Нет места: %s
+It's too big for the %s	Не влезает: %s
+Put it in the %s	Положить: %s
+Put the drain plug back on	Закрыть сливную пробку
+Take the drain plug off	Открутить сливную пробку
+Tank full	Бак полон
+Tank %d%	Бак %d%
+The toilet tank is full. Take the red drain plug off, under the right side of the RV.	Бак туалета полон. Открутите красную сливную пробку снизу, с правой стороны дома на колёсах.
+bathroom door	дверь ванной
+engine cover	крышка двигателя
+roof hatch	люк в крыше
+mirror cabinet	шкафчик с зеркалом
+small window	форточка
+window	окно
+toilet lid	крышка унитаза
+toilet seat	сиденье унитаза
+power flap	лючок розетки
+water cap	крышка бака воды
+fuel flap	лючок бензобака
+drawer	ящик
+cupboard	шкафчик
+fridge	холодильник
+freezer	морозилка
+oven	духовка
+tap	кран
+stove knob	ручка плиты
+heater	печка
+sun visor	козырёк
+ashtray	пепельница
+armrest	подлокотник
+glovebox	бардачок
+lid	крышка
+left mirror	левое зеркало
+right mirror	правое зеркало
+steering wheel	руль
+seat box	ящик под сиденьем
+storage hatch	багажный люк
+wipers	дворники
+living room light	свет в гостиной
+kitchen light	свет на кухне
+bathroom light	свет в ванной
+bedroom light	свет в спальне
+porch light	свет у входа
+cab light	свет в кабине
+reading light	лампа для чтения
+# spoilers
+Spoilers	Спойлеры
+Spoiler, lip	Спойлер, губа
+Spoiler, ducktail	Спойлер, утиный хвост
+Spoiler, GT wing	Спойлер, антикрыло GT
+Spoiler, double wing	Спойлер, двойное антикрыло
+Lip	Губа
+Ducktail	Утиный хвост
+GT wing	Антикрыло GT
+Double wing	Двойное антикрыло
+spoiler	спойлер
+A small one along the edge.	Маленький, вдоль кромки.
+Kicks up at the back.	Загибается сзади вверх.
+On two legs, with end plates.	На двух стойках, с боковинами.
+Two wings on top of each other.	Два крыла одно над другим.
+Fits the back of every car. Paint it with a spray paint can.	Подходит к любой машине. Красится из баллончика.
+Hold %s  Paint: spoiler	Держите %s  Покрасить: спойлер
+Four spoilers that fit the back of every car: a lip, a ducktail, a GT wing and a double wing. Hold one near the trunk and put it on like any other part. It follows the lid when you open it. Paint it with the game's spray paint cans.	Четыре спойлера, которые подходят к любой машине: губа, утиный хвост, антикрыло GT и двойное антикрыло. Поднесите к багажнику и поставьте, как любую деталь. Вместе с крышкой он поднимается. Красится обычными баллончиками из игры.
+# rope
+Tow rope	Буксировочный трос
+tow rope	буксировочный трос
+Take the tow rope off	Снять трос
+The other end goes on another car.	Другой конец цепляется к другой машине.
+That's too far. The rope is %d metres long.	Слишком далеко. Длина троса: %d м.
+The rope isn't that long. It came off the car.	Трос не такой длинный. Он соскочил с машины.
+Left click: hook it on the front	Левая кнопка: зацепить спереди
+Left click: hook it on the hitch	Левая кнопка: зацепить за фаркоп
+Hold it, look at the front of a car and click, then at the hitch of another car and click again. Then drive. Pick the rope up to take it off.	Возьмите в руки, посмотрите на перед машины и щёлкните, потом на фаркоп другой машины и щёлкните ещё раз. И поезжайте. Чтобы снять, поднимите трос.
+A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.	Буксировочный трос на пять метров. Прицепите его к переду одной машины и к фаркопу другой и поезжайте. Пустая машина сама рулит за вами и тормозит, или в неё может сесть друг.
+# underglow
+Underglow	Подсветка днища
+Underglow...	Подсветка днища...
+Underglow remote	Пульт подсветки
+underglow remote	пульт подсветки
+Underglow and rock lights. Hold it and look at a car: the left mouse button puts them on and switches them, scroll picks the color, the right one the effect.	Подсветка днища и колёсных арок. Возьмите в руки и посмотрите на машину: левая кнопка мыши ставит подсветку и включает её, колёсико выбирает цвет, правая кнопка эффект.
+Hold the remote and look at a car, or sit in it. Left mouse button: on and off. Scroll: color. Right mouse button: steady, breathing, flashing or rainbow. Middle mouse button: underglow, rock lights or both. It needs the car's battery.	Держите пульт и смотрите на машину или сядьте в неё. Левая кнопка мыши: включить и выключить. Колёсико: цвет. Правая кнопка: ровно, дыхание, вспышки или радуга. Средняя кнопка: днище, арки или всё сразу. Нужен аккумулятор машины.
+The lights are on. Use the remote for the color.	Подсветка стоит. Цвет меняется пультом.
+The lights are off that car.	Подсветка снята с этой машины.
+Look at a car. Left mouse button: put the lights on it, then on and off. Scroll: color. Right: effect. Middle: underglow, rock lights or both.	Посмотрите на машину. Левая кнопка мыши: поставить подсветку, потом включать и выключать. Колёсико: цвет. Правая: эффект. Средняя: днище, арки или всё сразу.
+LOOK AT\nA CAR	СМОТРИ НА\nМАШИНУ
+CLICK TO\nPUT IT ON	ЩЁЛКНИ,\nЧТОБЫ СТАЛО
+STEADY	РОВНО
+BREATHE	ДЫХАНИЕ
+FLASH	ВСПЫШКИ
+RAINBOW	РАДУГА
+BOTH	ВСЁ
+UNDERGLOW	ДНИЩЕ
+ROCK LIGHTS	АРКИ
+OFF	ВЫКЛ
+RED	КРАСНЫЙ
+ORANGE	ОРАНЖЕВЫЙ
+YELLOW	ЖЁЛТЫЙ
+LIME	ЛАЙМ
+GREEN	ЗЕЛЁНЫЙ
+MINT	МЯТНЫЙ
+CYAN	БИРЮЗОВЫЙ
+SKY	ГОЛУБОЙ
+BLUE	СИНИЙ
+PURPLE	ФИОЛЕТ
+PINK	РОЗОВЫЙ
+WHITE	БЕЛЫЙ
+Neon tubes under the car and rock lights in the wheel arches, with a remote for the color. 24 colors and white, and they can stay on, breathe, flash or run through the rainbow. Fits everything with wheels.	Неоновые трубки под машиной и подсветка колёсных арок с пультом для цвета. 24 цвета и белый: горят ровно, дышат, мигают или переливаются радугой. Подходит ко всему, у чего есть колёса.
+# weather
+Rain stays out of cars	В машины не попадает дождь
+No drops or splashes inside a closed car. Off: like in the plain game.	В закрытой машине нет капель и брызг. Выкл: как в обычной игре.
+Rain sounds softer in a car	В машине дождь звучит тише
+With the doors and windows shut you hear the rain on the roof, and the storm outside is muffled.	Если двери и окна закрыты, слышно, как дождь стучит по крыше, а буря снаружи звучит глухо.
+Dust storms	Пыльные бури
+Dust storm	Пыльная буря
+How often one comes. 1 is about every half hour to hour of playing, 0 is never. A closed car keeps the dust out.	Как часто они бывают. 1: примерно раз в полчаса-час игры, 0: никогда. В закрытую машину пыль не попадает.
+The storm dies down.	Буря стихает.
+A dust storm is coming. Get in a car.	Идёт пыльная буря. Садитесь в машину.
+Starts a dust storm, or ends the one that's blowing.	Начинает пыльную бурю или останавливает ту, что идёт.
+Weather	Погода
+Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.	Пыльные бури и погода, которая остаётся снаружи. В закрытой машине нет дождя, брызг и пыли, и буря слышна издалека. Как часто бывают бури, задаётся в настройках, раздел «Мир».
+# welding
+Welding torch	Сварочная горелка
+welding torch	сварочная горелка
+Click a thing, then click where it goes. Hold the middle mouse button and move the mouse to turn it, like everything else. Shift keeps it where it is now. Right click cuts it loose. Works on moving cars, doors and lids too.	Щёлкните по вещи, потом туда, куда её приварить. Держите среднюю кнопку мыши и двигайте мышь, чтобы повернуть, как и всё остальное. С Shift она останется там, где сейчас. Правая кнопка отрезает. Работает на едущих машинах, дверях и крышках.
+Look at a loose thing first.	Сначала посмотрите на незакреплённую вещь.
+There's nothing to weld it to.	Здесь не к чему приварить.
+That isn't welded.	Это не приварено.
+Left click: weld it here	Левая кнопка: приварить здесь
+Hold middle mouse: turn it   Shift: leave it where it is	Средняя кнопка: повернуть   Shift: оставить на месте
+Left click: weld this to something	Левая кнопка: приварить это к чему-нибудь
+Right click: cut it loose	Правая кнопка: отрезать
+A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.	Пропановая горелка, которая приваривает что угодно к чему угодно. Щёлкните по вещи, потом туда, куда её приварить: стул на крышу, бочку на бампер, даже на двери. Работает на едущих машинах, сохраняется, и это видят все.
+# window hammer
+Window hammer	Молоток для стёкол
+window hammer	молоток для стёкол
+Left click: put the glass back	Левая кнопка: вставить стекло
+Left click: fix the cracks	Левая кнопка: убрать трещины
+Hold it, look at a broken window and click. The first tap puts the glass back, the second one takes the cracks away.	Возьмите в руки, посмотрите на разбитое окно и щёлкните. Первый удар возвращает стекло, второй убирает трещины.
+A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings.	Молоточек, который чинит окна. Стукните по разбитому, и стекло вернётся с трещинами. Стукните ещё раз, и оно как новое. Работает на машинах и зданиях.
+# world
+Buildings	Здания
+Gas stations, houses, garages, shops and bus stops along the road.	Заправки, дома, гаражи, магазины и остановки вдоль дороги.
+1 is the game's own, 2 is twice as often, 0 is none. For new worlds: set it, then start one. Saved worlds keep theirs.	1: как в игре, 2: вдвое чаще, 0: совсем нет. Для новых миров: сначала задайте, потом начните мир. В сохранённых остаётся как было.
+Towers and shacks	Вышки и хижины
+Water towers, antennas, cabins, ships and shacks.	Водонапорные башни, антенны, хижины, корабли и сараи.
+Modded cars and items	Машины и вещи из модов
+The RV, the Peel and things from the mods turn up at buildings, garages and gas stations. 1 is about as often as the game's own, 0 is never. The high-grip wheels and the fast engine only come from this menu.	Дом на колёсах, Peel и вещи из модов попадаются у зданий, в гаражах и на заправках. 1: примерно так же часто, как обычные, 0: никогда. Цепкие колёса и быстрый двигатель есть только в этом меню.
+Choose how often buildings, towers and shacks turn up along the road, and find the modded cars and items out in the world. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.	Выберите, как часто вдоль дороги встречаются здания, вышки и хижины, и находите машины и вещи из модов прямо в мире. Настройте до начала нового мира. Все, кто заходит, получают мир хоста, и этот мод нужен им тоже.
+%s...	%s...
