@@ -183,7 +183,7 @@ func _gather(from: Vector3) -> void:
 
 # Open doors and windows let the noise in.
 func _open(c: Node3D) -> float:
-	var gap := 0.0
+	var gap := float(c.call("windows_open")) if c.has_method("windows_open") else 0.0
 	var list: Variant = c.get("openings")
 	if list is Array:
 		for o: Variant in list:

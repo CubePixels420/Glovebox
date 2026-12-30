@@ -10,6 +10,10 @@ var _ext: PackedScene
 
 func _ready() -> void:
 	Model.start()
+	var h := Node.new()
+	h.name = "Hush"
+	h.set_script(load("res://glovebox/mods/rv/hush.gd"))
+	add_child(h)
 	var c := RigidBody3D.new()
 	c.name = "RV"
 	c.set_script(load("res://glovebox/mods/rv/car.gd"))
