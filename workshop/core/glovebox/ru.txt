@@ -652,3 +652,5 @@ Slot 5	Ячейка 5
 Slot 6	Ячейка 6
 Slot 7	Ячейка 7
 Slot 8	Ячейка 8
+Dust storm strength	Сила пыльных бурь
+1 is the full thing: you can hardly see the front of your car. Lower is easier to drive in and lighter on the computer.	1 — полная сила: едва видно капот. Меньше — легче ехать и легче компьютеру.

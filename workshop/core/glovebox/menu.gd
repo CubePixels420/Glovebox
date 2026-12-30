@@ -167,11 +167,27 @@ func _guest_content(body: Control, catalog: bool) -> void:
 			_note(rows, heading)
 		var control := row_script.new(def, true) as Control
 		rows.add_child(control)
+		roomy(control, def)
 		rows.by_key[str(def.key)] = control
 	if rows.by_key.is_empty():
 		_note(rows, "No installed mods have settings.")
 	elif settings.has_signal("changed"):
 		settings.connect("changed", rows.sync_value)
+
+# On a narrow page the game squeezes these until the words are gone. They get the room they need.
+static func roomy(row: Control, def: Object) -> void:
+	var input: Variant = row.get("input")
+	var three: Variant = row.get("choice_buttons")
+	if three is Array and three.size() == 3 and row.get("_segmented") != true and three[1] is Button and "options" in def:
+		var b := three[1] as Button
+		var font := b.get_theme_font(&"font")
+		var widest := 60.0
+		for o: Variant in def.get("options"):
+			for t: String in [str(o), b.tr(str(o))]:
+				widest = maxf(widest, font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size(&"font_size")).x)
+		b.custom_minimum_size.x = ceilf(widest) + 44.0
+	elif input is HBoxContainer and input.get_child_count() > 1 and input.get_child(0) is Slider:
+		(input.get_child(0) as Control).custom_minimum_size.x = 170.0
 
 class LocalRows extends VBoxContainer:
 	var by_key := {}
