@@ -22,7 +22,7 @@ func _ready() -> void:
 	glovebox.add_panel(_spacers, "Wheel spacers")
 	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast. Runs on petrol, diesel or a mix.", "", 0.0)
 	for k: String in ["sc", "tb"]:
-		_add(["Supercharger", "Turbocharger"][int(k == "tb")], func() -> Dictionary: return Boost.data(k), ["Always pushes, and you hear it. ", "Pushes the most once it spins, with a blow-off valve when you let go of the gas. An engine takes two. "][int(k == "tb")] + "Take an engine out of a car, hold this, look at the engine and click. Then put the engine back in.", "", 1.0, "", false)
+		_add(["Supercharger", "Turbocharger"][int(k == "tb")], func() -> Dictionary: return Boost.data(k), ["Always pushes, and you hear it. ", "Pushes the most once it spins, with a blow-off valve when you let go of the gas. An engine takes two. "][int(k == "tb")] + "Take an engine out of a car, hold this, look at the engine and press F. Then put the engine back in. To take it off again, look at it and press F.", "", 1.0, "", false)
 	_add("High-grip wheel", func() -> Dictionary: return Parts.wheel_data(SIZES[size][1], how), "For cars, buses, trucks and bicycles. The settings icon has everything: what it's for, the rim, grip, size and width.", "High-grip wheels", 0.0)
 	_add("NT03 wheel", func() -> Dictionary: return Parts.wheel_data("small", _plain(1.0)), "Light twelve spoke rim with semi slick tyres and normal grip. Takes the size of the car you put it on. Rim model by flathat3d.", "", 0.9, "nt03-wheel-semi-slick")
 	_add("Big rig wheel", func() -> Dictionary: return Parts.wheel_data("small", _plain(2.0)), "Polished rim with a deep lip, a thin tyre and normal grip. Takes the size of the car you put it on.", "", 0.6, "big-rig-show-wheel")

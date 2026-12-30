@@ -1,4 +1,4 @@
 name=Welding torch
-version=1.0
+version=1.1
 author=CubePixels420
 about=A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
