@@ -160,11 +160,12 @@ file	hornet-spray	mod.txt	bb11d01b98abb4500dfdde6bbb1701e03830ca8acb7286c1ab6c8c
 mod	hose-mod	1.17	Hose Mod	CubePixels420 with Codex	Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
 file	hose-mod	mod.gd	ea32949248e62e86459138bc0a403a43246abfe01c840b491b3b932c48a24885	17717
 file	hose-mod	mod.txt	e1ce83aa043f3537fc4e105c71ed4d8f561dbbbba7cc465f256f35f93156e41b	197
-mod	interiors	1.7	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	1.8	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
-file	interiors	mod.gd	c9a09ab04ee7f9406a91cab9866a7625f9051f33752b1b1938cda4df35e344c8	2336
-file	interiors	mod.txt	3d1641b050967c7f5d0f38509492047941045b4418c2973bcbfa00dccce31e45	162
+file	interiors	loads.gd	a2136ed0a6476d6f8fead9d2edae583b567d7ca5c610c1b65fbe7cca4b863727	1696
+file	interiors	mod.gd	62a187c05866a77f5bed2e89dcc9096ba2cc3c86818142b80a7187ecbd1836af	2718
+file	interiors	mod.txt	848951c978895853fd45c93adcc2491c34589a9889a35f8795efcebf04e5aa4d	162
 file	interiors	parts.gd	023277985dccf84279ccce0e46c692c086f0c65862eb88db1810211ae1e282b8	16803
 file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec652442533ec55d	1646
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
@@ -378,6 +379,7 @@ change	1.8, December 29, 2026	The RV can be cleaned inside and out with the wire
 change	1.8, December 29, 2026	Saving a car works: the folder for it couldn't be made in the real game. It saves the car you look at, with everything that lies in it, and shows a picture of it in the list
 change	1.8, December 29, 2026	The rocket launcher's sights stay in the middle in a car too, and aiming works from the first click
 change	1.8, December 29, 2026	Your hands hold the machine pistol by its grip and handguard
+change	1.8, December 29, 2026	Bar stools, wheels and other things with many parts no longer make the car they lie in stop dead or shake
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
