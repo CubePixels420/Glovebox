@@ -1,6 +1,6 @@
 // Glovebox core: everything that touches files. No user interface code in here.
 using System; using System.Threading; using System.Collections.Generic; using System.Diagnostics; using System.Globalization; using System.IO; using System.IO.Compression;
-using System.Linq; using System.Net; using System.Reflection; using System.Security.Cryptography; using System.Text; using System.Text.RegularExpressions; using Microsoft.Win32; using Mono.Cecil;
+using System.Linq; using System.Net; using System.Reflection; using System.Security.Cryptography; using System.Text; using System.Text.RegularExpressions; using Microsoft.Win32;
 namespace Glovebox {
   public class UserError : Exception { public UserError(string m) : base(m) { } }
   public enum Engine { Missing, Unity, Godot, Unknown }
@@ -13,16 +13,16 @@ namespace Glovebox {
   public class Tune { public int FrameCap = 60, Shadow = 60, Mirrors = 20, Lights = 2; public bool VsyncOff = true; }
 
   public class Settings {
-    public string GamePath = ""; public bool ModsOn = true, BackupSaves = true, TuneOn = true, MenuOn = true, NewsHidden; public Tune Tune = new Tune(); public string File_;
+    public string GamePath = ""; public bool ModsOn = true, BackupSaves = true, TuneOn = true, MenuOn = true, NewsHidden; public int Lang; public Tune Tune = new Tune(); public string File_;
     public static Settings Load(string file) {
       var s = new Settings { File_ = file };
       try { foreach (var line in File.ReadAllLines(file)) { int i = line.IndexOf('='); if (i < 1) continue; string k = line.Substring(0, i), v = line.Substring(i + 1); int n; int.TryParse(v, out n);
-        switch (k) { case "game": s.GamePath = v; break; case "modsOn": s.ModsOn = v == "1"; break; case "backup": s.BackupSaves = v == "1"; break; case "tuneOn": s.TuneOn = v == "1"; break; case "menuOn": s.MenuOn = v == "1"; break; case "newsHidden": s.NewsHidden = v == "1"; break;
+        switch (k) { case "game": s.GamePath = v; break; case "modsOn": s.ModsOn = v == "1"; break; case "backup": s.BackupSaves = v == "1"; break; case "tuneOn": s.TuneOn = v == "1"; break; case "menuOn": s.MenuOn = v == "1"; break; case "newsHidden": s.NewsHidden = v == "1"; break; case "lang": s.Lang = n < 0 || n > 2 ? 0 : n; break;
           case "cap": s.Tune.FrameCap = n; break; case "shadow": s.Tune.Shadow = n; break; case "mirrors": s.Tune.Mirrors = n; break; case "lights": s.Tune.Lights = n; break; case "vsyncOff": s.Tune.VsyncOff = v == "1"; break; } } } catch (IOException) { } catch (UnauthorizedAccessException) { }
       return s;
     }
     public void Save() {
-      try { Directory.CreateDirectory(Path.GetDirectoryName(File_)); File.WriteAllLines(File_, new[] { "game=" + GamePath, "modsOn=" + (ModsOn ? 1 : 0), "backup=" + (BackupSaves ? 1 : 0), "tuneOn=" + (TuneOn ? 1 : 0), "menuOn=" + (MenuOn ? 1 : 0), "newsHidden=" + (NewsHidden ? 1 : 0), "cap=" + Tune.FrameCap, "shadow=" + Tune.Shadow, "mirrors=" + Tune.Mirrors, "lights=" + Tune.Lights, "vsyncOff=" + (Tune.VsyncOff ? 1 : 0) }); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+      try { Directory.CreateDirectory(Path.GetDirectoryName(File_)); File.WriteAllLines(File_, new[] { "game=" + GamePath, "modsOn=" + (ModsOn ? 1 : 0), "backup=" + (BackupSaves ? 1 : 0), "tuneOn=" + (TuneOn ? 1 : 0), "menuOn=" + (MenuOn ? 1 : 0), "newsHidden=" + (NewsHidden ? 1 : 0), "lang=" + Lang, "cap=" + Tune.FrameCap, "shadow=" + Tune.Shadow, "mirrors=" + Tune.Mirrors, "lights=" + Tune.Lights, "vsyncOff=" + (Tune.VsyncOff ? 1 : 0) }); } catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
   }
 
@@ -54,8 +54,8 @@ namespace Glovebox {
   }
 
   public class Garage {
-    public readonly string Game; public Func<string, Stream> Resource; public Func<bool> Running = GameRunning; public string Documents;
-    public Garage(string game, Func<string, Stream> resource) { Game = game; Resource = resource; Documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments); }
+    public readonly string Game; public Func<bool> Running = GameRunning; public string Documents;
+    public Garage(string game, string pack) { Game = game; PackFile = pack; Documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments); }
     string P(params string[] a) { return Path.Combine(new[] { Game }.Concat(a).ToArray()); }
     public string Bep { get { return P("BepInEx"); } } public string Plugins { get { return P("BepInEx", "plugins"); } }
     string Off { get { return P("BepInEx", "glovebox", "off"); } } string Removed { get { return P("BepInEx", "glovebox", "removed"); } } string Records { get { return P("BepInEx", "glovebox", "records"); } }
@@ -71,22 +71,21 @@ namespace Glovebox {
     public static bool Counts(bool window, double age, double gone) { return window || age < StartTime || gone < Leftover; }
     public static bool GameRunning() { try { bool any = false, window = false; double age = double.MaxValue; foreach (var p in Process.GetProcessesByName("TheLongDrive")) using (p) { if (stone.Contains(p.Id) || Gone(p)) continue; any = true; try { if (p.MainWindowHandle != IntPtr.Zero) window = true; age = Math.Min(age, (DateTime.Now - p.StartTime).TotalSeconds); } catch (InvalidOperationException) { } catch (System.ComponentModel.Win32Exception) { window = true; } } if (!any || window) { noWindow = DateTime.MaxValue; seen = window; return any; } if (noWindow == DateTime.MaxValue) noWindow = DateTime.Now; return Counts(false, age, seen ? (DateTime.Now - noWindow).TotalSeconds : double.MaxValue); } catch (InvalidOperationException) { return false; } }
     // Ends what's left of a game that has already closed, so Steam can start it again.
-    public static void EndLeftover() { if (!GameRunning()) EndAll(false); }
+    public static void EndLeftover() { if (!GameRunning()) EndAll(); }
     static readonly HashSet<int> stone = new HashSet<int>();     // processes Windows itself can't end
     static bool Gone(Process p) { try { return p.HasExited; } catch (InvalidOperationException) { return true; } catch (System.ComponentModel.Win32Exception) { return false; } }
     static List<int> Left() { var l = new List<int>(); foreach (var p in Process.GetProcessesByName("TheLongDrive")) using (p) if (!stone.Contains(p.Id) && !Gone(p)) l.Add(p.Id); return l; }
-    // Force close: asks Windows to end it, then ends it together with everything it started, and looks whether it's really gone. As administrator, Windows asks first.
-    public static bool EndAll(bool admin) {
+    // Force close: ends what's left of the game and looks whether it's really gone.
+    public static bool EndAll() {
       for (int go = 0; go < 3; go++) { foreach (int id in Left()) try { using (var p = Process.GetProcessById(id)) { p.Kill(); p.WaitForExit(1500); } } catch (ArgumentException) { } catch (InvalidOperationException) { } catch (System.ComponentModel.Win32Exception) { } if (Left().Count == 0) return true; }
-      try { var k = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "taskkill.exe"), "/F /T /IM TheLongDrive.exe") { UseShellExecute = admin, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden }; if (admin) k.Verb = "runas"; using (var t = Process.Start(k)) if (t != null) t.WaitForExit(8000); } catch (System.ComponentModel.Win32Exception) { } catch (InvalidOperationException) { }
-      for (int i = 0; i < 12 && Left().Count > 0; i++) Thread.Sleep(250); var left = Left(); if (admin) foreach (int id in left) stone.Add(id); return left.Count == 0;
+      for (int i = 0; i < 12 && Left().Count > 0; i++) Thread.Sleep(250); var left = Left(); foreach (int id in left) stone.Add(id); return left.Count == 0;
     }
-    public Func<bool, bool> ForceEnd = EndAll;
+    public Func<bool> ForceEnd = EndAll;
     public Action Tidy = EndLeftover;
     // Asks the game to quit the way its own Quit button does. With force it's ended on the spot. False when there was no window to ask.
     public Func<bool, bool> CloseGame = CloseRunning;
     [System.Runtime.InteropServices.DllImport("user32.dll", SetLastError = true)] static extern bool PostMessage(IntPtr window, uint message, IntPtr a, IntPtr b);
-    public static bool CloseRunning(bool force) { if (force) return EndAll(false); bool asked = false; try { foreach (var p in Process.GetProcessesByName("TheLongDrive")) using (p) { try { if (p.MainWindowHandle != IntPtr.Zero) asked |= PostMessage(p.MainWindowHandle, 0x10, IntPtr.Zero, IntPtr.Zero); } catch (InvalidOperationException) { asked = true; } catch (System.ComponentModel.Win32Exception) { } } } catch (InvalidOperationException) { } return asked; }
+    public static bool CloseRunning(bool force) { if (force) return EndAll(); bool asked = false; try { foreach (var p in Process.GetProcessesByName("TheLongDrive")) using (p) { try { if (p.MainWindowHandle != IntPtr.Zero) asked |= PostMessage(p.MainWindowHandle, 0x10, IntPtr.Zero, IntPtr.Zero); } catch (InvalidOperationException) { asked = true; } catch (System.ComponentModel.Win32Exception) { } } } catch (InvalidOperationException) { } return asked; }
     void MustBeParked() { if (Running()) throw new UserError("The game is running. Close it first, then try again."); }
 
     public Engine Engine { get {
@@ -107,9 +106,19 @@ namespace Glovebox {
       if (!f.StartsWith(r, StringComparison.OrdinalIgnoreCase)) throw new UserError("That file tries to write outside the game folder, so it was not installed."); return f; }
     static void Put(ZipArchiveEntry e, string dest) { Directory.CreateDirectory(Path.GetDirectoryName(dest)); using (var i = e.Open()) using (var o = File.Create(dest)) i.CopyTo(o); }
 
+    // The loader for the old version of the game isn't inside Glovebox. It's its own file in Glovebox's GitHub repository, fetched when somebody sets up mods for the old game.
+    // This is the only file that's accepted: its checksum is written here.
+    public const string PackUrl = "https://raw.githubusercontent.com/" + Updater.Repo + "/main/download/old-game-loader-1.zip", PackSha = "da011f88b457395dccd2c8c5f23b1b3fefee06e3e5a8c104c7855575233bc5e8"; public string PackFile = "";
+    static string Sha(string f) { using (var sha = SHA256.Create()) using (var s = File.OpenRead(f)) return BitConverter.ToString(sha.ComputeHash(s)).Replace("-", "").ToLowerInvariant(); }
+    public bool HasPack { get { try { return PackFile != "" && File.Exists(PackFile) && Sha(PackFile) == PackSha; } catch (IOException) { return false; } } }
+    Stream Packed(string name) {
+      if (!HasPack) { Directory.CreateDirectory(Path.GetDirectoryName(PackFile)); string part = PackFile + ".part"; try { Fetch(PackUrl, part); if (Sha(part) != PackSha) throw new UserError("The download didn't match what was published, so nothing was changed. Try again in a minute."); if (File.Exists(PackFile)) File.Delete(PackFile); File.Move(part, PackFile); } finally { if (File.Exists(part)) File.Delete(part); } }
+      using (var z = ZipFile.OpenRead(PackFile)) using (var i = z.GetEntry(name).Open()) { var m = new MemoryStream(); i.CopyTo(m); m.Position = 0; return m; }
+    }
+
     public void InstallLoader() {
       MustBeParked(); if (Engine != Glovebox.Engine.Unity) throw new UserError("This game version can't use the mod loader. Switch to the beta branch in Steam first.");
-      using (var s = Resource("bepinex.zip")) using (var z = new ZipArchive(s, ZipArchiveMode.Read)) foreach (var e in z.Entries) { if (e.FullName.EndsWith("/")) continue; if (e.FullName == "changelog.txt") continue; Put(e, Inside(Game, e.FullName)); }
+      using (var s = Packed("bepinex.zip")) using (var z = new ZipArchive(s, ZipArchiveMode.Read)) foreach (var e in z.Entries) { if (e.FullName.EndsWith("/")) continue; if (e.FullName == "changelog.txt") continue; Put(e, Inside(Game, e.FullName)); }
       Directory.CreateDirectory(Plugins); Directory.CreateDirectory(P("BepInEx", "config")); BuiltIn(TuneKey, true); BuiltIn(MenuKey, true);
     }
     // Takes out the loader itself and leaves mods and their settings on disk, so putting it back restores everything.
@@ -120,9 +129,9 @@ namespace Glovebox {
     }
     public bool ModsOn { get { string f = P("doorstop_config.ini"); return File.Exists(f) && Regex.IsMatch(File.ReadAllText(f), @"(?im)^\s*enabled\s*=\s*true"); } }
 
-    void BuiltIn(string key, bool on) { string d = Path.Combine(Plugins, key); if (!on) { if (File.Exists(d)) File.Delete(d); return; } using (var i = Resource(key)) { var ms = new MemoryStream(); i.CopyTo(ms); var b = ms.ToArray(); if (File.Exists(d) && File.ReadAllBytes(d).SequenceEqual(b)) return; Directory.CreateDirectory(Plugins); File.WriteAllBytes(d, b); } }
+    void BuiltIn(string key, bool on) { string d = Path.Combine(Plugins, key); if (!on) { if (File.Exists(d)) File.Delete(d); return; } if (File.Exists(d) && !HasPack) return; using (var i = Packed(key)) { var ms = new MemoryStream(); i.CopyTo(ms); var b = ms.ToArray(); if (File.Exists(d) && File.ReadAllBytes(d).SequenceEqual(b)) return; Directory.CreateDirectory(Plugins); File.WriteAllBytes(d, b); } }
     public void WriteMenu(bool on) { if (Loader == LoaderState.Ready) BuiltIn(MenuKey, on); }
-    static void Download(string url, string to) { ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072; try { using (var w = new WebClient()) { w.Headers[HttpRequestHeader.UserAgent] = "Glovebox"; w.DownloadFile(url, to); } } catch (WebException) { throw new UserError("Couldn't download RevaMP. Check your internet connection and try again, or get the .zip from its GitHub page and drop it here."); } }
+    static void Download(string url, string to) { ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072; try { using (var w = new WebClient()) { w.Headers[HttpRequestHeader.UserAgent] = "Glovebox"; w.DownloadFile(url, to); } } catch (WebException) { throw new UserError("The download didn't finish. Check your internet connection and try again."); } }
     // Downloads RevaMP from its own release page and refuses anything that isn't exactly the published file.
     public string InstallRevamp() {
       MustBeParked(); if (Loader != LoaderState.Ready) throw new UserError("Install the mod loader first. It's one click on the Play page."); string dir = Path.Combine(Path.GetTempPath(), "Glovebox-" + Guid.NewGuid().ToString("N")), f = Path.Combine(dir, "TLD-RevaMP-" + RevampVersion + ".zip"); Directory.CreateDirectory(dir);
@@ -138,9 +147,8 @@ namespace Glovebox {
     // ---- mods ----
     public static void Inspect(Stream dll, out string name, out string ver, out string guid, out bool tldLoader) {
       name = ver = guid = null; tldLoader = false;
-      try { using (var m = ModuleDefinition.ReadModule(dll)) { tldLoader = m.AssemblyReferences.Any(r => r.Name.StartsWith("TLDLoader", StringComparison.OrdinalIgnoreCase));
-        foreach (var t in m.GetTypes()) foreach (var a in t.CustomAttributes) if (a.AttributeType.Name == "BepInPlugin" && a.ConstructorArguments.Count >= 3) { guid = a.ConstructorArguments[0].Value as string; name = a.ConstructorArguments[1].Value as string; ver = a.ConstructorArguments[2].Value as string; return; } } }
-      catch (BadImageFormatException) { } catch (AssemblyResolutionException) { } catch (InvalidOperationException) { } catch (ArgumentException) { } catch (NotSupportedException) { } catch (IndexOutOfRangeException) { } catch (EndOfStreamException) { }
+      try { var ms = new MemoryStream(); dll.CopyTo(ms); var m = new ModFile(ms.ToArray()); tldLoader = m.Uses.Any(r => r.StartsWith("TLDLoader", StringComparison.OrdinalIgnoreCase)); guid = m.Guid; name = m.Name; ver = m.Version; }
+      catch (BadImageFormatException) { } catch (ArgumentException) { } catch (IndexOutOfRangeException) { }
     }
     static IEnumerable<string> Dlls(string path) { if (File.Exists(path)) return path.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ? new[] { path } : new string[0]; return Directory.Exists(path) ? Directory.GetFiles(path, "*.dll", SearchOption.AllDirectories).OrderBy(x => x, StringComparer.OrdinalIgnoreCase) : Enumerable.Empty<string>(); }
     static bool Exists(string p) { return File.Exists(p) || Directory.Exists(p); }

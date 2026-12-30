@@ -1,5 +1,11 @@
 # What's new
 
+## 1.9, December 30, 2026
+
+- The Glovebox app is less than half the size and has no other programs packed inside, which is what some antivirus programs didn't like. The mod loader for the old version of the game is its own download now, fetched when you set up mods there.
+- Force close no longer asks for administrator rights.
+- The app is in Russian on a Russian computer. Pick the language in Settings.
+
 ## 1.8, December 29, 2026
 
 - The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.

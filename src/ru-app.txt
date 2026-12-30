@@ -1,0 +1,250 @@
+# The app's own texts in Russian. English, a tab, the translation. %s and %d stand for anything. Texts that aren't here stay English.
+Mods	Моды
+Settings	Настройки
+What's new	Что нового
+Game version	Версия игры
+Quit	Выход
+Play	Играть
+Find my game	Найти игру
+Closing	Закрываю
+Close game	Закрыть игру
+Repair mods	Починить моды
+Set up mods	Поставить моды
+Update to %s	Обновить до %s
+Game not found	Игра не найдена
+Closing the game	Закрываю игру
+The game is running	Игра запущена
+Waiting for Steam. If you cancelled, press Play again.	Жду Steam. Если вы отменили запуск, нажмите «Играть» ещё раз.
+Main version	Основная версия
+%s, Glovebox is off	%s, Glovebox выключен
+%s, 1 mod on	%s, модов включено: 1
+%s, %d mods on	%s, модов включено: %d
+%s, mods off	%s, моды выключены
+Drop to add mods	Отпустите, чтобы добавить моды
+Close	Закрыть
+Cancel	Отмена
+Open	Открыть
+Undo	Вернуть
+Find	Найти
+Change	Сменить
+Wait	Подождать
+Later	Позже
+Not now	Не сейчас
+On	Вкл
+Off	Выкл
+Try again	Ещё раз
+Install	Установить
+Installing	Устанавливаю
+Remove	Удалить
+Removing	Удаляю
+Repair	Починить
+Repairing	Чиню
+Update	Обновить
+Updating	Обновляю
+Checking	Проверяю
+Downloading	Скачиваю
+Adding	Добавляю
+Starting	Запускаю
+Setting up	Настраиваю
+# first start
+Where's the game?	Где игра?
+Glovebox couldn't find The Long Drive in your Steam libraries. Pick the folder that has TheLongDrive.exe in it.	Glovebox не нашёл The Long Drive в ваших библиотеках Steam. Выберите папку, где лежит TheLongDrive.exe.
+Game files are missing	Не хватает файлов игры
+In Steam, right-click The Long Drive, choose Properties, then Installed Files, and verify the files. Then come back.	В Steam щёлкните правой кнопкой по The Long Drive, откройте «Свойства», затем «Установленные файлы» и проверьте целостность. Потом возвращайтесь.
+Ready to drive	Можно ехать
+Glovebox adds doors you pull by hand, windows that roll, gloveboxes that hold things, crash damage, better FPS and more. Press Play and it sets itself up. You can switch any of it off on the Mods page.	Glovebox добавляет двери, которые открываются рукой, опускающиеся стёкла, бардачки для вещей, повреждения при аварии, больше FPS и многое другое. Нажмите «Играть», и всё настроится само. Любую часть можно выключить на странице «Моды».
+Friends you play with need Glovebox too.	Друзьям, с которыми вы играете, тоже нужен Glovebox.
+Play the plain game	Играть без Glovebox
+The mods need a repair	Моды нужно починить
+Some files are missing. Your mods are safe.	Не хватает файлов. С вашими модами всё в порядке.
+Some files are missing.	Не хватает файлов.
+Play anyway	Всё равно играть
+One click adds BepInEx, which starts the mods for this version.	Одно нажатие добавит BepInEx, он запускает моды для этой версии.
+Play without mods	Играть без модов
+Point Glovebox at your game in Settings first.	Сначала укажите папку игры в настройках.
+Glovebox needs your game first	Сначала нужна игра
+The game isn't in that folder	В этой папке нет игры
+Pick the folder that has TheLongDrive.exe in it. In Steam, right-click the game, then choose Manage and Browse local files.	Выберите папку, где лежит TheLongDrive.exe. В Steam щёлкните правой кнопкой по игре и выберите «Управление», затем «Просмотреть локальные файлы».
+Pick the folder that has TheLongDrive.exe in it	Выберите папку, где лежит TheLongDrive.exe
+Found the game.	Игра найдена.
+Change the game version	Сменить версию игры
+Steam keeps the versions of the game:	Версии игры хранятся в Steam:
+new-test is the new game. The Glovebox mods are for this one.	new-test: новая игра. Моды Glovebox сделаны для неё.
+beta is the old multiplayer version. It has its own mods.	beta: старая версия с мультиплеером. У неё свои моды.
+In the window that opens, choose Game Versions & Betas and pick one. Worlds don't carry over between them.	В открывшемся окне выберите «Версии игры и бета-версии» и нужную версию. Миры между ними не переносятся.
+Open in Steam	Открыть в Steam
+# news, updates
+Hidden. Press What's new to see it again.	Скрыто. Чтобы вернуть, нажмите «Что нового».
+Glovebox couldn't reach GitHub, so there's no news to show.	Glovebox не смог связаться с GitHub, поэтому новостей нет.
+Update available	Есть обновление
+Glovebox %s is out.	Вышел Glovebox %s.
+You have %s.	У вас %s.
+It takes a few seconds, and your mods and settings stay.	Это займёт пару секунд, моды и настройки останутся.
+Update now	Обновить
+Updated to version %s.	Обновлено до версии %s.
+There's an update. Close the game and press Play to get it.	Есть обновление. Закройте игру и нажмите «Играть», чтобы его получить.
+You have the newest version.	У вас самая новая версия.
+%s and %s updated.	Обновлено: %s и %s.
+%s was updated.	%s: обновлено.
+%d mods were updated.	Обновлено модов: %d.
+Check for updates	Проверить обновления
+Glovebox looks for updates when it opens and when you press Play.	Glovebox ищет обновления при запуске и при нажатии «Играть».
+Version %s is out.	Вышла версия %s.
+Version not listed	Версия не указана
+Version not listed, runs through RevaMP	Версия не указана, работает через RevaMP
+Version %s, runs through RevaMP	Версия %s, работает через RevaMP
+Version %s	Версия %s
+# mods page
+Glovebox mods	Моды Glovebox
+Imported mods	Свои моды
+Nothing here yet. Press Import and pick a mod's .zip, or drop it on this window.	Здесь пока пусто. Нажмите «Импорт» и выберите .zip с модом или перетащите его в это окно.
+Glovebox couldn't reach GitHub. Check your internet connection, then try again.	Glovebox не смог связаться с GitHub. Проверьте интернет и попробуйте ещё раз.
+Couldn't reach GitHub. Check your internet connection and try again.	Не удалось связаться с GitHub. Проверьте интернет и попробуйте ещё раз.
+All off	Все выкл
+All on	Все вкл
+Get everything	Скачать всё
+Update all	Обновить всё
+Import	Импорт
+Open folder	Открыть папку
+You have all the mods, and they're up to date.	У вас все моды, и все новые.
+Added by you.	Добавлено вами.
+Set up mods first. It's one click and a small download.	Сначала поставьте моды. Это одно нажатие и небольшая загрузка.
+In-game menu	Меню в игре
+Spawn things, fly and fix cars. For the host, from the pause menu or F7.	Создавать вещи, летать и чинить машины. Для хоста: в меню паузы или F7.
+Multiplayer fix	Исправление мультиплеера
+Swaps in TLD RevaMP, built to keep cars and items in sync.	Ставит TLD RevaMP, с ним машины и вещи синхронны.
+Add mods	Добавить моды
+Check friend's code	Проверить код друга
+Copy my code	Скопировать мой код
+Install the mod loader first	Сначала поставьте загрузчик модов
+Mods need it to run. It takes a second.	Без него моды не работают. Это займёт секунду.
+Install mod loader	Поставить загрузчик
+That mod wasn't added	Мод не добавлен
+Some mods weren't added	Некоторые моды не добавлены
+%d mods added.	Добавлено модов: %d.
+%s added.	%s: добавлено.
+%s installed.	%s: установлено.
+%s updated.	%s: обновлено.
+%s removed.	%s: удалено.
+%s is up to date.	%s: самая новая версия.
+RevaMP is in	RevaMP установлен
+It replaces the game's own multiplayer. In a world, press F11 to host or join. Everyone you play with needs the same RevaMP version and the same mods, so send them Glovebox and swap codes at the bottom of this page.	Он заменяет мультиплеер игры. В мире нажмите F11, чтобы создать игру или зайти. Всем, с кем вы играете, нужны та же версия RevaMP и те же моды, поэтому отправьте им Glovebox и обменяйтесь кодами внизу этой страницы.
+Only the host can use the mod menu.	Меню модов доступно только хосту.
+Code copied. Send it to your friends.	Код скопирован. Отправьте его друзьям.
+Another program is using the clipboard. Try again.	Буфер обмена занят другой программой. Попробуйте ещё раз.
+Copy your friend's code first, then press this again. Codes start with GLOVE1.	Сначала скопируйте код друга и нажмите ещё раз. Коды начинаются с GLOVE1.
+You match	Всё совпадает
+You both have the same game files and the same mods.	У вас одинаковые файлы игры и одинаковые моды.
+You don't match yet	Пока не совпадает
+and %d more.	и ещё %d.
+You're missing %s	У вас нет: %s
+They're missing %s	У друга нет: %s
+Different versions of %s	Разные версии: %s
+Your copies of %s aren't identical. One of you should reinstall it.	%s: файлы отличаются. Одному из вас нужно переустановить этот мод.
+Your game files differ. One of you is on another branch, or only one of you has a patch such as Roadworthy.	Файлы игры отличаются. У одного из вас другая ветка или патч вроде Roadworthy.
+Some mod files couldn't be read. Close anything using them and try again.	Некоторые файлы модов не читаются. Закройте программы, которые ими пользуются, и попробуйте ещё раз.
+# closing
+Close the game?	Закрыть игру?
+Anything since the last save is lost. The game autosaves every few minutes, or press F6 in the game to save now.	Всё после последнего сохранения пропадёт. Игра сама сохраняется каждые несколько минут, или нажмите F6 в игре, чтобы сохранить сейчас.
+This version doesn't save when it closes. Save in the game first.	Эта версия не сохраняется при закрытии. Сначала сохранитесь в игре.
+If you're hosting, your friends are disconnected.	Если вы хост, друзей отключит.
+Keep playing	Играть дальше
+The game isn't closing	Игра не закрывается
+It may be busy or frozen. Force it to close? Anything you haven't saved is lost.	Возможно, она занята или зависла. Закрыть принудительно? Несохранённое пропадёт.
+Force close	Закрыть силой
+The game is closed.	Игра закрыта.
+Still there	Всё ещё работает
+Not even Windows can end it. Restart your PC before you play again.	Её не может закрыть даже Windows. Перезагрузите компьютер, прежде чем играть снова.
+Mods reported %d errors on that drive.	Моды сообщили об ошибках: %d.
+Mods reported %d or more errors on that drive.	Моды сообщили об ошибках: %d или больше.
+Mods reported %d error on that drive.	Моды сообщили об ошибках: %d.
+Open log	Открыть журнал
+Your saves couldn't be backed up this time. Starting anyway.	В этот раз не удалось сделать копию сохранений. Всё равно запускаю.
+Steam didn't open	Steam не открылся
+Start Steam yourself, then press Play again.	Запустите Steam сами и нажмите «Играть» ещё раз.
+# settings
+Game	Игра
+Lag fixes	Меньше лагов
+Language	Язык / Language
+Auto takes the language of your computer.	«Авто» берёт язык вашего компьютера.
+Auto	Авто
+Play with Glovebox	Играть с Glovebox
+Off starts the plain game. Your mods and settings stay.	Выкл: запускается обычная игра. Моды и настройки остаются.
+Play with mods	Играть с модами
+Off starts the plain game. Your mods stay where they are.	Выкл: запускается обычная игра. Моды остаются на месте.
+Game folder	Папка игры
+Not found yet.	Пока не найдена.
+Save backups	Копии сохранений
+Made each time you play. The newest ten are kept.	Делаются при каждом запуске. Хранятся последние десять.
+Mod loader	Загрузчик модов
+Not installed.	Не установлен.
+Remove the mod loader?	Удалить загрузчик модов?
+The game will start without mods. Your mods and their settings stay in the folder, so installing the loader again brings them back.	Игра будет запускаться без модов. Моды и их настройки останутся в папке, и если снова поставить загрузчик, они вернутся.
+Remove loader	Удалить загрузчик
+Keep it	Оставить
+Mod loader removed.	Загрузчик модов удалён.
+Mod loader repaired.	Загрузчик модов починен.
+Mod loader installed. You're ready to drive.	Загрузчик модов установлен. Можно ехать.
+Mod log	Журнал модов
+What your mods said last time you played.	Что моды сообщили в прошлый раз.
+No log yet	Журнала пока нет
+The log appears after you've played once with mods on.	Он появится, когда вы один раз сыграете с модами.
+Off, because RevaMP has its own.	Выкл: у RevaMP есть свои.
+Fewer mirror redraws, shorter shadows, VSync off.	Зеркала реже, тени короче, VSync выключен.
+Balanced	Баланс
+Most frames	Макс. кадров
+Frame cap	Предел кадров
+The most frames per second.	Больше кадров в секунду не будет.
+Turn on lag fixes to use this.	Работает, когда включено «Меньше лагов».
+Game's	Как в игре
+Saved. It takes effect next time you play.	Сохранено. Сработает при следующем запуске.
+The code, every mod, and how to make your own.	Код, все моды и как сделать свой.
+Credits	Авторы
+Fan-made, not from the game's developers.	Сделано фанатами, а не разработчиками игры.
+The Long Drive is made by Genesz. Glovebox includes none of its files.	The Long Drive сделал Genesz. В Glovebox нет файлов игры.
+Liberation Sans is under the SIL Open Font License. For the beta version: BepInEx by the BepInEx team, under the MIT license. It's a separate download. TLD RevaMP is by its own authors under GPL-3.0 and is downloaded from its GitHub page.	Liberation Sans: лицензия SIL Open Font License. Для версии beta: BepInEx от команды BepInEx, лицензия MIT. Он скачивается отдельно. TLD RevaMP сделан своими авторами, лицензия GPL-3.0, и скачивается со своей страницы на GitHub.
+# problems
+That didn't work	Не получилось
+Windows didn't allow a change in that folder. Close the game and Steam's file check, then try again.	Windows не разрешила менять эту папку. Закройте игру и проверку файлов в Steam и попробуйте ещё раз.
+A file is in use or the disk is full.	Файл занят или на диске нет места.
+There's nothing there yet.	Там пока ничего нет.
+The game is already running.	Игра уже запущена.
+The game is running. Close it first, then try again.	Игра запущена. Сначала закройте её и попробуйте ещё раз.
+The download didn't match the published RevaMP file, so it wasn't installed. Try again in a minute.	Скачанный файл не совпал с опубликованным RevaMP, поэтому он не установлен. Попробуйте через минуту.
+Glovebox couldn't find a mod inside that .zip. Check that you downloaded the mod itself and not its source code.	Glovebox не нашёл мод в этом .zip. Проверьте, что скачали сам мод, а не его исходный код.
+Install the mod loader first. It's one click on the Play page.	Сначала поставьте загрузчик модов. Это одно нажатие на главной странице.
+That .zip is damaged or isn't really a .zip. Try downloading it again.	Этот .zip повреждён или это вообще не .zip. Скачайте его ещё раз.
+That .zip is damaged or isn't really a .zip.	Этот .zip повреждён или это вообще не .zip.
+That .zip is empty.	Этот .zip пустой.
+That .zip unpacks to more than 2 GB, so Glovebox left it alone.	Этот .zip после распаковки больше 2 ГБ, поэтому Glovebox его не тронул.
+That .zip unpacks to more than 200 MB, so Glovebox left it alone.	Этот .zip после распаковки больше 200 МБ, поэтому Glovebox его не тронул.
+That code is incomplete. Ask your friend to copy it again.	Код неполный. Попросите друга скопировать его ещё раз.
+That file tries to write outside the game folder, so it was not installed.	Этот файл пытается писать за пределы папки игры, поэтому он не установлен.
+That isn't a Glovebox code. Ask your friend to press Copy my code and send you what it copies.	Это не код Glovebox. Попросите друга нажать «Скопировать мой код» и прислать то, что скопируется.
+This game version can't use the mod loader. Switch to the beta branch in Steam first.	С этой версией игры загрузчик модов не работает. Сначала переключитесь на ветку beta в Steam.
+Glovebox can install .zip and .dll mods. This is a %s	Glovebox ставит моды .zip и .dll. А это %s
+There is already a "%s" in that place. Remove one of them first.	Здесь уже есть «%s». Сначала удалите один из них.
+"%s" isn't a mod Glovebox recognises. It may be a helper file that belongs inside another mod.	«%s»: Glovebox не узнаёт этот мод. Возможно, это вспомогательный файл из другого мода.
+"%s" was made for the older TLDLoader. It needs TLD RevaMP to run here. Install RevaMP first, then add this again.	«%s» сделан для старого TLDLoader. Здесь ему нужен TLD RevaMP. Сначала поставьте RevaMP, потом добавьте мод снова.
+Glovebox needs to find your game first.	Сначала Glovebox должен найти игру.
+Mods for this version come as a .zip.	Моды для этой версии бывают в виде .zip.
+That mod's files on GitHub don't match its list, so nothing was changed. Whoever made it needs to publish it again.	Файлы мода на GitHub не совпадают со списком, поэтому ничего не изменилось. Автору нужно опубликовать его заново.
+The download didn't finish. Check your internet connection and try again.	Скачивание прервалось. Проверьте интернет и попробуйте ещё раз.
+The mod list had something unexpected in it. You may need a newer Glovebox.	В списке модов что-то непонятное. Возможно, нужен Glovebox новее.
+The mod loader had a file in an unexpected place, so nothing was changed.	Файл загрузчика оказался не там, где нужно, поэтому ничего не изменилось.
+There's no mod.gd in that .zip, so it isn't a mod for this version.	В этом .zip нет mod.gd, значит, это не мод для этой версии.
+Couldn't reach the update page. Check your internet connection and try again.	Не удалось открыть страницу обновлений. Проверьте интернет и попробуйте ещё раз.
+The download didn't finish. Try again in a minute.	Скачивание прервалось. Попробуйте через минуту.
+The download didn't match what was published, so nothing was changed. Try again in a minute.	Скачанный файл не совпал с опубликованным, поэтому ничего не изменилось. Попробуйте через минуту.
+The download isn't the version it says it is, so nothing was changed.	Скачалась не та версия, поэтому ничего не изменилось.
+The new version wouldn't start, so the old one was put back.	Новая версия не запустилась, поэтому вернулась старая.
+The update is too big.	Обновление слишком большое.
+The update page had something unexpected on it, so nothing was changed.	На странице обновлений что-то непонятное, поэтому ничего не изменилось.
+The update site isn't secure.	Сайт обновлений небезопасен.
+There's no update to install.	Обновлений нет.
+Windows won't let Glovebox change files in this folder. Move Glovebox.exe to your Desktop or Documents, then update again.	Windows не даёт Glovebox менять файлы в этой папке. Переместите Glovebox.exe на рабочий стол или в документы и обновитесь ещё раз.
+Glovebox is already open.	Glovebox уже открыт.
+Glovebox hit a problem:	В Glovebox произошла ошибка:
+Details are in	Подробности здесь:
+Unknown error	Неизвестная ошибка
+%s...	%s...
