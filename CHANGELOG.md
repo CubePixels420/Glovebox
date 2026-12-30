@@ -56,6 +56,7 @@
 - Saving a car works: the folder for it couldn't be made in the real game. It saves the car you look at, with everything that lies in it, and shows a picture of it in the list
 - The rocket launcher's sights stay in the middle in a car too, and aiming works from the first click
 - Your hands hold the machine pistol by its grip and handguard
+- Bar stools, wheels and other things with many parts no longer make the car they lie in stop dead or shake
 
 ## 1.7, December 29, 2026
 

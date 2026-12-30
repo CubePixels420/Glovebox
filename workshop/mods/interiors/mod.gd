@@ -4,6 +4,7 @@ extends Node
 const CAR := "res://addons/tld_items/tld_car.gd"
 const Parts := preload("parts.gd")
 const Steps := preload("steps.gd")
+const Loads := preload("loads.gd")
 
 var glovebox: Node
 var opts := { gloveboxes = true, windows = true, seats = true }
@@ -25,6 +26,11 @@ func _ready() -> void:
 	add_child(s)
 
 func car_added(car: Node) -> void:
+	if car is RigidBody3D and not car.has_node(^"GloveboxLoads"):
+		var g := Loads.new()
+		g.name = "GloveboxLoads"
+		g.car = car
+		car.add_child(g)
 	var got: Dictionary = Parts.fit(car, opts)
 	glovebox.once(str(got), "%s: %s" % [str(car.get("kind")) if "kind" in car else "starter car", got])
 	if str(car.get("kind")) == "bus02_full":
@@ -33,8 +39,15 @@ func car_added(car: Node) -> void:
 			Steps.add(car)
 
 func _added(n: Node) -> void:
+	if n is RigidBody3D and str(n.name).begins_with("barnelenne"):
+		_stool.call_deferred(n)
 	if n.has_signal(&"dropped") and "held" in n and n.has_method("pick_up"):
 		n.connect(&"dropped", _dropped)
+
+func _stool(b: Variant) -> void:
+	await get_tree().physics_frame
+	if is_instance_valid(b):
+		Loads.simpler(b)
 
 # Something let go of at an open glovebox goes in.
 func _dropped(b: RigidBody3D) -> void:
