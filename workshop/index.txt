@@ -106,6 +106,11 @@ file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec65244
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
+mod	locks	1.0	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. Whoever locked it has the key, everybody else stays out.
+part	locks
+file	locks	locks.gd	da5e233bdca44661e1e117f061153f1960d5a8842b8631205dca46a230f43ed1	13431
+file	locks	mod.gd	aab62246228779e7ff5b7a817831c4abe4eaf04185289e1507dca80ff07034ec	675
+file	locks	mod.txt	df333842a89e1f81d9ade0dce717cc08ec9592d287f091343b3c2f606e8e13e2	251
 mod	loose-guns	1.1	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
@@ -236,6 +241,7 @@ change	1.8, December 29, 2026	Turbo and supercharger: real recordings now, three
 change	1.8, December 29, 2026	The supercharger's whine is lower and deeper.
 change	1.8, December 29, 2026	New: farmers drive along the road now. They stop for nobody. Spin one out by hitting the side of his back end, or get in front and brake. When his car stands still he gets out and fights you. Win and the car and his stuff are yours. How often: settings, World page. Tools, Send a farmer calls one.
 change	1.8, December 29, 2026	New: dust storms. Brown haze, blowing sand and howling wind outside. Shut the car door and it's calm: no dust in the air, and only sand ticking on the metal. How often: settings, World page. Tools, Dust storm starts or ends one.
+change	1.8, December 29, 2026	New: door locks on every car. A keyhole by the handle outside, a knob under the window inside. The driver's one locks all doors. Whoever locked it has the key. From inside the handle always opens.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
