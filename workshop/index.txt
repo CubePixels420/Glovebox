@@ -1,14 +1,14 @@
 glovebox-workshop	1
-core	1.8.10
+core	1.8.11
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	7f75026217a2321e533f0bbf178d58dde7e6439ec674126d8621490a9e9ac5ce	8823
+corefile	core	glovebox/loader.gd	bd83b23d723f42a90c9d056a0c4cb8381530e8aee3975339d549fc7531a76530	8823
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	8f1c41d641d49dcb99a70e982d6de77ea0ab79a16996c9607820e310c444aab7	74003
+corefile	core	glovebox/ru.txt	0847700a2d2d8e744de77cc2bcc2fbc6ac13790eab3318bb5aa9dc76b5cc3d12	76905
 corefile	core	glovebox/share.gd	51f719f0217e13e2a04109cd4216f96f8e0a9a8a102a290e41812c8a62da5a0a	12652
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
@@ -197,6 +197,20 @@ mod	mirrors	1.3	Mirrors and visors	CubePixels420	The rear-view mirror turns to t
 part	mirrors
 file	mirrors	mod.gd	a06f249bd0f9a98c82d7a43615b60d7fbbf61611983ab339e0330b42f93a2d77	6230
 file	mirrors	mod.txt	791865a545c35161e462ea52fe4fc567f2c01ef20fa204d1bab9b00406b44919	157
+mod	nos	1.0	NOS	CubePixels420	A nitrous bottle for the floor on the passenger side of any car. Turn the valve: it purges through the hood, and from then on it blows in when you floor it. More power, and more revs in every gear. It lasts about two minutes flat out. Fill it up again with a refill tank.
+part	nos
+file	nos	bottle.glb	981c88c1387a5dc38dad6ffb9798dfadc526cfe43e0812882c97b356a98a64f3	174992
+file	nos	bottle.png	98eb3ee3e2562f8790dfcb42853b8bc079bb3539703e6704ddaa95635c5bb862	49506
+file	nos	flow.ogg	1ea100e0439d33ba2b21049a8281ae09994be799c4a86e55e47f7722a79d1172	20390
+file	nos	look.gd	4e484e7a092108c51ca65b413042e3b0b1f1339a795a9fd9981b7c737e598462	3764
+file	nos	mod.gd	76dbc244577c29cff2ff76d12efbed97465d3ce70c7f1064399b3d4e3880f8c8	3693
+file	nos	mod.txt	c5acd35133b0a90566096a0eac26e7ca87cc55ca120d4aefe81aaa349816f397	329
+file	nos	place.gd	a15797e1085c9313bd8b872ff32e4cde743b87510eb47f307ec1ba2135e68e28	7845
+file	nos	purge.ogg	92bfb6abab88fa75df44e7b55945d0dee7e954e796a4bd881ba1a18f3a1dd85d	28634
+file	nos	rig.gd	4c8ad91ea4e62cfaa6a9d2e140b53b5f38801af515d8da255e8517c7f784a943	14764
+file	nos	tank.gd	7e6a5bb61e1d4aabd3692d239232911574d23498203300f72f7e4924d27378ce	5376
+file	nos	tank.glb	b5d325dca606c007e5019fd4b5d1f23ce5904f080e57c1169312603a067cf37b	106556
+file	nos	tank.png	3596351230151412fc2e5f22d4f13a0474834e1b6225580e246c14025220a7df	44249
 mod	peel	1.5	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
 file	peel	body.gd	c6e8bb5c1681a7aeda5c554f0fdf560bfde8ad4277a973bcf759f4b3a4bdfb41	6178
 file	peel	car.gd	b1df27e96699b30508dff7d975e344ab38589088da54a221c6e620e4ba9101ab	15059
@@ -328,6 +342,12 @@ part	world
 file	world	mod.gd	f6ec14f776b7e25d9e74594593e9ff5152aac190aae7dbd1a2896e171aa81c65	4415
 file	world	mod.txt	6810e1e61bde969c3c404456de70d1d3a6706f4bb561e0fe980ac125d8789b33	285
 file	world	sets.gd	7a21f819e2bb3c74a6d33b23cc48c006d644dee35811bd58c065aa610d9288ea	8548
+change	1.9.1, December 30, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
+change	1.9.1, December 30, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.
+change	1.9.1, December 30, 2026	The Glovebox app is less than half the size and has no other programs packed inside, which is what some antivirus programs didn't like. The mod loader for the old version of the game is its own download now, fetched when you set up mods there.
+change	1.9.1, December 30, 2026	Force close no longer asks for administrator rights.
+change	1.9.1, December 30, 2026	The app is in Russian on a Russian computer. Pick the language in Settings.
+change	1.9.1, December 30, 2026	New: NOS. Put the bottle on the floor on the passenger side of any car and turn the valve: it purges through the hood. Then it gives more power and more revs in every gear when you floor it, for about two minutes. Fill it up again with a nitrous refill tank.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

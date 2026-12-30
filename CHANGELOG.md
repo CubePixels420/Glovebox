@@ -7,6 +7,7 @@
 - The Glovebox app is less than half the size and has no other programs packed inside, which is what some antivirus programs didn't like. The mod loader for the old version of the game is its own download now, fetched when you set up mods there.
 - Force close no longer asks for administrator rights.
 - The app is in Russian on a Russian computer. Pick the language in Settings.
+- New: NOS. Put the bottle on the floor on the passenger side of any car and turn the valve: it purges through the hood. Then it gives more power and more revs in every gear when you floor it, for about two minutes. Fill it up again with a nitrous refill tank.
 
 ## 1.8, December 29, 2026
 
