@@ -48,11 +48,11 @@ file	driver-bot	pilot.gd	88b5c5ff8d60381f4d1b5ac5d7bacb9a19cf2625eed0fd9ab9c28d0
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	4121019d3657bf8b0a11423988c90eccdfd1262abc2f330657378f0cc9d38650	7232
-mod	farmers	1.0	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
+mod	farmers	1.1	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
 part	farmers
-file	farmers	man.gd	d85f1f867235fe91a2bcc4c5d5694bd3ed5d5fef05b90e197138ab9ba19ba3a4	5002
-file	farmers	mod.gd	7602cf35be9ce645fd5c5e1abc0c43f187330afa5c2f5ab6769846bba22a33d0	13302
-file	farmers	mod.txt	2997c253dd735c5f5191e4de785814b6259b2202049d36d80ba537285fb8a7b9	393
+file	farmers	man.gd	87588f12ed9431d1a604badf8f6d4302251d9a44dcef465475d4d265c1ee4a9b	12029
+file	farmers	mod.gd	60a2248872b7eba51a87c42e600a58478856eb1f2776c2f13fadfde867118158	22634
+file	farmers	mod.txt	ed9dda757fb971e0572ed27a91eaca9ae6dd39ac44fdd5ac703cb29d2200bda9	393
 file	farmers	wheel.gd	3554bd29d142add5e0b46de4e1e9e99bd42553340a0d10998e2131d9d3213211	2692
 mod	fast-parts	3.0	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
@@ -276,6 +276,7 @@ change	1.8, December 29, 2026	Turbos: four different blow-off valves (red, blue,
 change	1.8, December 29, 2026	RV: the awning has worn cloth, its switch sits on the light panel inside and the one outside is gone, and the roof hatch has a proper lid. Supercharger: a new whine, cut from a real one, with its roar and air. Take the blow-off valve off a turbo and it goes stu-tu-tu-tu.
 change	1.8, December 29, 2026	Glovebox's menu, items, tools and messages are in Russian on a Russian computer. Pick Auto, English or Russian in the menu's settings.
 change	1.8, December 29, 2026	Locked cars can't be opened, or lose their doors, from outside any more: shoot the lock, or break the windshield and climb in. Bullets go through car windows both ways and pop tires: a flat one drags and grips less until you change the wheel or tire. Dust storms are far thicker, darker, faster and louder, and push your car about. How strong is on the World page.
+change	1.8, December 29, 2026	Farmers drive all kinds of cars now, with things in the trunk. They come past when you stand still by the road as well. Sit in a car and an angry one runs round to your door and opens it, unless it's locked. Shoot out his tires and he slows down, two and he gets out.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

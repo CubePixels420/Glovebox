@@ -19,6 +19,7 @@ var Wheel: GDScript
 var Loot: GDScript
 var rows: Array[Dictionary] = []     # { car, man, pilot, full, used, speed }
 var _next := 1500.0          # metres to drive until the next one
+var _pass := 90.0            # seconds until one comes by when you stay in one place
 var _was := {}
 var _t := 0.0
 var _load: Array = []
@@ -36,7 +37,7 @@ func _ready() -> void:
 		return
 	Man.take_over_path(MAN_SCRIPT)
 	Loot = load(LOOT) as GDScript if ResourceLoader.exists(LOOT) else null
-	glovebox.add_slider("world/farmers", "Farmers on the road", "How often one drives along the road near you. 1 is every few minutes of driving, 0 is never.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, PAGE)
+	glovebox.add_slider("world/farmers", "Farmers on the road", "How often one drives along the road near you, also when you stay in one place. 1 is every few minutes, 0 is never.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, PAGE)
 	glovebox.add_tool("Send a farmer", func() -> void: _toast("He's on his way." if send(true) else "There's no room on the road here. Try again a bit further on."), "Puts a farmer in a car on the road ahead of you. Only the host can.")
 	var saves := get_node_or_null(^"/root/Saves")
 	if saves:
@@ -45,6 +46,44 @@ func _ready() -> void:
 			var l: Variant = extra.get(KEY, [])
 			_load = (l as Array).duplicate(true) if l is Array else []
 			_load_t = 40.0)
+
+	if _net():
+		_net().connect(&"big_message", _heard)
+
+# He bangs on a door that's locked. Everybody hears it.
+const BANG := "glovebox_bang"
+var _bang_snd: AudioStreamPlayer3D
+func bang(car: Node3D, at: Vector3) -> void:
+	_bang_here(car, at)
+	if _online():
+		_net().call("send_big", 0, BANG, [str(get_tree().current_scene.get_path_to(car)), at])
+
+func _heard(sender: int, kind: String, value: Variant) -> void:
+	if kind != BANG or sender != 1 or not value is Array or value.size() != 2 or not value[0] is String or not value[1] is Vector3 or get_tree().current_scene == null:
+		return
+	var c := get_tree().current_scene.get_node_or_null(NodePath(value[0])) as Vehicle
+	if c:
+		_bang_here(c, value[1])
+
+func _bang_here(car: Node3D, at: Vector3) -> void:
+	const S := "res://assets/shared/sounds/collide06.ogg"
+	if not ResourceLoader.exists(S):
+		return
+	if not is_instance_valid(_bang_snd):
+		_bang_snd = AudioStreamPlayer3D.new()
+		_bang_snd.stream = load(S)
+		_bang_snd.unit_size = 5.0
+		_bang_snd.max_distance = 60.0
+		_bang_snd.max_polyphony = 3
+		if AudioServer.get_bus_index(&"Effects") >= 0:
+			_bang_snd.bus = &"Effects"
+		add_child(_bang_snd)
+	_bang_snd.global_position = car.to_global(at)
+	_bang_snd.pitch_scale = randf_range(0.6, 0.8)
+	_bang_snd.play()
+	# The car gives a little, for whoever's game moves it.
+	if car.get("_remote") != true and not (car as RigidBody3D).freeze and (car as RigidBody3D).linear_velocity.length() < 1.0:
+		(car as RigidBody3D).apply_impulse(car.global_basis.x * -signf(at.x) * minf((car as RigidBody3D).mass * 0.08, 120.0), car.global_basis * at)
 
 func _toast(t: String) -> void:
 	get_node(^"/root/Core").call("toast", t)
@@ -93,6 +132,13 @@ func _process(dt: float) -> void:
 			_next -= went
 	if _next <= 0.0 and often > 0.0:
 		_next = randf_range(2500.0, 6000.0) / often if send(false) else 300.0
+	# Whoever stays by the road sees one go by now and then.
+	if _resting().is_empty():
+		_pass = maxf(_pass, 45.0)
+	else:
+		_pass -= 0.5
+		if _pass <= 0.0 and often > 0.0:
+			_pass = randf_range(120.0, 300.0) / often if send_past() else 15.0
 
 # ---------- on the road ----------
 
@@ -143,6 +189,45 @@ func send(now: bool) -> bool:
 		return _put(xf, speed)
 	return false
 
+# Players who stand still or walk about, not too far from the road.
+func _resting() -> Array[Node3D]:
+	return _players().filter(func(p: Node3D) -> bool:
+		if _moving(p).length() > 6.0:
+			return false
+		var w := FloatingOrigin.to_world_of(p, p.global_position)
+		var l := _line(_along(w, int(p.get_instance_id())))
+		return Vector2(l[0].x - w.x, l[0].z - w.z).length() < 60.0)
+
+# One who comes from far down the road and drives on past, from either side.
+func send_past() -> bool:
+	if rows.filter(func(r: Dictionary) -> bool: return is_instance_valid(r.man) and r.man.at_wheel()).size() >= MOST:
+		return false
+	var who := _resting()
+	if who.is_empty():
+		return false
+	var p: Node3D = who.pick_random()
+	var s := _along(FloatingOrigin.to_world_of(p, p.global_position), int(p.get_instance_id()))
+	var first := 1.0 if randf() < 0.5 else -1.0
+	var seen: Variant = null
+	for way: float in [first, -first]:
+		for d: float in [420.0, 390.0, 360.0, 330.0, 300.0]:
+			var xf: Variant = _spot(s - way * d, way, p)
+			if xf == null or _players().any(func(q: Node3D) -> bool: return q.global_position.distance_to((xf as Transform3D).origin) < 280.0):
+				continue
+			if _hidden(xf):
+				return _put(xf, randf_range(50.0, 80.0))
+			if seen == null:
+				seen = xf
+	return _put(seen, randf_range(50.0, 80.0)) if seen != null else false
+
+# Behind a hill or a house for everybody.
+func _hidden(xf: Transform3D) -> bool:
+	for p in _players():
+		var eye := p.global_position + Vector3.UP * 1.6
+		if p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(eye, xf.origin + Vector3.UP * 0.8, Layers.WORLD)).is_empty():
+			return false
+	return true
+
 # A place in his lane with solid ground under it and nothing in the way.
 func _spot(s: float, way: float, p: Node3D) -> Variant:
 	var l := _line(s)
@@ -166,14 +251,21 @@ func _spot(s: float, way: float, p: Node3D) -> Variant:
 		return null
 	return Transform3D(Basis.looking_at(dir, Vector3.UP), at)
 
+# Any car, van or truck, each a different one until he has had them all. No RVs, buses, trailers, motorbikes or forklifts.
+const MORE := ["res://addons/tld_items/car01_vehicle.tscn", "res://addons/tld_items/cars/bus02_full.tscn", "res://glovebox/mods/peel/peel.tscn"]
+var _bag: Array[String] = []
+
 func _car_scene() -> String:
-	var all: Array[String] = []
-	for f in DirAccess.get_files_at(CARS):
-		f = f.trim_suffix(".remap")
-		# No trailers, buses, motorbikes, forklift or anything else that isn't an ordinary car.
-		if f.begins_with("car") and f.ends_with("_full.tscn") and not f.begins_with("car01") and not f.begins_with("car11"):
-			all.append(CARS + f)
-	return all.pick_random() if not all.is_empty() else ""
+	if _bag.is_empty():
+		for f in DirAccess.get_files_at(CARS):
+			f = f.trim_suffix(".remap")
+			if f.begins_with("car") and f.ends_with(".tscn"):
+				_bag.append(CARS + f)
+		for f: String in MORE:
+			if ResourceLoader.exists(f):
+				_bag.append(f)
+		_bag.shuffle()
+	return _bag.pop_back() if not _bag.is_empty() else ""
 
 func _make(path: String, xf: Transform3D, data := {}) -> Node3D:
 	if _online():
@@ -202,12 +294,17 @@ func _away(n: Variant) -> void:
 		(n as Node).queue_free()
 
 func _put(xf: Transform3D, speed: float) -> bool:
-	var path := _car_scene()
-	if path == "":
-		return false
-	var car := _make(path, xf, { wear = randi() % 4, paint = randi() % 99999 })
-	if car == null or (car.get("seats") as Array).is_empty():
+	var car: Node3D = null
+	for i in 3:
+		var path := _car_scene()
+		if path == "":
+			return false
+		car = _make(path, xf, { wear = randi() % 4, paint = randi() % 99999 })
+		if car != null and not (car.get("seats") as Array).is_empty():
+			break
 		_away(car)
+		car = null
+	if car == null:
 		return false
 	var man := _make(MAN, xf.translated_local(Vector3(-1.6, 0, 0)))
 	if man == null or not man.has_method("sit"):
@@ -240,7 +337,7 @@ func _join(car: Node3D, man: Node3D, speed: float, rolling: bool) -> void:
 	car.set("engine_on", true)
 	if rolling:
 		(car as RigidBody3D).linear_velocity = -car.global_basis.z * speed / 3.6 * 0.6
-	rows.append({ car = car, man = man, pilot = pilot, full = false, used = false, speed = speed, left = 0.0 })
+	rows.append({ car = car, man = man, pilot = pilot, full = not rolling, used = false, speed = speed, left = 0.0, loot = randi_range(2, 5) if rolling else 0, tries = 0, things = [] })
 
 # Every half second for each of them.
 func _watch(r: Dictionary) -> void:
@@ -260,25 +357,26 @@ func _watch(r: Dictionary) -> void:
 	if at != null and not (lives and is_same(at, man)):
 		r.used = true
 	# Left behind: a farmer nobody met just drives on, out of the world.
-	if gap > GONE and not r.used:
-		_away(car)
+	# Beyond the ground the game keeps ready, a car stands still in the air. Then he has passed.
+	r.far = float(r.get("far", 0.0)) + 0.5 if (car as RigidBody3D).freeze and gap > 250.0 else 0.0
+	if (gap > GONE or r.far > 4.0) and not r.used:
+		_gone(r)
 		if lives:
 			_away(man)
 		rows.erase(r)
 		return
+	if not r.full:
+		_load_up(r)
 	if lives and man.at_wheel():
+		_keep_in(r)
 		if r.pilot.stuck:
 			r.left += 0.5
 			if r.left > 20.0 and gap > 150.0:
 				r.used = false
-				_away(car)
+				_gone(r)
 				_away(man)
 				rows.erase(r)
 		return
-	# He's out, or dead: what he had with him is in the car.
-	if not r.full and (car as RigidBody3D).linear_velocity.length() < 1.0:
-		r.full = true
-		_fill(car)
 	if r.full and (r.used or not lives):
 		car.remove_meta(&"keep_physics")
 		if lives:
@@ -290,35 +388,158 @@ func _watch(r: Dictionary) -> void:
 
 # ---------- what he had with him ----------
 
-func _fill(car: Node3D) -> void:
-	if Loot == null:
+# One thing at a time, into the trunk or onto the bed. It's parked there the way the game does it with anything you put in a car.
+func _load_up(r: Dictionary) -> void:
+	var car: Node3D = r.car
+	var world := get_tree().current_scene
+	if Loot == null or not world.has_method("new_item"):
+		r.loot = 0
+	if r.loot <= 0 or r.tries > 14:
+		r.full = true
 		return
+	if car.get("cargo") == null or car.get("_cargo_thread") != null or (car.get("cargo") as Node).get_child_count() == 0:
+		return
+	r.tries += 1
+	var got: Array = Loot.call("of", "farmer%d" % randi(), randi())
+	if str(got[0]) == "" or not str(got[0]).begins_with("res://assets/items/") or not ResourceLoader.exists(got[0]):
+		return
+	if not r.has("space"):
+		r.space = _space(car)
+	var tag := absi(hash([Time.get_ticks_usec(), randi()])) % 10000000
+	var b := world.call("new_item", got[0], str(got[0]).get_file().get_basename(), car.global_transform.translated_local(Vector3(0, 6, 0)), str(Loot.call("name_of", got[0], tag, 0))) as RigidBody3D
+	if b == null:
+		return
+	var xf: Variant = null
+	if b.mass < 60.0:
+		xf = _place(car, b, r.space)
+		if xf == null and r.tries > 6:
+			xf = _place(car, b, _by_the_seats(car))
+	if xf == null:
+		_away(b)
+		return
+	b.global_transform = xf
+	b.reset_physics_interpolation()
+	_park(car, b)
+	b.set_meta(&"farmers_spot", car.global_transform.affine_inverse() * (xf as Transform3D))
+	r.things.append(b)
+	r.loot -= 1
+
+func _park(car: Node3D, b: RigidBody3D) -> void:
+	b.linear_velocity = (car as RigidBody3D).linear_velocity
+	for c in car.get_children():
+		if c is VehicleCargo:
+			c.call("park", b)
+
+# As long as nobody has been at it, what slips goes back to its place, and what won't stay there wasn't with him.
+func _keep_in(r: Dictionary) -> void:
+	for b: Variant in r.things.duplicate():
+		if not is_instance_valid(b) or b.has_meta(&"carried_by"):
+			r.things.erase(b)
+		elif not b.has_meta(&"parked_in") and b.has_meta(&"farmers_spot"):
+			if int(b.get_meta(&"farmers_slips", 0)) > 2:
+				r.things.erase(b)
+				_away(b)
+				continue
+			b.set_meta(&"farmers_slips", int(b.get_meta(&"farmers_slips", 0)) + 1)
+			b.global_transform = r.car.global_transform * (b.get_meta(&"farmers_spot") as Transform3D)
+			b.reset_physics_interpolation()
+			_park(r.car, b)
+
+# Where things go in this car, in its own measures: [the area, how high to look down from, how high things may reach].
+static func _space(car: Node3D) -> Array:
+	if car.scene_file_path.get_file().begins_with("bus"):
+		return _by_the_seats(car)
+	var body: AABB = car.get("_body_box")
+	var last := -INF
+	for s: Node3D in car.get("seats"):
+		last = maxf(last, s.position.z)
+	var engine := INF
+	for m: Variant in car.get("mounts"):
+		if is_instance_valid(m) and (m as Node).has_meta(&"engine"):
+			engine = (m as Node3D).position.z
+	var lids := {}
+	for o: Variant in car.get("openings"):
+		if not is_instance_valid(o) or not (o as VehicleOpening).mounted:
+			continue
+		var at := AABB()
+		var first := true
+		for q: Array in o.boxes():
+			var a: AABB = (o.base * (q[1] as Transform3D)) * AABB((q[0] as Vector3) * -0.5, q[0])
+			at = a if first else at.merge(a)
+			first = false
+		if not first:
+			lids[str(o.name).to_lower()] = at
+	var lid: AABB = lids.get("trunk", lids.get("ramp", AABB()))
+	# With the engine in the back the trunk is in front.
+	if lids.has("trunk") and engine > last - 0.1 and lids.has("hood"):
+		lid = lids.hood
+	elif lids.has("doorrl") and lids.has("trunk") and lids.has("hood") and absf(engine - lid.get_center().z) < 0.5:
+		lid = lids.hood
+	if lid.size.z > 0.35 and lid.size.y < 0.75 and lid.size.y < lid.size.z * 1.05:
+		return [Rect2(lid.position.x + 0.12, lid.position.z + 0.08, lid.size.x - 0.24, lid.size.z - 0.16), lid.position.y + minf(0.05, lid.size.y * 0.3), lid.position.y + lid.size.y * 0.6]
+	# A hatchback, van, pickup or flatbed: everything behind the seats.
+	var from := last + (0.38 if lid.size.y > 0.0 and lid.size.z > 0.35 else 0.75)
+	var to := (lid.position.z if lid.size.z > 0.0 and lid.size.z < 0.35 else body.end.z) - 0.18
+	if to - from > 0.3:
+		return [Rect2(body.position.x + 0.28, from, body.size.x - 0.56, to - from), minf(body.end.y - 0.25, body.position.y + 1.05)]
+	return _by_the_seats(car)
+
+static func _by_the_seats(car: Node3D) -> Array:
 	var seats: Array = car.get("seats")
+	var s: Vector3 = (seats[seats.size() - 1] as Node3D).position
+	return [Rect2(s.x - 0.12, s.z - 0.2, 0.24, 0.35), s.y + 0.45] if seats.size() > 1 else [Rect2(-0.35, s.z - 0.5, 0.7, 1.0), s.y + 0.3]
+
+# A place in there where it lies flat on the floor and doesn't stick into anything.
+func _place(car: Node3D, b: RigidBody3D, where: Array) -> Variant:
+	var area: Rect2 = where[0]
 	var space := car.get_world_3d().direct_space_state
-	var spots: Array[Vector3] = []
-	for i in range(1, seats.size()):
-		spots.append((seats[i] as Node3D).position)
-	if spots.is_empty():
-		spots.append((seats[0] as Node3D).position)
-	spots.shuffle()
-	var n := 0
-	for at in spots:
-		if n > 0 and randf() < 0.25 or n >= 4:
+	var shapes: Array[CollisionShape3D] = []
+	for c in b.find_children("*", "CollisionShape3D", true, false):
+		if (c as CollisionShape3D).shape and not (c as CollisionShape3D).disabled:
+			shapes.append(c)
+	if shapes.is_empty():
+		return null
+	var inv := b.global_transform.affine_inverse()
+	for i in 26:
+		var p := Vector3(randf_range(area.position.x, area.end.x), where[1], randf_range(area.position.y, area.end.y))
+		var turn := Basis(Vector3.UP, randf() * TAU)
+		if i % 3 == 1:
+			turn = turn * Basis(Vector3.RIGHT, PI * 0.5)
+		elif i % 3 == 2:
+			turn = turn * Basis(Vector3.BACK, PI * 0.5)
+		var top := car.to_global(p)
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(top, top - car.global_basis.y * 1.1, Layers.VEHICLE_CARGO))
+		if hit.is_empty() or (hit.normal as Vector3).dot(car.global_basis.y) < 0.8:
 			continue
-		var got: Array = Loot.call("of", "farmer%d" % randi(), randi())
-		if str(got[0]) == "" or not str(got[0]).begins_with("res://assets/items/"):
+		var low := INF
+		var high := -INF
+		for c in shapes:
+			var a: AABB = (Transform3D(turn, Vector3.ZERO) * (inv * c.global_transform)) * PhysicsUtil.shape_aabb(c.shape)
+			low = minf(low, a.position.y)
+			high = maxf(high, a.end.y)
+		if where.size() > 2 and car.to_local(hit.position).y + high - low > float(where[2]):
 			continue
-		var from := car.to_global(at)
-		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from - car.global_basis.y * 1.3, Layers.VEHICLE_CARGO | Layers.VEHICLES))
-		var down: Vector3 = hit.position if not hit.is_empty() else from - car.global_basis.y * 0.45
-		var world := get_tree().current_scene
-		if not world.has_method("new_item") or not ResourceLoader.exists(got[0]):
-			return
-		var tag := absi(hash([Time.get_ticks_usec(), randi()])) % 10000000
-		for k in mini(int(got[1]), 3):
-			var xf := Transform3D(Basis(car.global_basis.get_rotation_quaternion() * Quaternion(Vector3.UP, randf() * TAU)), down + car.global_basis.y * (0.16 + 0.14 * k))
-			world.call("new_item", got[0], str(got[0]).get_file().get_basename(), xf, str(Loot.call("name_of", got[0], tag, k)))
-		n += 1
+		var xf := Transform3D(car.global_basis.orthonormalized() * turn, (hit.position as Vector3) - car.global_basis.y * (low - 0.012))
+		var free := true
+		for c in shapes:
+			var q := PhysicsShapeQueryParameters3D.new()
+			q.shape = c.shape
+			q.transform = xf * (inv * c.global_transform)
+			q.collision_mask = Layers.VEHICLE_CARGO | Layers.PROPS
+			q.exclude = [b.get_rid()]
+			if not space.intersect_shape(q, 1).is_empty():
+				free = false
+				break
+		if free:
+			return xf
+	return null
+
+# He and his car leave the world, and what he had with him too, unless somebody took it.
+func _gone(r: Dictionary) -> void:
+	for b: Variant in r.things:
+		if is_instance_valid(b) and b.has_meta(&"parked_in") and is_same(b.get_meta(&"parked_in"), r.car):
+			_away(b)
+	_away(r.car)
 
 # ---------- saves ----------
 
