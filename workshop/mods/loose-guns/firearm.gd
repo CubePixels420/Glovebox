@@ -183,6 +183,12 @@ func _at_cars(mine: Node3D, b: RigidBody3D, seen_from: Vector3, seen_dir: Vector
 	near.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
 	var q := PhysicsRayQueryParameters3D.create(from, from + dir * FAR, Layers.WORLD | Layers.PROPS | Layers.CHARACTERS, [b.get_rid(), (player as CollisionObject3D).get_rid()])
 	var wall := player.get_world_3d().direct_space_state.intersect_ray(q)
+	# What lies about in a car, on the seats or in the trunk, doesn't save anybody.
+	for i in 12:
+		if wall.is_empty() or not wall.collider is Node or not (wall.collider as Node).has_meta(&"parked_in"):
+			break
+		q.exclude += [wall.rid]
+		wall = player.get_world_3d().direct_space_state.intersect_ray(q)
 	var most := from.distance_to(wall.position) if not wall.is_empty() else FAR
 	for n: Array in near:
 		var car := n[1] as Node3D
@@ -246,6 +252,8 @@ func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictiona
 				out.panes.append(p.at)
 		holes = _windows(glass, car, from, to)
 	var hit_mesh: MeshInstance3D = null
+	var metal := INF       # the first of the car's own panels. Seats, carpets and trim don't stop a bullet.
+	var panels := _panels(car)
 	for e: Array in seen:
 		if not (e[1] as AABB).intersects_segment(from, to):
 			continue
@@ -256,6 +264,8 @@ func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictiona
 			if from.distance_to(w) < out.t:
 				out.t = from.distance_to(w)
 				hit_mesh = m
+			if panels.is_empty() and not _soft(m) or panels.has(m):
+				metal = minf(metal, from.distance_to(w))
 			break
 	if hit_mesh:
 		var at: Vector3 = from + dir * float(out.t)
@@ -271,7 +281,7 @@ func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictiona
 	# Once it's in through a window the wheel, the mirror and the dashboard don't save him.
 	var through := false
 	for h: Vector3 in holes:
-		through = through or from.distance_to(h) < float(out.t) + 0.03
+		through = through or from.distance_to(h) < metal + 0.03
 	# Whoever sits in there. Players are the game's own business.
 	for o: Variant in (car.get("occupants") if car.get("occupants") is Array else []):
 		if not is_instance_valid(o) or not o is Node3D or o.is_in_group(&"player") or not o.has_method("shot") or not o.has_method("eye_position_physics"):
@@ -284,7 +294,7 @@ func _seen_on(car: Node3D, from: Vector3, dir: Vector3, most: float) -> Dictiona
 			var pts := Geometry3D.get_closest_points_between_segments(from, to, part[0], part[1])
 			if pts[0].distance_to(pts[1]) < float(part[2]):
 				var t := maxf(from.distance_to(pts[0]) - float(part[2]) * 0.7, 0.0)
-				if t < out.man_t and (through or t < out.t + 0.12):
+				if t < out.man_t and (through or t < metal + 0.12):
 					out.man_t = t
 					out.man = o
 					out.head = part[2] < 0.2
@@ -330,6 +340,24 @@ static func _inside_person(n: Node, car: Node) -> bool:
 	return false
 
 # Beams of light and the like don't stop anything.
+# The painted ones. Empty for a car that doesn't say which those are.
+static func _panels(car: Node) -> Dictionary:
+	var out := {}
+	var cond: Variant = car.get("_cond")
+	if cond is Dictionary:
+		for piece: Variant in cond:
+			for s: Variant in cond[piece]:
+				if s is Array and s.size() > 2 and is_instance_valid(s[0]) and (str(s[2]) == "lada" or str(s[2]) == "busfem" or str(s[2]).ends_with("paint")):
+					out[s[0]] = true
+	return out
+
+static func _soft(m: Node) -> bool:
+	var n := str(m.name).to_lower()
+	for w: String in ["seat", "cushion", "carpet", "interior", "leather", "rubber", "belt", "curtain", "pillow", "plastic"]:
+		if n.contains(w):
+			return true
+	return false
+
 static func _is_air(m: MeshInstance3D) -> bool:
 	var mat := m.get_active_material(0) as BaseMaterial3D
 	return mat != null and mat.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA and (mat.blend_mode == BaseMaterial3D.BLEND_MODE_ADD or mat.albedo_color.a < 0.3)

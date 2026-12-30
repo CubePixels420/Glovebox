@@ -1,5 +1,5 @@
 name=Loose guns
-version=1.7
+version=1.8
 author=CubePixels420
 about=Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part=yes
