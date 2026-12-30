@@ -4,18 +4,21 @@ extends Node
 
 const BUS := &"GloveboxWeather"
 const KEY := "glovebox_dust"
-const SAND := Color(0.80, 0.61, 0.41)
-const SEES := 60.0           # metres you can see in the thick of it
-const RISE := 45.0           # seconds until it's here
+const SAND := Color(0.76, 0.50, 0.28)
+const SEES := Vector2(48.0, 17.0)        # metres you can see in the thick of it, at half strength and at full
+const RISE := 32.0           # seconds until it's here
 const FALL := 35.0
 const LASTS := Vector2(240.0, 480.0)
 const EVERY := Vector2(1500.0, 3000.0)      # seconds of play between two of them
-const GRAINS := 4500
-const CLOUDS := 130
-const CURVE := 0.62          # the haze starts close by
+const GRAINS := 8000
+const CLOUDS := 190
+const LOW := 90              # sheets of sand along the ground
+const PUSH := 1.5            # how hard a gust leans on a car, for each kilogram
+const CURVE := 0.55          # the haze starts close by
 
 var mod: Node                # mod.gd: knows the cars and holds the shader
 var often := 1.0
+var strong := 1.0            # 0.3 is a breeze with sand in it, 1 is the real thing
 var blowing := false
 var level := 0.0
 var left := 0.0
@@ -23,6 +26,7 @@ var wind := Vector3(1, 0, 0.3)
 var next := randf_range(600.0, 2400.0)
 var _grains: GPUParticles3D
 var _clouds: GPUParticles3D
+var _low: GPUParticles3D
 var _air: Node3D
 var _howl: AudioStreamPlayer
 var _grit: AudioStreamPlayer
@@ -147,7 +151,8 @@ func _process(dt: float) -> void:
 		_clear()
 		return
 	var t := Time.get_ticks_msec() / 1000.0
-	_gust = 0.5 + 0.28 * sin(t * 0.37) + 0.22 * sin(t * 0.93 + 1.3)
+	# Mostly it rages. Now and then a wall of sand comes through on top of that, or it lets up for a moment.
+	_gust = clampf(0.55 + 0.26 * sin(t * 0.41) + 0.18 * sin(t * 1.07 + 1.3) + 0.35 * pow(maxf(sin(t * 0.13 + 0.7), 0.0), 6.0), 0.0, 1.2)
 	_blow(dt)
 	_haze(dt)
 	_hear(dt)
@@ -168,12 +173,17 @@ func _blow(dt: float) -> void:
 	var ahead := _going.limit_length(45.0)
 	_grains.global_position = c - wind * 14.0 + ahead * 0.8
 	_clouds.global_position = c - wind * 22.0 + ahead * 1.6
+	_low.global_position = Vector3(c.x, _ground(c, dt) + 0.35, c.z) - wind * 16.0 + ahead
+	_low.emitting = k > 0.02
+	_low.amount_ratio = clampf(k * (0.35 + 0.65 * _gust), 0.05, 1.0)
 	_grains.emitting = k > 0.02
 	_clouds.emitting = k > 0.02
-	_grains.amount_ratio = clampf(k * (0.55 + 0.45 * _gust), 0.05, 1.0)
-	_clouds.amount_ratio = clampf(k, 0.1, 1.0)
+	_grains.amount_ratio = clampf(k * (0.5 + 0.5 * _gust) * lerpf(0.4, 1.0, strong), 0.05, 1.0)
+	_clouds.amount_ratio = clampf(k * (0.6 + 0.4 * _gust) * lerpf(0.5, 1.0, strong), 0.1, 1.0)
+	for p: GPUParticles3D in [_grains, _clouds, _low]:
+		p.speed_scale = lerpf(0.75, 1.0, strong) * lerpf(0.85, 1.25, _gust)
 	var tint := _tint()
-	for e: Array in [[_grains, 0.75], [_clouds, 0.42]]:
+	for e: Array in [[_grains, 0.85], [_clouds, 0.55], [_low, 0.5]]:
 		var m := ((e[0] as GPUParticles3D).draw_pass_1 as QuadMesh).material as ShaderMaterial
 		m.set_shader_parameter("tint", Color(tint.r, tint.g, tint.b, float(e[1]) * k))
 
@@ -181,8 +191,33 @@ func _make() -> void:
 	_air = Node3D.new()
 	_air.name = "GloveboxDust"
 	get_tree().current_scene.add_child(_air)
-	_grains = _some(GRAINS, 1.9, Vector3(20, 5, 20), Vector2(15.0, 24.0), Vector2(0.75, 0.02), Vector2(0.4, 1.5), true)
-	_clouds = _some(CLOUDS, 4.4, Vector3(24, 6, 34), Vector2(8.0, 14.0), Vector2(9.0, 5.5), Vector2(0.5, 1.7), false)
+	_grains = _some(GRAINS, 1.3, Vector3(20, 5, 20), Vector2(24.0, 38.0), Vector2(1.1, 0.022), Vector2(0.4, 1.6), true)
+	_clouds = _some(CLOUDS, 3.0, Vector3(24, 7, 34), Vector2(14.0, 24.0), Vector2(11.0, 6.5), Vector2(0.5, 1.8), false)
+	_low = _some(LOW, 1.8, Vector3(22, 0.25, 24), Vector2(18.0, 28.0), Vector2(7.0, 0.9), Vector2(0.6, 1.6), false)
+
+var _floor := 0.0
+var _floor_t := 0.0
+func _ground(c: Vector3, dt: float) -> float:
+	_floor_t -= dt
+	if _floor_t <= 0.0:
+		_floor_t = 0.25
+		var hit := get_viewport().get_camera_3d().get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(c + Vector3.UP, c + Vector3.DOWN * 12.0, Layers.WORLD))
+		_floor = hit.position.y if not hit.is_empty() else c.y - 1.7
+	return _floor
+
+# The wind leans on cars that somebody drives, and rocks them. Only the game that moves the car does it.
+func _physics_process(_dt: float) -> void:
+	if level < 0.3 or strong <= 0.0:
+		return
+	var k := smoothstep(0.3, 1.0, level) * strong
+	for v: Node in get_tree().get_nodes_in_group(&"vehicle"):
+		var b := v as RigidBody3D
+		if b == null or b.freeze or b.sleeping or v.get("_remote") == true or not v.has_method("driver") or v.call("driver") == null:
+			continue
+		var side := b.global_basis.x
+		var across := wind.dot(side)
+		var g := maxf(_gust - 0.25, 0.0)
+		b.apply_force(side * across * b.mass * PUSH * g * k, b.global_basis.y * 0.35)
 
 func _some(count: int, life: float, room: Vector3, fast: Vector2, size: Vector2, scale: Vector2, thin: bool) -> GPUParticles3D:
 	var p := GPUParticles3D.new()
@@ -278,8 +313,9 @@ func _haze(dt: float) -> void:
 		_fog_was = Vector2(vd * 0.5, vd)
 	var k := smoothstep(0.0, 1.0, level)
 	# Distances shrink evenly to the eye when they shrink by the same factor, not by the same metres.
-	var far := _fog_was.y * pow(SEES * (1.12 - 0.3 * _gust) / maxf(_fog_was.y, SEES), k)
-	var begin := lerpf(minf(_fog_was.x, far * 0.4), 3.0, k)
+	var sees := lerpf(SEES.x * 1.5, SEES.y, clampf(strong, 0.0, 1.0)) * (1.45 - 0.62 * _gust)
+	var far := _fog_was.y * pow(sees / maxf(_fog_was.y, sees), k)
+	var begin := lerpf(minf(_fog_was.x, far * 0.4), 1.2, k)
 	_env.fog_depth_begin = begin
 	_env.fog_depth_end = far
 	if follows:
@@ -290,11 +326,11 @@ func _haze(dt: float) -> void:
 	if _day == null or not is_instance_valid(_day):
 		_env.fog_light_color = _tint()
 		return
-	_lit = clampf(_env.fog_light_color.get_luminance() * 1.4, 0.03, 0.9)
+	_lit = clampf(_env.fog_light_color.get_luminance() * lerpf(1.4, 0.98 - 0.16 * _gust, k), 0.02, 0.9)
 	_env.fog_light_color = _env.fog_light_color.lerp(_tint(), k)
-	_env.ambient_light_color = _env.ambient_light_color.lerp(Color(1.0, 0.80, 0.58) * _env.ambient_light_color.get_luminance() * 1.1, k * 0.7)
+	_env.ambient_light_color = _env.ambient_light_color.lerp(Color(1.0, 0.70, 0.42) * _env.ambient_light_color.get_luminance() * 0.85, k * 0.85)
 	if _light and is_instance_valid(_light):
-		_light.light_energy *= 1.0 - 0.72 * k
+		_light.light_energy *= 1.0 - 0.93 * k
 	# Far away the game mixes the sky into the haze. In a storm there's only sand. It looks for this value next time.
 	var air := float(_day.get("_aerial_set")) if _day.get("_aerial_set") != null else -1.0
 	if air >= 0.0:
@@ -313,8 +349,9 @@ func _hear(dt: float) -> void:
 	var k := smoothstep(0.0, 1.0, level)
 	var in_car: float = mod.within
 	# Shut the door and it's a different world: the wind drops away, and there's only sand ticking on the metal.
-	_howl.volume_db = linear_to_db(maxf(k, 0.0001)) - 3.0 - 9.0 * in_car
-	_grit.volume_db = linear_to_db(maxf(k * in_car * (0.4 + 0.6 * _gust), 0.0001)) - 15.0
+	_howl.volume_db = linear_to_db(maxf(k, 0.0001)) + lerpf(-1.0, 6.0, clampf(_gust, 0.0, 1.0)) * k - 10.0 * in_car
+	_howl.pitch_scale = lerpf(0.92, 1.14, clampf(_gust, 0.0, 1.0))
+	_grit.volume_db = linear_to_db(maxf(k * in_car * (0.4 + 0.6 * _gust), 0.0001)) - 9.0
 
 func _clear() -> void:
 	if _howl.playing:

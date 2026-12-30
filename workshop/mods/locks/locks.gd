@@ -1,8 +1,11 @@
 extends Node3D
-# The locks of one car. A locked door doesn't open from outside, for nobody, whether they have Glovebox or not: the player whose
-# game moves the car simply keeps it shut. From inside it always opens. Shared with the other players and saved with the car.
+# The locks of one car. A locked door doesn't open from outside and doesn't come off, for nobody, whether they have Glovebox
+# or not: the player whose game moves the car simply keeps it shut. The keyhole outside only locks. From inside it always opens.
+# Whoever wants in has to shoot the lock or climb through a broken window (climb.gd). Shared and saved with the car.
 
 const CLICK := "res://assets/items/cars/_shared/loff02.ogg"
+const CLANG := "res://assets/shared/sounds/collide06.ogg"
+const SPARKS := "res://addons/tld_items/tld_sparks.gd"
 const REACH := 1.9
 const DOWN := 0.013          # how far the pin goes down
 const LOW := 0.05            # a door open less than this counts as shut
@@ -12,7 +15,10 @@ var doors: Array = []
 var vehicle: Node:           # what the player ends up aiming at
 	get: return self
 var locked := {}             # name of the door: true
-var keys: Array = []         # names of the players who have the key
+var broken := {}             # name of the door: true, its lock was shot and never works again
+var _own := {}               # door: whether it can be taken off at all
+var _calm := 0.0             # seconds since it was going fast
+var _was := Vector3.INF
 var _fit := []               # per door: { door, pin, hole, pin_at, hole_at, side }
 var _aim := {}
 var _until := 0
@@ -30,6 +36,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	process_physics_priority = -60       # before the car moves its doors
 	for o: VehicleOpening in doors:
+		_own[o] = o.removable
 		_place(o)
 
 # ---------- the model, one for all cars ----------
@@ -65,7 +72,8 @@ static func _parts() -> Dictionary:
 		slot.size = Vector3(0.0022, 0.0012, 0.0095)
 		slot.material = black
 		_mesh = { collar = _round(0.0085, 0.0072, 0.004, chrome), stem = _round(0.0036, 0.0036, 0.022, chrome), neck = _round(0.0040, 0.0078, 0.006, black), ball = ball,
-				ring = _round(0.0125, 0.0112, 0.004, chrome), core = _round(0.0088, 0.0086, 0.0052, _metal(Color(0.62, 0.63, 0.64), 0.35, 0.85)), slot = slot }
+				ring = _round(0.0125, 0.0112, 0.004, chrome), core = _round(0.0088, 0.0086, 0.0052, _metal(Color(0.62, 0.63, 0.64), 0.35, 0.85)), slot = slot,
+				gap = _round(0.0062, 0.0050, 0.0012, _metal(Color(0.01, 0.01, 0.01), 1.0, 0.0)) }
 	return _mesh
 
 static func _add(to: Node3D, m: Mesh, at := Vector3.ZERO) -> void:
@@ -186,29 +194,6 @@ static func _flat(tm: TriangleMesh, h: Vector3, to_me: float, y: float, z: float
 
 # ---------- who may ----------
 
-func _id() -> String:
-	var net := get_node_or_null(^"/root/Net")
-	if net and net.call("is_online"):
-		var mine: Dictionary = (net.get("players") as Dictionary).get(multiplayer.get_unique_id(), {})
-		return str(mine.get("name", "me"))
-	return "me"
-
-# The key is with whoever locked it. Should none of them be around, the host has a spare one, so no car is ever lost.
-func _have_key() -> bool:
-	if keys.is_empty() or _id() in keys or "me" in keys and _host():
-		return true
-	var net := get_node_or_null(^"/root/Net")
-	if net == null or not net.call("is_online"):
-		return true
-	for p: Dictionary in (net.get("players") as Dictionary).values():
-		if str(p.get("name", "")) in keys:
-			return false
-	return _host()
-
-func _host() -> bool:
-	var net := get_node_or_null(^"/root/Net")
-	return net == null or not net.call("is_online") or bool(net.call("is_server"))
-
 func _driver_door(f: Dictionary) -> bool:
 	var seats: Array = car.get("seats")
 	if seats.is_empty():
@@ -264,39 +249,73 @@ func can_interact(_by: Node) -> bool:
 func get_interact_text() -> String:
 	if _aim.is_empty():
 		return ""
-	var on: bool = locked.has(str(_aim.f.door.name))
-	if not _aim.inside and on and not _have_key():
-		return "Locked. You don't have the key"
-	return ("Unlock " if on else "Lock ") + ("all doors" if _driver_door(_aim.f) and _fit.size() > 1 else "the door")
+	var n := str(_aim.f.door.name)
+	if broken.has(n):
+		return "The lock is broken"
+	var which := "all doors" if _driver_door(_aim.f) and _fit.size() > 1 else "the door"
+	if _aim.inside:
+		return ("Unlock " if locked.has(n) else "Lock ") + which
+	return "Locked. It only opens from inside" if locked.has(n) else "Lock %s (you can't unlock it from out here)" % which
 
 func use_press(_by: Node) -> void:
 	if _aim.is_empty():
 		return
-	var on: bool = locked.has(str(_aim.f.door.name))
-	if not _aim.inside and on and not _have_key():
+	var n := str(_aim.f.door.name)
+	if broken.has(n) or not _aim.inside and locked.has(n):
 		_noise(_aim.f.door, 0.8)
 		return
-	_turn(_aim.f, not on)
+	_turn(_aim.f, not locked.has(n))
 
 func _turn(f: Dictionary, on: bool) -> void:
 	_claim()
 	for e: Dictionary in (_fit if _driver_door(f) else [f]):
-		if on:
+		if on and not broken.has(str(e.door.name)):
 			locked[str(e.door.name)] = true
 		else:
 			locked.erase(str(e.door.name))
-	if on and not _id() in keys:
-		keys.append(_id())
-	elif locked.is_empty():
-		keys.clear()
 	_noise(f.door, 1.25 if on else 1.45)
 
-func _noise(at: Node3D, pitch: float) -> void:
-	if not ResourceLoader.exists(CLICK):
+# A bullet that goes past the keyhole or the handle breaks that lock for good.
+const NEAR := 0.22
+func shot(from: Vector3, dir: Vector3, at: Vector3) -> bool:
+	var best: Dictionary = {}
+	var bd := NEAR
+	var most := from.distance_to(at) + 0.35
+	for f: Dictionary in _fit:
+		var o: VehicleOpening = f.door
+		if not o.mounted or broken.has(str(o.name)):
+			continue
+		var spots := [o.global_transform * o.handle]
+		if f.has("hole"):
+			spots.append((f.hole as Node3D).global_position)
+		for p: Vector3 in spots:
+			var along := (p - from).dot(dir)
+			if along > 0.0 and along < most and p.distance_to(from + dir * along) < bd:
+				bd = p.distance_to(from + dir * along)
+				best = f
+	if best.is_empty():
+		return false
+	_claim()
+	broken[str(best.door.name)] = true
+	locked.erase(str(best.door.name))
+	_burst(best)
+	return true
+
+func _burst(f: Dictionary) -> void:
+	var o: VehicleOpening = f.door
+	var at: Vector3 = (f.hole as Node3D).global_position if f.has("hole") else o.global_transform * o.handle
+	var out: Vector3 = (f.hole as Node3D).global_basis.y if f.has("hole") else car.global_basis.x * float(f.side)
+	if ResourceLoader.exists(SPARKS):
+		(load(SPARKS) as GDScript).call("burst", get_tree().current_scene, at + out * 0.01, out, 1.0)
+	_noise(o, 0.45)
+	_noise(o, 0.8, CLANG)
+
+func _noise(at: Node3D, pitch: float, file := CLICK) -> void:
+	if not ResourceLoader.exists(file):
 		return
 	var p := AudioStreamPlayer3D.new()
-	p.stream = load(CLICK)
-	p.max_distance = 15.0
+	p.stream = load(file)
+	p.max_distance = 15.0 if file == CLICK else 45.0
 	p.pitch_scale = pitch
 	at.add_child(p)
 	p.finished.connect(p.queue_free)
@@ -307,7 +326,18 @@ func hand_target(_by: Node) -> Array:
 
 # ---------- keeping them shut ----------
 
-func _physics_process(_dt: float) -> void:
+# Locked, it can't be taken off either. Only a crash still tears it off.
+func _hold(dt: float) -> void:
+	var now := FloatingOrigin.to_world_of(car, car.global_position)
+	var fast := _was.is_finite() and now.distance_to(_was) > 3.0 * dt
+	_was = now
+	_calm = 0.0 if fast else _calm + dt
+	for o: VehicleOpening in _own:
+		if is_instance_valid(o):
+			o.removable = _own[o] and not (_calm > 1.5 and o.mounted and locked.has(str(o.name)))
+
+func _physics_process(dt: float) -> void:
+	_hold(dt)
 	if locked.is_empty():
 		return
 	for f: Dictionary in _fit:
@@ -321,8 +351,6 @@ func _physics_process(_dt: float) -> void:
 		if mine and (int(car.call("seat_of", by)) >= 0 or by.has_method("eye_position_physics") and _inside(by.call("eye_position_physics"))):
 			_claim()
 			locked.erase(str(o.name))
-			if locked.is_empty():
-				keys.clear()
 			_noise(o, 1.45)
 			continue
 		# A door that already stood open when it was locked can still be moved. Shut, it stays shut.
@@ -335,7 +363,7 @@ func _physics_process(_dt: float) -> void:
 		if mine and Time.get_ticks_msec() > _rattle:
 			_rattle = Time.get_ticks_msec() + 700
 			_noise(o, 0.7)
-			get_node(^"/root/Core").call("toast", "Locked. Use the keyhole by the handle." if _have_key() else "Locked.")
+			get_node(^"/root/Core").call("toast", "Locked. It only opens from inside.")
 
 func _process(dt: float) -> void:
 	_t -= dt
@@ -357,6 +385,27 @@ func _process(dt: float) -> void:
 			(f.pin.get_node(^"Stem") as Node3D).position.y = -DOWN * now
 		if f.has("hole"):
 			(f.hole.get_node(^"Core") as Node3D).rotation.y = -now * PI * 0.5
+	for f: Dictionary in _fit:
+		var on: bool = broken.has(str(f.door.name))
+		if f.has("hole") and on != bool(f.get("wreck", false)):
+			f.wreck = on
+			_wreck(f.hole, on)
+
+# Shot out: the core is gone, there's a torn black hole and the ring hangs askew.
+func _wreck(hole: Node3D, on: bool) -> void:
+	(hole.get_node(^"Core") as Node3D).visible = not on
+	var ring := hole.get_child(0) as Node3D
+	ring.rotation = Vector3(0.35, 0.0, 0.25) if on else Vector3.ZERO
+	var torn := hole.get_node_or_null(^"Torn")
+	if on and torn == null:
+		torn = Node3D.new()
+		torn.name = "Torn"
+		for i in 5:
+			var a := TAU * i / 5.0 + 0.4
+			_add(torn, _parts().gap, Vector3(cos(a), 0, sin(a)) * 0.006 * (1.0 + 0.5 * (i % 2)) + Vector3.UP * (0.0036 + 0.0002 * i))
+		hole.add_child(torn)
+	elif torn:
+		(torn as Node3D).visible = on
 
 # ---------- shared and saved ----------
 
@@ -367,23 +416,32 @@ func _claim() -> void:
 			c.call("take_control")
 
 func save_data() -> Dictionary:
-	return { locked = locked.keys(), keys = keys.duplicate() } if not locked.is_empty() else {}
+	return { locked = locked.keys(), broken = broken.keys() } if not locked.is_empty() or not broken.is_empty() else {}
 
 func load_data(d: Dictionary) -> void:
-	_take(d.get("locked", []), d.get("keys", []))
+	_take(d.get("locked", []), d.get("broken", []), true)
 
+# The empty one in the middle is where the names of the key holders used to be.
 func get_net_state() -> Array:
-	return [locked.keys(), keys.duplicate()]
+	return [locked.keys(), [], broken.keys()]
 
 func apply_net_state(state: Array, _age := 0.0) -> void:
 	if state.size() < 2 or Time.get_ticks_msec() < _until:
 		return
-	_take(state[0], state[1])
+	_take(state[0], state[2] if state.size() > 2 else [], false)
 
-func _take(l: Variant, k: Variant) -> void:
-	if not l is Array or not k is Array:
+func _take(l: Variant, b: Variant, quiet: bool) -> void:
+	if not l is Array or not b is Array:
 		return
+	var had := broken
+	broken = {}
+	for n: Variant in (b as Array).slice(0, 12):
+		broken[str(n)] = true
 	locked.clear()
 	for n: Variant in (l as Array).slice(0, 12):
-		locked[str(n)] = true
-	keys = (k as Array).slice(0, 16).map(func(n: Variant) -> String: return str(n))
+		if not broken.has(str(n)):
+			locked[str(n)] = true
+	if not quiet:
+		for f: Dictionary in _fit:
+			if broken.has(str(f.door.name)) and not had.has(str(f.door.name)):
+				_burst(f)

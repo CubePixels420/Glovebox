@@ -69,6 +69,7 @@ func _ready() -> void:
 	dust.mod = self
 	add_child(dust)
 	glovebox.add_slider("weather/dust", "Dust storms", "How often one comes. 1 is about every half hour to hour of playing, 0 is never. A closed car keeps the dust out.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: dust.often = v, "World")
+	glovebox.add_slider("weather/dust_strong", "Dust storm strength", "1 is the full thing: you can hardly see the front of your car. Lower is easier to drive in and lighter on the computer.", 0.2, 1.0, 0.1, 1.0, func(v: float) -> void: dust.strong = v, "World")
 	glovebox.add_tool("Dust storm", func() -> void:
 		var was: bool = dust.blowing
 		dust.toggle()

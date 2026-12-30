@@ -92,6 +92,13 @@ file	fast-parts	pictures/nt03-wheel-semi-slick.png	4d68830a8606c52c453238c4058b0
 file	fast-parts	pictures/supercharger.png	def1ed95799a0d7e54360c80868f6a255973ec5221b34239ae2427e8e891972c	49839
 file	fast-parts	pictures/turbocharger.png	f3556b7ca8898b3992dd07dc0b89dea3ceec4b1f9cb2a69379404034286a004f	35272
 file	fast-parts	pictures/wheel-spacer.png	403d0be5f5f16db9a3c3f64f469476b610d4fda6a456e7807e8e84b211da83b4	50480
+mod	flat-tires	1.0	Flat tires	CubePixels420	Shoot a tire and it goes flat: that corner sinks, the car drags to that side and it grips a lot less. Everybody sees it, and it's saved. To fix it, take the wheel or the tire off and put one on.
+part	flat-tires
+file	flat-tires	flats.gd	f404934dcbd8c58cd9187e1a10d467ff4facc8b62e53b2c7ea766be075fd6a8b	6275
+file	flat-tires	mod.gd	6aceb92a63ec7fd5d948093d7df3aa7421edd08214c8eb9bb6b55091f7883585	801
+file	flat-tires	mod.txt	8cd29c8ffd37a3f391307b4bc3f2e1e7fb788e1169f98cb24eced25ca252eca8	259
+file	flat-tires	pop.wav	85f001fad1290f759c1900c0eb1e7348ab5075a1d7a7691af14edbbe1718edb6	132344
+file	flat-tires	slap.wav	f64288da71fbdaa4a13772651acc9f277923d7bff17963006e6049574cddd2d9	14156
 mod	fps-boost	1.4	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
 part	fps-boost
 file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f69a2ebde	6661
@@ -125,18 +132,19 @@ file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec65244
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
 file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
-mod	locks	1.0	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. Whoever locked it has the key, everybody else stays out.
+mod	locks	1.1	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. From outside you can only lock it, not unlock it, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
 part	locks
-file	locks	locks.gd	da5e233bdca44661e1e117f061153f1960d5a8842b8631205dca46a230f43ed1	13431
-file	locks	mod.gd	aab62246228779e7ff5b7a817831c4abe4eaf04185289e1507dca80ff07034ec	675
-file	locks	mod.txt	df333842a89e1f81d9ade0dce717cc08ec9592d287f091343b3c2f606e8e13e2	251
-mod	loose-guns	1.2	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks.
+file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a8937440	6717
+file	locks	locks.gd	d8ce43a162d8534ae634fc32dbd8f4cf43460c7d2c7a4e5023da2eb68d3038f8	15989
+file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
+file	locks	mod.txt	e93bd29904a4b4c4cbf6b0a3636417f49a7003910737583a7b7a60e098f20eea	368
+mod	loose-guns	1.3	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
-file	loose-guns	firearm.gd	b7db46f31e5de84d03d24cd95e24879316f1769cf8d005067085a37d878f0954	4966
+file	loose-guns	firearm.gd	c6ef80d09e12aead8693fcb5a9b42a8e8a4f683d445926e92f6a65eaa19ea4ec	13483
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	269d5ff57f4cace4484384a0911fa57952e62950891815a08e3d279e4c734479	922
-file	loose-guns	mod.txt	b9ea1aae6e21ba7f4188a537d69bf7be491bf8e63552be9bcbcd29c0e5e048b0	212
+file	loose-guns	mod.txt	aeae0d6d0b8496701608fdbadf72dd86d43880b95f02c859c48bc9257cbb0f18	280
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -214,13 +222,13 @@ file	underglow	kit.gd	c11de32af13ccbfa86420baf7e2e372636fe2b0541274a727f95de2f72
 file	underglow	mod.gd	9ac8466ae3814865039db01de1ea003cb60e3e26255cffea0a60a3f3d7c6280f	2424
 file	underglow	mod.txt	96659336f8589ad035d250ac41bd7e1a7501eb044e8c534f64f4afdc030b2d23	269
 file	underglow	remote.gd	2e7e3c4539b2fcc92562ce4c61e81b222270366154ddde156b31e11b6ef7ab88	6862
-mod	weather	1.1	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
+mod	weather	1.2	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part	weather
 file	weather	cabin.gd	a6e273053effe287f661b3d2de03f84e3eb370a56a424487e8c98946c52169f2	2924
-file	weather	dust.gd	4c5e0e4bf40965b711f750a9f4aa41dafc8bc2517b4af928b401948317ae3b27	11773
+file	weather	dust.gd	c3714317ad766ca40035d2e0c05ccabf14f1dcbf68092da6c548e3467d74c9d5	13995
 file	weather	grit.ogg	28011f0c6e27a934fa6b29061ce19d069f33c6361e075b65bea4cf8d53e3faaa	170372
-file	weather	mod.gd	0442a1a78a52476f4347a4cdcdde70c12482488426528ba9c6807066f689491a	8316
-file	weather	mod.txt	49db40f411d6c2f002e117349c9cf2795f7ee8f31fb6a2a5bed3e678111c5775	256
+file	weather	mod.gd	0da4c8be32fafc44321c4d608752226f96b6ba108b177847e80d0d1d666b5a25	8576
+file	weather	mod.txt	de59eea2a3b3b07adf987e5d3da29c56cca80fab83804755346e58d165a3d9ce	256
 file	weather	roof.ogg	045a9050b9a4815e44f59df3edfa2b2ef973ed1e535aa0960c8509c9d83ef916	164544
 file	weather	wind.ogg	4efad73910f2c29725c15bbcec6f33c6f9b1c4462cfc70db90ff172c1b36eb69	343957
 mod	weld-torch	1.1	Welding torch	CubePixels420	A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
@@ -267,6 +275,7 @@ change	1.8, December 29, 2026	Turbos face the front of the engine now and sit a 
 change	1.8, December 29, 2026	Turbos: four different blow-off valves (red, blue, gold, black), each with its own sound, a lot louder than before. Put one on or take it off with F. The pipes to the turbos lie low over the engine now.
 change	1.8, December 29, 2026	RV: the awning has worn cloth, its switch sits on the light panel inside and the one outside is gone, and the roof hatch has a proper lid. Supercharger: a new whine, cut from a real one, with its roar and air. Take the blow-off valve off a turbo and it goes stu-tu-tu-tu.
 change	1.8, December 29, 2026	Glovebox's menu, items, tools and messages are in Russian on a Russian computer. Pick Auto, English or Russian in the menu's settings.
+change	1.8, December 29, 2026	Locked cars can't be opened, or lose their doors, from outside any more: shoot the lock, or break the windshield and climb in. Bullets go through car windows both ways and pop tires: a flat one drags and grips less until you change the wheel or tire. Dust storms are far thicker, darker, faster and louder, and push your car about. How strong is on the World page.
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.
