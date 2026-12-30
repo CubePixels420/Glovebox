@@ -499,6 +499,7 @@ func _rows(box: LocalRows, which: Callable, right: String) -> void:
 			_say(box, heading)
 		var r := (load(path) as GDScript).new(d, true) as Control
 		box.add_child(r)
+		glovebox.get_node("ModMenu").call("roomy", r, d)
 		box.by_key[str(d.key)] = r
 
 func _dev_buttons(box: Control, which: Callable, right: String) -> void:
