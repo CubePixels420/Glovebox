@@ -177,14 +177,14 @@ file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a893
 file	locks	locks.gd	bcd665e678fc92d3fdd57d0de6f7eef9c963bf8afe1831ed3a1e551afc542562	17492
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
 file	locks	mod.txt	f17c8f1b2a179eb7baaaaacc7ac9380c54c7eaefcff73fdb50cbffb010e8c519	357
-mod	loose-guns	1.6	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
+mod	loose-guns	1.7	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	a413be7a6a4df589a6aacccf6eca99b7df36d61f0c60c70915d77e9bf7e5fd32	1257
 file	loose-guns	ammo_box.jpg	48c1a8efe805c4498df58323c494209d0f49d0c642b3740c8901502d8e03bcbf	96466
-file	loose-guns	firearm.gd	db9f558f96f46edefb61491264a31d0b954d7633a0cc2dfd225cb9c0fc25acfd	17077
+file	loose-guns	firearm.gd	87fe83ce1d404fdd351e916c888f68a79915e34309a0251f7cd9a46bb0ca2b9a	17132
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	f2e46adfe0e2738d791cf5795aa54426e69cb57756db24e792ff998ad6385e60	3923
-file	loose-guns	mod.txt	7397f5332e79984162e7dc760de9e92c861d8260f6000f30f5b6a85972fab1ce	280
+file	loose-guns	mod.txt	823d4e958b0fe03c48721d0e078a1ab7cce4111b66c239ab785c3f9bb251bb93	280
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
@@ -201,19 +201,19 @@ file	peel	mod.txt	671191a14ce3b5be0dc60e2ff7a1a548626cb1fe802dd20a2b40f9672c55e5
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
-mod	police	1.1	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren until you get away. They're bad shots, but a hit costs 30 health.
+mod	police	1.2	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren until you get away. They're bad shots, but a hit costs 30 health.
 part	police
-file	police	car.png	19deffa0c8dd22d4710ab86fad27244a1e2cc8582916763834e79bdaf7ecb157	37102
+file	police	car.png	58d72263a7540a850406b9dcb44d4f68a60af01bcd8f721cbee18c721999d4ba	36052
 file	police	cruiser.gd	cb24bebf646f4e9ebdf2f4d5be293f501d5cd2199cd3fa1722cdf3755de64b3e	7729
 file	police	dress.gd	1f55635b1cc6ceceaeaaab093ff0434d28e895e1268a40058ede783c9bb1234b	4670
-file	police	livery.gd	266c3ad04ec356cec108005e8622fe93f925678d1689e8d9219444034678891f	8956
+file	police	livery.gd	3927bd4ab4f68259f247109de5d52de9debd815ec9b7dc6aaaea57b5004ed865	10425
 file	police	man.png	650465c9256a02dc243a04db2463c5d39d64bd056e5d5c0bdc7552d795d73abd	20139
 file	police	mod.gd	a1db0ba164473eec86e3156019e123118d3d0bb4d428c12ce873bf6898c8e890	26164
-file	police	mod.txt	c20cbb92fc408818e06a80380a9a5aa1301a4c1d4c5374b59b394570de5c9c21	312
+file	police	mod.txt	85a6c7d530a2e26eed74507e3fe0824ad52d1ffb57939e3c7d816c14908654fc	312
 file	police	officer.gd	9ae9441d772b093aa36892feaa5cd348c57f3c2fa8e0ce3d76ac73e27a554a32	8198
-file	police	patrol.png	635178be697aa2ac19d4b506fa94d9060f55f347b6f7f937fe1d687e2a221d9d	42231
+file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
 file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
-file	police	word.png	943d7eb7843026a609eb447f652cdf8ff5675aafd5a7ffcfbe801001f49b3d49	9807
+file	police	word.png	a998d97973e83f7d18bebfa18cb62b43734d97ad20aa64f6c7ac6eca7871a8aa	14466
 mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off.
 part	punching
 file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
@@ -298,14 +298,14 @@ file	weld-torch	torch.gd	8e5ac48145dc03e4e561b658dbf131bd7b01a617c9e9069d7d22f11
 file	weld-torch	torch.glb	9b07acf5dd70f63b446f15097d69394ac50d0d80297b187cbc8b72b01df7e842	118404
 file	weld-torch	torch.png	43ad0a4161e9bd723500494b6e8b47d51c954b7e2395c09470b04a26199c4f39	42005
 file	weld-torch	weld.gd	eac0cea434f31e9622ecce983fc608ebfefc27e137653762d04d82fdd5291768	1989
-mod	window-banner	1.1	Windshield banner	CubePixels420	The banner race cars have across the top of the windshield. It says Glovebox. Fits every car, bus and van, and it's saved with the car.
+mod	window-banner	1.2	Windshield banner	CubePixels420	The banner race cars have across the top of the windshield. It says Glovebox, and from inside you look right through it. Fits every car, bus and van, and it's saved with the car.
 part	window-banner
 file	window-banner	CREDITS.txt	3b876750ef83cf8983cf17414223800659a0a8d6a0ea744fd4c1b7c005d41d22	4529
-file	window-banner	banner.gd	c7c776059160503618dc884dfeb396c67690048052acf1b32fb24ef050c467dc	3973
+file	window-banner	banner.gd	1d64223de0f0bf9b931d03b2e92f7a73c92aea15d790a1abfb50703cda763bef	4272
 file	window-banner	banner.png	5e828bab7f5530096a426e9c442541ecb842c639a51c3f3d670e0ba2375d9eab	13927
 file	window-banner	item.gd	53a3380fb63351d97eb6aa16bcb88784637cb5a039761d2a4c86c44b0bea43cb	2552
 file	window-banner	mod.gd	9e752765aa00e061df4154e050615095bd124f736edc40eae264565aeb7c1d89	7787
-file	window-banner	mod.txt	78b49dc4ef732f85d60a3b259f487ab725ff3155db95b70ac027dac3c02010a3	207
+file	window-banner	mod.txt	0882ae6c9674bc96cdf06bbe0e962aa29d6b08a192a279a7f3e92d2cab172a70	250
 file	window-banner	pane.gd	80c8f6810099269d24d94c9728ec256bea114fa2835f96eb8fe2349e8b46d950	12712
 file	window-banner	word.png	c8078ff33c2a4562b25b148975005f0b2a187daf6933c4caed22d7378ea609a7	29197
 mod	window-hammer	1.1	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings, and it fixes shot door locks.
@@ -362,6 +362,7 @@ change	1.8, December 29, 2026	New: right click with a gun looks down its sights 
 change	1.8, December 29, 2026	New: police. Their cars stand parked along the road with an officer inside and stay there. If you shot somebody in the last five minutes they come after you with lights and siren until you get away, five minutes pass or the officer dies. They're bad shots, a hit costs 30 health. How many: settings, World. Tools: Park a police car.
 change	1.8, December 29, 2026	New: hand grenades and a rocket launcher, under Weapons and out in the world. Grenade: hold the left button and let go to throw, it goes off after four seconds. Launcher: left click fires, R loads a rocket, right click aims. Explosions hurt people, break windows, pop tires and tear parts off cars. Switch: Explosions hurt cars.
 change	1.8, December 29, 2026	Police: spawn a police car, a police car with an officer, or an officer on foot. Dev, Events has buttons to park one down the road, have them chase you and call it off. The Police multiplier in the World settings goes up to 5 and more of them can be around at once. Middle mouse button with a gun switches between the sights and the dot, and no longer loosens your grip on it.
+change	1.8, December 29, 2026	Police cars have real black and white paint now instead of a shell that floated around the car. You can look out through the windshield banner from inside
 change	1.7, December 29, 2026	New wheels: NT03 rims with semi slick tyres, and polished big rig show wheels with thin tyres. They're grip wheels, so grip, size and width can be set, and you can switch the look of wheels that are already on. NT03 rim by flathat3d (CC BY 4.0).
 change	1.7, December 29, 2026	New: four spoilers (lip, ducktail, GT wing, double wing) that fit the back of every car, bus and the RV. They follow the trunk lid, and you can paint them with the spray cans.
 change	1.7, December 29, 2026	Driver bot: slows down for hill tops so the car stays on the road, no longer freezes the game while he looks for a way, says he's stuck once instead of all the time, and gets the car back on its wheels when it's on its roof.

@@ -16,6 +16,7 @@ func _enter_tree() -> void:
 
 static var _front: StandardMaterial3D
 static var _back: StandardMaterial3D
+static var _film: StandardMaterial3D      # on a car you look out through it, like window film
 
 static func looks() -> Array:
 	if _front == null:
@@ -31,6 +32,10 @@ static func looks() -> Array:
 		_back = StandardMaterial3D.new()
 		_back.albedo_color = Color(0.03, 0.03, 0.032)
 		_back.roughness = 0.9
+		_film = StandardMaterial3D.new()
+		_film.albedo_color = Color(0.02, 0.02, 0.022, 0.12)
+		_film.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_film.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	return [_front, _back]
 
 func glass() -> Node:
@@ -65,7 +70,7 @@ func _build() -> void:
 	if g == null or not car.is_inside_tree():
 		return
 	var look := looks()
-	for m: Array in Pane.cut(car, g, Pane.find(car, g), look[0], look[1]):
+	for m: Array in Pane.cut(car, g, Pane.find(car, g), look[0], _film):
 		var mi := MeshInstance3D.new()
 		mi.name = "GloveboxBannerStrip"
 		mi.mesh = m[2]
