@@ -1,7 +1,0 @@
-Tools	Инструменты
-Language	Язык
-Put the %s on	Поставить: %s
-turbocharger	турбина
-Pick up: %s	Взять: %s
-Pick an offset first.	Сначала выбери вылет.
-Done.	Готово.

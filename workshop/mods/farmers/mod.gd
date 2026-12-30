@@ -19,7 +19,6 @@ var Wheel: GDScript
 var Loot: GDScript
 var rows: Array[Dictionary] = []     # { car, man, pilot, full, used, speed }
 var _next := 1500.0          # metres to drive until the next one
-var _pass := 90.0            # seconds until one comes by when you stay in one place
 var _was := {}
 var _t := 0.0
 var _load: Array = []
@@ -37,7 +36,7 @@ func _ready() -> void:
 		return
 	Man.take_over_path(MAN_SCRIPT)
 	Loot = load(LOOT) as GDScript if ResourceLoader.exists(LOOT) else null
-	glovebox.add_slider("world/farmers", "Farmers on the road", "How often one drives along the road near you, also when you stay in one place. 1 is every few minutes, 0 is never.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, PAGE)
+	glovebox.add_slider("world/farmers", "Farmers on the road", "How often one drives along the road near you. 1 is every few minutes of driving, 0 is never.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, PAGE)
 	glovebox.add_tool("Send a farmer", func() -> void: _toast("He's on his way." if send(true) else "There's no room on the road here. Try again a bit further on."), "Puts a farmer in a car on the road ahead of you. Only the host can.")
 	var saves := get_node_or_null(^"/root/Saves")
 	if saves:
@@ -46,44 +45,6 @@ func _ready() -> void:
 			var l: Variant = extra.get(KEY, [])
 			_load = (l as Array).duplicate(true) if l is Array else []
 			_load_t = 40.0)
-
-	if _net():
-		_net().connect(&"big_message", _heard)
-
-# He bangs on a door that's locked. Everybody hears it.
-const BANG := "glovebox_bang"
-var _bang_snd: AudioStreamPlayer3D
-func bang(car: Node3D, at: Vector3) -> void:
-	_bang_here(car, at)
-	if _online():
-		_net().call("send_big", 0, BANG, [str(get_tree().current_scene.get_path_to(car)), at])
-
-func _heard(sender: int, kind: String, value: Variant) -> void:
-	if kind != BANG or sender != 1 or not value is Array or value.size() != 2 or not value[0] is String or not value[1] is Vector3 or get_tree().current_scene == null:
-		return
-	var c := get_tree().current_scene.get_node_or_null(NodePath(value[0])) as Vehicle
-	if c:
-		_bang_here(c, value[1])
-
-func _bang_here(car: Node3D, at: Vector3) -> void:
-	const S := "res://assets/shared/sounds/collide06.ogg"
-	if not ResourceLoader.exists(S):
-		return
-	if not is_instance_valid(_bang_snd):
-		_bang_snd = AudioStreamPlayer3D.new()
-		_bang_snd.stream = load(S)
-		_bang_snd.unit_size = 5.0
-		_bang_snd.max_distance = 60.0
-		_bang_snd.max_polyphony = 3
-		if AudioServer.get_bus_index(&"Effects") >= 0:
-			_bang_snd.bus = &"Effects"
-		add_child(_bang_snd)
-	_bang_snd.global_position = car.to_global(at)
-	_bang_snd.pitch_scale = randf_range(0.6, 0.8)
-	_bang_snd.play()
-	# The car gives a little, for whoever's game moves it.
-	if car.get("_remote") != true and not (car as RigidBody3D).freeze and (car as RigidBody3D).linear_velocity.length() < 1.0:
-		(car as RigidBody3D).apply_impulse(car.global_basis.x * -signf(at.x) * minf((car as RigidBody3D).mass * 0.08, 120.0), car.global_basis * at)
 
 func _toast(t: String) -> void:
 	get_node(^"/root/Core").call("toast", t)
@@ -132,13 +93,6 @@ func _process(dt: float) -> void:
 			_next -= went
 	if _next <= 0.0 and often > 0.0:
 		_next = randf_range(2500.0, 6000.0) / often if send(false) else 300.0
-	# Whoever stays by the road sees one go by now and then.
-	if _resting().is_empty():
-		_pass = maxf(_pass, 45.0)
-	else:
-		_pass -= 0.5
-		if _pass <= 0.0 and often > 0.0:
-			_pass = randf_range(120.0, 300.0) / often if send_past() else 15.0
 
 # ---------- on the road ----------
 
@@ -189,45 +143,6 @@ func send(now: bool) -> bool:
 		return _put(xf, speed)
 	return false
 
-# Players who stand still or walk about, not too far from the road.
-func _resting() -> Array[Node3D]:
-	return _players().filter(func(p: Node3D) -> bool:
-		if _moving(p).length() > 6.0:
-			return false
-		var w := FloatingOrigin.to_world_of(p, p.global_position)
-		var l := _line(_along(w, int(p.get_instance_id())))
-		return Vector2(l[0].x - w.x, l[0].z - w.z).length() < 60.0)
-
-# One who comes from far down the road and drives on past, from either side.
-func send_past() -> bool:
-	if rows.filter(func(r: Dictionary) -> bool: return is_instance_valid(r.man) and r.man.at_wheel()).size() >= MOST:
-		return false
-	var who := _resting()
-	if who.is_empty():
-		return false
-	var p: Node3D = who.pick_random()
-	var s := _along(FloatingOrigin.to_world_of(p, p.global_position), int(p.get_instance_id()))
-	var first := 1.0 if randf() < 0.5 else -1.0
-	var seen: Variant = null
-	for way: float in [first, -first]:
-		for d: float in [600.0, 540.0, 480.0, 420.0, 370.0, 320.0]:
-			var xf: Variant = _spot(s - way * d, way, p)
-			if xf == null or _players().any(func(q: Node3D) -> bool: return q.global_position.distance_to((xf as Transform3D).origin) < 280.0):
-				continue
-			if _hidden(xf):
-				return _put(xf, randf_range(50.0, 80.0))
-			if seen == null and d >= 420.0:
-				seen = xf
-	return _put(seen, randf_range(50.0, 80.0)) if seen != null else false
-
-# Behind a hill or a house for everybody.
-func _hidden(xf: Transform3D) -> bool:
-	for p in _players():
-		var eye := p.global_position + Vector3.UP * 1.6
-		if p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(eye, xf.origin + Vector3.UP * 0.8, Layers.WORLD)).is_empty():
-			return false
-	return true
-
 # A place in his lane with solid ground under it and nothing in the way.
 func _spot(s: float, way: float, p: Node3D) -> Variant:
 	var l := _line(s)
@@ -251,21 +166,14 @@ func _spot(s: float, way: float, p: Node3D) -> Variant:
 		return null
 	return Transform3D(Basis.looking_at(dir, Vector3.UP), at)
 
-# Any car, van or truck, each a different one until he has had them all. No RVs, buses, trailers, motorbikes or forklifts.
-const MORE := ["res://addons/tld_items/car01_vehicle.tscn", "res://addons/tld_items/cars/bus02_full.tscn", "res://glovebox/mods/peel/peel.tscn"]
-var _bag: Array[String] = []
-
 func _car_scene() -> String:
-	if _bag.is_empty():
-		for f in DirAccess.get_files_at(CARS):
-			f = f.trim_suffix(".remap")
-			if f.begins_with("car") and f.ends_with(".tscn"):
-				_bag.append(CARS + f)
-		for f: String in MORE:
-			if ResourceLoader.exists(f):
-				_bag.append(f)
-		_bag.shuffle()
-	return _bag.pop_back() if not _bag.is_empty() else ""
+	var all: Array[String] = []
+	for f in DirAccess.get_files_at(CARS):
+		f = f.trim_suffix(".remap")
+		# No trailers, buses, motorbikes, forklift or anything else that isn't an ordinary car.
+		if f.begins_with("car") and f.ends_with("_full.tscn") and not f.begins_with("car01") and not f.begins_with("car11"):
+			all.append(CARS + f)
+	return all.pick_random() if not all.is_empty() else ""
 
 func _make(path: String, xf: Transform3D, data := {}) -> Node3D:
 	if _online():
@@ -294,17 +202,12 @@ func _away(n: Variant) -> void:
 		(n as Node).queue_free()
 
 func _put(xf: Transform3D, speed: float) -> bool:
-	var car: Node3D = null
-	for i in 3:
-		var path := _car_scene()
-		if path == "":
-			return false
-		car = _make(path, xf, { wear = randi() % 4, paint = randi() % 99999 })
-		if car != null and not (car.get("seats") as Array).is_empty():
-			break
+	var path := _car_scene()
+	if path == "":
+		return false
+	var car := _make(path, xf, { wear = randi() % 4, paint = randi() % 99999 })
+	if car == null or (car.get("seats") as Array).is_empty():
 		_away(car)
-		car = null
-	if car == null:
 		return false
 	var man := _make(MAN, xf.translated_local(Vector3(-1.6, 0, 0)))
 	if man == null or not man.has_method("sit"):
