@@ -15,6 +15,7 @@ const NEAR_SHOT := 30.0      # whoever fires this close to one of them doesn't h
 const LOSES := 300.0         # further away than this for a while and they've lost him
 const GONE := 650.0
 const PASSED := 450.0        # one that's parked goes when everybody is this far away
+const MANY := 12            # of them at once, however many you ask for
 const LEFT := 120.0          # seconds a car may stand about with nobody to it
 
 var glovebox: Node
@@ -56,11 +57,100 @@ func _ready() -> void:
 	_officer = PackedScene.new()
 	_officer.pack(one)
 	one.free()
-	glovebox.add_slider("world/police", "Police along the road", "How many police cars are parked along the road. 1 is one every one and a half to three kilometers, 0 is none.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, "World")
-	glovebox.add_tool("Park a police car", func() -> void: get_node(^"/root/Core").call("toast", "A police car is parked a bit further down the road." if send() else "There's no room beside the road here. Try again a bit further on."), "Puts a parked police car beside the road ahead of you. Only the host can.")
+	glovebox.add_slider("world/police", "Police", "How many police cars are parked along the road. 1 is one every one and a half to three kilometers, 2 is twice as many, 0 is none.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: often = v, "World")
+	for e: Array in [["Police car", "car", "A police car with nobody in it. It's yours.", "Vehicles"], ["Police car with an officer", "patrol", "Parked where you look, with an officer in it. He stays there until somebody near him shoots a person.", "Vehicles"],
+			["Police officer", "man", "On foot, with a revolver. He leaves you alone until you shoot somebody.", "NPC"]]:
+		glovebox.add_item(e[0], _ordered.bind(e[1]), e[2], e[3])
+		glovebox.items[-1]["found"] = { chance = 0.0 }
+		if FileAccess.file_exists(here.path_join(e[1] + ".png")):
+			glovebox.items[-1]["picture"] = here.path_join(e[1] + ".png")
+	glovebox.add_tool("Park a police car", _event.bind("park"), "Puts a parked police car beside the road ahead of you. In somebody else's game the host has to allow it.")
+	var menu := get_node_or_null(^"/root/Menu")
+	if menu and menu.has_method("add_dev_button"):
+		menu.call("add_dev_button", "glovebox_police_park", "Police: park a car down the road", _event.bind("park"), "Events")
+		menu.call("add_dev_button", "glovebox_police_chase", "Police: chase me", _event.bind("chase"), "Events")
+		menu.call("add_dev_button", "glovebox_police_off", "Police: call off the chase", _event.bind("off"), "Events")
 	var net := _net()
 	if net:
 		net.connect(&"big_message", _heard)
+
+# ---------- by hand ----------
+
+# From the menu. The host makes it himself, because an officer needs more than the game's own list can give.
+func _ordered(what: String) -> bool:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return false
+	var hit: Dictionary = get_node(^"/root/Menu").get("dev_tools").call("aim")
+	var ahead := -cam.global_basis.z
+	var at: Vector3 = hit.position if not hit.is_empty() else cam.global_position + ahead * 6.0
+	var turn := atan2(-ahead.x, -ahead.z)
+	if _host():
+		_bring(what, at, turn)
+	else:
+		_net().call("send_big", 1, KEY, ["bring", what, FloatingOrigin.to_world_of(get_tree().current_scene, at), turn])
+	return false         # the menu has nothing left to do
+
+func _bring(what: String, at: Vector3, turn: float) -> void:
+	if Cruiser == null or get_tree().current_scene == null:
+		return
+	if what == "man":
+		if rows.size() < MANY:
+			var man := _recruit(Transform3D(Basis(Vector3.UP, turn + PI), at + Vector3.UP * 0.15))
+			if man:
+				rows.append({ car = null, man = man, pilot = null, still = 0.0, at = at, far = 0.0, put = true })
+		return
+	# Side on, so you see all of it, and not on your toes.
+	var xf := Transform3D(Basis(Vector3.UP, turn + PI * 0.5), at + Vector3.UP * 0.9)
+	if what == "patrol":
+		if rows.size() < MANY and _put(xf):
+			rows[-1]["put"] = true
+	elif what == "car":
+		var car: Node3D = _farmers.call("_make", CAR, xf, { wear = 0, paint = 7 })
+		if car:
+			car.set_meta(&"claimed", true)      # nobody's on duty in it
+			car.set("fuel", 25.0 if car.get("fuel_cap") == null else float(car.get("fuel_cap")) * 0.7)
+			if "oil_cap" in car:
+				car.set("oil", float(car.get("oil_cap")))
+			for i in 40:
+				if not is_instance_valid(car):
+					return
+				var badge := car.get_node_or_null(^"GloveboxPolice")
+				if badge:
+					badge.call("be", true, false)
+					return
+				await get_tree().process_frame
+
+# The buttons on the Events page. Somebody with the right to it can press them in your game too.
+func _event(what: String) -> void:
+	if _host():
+		_happens(what, _my_id())
+	else:
+		_net().call("send_big", 1, KEY, ["event", what])
+
+func _happens(what: String, peer: int) -> void:
+	if Cruiser == null:
+		return
+	var p := player_of(peer)
+	match what:
+		"park":
+			_tell(peer, "A police car is parked a bit further down the road." if send(p) else "There's no room beside the road here. Try again a bit further on.")
+		"chase":
+			if PEACEFUL.on():
+				_tell(peer, "The game is set to peaceful, so the police leave you alone.")
+				return
+			if p and not rows.any(func(r: Dictionary) -> bool: return is_instance_valid(r.man) and not r.man.is_dead() and r.man.global_position.distance_to(p.global_position) < SPOTS):
+				if not send(p):
+					_tell(peer, "There's no room beside the road here. Try again a bit further on.")
+					return
+			accuse(peer, "The police are coming for you.", true)
+		"off":
+			for q: int in wanted.keys():
+				acquit(q, "The police have given up looking for you.")
+
+func _may(peer: int, right: String) -> bool:
+	var rights := get_node_or_null(^"/root/Glovebox/Rights")
+	return rights != null and bool(rights.call("lets", peer, right))
 
 func car_added(car: Node) -> void:
 	if car.scene_file_path != CAR:
@@ -124,8 +214,8 @@ func _is_ours(n: Node) -> bool:
 	var badge := n.get_node_or_null(^"GloveboxPolice")
 	return badge != null and badge.on and not n.has_meta(&"claimed")
 
-func accuse(peer: int, why := "You shot somebody. The police are looking for you.") -> void:
-	if often <= 0.0 or not _host() or Cruiser == null or PEACEFUL.on():
+func accuse(peer: int, why := "You shot somebody. The police are looking for you.", always := false) -> void:
+	if often <= 0.0 and rows.is_empty() and not always or not _host() or Cruiser == null or PEACEFUL.on():
 		return
 	var had: bool = wanted.has(peer)
 	wanted[peer] = { until = Time.get_ticks_msec() / 1000.0 + WANTED, lost = 0.0, chased = had and wanted[peer].chased }
@@ -147,6 +237,12 @@ func _heard(sender: int, kind: String, v: Variant) -> void:
 		return
 	if v[0] is String and v[0] == "shot" and _host():
 		accuse(sender)
+	elif v[0] is String and v[0] == "bring" and _host():
+		if v.size() == 4 and v[1] is String and v[2] is Vector3 and (v[2] as Vector3).is_finite() and v[3] is float and _may(sender, "spawn"):
+			_bring(v[1], FloatingOrigin.to_local_of(get_tree().current_scene, v[2]), v[3])
+	elif v[0] is String and v[0] == "event" and _host():
+		if v.size() == 2 and v[1] is String and _may(sender, "weather"):
+			_happens(v[1], sender)
 	elif sender == 1 and v[0] is String and v[0] == "say" and v.size() == 2 and v[1] is String:
 		get_node(^"/root/Core").call("toast", (v[1] as String).left(120))
 	elif sender == 1 and v[0] is String and v[0] == "bang" and v.size() == 3 and v[1] is Vector3 and v[2] is Vector3 and get_tree().current_scene:
@@ -181,9 +277,9 @@ func _look_for_crimes() -> void:
 		var eye: Vector3 = p.call("eye_position")
 		var dir := -(p.call("look_basis") as Basis).z
 		for r: Dictionary in rows:
-			if not is_instance_valid(r.man) or r.man.is_dead() or not is_instance_valid(r.car):
+			if not is_instance_valid(r.man) or r.man.is_dead():
 				continue
-			var at := (r.car as Node3D).global_position + Vector3.UP * 0.3
+			var at := (r.car as Node3D).global_position + Vector3.UP * 0.3 if is_instance_valid(r.car) else (r.man as Node3D).global_position + Vector3.UP
 			var d := eye.distance_to(at)
 			if d < NEAR_SHOT or d < SPOTS and Geometry3D.get_closest_point_to_segment(at, eye, eye + dir * SPOTS).distance_to(at) < 1.6:
 				accuse(peer_of(p), "The police heard you shoot.")
@@ -210,24 +306,24 @@ func _just_fired() -> Array[Node3D]:
 # ---------- on the road ----------
 
 # One beside the road ahead of the player here, by hand.
-func send() -> bool:
-	if not _host() or Cruiser == null or _farmers.call("_road") == null or alive() >= 2:
+func send(p: Node3D = null) -> bool:
+	if p == null:
+		for q in _players():
+			if q.get("remote") != true:
+				p = q
+	if p == null or not _host() or Cruiser == null or _farmers.call("_road") == null or rows.size() >= MANY:
 		return false
-	for p in _players():
-		if p.get("remote") == true:
-			continue
-		var w := FloatingOrigin.to_world_of(p, p.global_position)
-		var s: float = _farmers.call("_along", w, int(p.get_instance_id()))
-		var l: Array = _farmers.call("_line", s)
-		if Vector2(l[0].x - w.x, l[0].z - w.z).length() > 60.0:
-			return false
-		var on := 1.0 if (l[1] as Vector3).dot(-(p.call("look_basis") as Basis).z) >= 0.0 else -1.0
-		return _park_at(s, on, [70.0, 90.0, 110.0, 130.0, 50.0], p, false)
-	return false
+	var w := FloatingOrigin.to_world_of(p, p.global_position)
+	var s: float = _farmers.call("_along", w, int(p.get_instance_id()))
+	var l: Array = _farmers.call("_line", s)
+	if Vector2(l[0].x - w.x, l[0].z - w.z).length() > 60.0:
+		return false
+	var on := 1.0 if (l[1] as Vector3).dot(-(p.call("look_basis") as Basis).z) >= 0.0 else -1.0
+	return _park_at(s, on, [70.0, 90.0, 110.0, 130.0, 50.0], p, false)
 
 # While somebody travels, there's one every now and then, far enough ahead that nobody sees it appear.
 func _place() -> void:
-	if alive() >= 2:
+	if alive() >= 1 + ceili(often):
 		return
 	var all: Array[float] = []
 	for p in _players():
@@ -293,23 +389,29 @@ func _verge(s: float, way: float, p: Node3D) -> Variant:
 func alive() -> int:
 	return rows.filter(func(r: Dictionary) -> bool: return is_instance_valid(r.man) and not r.man.is_dead()).size()
 
+# The game makes a farmer. Here, and only here, he gets an officer's head. The others only see how he looks.
+func _recruit(xf: Transform3D) -> Node3D:
+	_officer.take_over_path(MAN)
+	var man: Node3D = _farmers.call("_make", MAN, xf, { glovebox_police = true })
+	_plain.take_over_path(MAN)
+	if man == null or not man.has_method("on_duty"):
+		_farmers.call("_away", man)
+		return null
+	man.set("mod", self)
+	man.set_meta(&"glovebox_police", true)
+	man.set_meta(&"keep_physics", true)
+	return man
+
 func _put(xf: Transform3D) -> bool:
 	var car: Node3D = _farmers.call("_make", CAR, xf, { wear = 0, paint = 7 })
 	if car == null:
 		return false
-	# The game makes a farmer. Here, and only here, he gets an officer's head. The others only see how he looks.
-	_officer.take_over_path(MAN)
-	var man: Node3D = _farmers.call("_make", MAN, xf.translated_local(Vector3(-1.6, 0, 0)), { glovebox_police = true })
-	_plain.take_over_path(MAN)
-	if man == null or not man.has_method("on_duty"):
+	var man := _recruit(xf.translated_local(Vector3(-1.6, 0, 0)))
+	if man == null:
 		_farmers.call("_away", car)
-		_farmers.call("_away", man)
 		return false
-	man.set("mod", self)
-	man.set_meta(&"glovebox_police", true)
 	car.set_meta(&"glovebox_police", true)
-	for n: Node in [car, man]:
-		n.set_meta(&"keep_physics", true)
+	car.set_meta(&"keep_physics", true)
 	var pilot: Node3D = Cruiser.new()
 	pilot.name = "OfficerAtTheWheel"
 	pilot.car = car
@@ -346,7 +448,7 @@ func _process(dt: float) -> void:
 	var now := Time.get_ticks_msec() / 1000.0
 	for peer: int in wanted.keys():
 		var p := player_of(peer)
-		if p == null or LIVING.dead(self, p) or PEACEFUL.on() or often <= 0.0:
+		if p == null or LIVING.dead(self, p) or PEACEFUL.on():
 			acquit(peer, "")
 		elif now > wanted[peer].until:
 			acquit(peer, "The police have given up looking for you.")
@@ -375,11 +477,14 @@ func quarry_for(man: Node3D, now: Node3D) -> Node3D:
 func _watch(r: Dictionary, dt: float) -> void:
 	var lives: bool = is_instance_valid(r.man) and not r.man.is_dead()
 	if not is_instance_valid(r.car):
-		if lives and _far_from_all(r.man) > 80.0:
+		if lives and _far_from_all(r.man) > (PASSED if r.get("put", false) else 80.0):
 			_farmers.call("_away", r.man)
 			lives = false
 		if not lives:
 			rows.erase(r)
+			return
+		r.man.quarry = quarry_for(r.man, r.man.quarry)
+		_seen_by(r.man.quarry)
 		return
 	var car := r.car as RigidBody3D
 	var badge := car.get_node_or_null(^"GloveboxPolice")
@@ -434,6 +539,9 @@ func _watch(r: Dictionary, dt: float) -> void:
 	r.man.quarry = q
 	if badge and badge.siren != (q != null):
 		badge.call("be", true, q != null)
+	_seen_by(q)
+
+func _seen_by(q: Node3D) -> void:
 	if q == null:
 		return
 	var w: Dictionary = wanted[peer_of(q)]

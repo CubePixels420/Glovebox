@@ -665,7 +665,7 @@ The police have seen you. Stop, or get away.	Полиция тебя замет�
 The police have given up looking for you.	Полиция перестала тебя искать.
 You got away from the police.	Ты ушёл от полиции.
 Aim down sights	Целиться через прицел
-Hold the right mouse button with a gun to look down its sights. Off: the right mouse button zooms in like in the normal game.	Держи правую кнопку мыши с оружием, чтобы смотреть через прицел. Выключено: правая кнопка приближает, как в обычной игре.
+Hold the right mouse button with a gun to look down its sights. Off: the right mouse button zooms in like in the normal game. The middle mouse button switches it while you hold a gun.	Держи правую кнопку мыши с оружием, чтобы смотреть через прицел. Выключено: правая кнопка приближает, как в обычной игре. Средняя кнопка переключает, пока оружие в руках.
 One hand on the wheel	Одна рука на руле
 At the wheel with a gun in your hand, your left hand stays on the steering wheel.	За рулём с оружием левая рука остаётся на руле.
 Hand grenade	Ручная граната
@@ -680,3 +680,18 @@ Pick up: rocket	Взять: ракета
 Pick up: rocket launcher	Взять: гранатомёт
 Empty. Look at a rocket and press R	Пусто. Посмотри на ракету и нажми R
 No rocket here. Look at one, or have one in your inventory	Здесь нет ракеты. Посмотри на неё или держи в инвентаре
+Police	Полиция
+How many police cars are parked along the road. 1 is one every one and a half to three kilometers, 2 is twice as many, 0 is none.	Сколько полицейских машин стоит у дороги. 1 — одна на полтора-три километра, 2 — вдвое больше, 0 — ни одной.
+Police car	Полицейская машина
+A police car with nobody in it. It's yours.	Пустая полицейская машина. Она твоя.
+Police car with an officer	Полицейская машина с офицером
+Parked where you look, with an officer in it. He stays there until somebody near him shoots a person.	Стоит там, куда ты смотришь, с офицером внутри. Он ждёт, пока рядом кто-нибудь не выстрелит в человека.
+Police officer	Полицейский
+On foot, with a revolver. He leaves you alone until you shoot somebody.	Пеший, с револьвером. Не трогает тебя, пока ты в кого-нибудь не выстрелишь.
+The police are coming for you.	Полиция едет за тобой.
+There's no room beside the road here. Try again a bit further on.	Здесь у дороги нет места. Попробуй чуть дальше.
+Police: park a car down the road	Полиция: поставить машину дальше по дороге
+Police: chase me	Полиция: погоня за мной
+Police: call off the chase	Полиция: отменить погоню
+Right click: sights	Правая кнопка: прицел
+Right click: zoom with the dot	Правая кнопка: приближение с точкой

@@ -33,10 +33,40 @@ var _hud: CanvasItem
 
 func _ready() -> void:
 	process_priority = 1001      # after the game posed the gun, before the arms follow it
-	glovebox.add_switch("iron_sights", "Aim down sights", "Hold the right mouse button with a gun to look down its sights. Off: the right mouse button zooms in like in the normal game.", true, func(on: bool) -> void: aim_on = on)
+	glovebox.add_switch("iron_sights", "Aim down sights", "Hold the right mouse button with a gun to look down its sights. Off: the right mouse button zooms in like in the normal game. The middle mouse button switches it while you hold a gun.", true, func(on: bool) -> void: aim_on = on)
 	glovebox.add_switch("one_hand_wheel", "One hand on the wheel", "At the wheel with a gun in your hand, your left hand stays on the steering wheel.", true, func(on: bool) -> void: wheel_on = on)
 
+# The game loosens your grip on a gun with the middle mouse button. Its nodes hear of a button before Glovebox does, so this one
+# stands at the end of the world, where it's asked first.
+class Middle extends Node:
+	var mod: Node
+	func _input(event: InputEvent) -> void:
+		if event.is_action_pressed(&"rotate_held", false) and Core.mouse_should_be_captured() and mod.call("_switch"):
+			get_viewport().set_input_as_handled()
+
+var _middle: Node
+
+# Sights or dot. Only with a gun that's up in your hands: one you carry loosely is still turned with that button.
+func _switch() -> bool:
+	var gun := _gun()
+	var it: Variant = gun[0].call("_interactor") if not gun.is_empty() else null
+	if not is_instance_valid(it) or int(it.get("held_mode")) != Interactor.CarryMode.FIXED:
+		return false
+	var st := get_node_or_null(^"/root/Settings")
+	if st:
+		st.call("set_value", "glovebox/iron_sights", not aim_on)      # which comes back through the switch above
+	else:
+		aim_on = not aim_on
+	Core.toast("Right click: sights" if aim_on else "Right click: zoom with the dot")
+	return true
+
 func _find() -> void:
+	var here := get_tree().current_scene
+	if here and not is_instance_valid(_middle):
+		_middle = Middle.new()
+		_middle.name = "GloveboxMiddle"
+		_middle.set("mod", self)
+		here.add_child(_middle)
 	_guns = _guns.filter(func(g: Variant) -> bool: return is_instance_valid(g) and (g as Node).is_inside_tree())
 	if _guns.size() >= 2:
 		return
