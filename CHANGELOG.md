@@ -11,6 +11,7 @@
 - NOS: the purge comes out by the gap on the driver's side of the hood now, from a nearly flat nozzle. With the valve open the bottle loses 1 percent every three seconds.
 - New: a subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car. All the way up, the trunk shakes. New: your own music on the car radio, from the glovebox/music folder. Tune all the way down and keep scrolling. Everyone you play with hears it.
 - Subwoofer 1.1: songs for the others are sent slowly enough that the game doesn't lag, start after a few seconds and always arrive; closing the trunk on a box can't throw the car away any more; the texts name the right key (G) for putting things down. Glovebox gives slow computers more time before it says somebody doesn't have it.
+- Subwoofer 1.2: a lot more bass with the gain all the way up, with a bit of distortion and a trunk lid you hear rattling; a radio on full is louder than the car; F puts the box or amplifier flush into an open trunk and a loose speaker into an empty box, and a click puts them down instead of throwing them; an amplifier on a loose box can't throw the car away when the trunk shuts; you're told when somebody's Glovebox is too old to hear your songs.
 
 ## 1.8, December 29, 2026
 

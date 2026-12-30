@@ -716,11 +716,11 @@ Much quicker off the line, and you hear it.	Намного быстрее раз
 A higher top speed in every gear once it spins, with a blow-off valve when you let go of the gas, and fire from the exhaust on the rev limiter.	Когда раскрутится, максимальная скорость выше на каждой передаче, при сбросе газа шипит клапан, а на отсечке из выхлопа вылетает пламя.
 A nitrous bottle for the floor on the passenger side of any car. Turn the valve: it purges out of the side of the hood, and from then on it blows in when you floor it. More power, and more revs in every gear. A full bottle lasts five minutes with the valve open. Fill it up again with a refill tank.	Баллон закиси азота на пол со стороны пассажира в любой машине. Откройте вентиль: газ продуется сбоку из-под капота и дальше идёт в мотор, когда вы жмёте газ в пол. Больше мощности и оборотов на каждой передаче. С открытым вентилем полного баллона хватает на пять минут. Заправляется из бака.
 Subwoofer in a ported box	Сабвуфер в коробе с фазоинвертором
-Put it anywhere in a car with G: trunk, back seat, truck bed. It plays the bass of the car's radio, once there's an amplifier in the same car.	Поставьте клавишей G куда угодно в машине: багажник, заднее сиденье, кузов. Играет басы магнитолы, если в этой же машине есть усилитель.
+Press F at an open trunk and it goes in by itself, or put it anywhere in a car with G. It plays the bass of the car's radio, once there's an amplifier in the same car.	Нажмите F у открытого багажника, и он встанет сам, или поставьте куда угодно в машине клавишей G. Играет басы магнитолы, если в этой же машине есть усилитель.
 Amplifier	Усилитель
 Powers the subwoofers in the car it's in. Put it anywhere in there with G. The knob is the gain: how loud the bass is.	Питает сабвуферы в своей машине. Поставьте его там куда угодно клавишей G. Ручка GAIN задаёт громкость баса.
 Subwoofer	Сабвуфер
-Just the speaker. Hold it, look at an empty box and press G to put it in.	Только динамик. Держите его, посмотрите на пустой короб и нажмите G, чтобы вставить.
+Just the speaker. Hold it, look at an empty box and press F to put it in.	Только динамик. Держите его, посмотрите на пустой короб и нажмите F, чтобы вставить.
 Ported sub box, empty	Короб для сабвуфера, пустой
 Needs a subwoofer in it.	В него нужен сабвуфер.
 Pick up: subwoofer box	Взять: короб с сабвуфером
@@ -736,3 +736,9 @@ No songs in it yet.	Там пока нет песен.
 %d songs in it.	Песен там: %d.
 Put mp3, ogg or wav files in the folder. In a car, turn the radio on and scroll its tuning knob all the way down. Stop for a moment, then keep scrolling: every step is the next song. Everyone you play with hears it.	Положите в папку файлы mp3, ogg или wav. В машине включите магнитолу и прокрутите ручку настройки до самого низа. Подождите секунду и крутите дальше: каждый шаг включает следующую песню. Её слышат все, с кем вы играете.
 Your music folder is empty. Put mp3, ogg or wav files in glovebox/music in the game's folder.	Папка с музыкой пуста. Положите файлы mp3, ogg или wav в glovebox/music в папке игры.
+Put it in the box	Вставить в короб
+Put it in the trunk	Поставить в багажник
+Open the trunk to put it in	Откройте багажник, чтобы поставить
+It doesn't fit in this trunk. Put it on the back seat with G.	В этот багажник не помещается. Поставьте на заднее сиденье клавишей G.
+%s can't hear your song yet. They need to close the game and update in the Glovebox app.	%s пока не слышит вашу песню. Нужно закрыть игру и обновить её в приложении Glovebox.
+The song from %s doesn't come. One of you has an older Glovebox: close the game and update it.	Песня от %s не приходит. У кого-то из вас старый Glovebox: закройте игру и обновите его.

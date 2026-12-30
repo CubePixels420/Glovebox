@@ -14,6 +14,10 @@ var _told := 0
 var _sent := 0
 var _quiet := 0
 
+func _enter_tree() -> void:
+	super()
+	add_to_group(&"glovebox_radio")
+
 func _music() -> Node:
 	return get_node_or_null(^"/root/Glovebox/subwoofer/Music")
 
