@@ -239,10 +239,11 @@ file	police	officer.gd	1d4d5fc987b9c61344c9857e08ec05e8136e83ca6f9876cc7aabdcfde
 file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
 file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
 file	police	word.png	a998d97973e83f7d18bebfa18cb62b43734d97ad20aa64f6c7ac6eca7871a8aa	14466
-mod	punching	1.1	Punching switch	CubePixels420	A setting that turns punching off.
+mod	punching	1.2	Punching switch	CubePixels420	A setting that turns punching off.
 part	punching
-file	punching	mod.gd	e169641cc4dc5f0db28b6a79100559a53034043831b5bf128b18e526fcdbf85a	849
-file	punching	mod.txt	ac3d3ef9c33bffb4cfc2ec2a3dd0a28b4170f60f47f95a00555aa49fed7187a6	104
+file	punching	fingers.gd	fceb129c74d794d3a3c247713f7c05cbfb6b39311815ca26ec9efbdebd7164aa	2073
+file	punching	mod.gd	f7c0aa8433ea0d8229452557b13607718ce2b2e1632db60f7c9dc8019b06dad3	967
+file	punching	mod.txt	0ff322cd79c283197b39b7e84f935f2df8e3ab5d12e24e5b0b0afc6d541582c4	104
 mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in the normal game. There's a switch for it in the settings.
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
@@ -394,6 +395,7 @@ change	1.9.1, December 30, 2026	Explosives 1.5, iron sights 1.3: the rocket laun
 change	1.9.1, December 30, 2026	Subwoofer 1.3: every box you add makes it louder, the bass gets dirtier the further you turn the gain up, and it's strong at low gain too. Car radios are louder, and from outside you hear them much better and clearer when a door, a window, the trunk or the soft top is open. Interiors 1.9: the inside lamp in the convertible Beetle works now. Look at it and press E. So do the one in the starter car and the second one at the back of the van.
 change	1.9.1, December 30, 2026	Interiors 2.0: the Targonca has a place for a radio on its dashboard. Any radio out of another car fits.
 change	1.9.1, December 30, 2026	New: car speakers and flat speaker boxes. Put them in a car (F at an open trunk, G anywhere else) and its radio plays louder and clearer, without an amplifier. The subwoofer still does the low bass. Glovebox 1.8.19: the setting for people without Glovebox can hold them at the start, in a parked car, until they come back with it.
+change	1.9.1, December 30, 2026	Punching 1.2: other players' hands (and yours) no longer stay clenched and twisted after a punch or after holding a gun.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
