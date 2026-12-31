@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.50
+core	1.8.51
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	aea0fb80dadd10f782ddf95994c24b73604059b1888916a02aa2bd76850e398c	9015
+corefile	core	glovebox/loader.gd	078940454dc137ec12e4749776423cabf046c826e68664da1b95e14e66122298	9015
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	48a0b3041460610e64917c7ff9c75f4076409ed03d4caf9ca8e7d286fadb0e21	123051
+corefile	core	glovebox/ru.txt	b2fe17e5008bdc3712305104acd2b6a65d55cd39b936b414fd16f37753f9aaaf	123893
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -79,10 +79,11 @@ part	car-paint
 file	car-paint	coat.gd	e8bf88616b506f4a5a2732839e55c433f33d37f3d53ea5aa0658b318c60d96bf	7097
 file	car-paint	mod.gd	b594d68021eedac3d34d023105ef6178cf0acd2572642e0da5973617becd55fd	4740
 file	car-paint	mod.txt	e397ffae1461baadbd2307a149f982018e6308c52de63f5292d2267e37440d1a	178
-mod	crash	1.5	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off. Hit it harder and there is blood. Uses the old version's rules.
+mod	crash	1.6	Crash damage	CubePixels420	Hit something hard and doors, bumpers and wheels come off, and metal gets dents. Hit it harder and there is blood. Uses the old version's rules.
 part	crash
-file	crash	mod.gd	e4fc0a0c6ad2ba4044e54066cb4434e90c23cdf3038f3f2a40d5c8807d2d6828	11174
-file	crash	mod.txt	9a860c025933cd8102f2ab1d368b55c983c03e91a700a8153f0fef837651ebd1	189
+file	crash	dents.gd	ada9cde83db0f0867b966e58a8f0216285c24e2f40d5b6c1485e2ba0b78941fa	18942
+file	crash	mod.gd	cc58cbfa9d9889da98ad1912b0b56a70d8aa222b4c648fb205f7c30c32a7a3aa	14744
+file	crash	mod.txt	fa2dfa7f801630341895afc7324d05f1b684f23d2b72f9dcab859e2cf4e82035	211
 file	crash	witness.gd	ee3c12c42738054000e04e2fb2883de9c3b7b56203a4ea6148abbd52933e1462	3314
 mod	creatures	1.0	Creatures	CubePixels420	Turn off the wheelborgs, rabbits, scorpions, ratbugs, wasps, crows and tumbleweeds, each on its own, whenever you like. In a game with others the host's choice counts.
 part	creatures
@@ -104,7 +105,7 @@ file	driver-bot	rig.gd	ecad7086421e7b6c672dc7a60d0fe910dfb4290b70d67a72b50124982
 file	driver-bot	seat.gd	9540e5ba4b50f76e15bfd0ed9ce40b983c8d3ea0744ed82b565f05f9530ccabd	2820
 file	driver-bot	wings.gd	0db77ce8d77b8c33cedc006a57404aa00284a997136a4af504bd5e6d973b5a2b	17020
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
-mod	explosives	1.9	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
+mod	explosives	1.10	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part	explosives
 file	explosives	boom.ogg	50667a682edd810092c0990b331af1b4caf4755b3d58dc4add3f094e2449b1ad	35175
 file	explosives	boom_far.ogg	429843f4422dcec9e195cfdb6c780de171932afe90863dd844d90857f5fc2e90	21091
@@ -114,7 +115,7 @@ file	explosives	fx.gd	dc1fb53f5e80b8ca7f983078dccf6defa1799c584a377a9ea602c1e45f
 file	explosives	grenade.gd	23703f5b671e9caacf3683f3320bd223963244e5c64ffc4de916a929b4ca3865	5310
 file	explosives	grenade.glb	8ecd53d63a0350cf7ded50f04b72f574d636ce7f8b0272801b15aa7723d21ac9	115880
 file	explosives	grenade.png	01f440b5a239545f6e33206da911852f0d7ddbd8dc12f77acfc8309d8a4130b3	44405
-file	explosives	hurt.gd	90a1cd84f9b6a4b7fa33eaf753327e79357a6f9e4c1fbc9b002bffb24a0e6061	11405
+file	explosives	hurt.gd	767afc545e6698f09a42b82a77fab8752a3ea9bf02795b210af866596c5d8962	11550
 file	explosives	item.gd	ef4e3a4cbad3051b3b803ad2c1875379b186ba057ef78c4c5e34fe67d6e35fb9	3823
 file	explosives	launch.ogg	758ad8f5ba4a5de720faff6536de99b422e7493e05a5d3a272c5731f3822a9e0	15167
 file	explosives	launcher.gd	c7384584220d642baa8bc9b010600a88e614d5fb14b748fce8654b56f2cc807d	9199
@@ -122,7 +123,7 @@ file	explosives	launcher.glb	e168ba266aa524c4baaeb248166748c0aafa8b5d12aec000509
 file	explosives	launcher.png	7778ccdc59924c153929958810444790e76749606413de75e5abe9491eaf8e36	28508
 file	explosives	load.ogg	da126e98f0b792b0dfc7a33f66b1e2b022e54bc85d280ebb7edbd5c6f3a581a7	8638
 file	explosives	mod.gd	76414134c6930a8f3ca68329efa80df3b08167b98557f9c93b6a71200a2e6aee	8162
-file	explosives	mod.txt	ded061961d5944c248c290ca10a4e374d9988ffbb937683021a194a60972f169	260
+file	explosives	mod.txt	a16b08abe8fd8f10132093dcc7edd6d88a0ea7388b6831005789396eae42980e	261
 file	explosives	ping.ogg	3727a1d05845039a10f07ffb9365e1ce773d3456b60d42d84941e21dc426eb43	7476
 file	explosives	puff.png	049338d64172ca8639f52ae572a71d8170a3b119813561558be34ae0479d0919	240939
 file	explosives	ring.ogg	c78a03bf8740330bd978759d3f97adc73f676174c2313efca844199f9cf23e34	20084
@@ -436,13 +437,13 @@ file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	
 file	rv	stow.gd	b17ba8d12f3c2c9eda158707cf5fdc0d2161d2f7c2ad06f82df57ba6ac648479	15047
 file	rv	toilet.gd	e76416706f261b25d1051e422c628c7326ef434006ce05fe18d910bcff83cb83	7407
 file	rv	wear.gd	63b6a3eb8b9d90b150dd43dfe7c3a0bc34fdd0125db367e02acc5536501a8d14	5134
-mod	sandy	1.2	Sandy cars	CubePixels420	Driving through the sand leaves its marks: first in the wheel arches and behind the wheels, then along the sills and up the back, and after a long way or a dust storm a film on everything. Wash it off with a sponge, or let the rain do it. Suggested by Dreizeh.
+mod	sandy	1.3	Sandy cars	CubePixels420	Driving through the sand leaves its marks: first in the wheel arches and behind the wheels, then along the sills and up the back, and after a long way or a dust storm a film on everything. Wash it off with a sponge, or let the rain do it. Suggested by Dreizeh.
 part	sandy
 file	sandy	mod.gd	597c7b8550dd84d4db20b31546971cd2b759fffba3dff509369d798975de506d	6324
-file	sandy	mod.txt	5b12659e2f0087179ec6382b8b35ede322105c17f88028d9f995bff7c56eecec	325
+file	sandy	mod.txt	1450c64d12572c9bc2920ae99455c8dadf1d39060f2788c895766e6cdcc8acb0	325
 file	sandy	puddles.gd	a315c84d23ab9f92ac3a88a1db378c205962278f4fd0fb79b8c6be72b90f45c2	361
 file	sandy	sand.gd	38a9de65dee7d665e09de85c4346dca21377f86a9544a023cd47e6c6c54a602c	18788
-file	sandy	skin.gd	8056c2eda1a1e1ee05ca4c14117c82a9c28148a0a7b0265715743aef7f832329	7585
+file	sandy	skin.gd	44c3393bd7c2855780f674bdf522b0aae18882554a273254f5fce21174da192e	7710
 mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
@@ -563,13 +564,13 @@ file	window-banner	mod.gd	4892cf3296ad5f31cb84ccf7b7f612d96d2248435a71a5c7737410
 file	window-banner	mod.txt	5c912ada8782604d0115c47d9f9a89976159294257987347d7732b5693351881	250
 file	window-banner	pane.gd	80c8f6810099269d24d94c9728ec256bea114fa2835f96eb8fe2349e8b46d950	12712
 file	window-banner	word.png	c8078ff33c2a4562b25b148975005f0b2a187daf6933c4caed22d7378ea609a7	29197
-mod	window-hammer	1.1	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings, and it fixes shot door locks.
+mod	window-hammer	1.2	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings, and it fixes shot door locks.
 part	window-hammer
-file	window-hammer	hammer.gd	81b932aa9420069a70d3e263b86ad43e7d20213ebcaee00954345e7c809a19cf	4131
+file	window-hammer	hammer.gd	81fe8af6c55ad7d3713d8b8f91a2736cfde174018bff216ec11dc6429b1aa5b8	4190
 file	window-hammer	hammer.glb	09ce16cb8eb47eb6c7a6e6c0d3aeb929680b8747f2ded0447ea6f0b70e5d0d55	72516
 file	window-hammer	hammer.png	8b3a8089e95689de569d0d3cfb7921fafbf9274a3762ec919bf4012d5ed06373	32251
-file	window-hammer	mod.gd	de765b1164434a56b399d2ad8aa5ae5c684c0149bed212bd64ed277f44388929	5173
-file	window-hammer	mod.txt	7ee437d044937d264b94468f6fb5d2bf9aef94597eab889bd9eb7300fae8cb7d	255
+file	window-hammer	mod.gd	05ca0e139f43189d561a8cda1dc146561f405d15934d77d8b4445e439d20dd76	5831
+file	window-hammer	mod.txt	574277fef985a4a076da0d841db379a2243cdd36c27dcd2c13b77a1a929fc70c	255
 mod	window-tint	1.0	Window tint	CubePixels420	Tint the windows of any car as dark as you want, in any color. From inside you see out better than others see in. Everybody sees it, and it's saved with the car.
 part	window-tint
 file	window-tint	item.gd	d9e0c96f14cf62834a662f8fbb145417ec9fc438ab0690785d511a399e72bad0	3007
@@ -682,6 +683,8 @@ change	1.9.2, December 31, 2026	Try VR without a headset, on the Tools tab: move
 change	1.9.2, December 31, 2026	Police lights for your own cars: an old light bar with turning mirrors, a flat LED bar and a magnet lamp, in five color sets. They fit the roof of any car, bus or truck.
 change	1.9.2, December 31, 2026	New sirens: long, fast and two tones, and an air horn when you hold H. J is only the lights.
 change	1.9.2, December 31, 2026	Police paint for every vehicle, also buses, the RV, the helicopter and the plane: black and white, or white with a blue band. It's on the Tools tab.
+change	1.9.2, December 31, 2026	Dents: metal gives way where you hit something, wobbles and stays bent. The harder the hit, the deeper. Explosions do it too. Everybody sees the same dents and they're saved with the car.
+change	1.9.2, December 31, 2026	The window hammer knocks dents out: look at one and click a few times.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

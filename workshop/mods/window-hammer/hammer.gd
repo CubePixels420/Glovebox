@@ -124,7 +124,7 @@ func _point() -> void:
 		_sign.modulate = Color(0.75, 0.93, 1.0)
 		add_child(_sign)
 	_sign.visible = true
-	_sign.text = "Left click: fix the lock" if _aim.has("lock") else "Left click: put the glass back" if int(_aim.state) >= 2 else "Left click: fix the cracks"
+	_sign.text = "Left click: fix the lock" if _aim.has("lock") else "Left click: knock out the dent" if _aim.has("dents") else "Left click: put the glass back" if int(_aim.state) >= 2 else "Left click: fix the cracks"
 	_sign.global_position = _aim.at
 
 func _tap() -> void:

@@ -19,7 +19,7 @@ func _ready() -> void:
 	_scene.pack(h)
 	h.free()
 	_scene.take_over_path(SCENE)
-	glovebox.add_item("Window hammer", SCENE, "Hold it, look at a broken window and click. The first tap puts the glass back, the second one takes the cracks away. It fixes shot door locks too.", "Weapons")
+	glovebox.add_item("Window hammer", SCENE, "Hold it, look at a broken window and click. The first tap puts the glass back, the second one takes the cracks away. It fixes shot door locks and knocks out dents too.", "Weapons")
 	glovebox.items[-1]["picture"] = DIR + "hammer.png"
 
 func _glass() -> Node:
@@ -37,7 +37,19 @@ func find(from: Vector3, to: Vector3) -> Dictionary:
 		var hit: Dictionary = l.call("broken_on", from, to)
 		if not hit.is_empty() and (pane.is_empty() or from.distance_to(hit.at) < from.distance_to(pane.at) + 0.1):
 			return hit
-	return pane
+	return pane if not pane.is_empty() else _dent(from, to)
+
+# Bent metal, when there's no window to fix there.
+func _dent(from: Vector3, to: Vector3) -> Dictionary:
+	var best := {}
+	for car in get_tree().get_nodes_in_group(&"vehicle"):
+		var d := car.get_node_or_null(^"GloveboxDents")
+		if d == null or (car as Node3D).global_position.distance_to(from) > 14.0:
+			continue
+		var hit: Dictionary = d.call("seek", from, to)
+		if not hit.is_empty() and (best.is_empty() or from.distance_to(hit.at) < from.distance_to(best.at)):
+			best = hit
+	return best
 
 func _pane(from: Vector3, to: Vector3) -> Dictionary:
 	var g := _glass()
@@ -65,6 +77,10 @@ func _pane(from: Vector3, to: Vector3) -> Dictionary:
 	return best
 
 func tap(hit: Dictionary) -> void:
+	if hit.has("dents"):
+		if is_instance_valid(hit.dents):
+			hit.dents.call("mend", hit.i)
+		return
 	if hit.has("lock"):
 		if is_instance_valid(hit.lock):
 			hit.lock.call("mend", hit.door)

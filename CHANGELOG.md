@@ -100,6 +100,8 @@
 - Police lights for your own cars: an old light bar with turning mirrors, a flat LED bar and a magnet lamp, in five color sets. They fit the roof of any car, bus or truck.
 - New sirens: long, fast and two tones, and an air horn when you hold H. J is only the lights.
 - Police paint for every vehicle, also buses, the RV, the helicopter and the plane: black and white, or white with a blue band. It's on the Tools tab.
+- Dents: metal gives way where you hit something, wobbles and stays bent. The harder the hit, the deeper. Explosions do it too. Everybody sees the same dents and they're saved with the car.
+- The window hammer knocks dents out: look at one and click a few times.
 
 ## 1.8, December 29, 2026
 
