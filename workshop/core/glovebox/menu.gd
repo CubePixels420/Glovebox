@@ -53,7 +53,37 @@ func _players_changed() -> void:
 
 # ---------- the page ----------
 
+# If the game goes down while this page opens, the next start opens it without pictures. A file says that it's opening, and it's gone
+# once the page has been up for a while.
+static var _fell := -1
+var _marks := 0
+
+func _opening() -> String:
+	return str(glovebox.home).path_join("opening.txt")
+
+func plain() -> bool:
+	if _fell < 0:
+		_fell = 1 if FileAccess.file_exists(_opening()) else 0
+		if _fell == 1:
+			glovebox.say("The game stopped while this menu was opening last time: %s. So it opens without pictures now." % FileAccess.get_file_as_string(_opening()).strip_edges())
+	return _fell == 1
+
+func _mark(what: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var f := FileAccess.open(_opening(), FileAccess.WRITE)
+	if f == null:
+		return
+	f.store_string(what)
+	f.close()
+	_marks += 1
+	var n := _marks
+	await get_tree().create_timer(4.0, true, false, true).timeout
+	if n == _marks:
+		DirAccess.remove_absolute(_opening())
+
 func page() -> Control:
+	plain()
 	var v := VBoxContainer.new()
 	v.set_translation_domain(&"glovebox")
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -65,7 +95,9 @@ func page() -> Control:
 		tabs.insert(tabs.find("My settings"), "Dev")
 	if _host() or _lets("teleport"):
 		tabs.append("Players")
-	var now := str(state.get("tab", "Spawn"))
+	if _has_maps():
+		tabs.insert(2 if tabs[0] == "Spawn" else 0, "Maps")
+	var now := str(state.get("tab", tabs[1] if tabs[0] == "Maps" else tabs[0]))
 	if not tabs.has(now):
 		now = tabs[0]
 	var row := HBoxContainer.new()
@@ -99,12 +131,16 @@ func _empty(body: Control) -> void:
 		c.queue_free()
 
 func _show_tab(body: Control, tab: String) -> void:
+	_mark(tab)
 	_empty(body)
 	if tab == "My settings" or tab == "Catalog":
 		_guest_content(body, tab == "Catalog")
 		return
 	if tab == "Dev":
 		rights.call("dev_tab", body)
+		return
+	if tab == "Maps":
+		_panel_in(body, tab)
 		return
 	if tab != "Players" and not may_spawn() and not (tab == "Tools" and _lets("delete")):
 		_guest_content(body, false)
@@ -119,6 +155,8 @@ func _show_tab(body: Control, tab: String) -> void:
 			if may_spawn():
 				list += glovebox.tools
 			for p: Dictionary in glovebox.panels if may_spawn() else []:
+				if p.tab == "Maps":
+					continue
 				list.append({ label = p.tab + "...", run = open_panel.bind(body, str(p.tab), "Tools"), about = "" })
 			_buttons(body, "Tools", list)
 
@@ -209,6 +247,13 @@ func open_panel(body: Control, title: String, from: String) -> void:
 	l.text = title
 	top.add_child(l)
 	body.add_child(top)
+	_panel_in(body, title)
+
+# The maps have a tab of their own, and everybody may go there.
+func _has_maps() -> bool:
+	return glovebox.panels.any(func(p: Dictionary) -> bool: return p.tab == "Maps")
+
+func _panel_in(body: Control, title: String) -> void:
 	# A long one, like the saved cars, runs off the page without this.
 	var scroll := ScrollContainer.new()
 	scroll.name = "PanelScroll"
@@ -245,6 +290,7 @@ func _spawn_list(v: Control) -> void:
 		tap.tools = tools
 		tap.glovebox = glovebox
 		tap.icons = Pictures.new()
+		tap.icons.set("none", plain())
 		tap.icons.set("game", tools.get("icons"))
 		tap.add_child(tap.icons)
 		tap.open = func(item: Dictionary) -> void:
@@ -504,6 +550,7 @@ class Pictures extends Node:
 	signal icon_ready(key: String, texture: Texture2D)
 	static var made := {}
 	var game: Node
+	var none := false
 	var todo: Array = []
 	var busy := false
 
@@ -515,6 +562,8 @@ class Pictures extends Node:
 		return "glovebox " + str(s.label) if s.has("own") else str(game.call("key_of", s))
 
 	func icon_for(s: Dictionary) -> Texture2D:
+		if none:
+			return null
 		if not s.has("own"):
 			return game.call("icon_for", s)
 		var k := key_of(s)

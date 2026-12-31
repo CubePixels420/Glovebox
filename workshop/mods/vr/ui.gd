@@ -7,11 +7,14 @@ render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shad
 uniform sampler2D pic : source_color, filter_linear;
 uniform float hole = 0.0;
 uniform float much = 1.0;
+uniform float game = 0.0;
 void fragment() {
 	vec4 c = texture(pic, UV);
 	vec2 d = (UV - 0.5) * vec2(1.7778, 1.0);
 	ALBEDO = c.rgb / max(c.a, 0.001);
-	ALPHA = c.a * much * step(hole, length(d));
+	// While you play, solid black is a layer that belongs over a screen and not in front of your eyes.
+	float black = step(0.97, c.a) * step(max(c.r, max(c.g, c.b)), 0.004) * game;
+	ALPHA = c.a * much * step(hole, length(d)) * (1.0 - black);
 }"""
 const EDGE := """shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled;
@@ -45,6 +48,11 @@ var _down := [false, false]
 var _who := 1
 var _last := Vector2.INF
 var _pressing: StringName
+var _veils := {}             # things that cover the whole screen: they'd be a dark box in the room
+var _passes := {}            # the same in the world: pictures laid over everything the camera sees
+var _pass_t := 0.0
+var _dot: MeshInstance3D     # the exact spot you point at
+var _held := Vector2.INF     # pulling the trigger moves the hand a bit, so the spot stays where it was
 
 func start() -> void:
 	if _vp:
@@ -90,14 +98,36 @@ func start() -> void:
 	_ray.mesh = c
 	_dress(_ray)
 	_ray.visible = false
+	_dot = MeshInstance3D.new()
+	var s := SphereMesh.new()
+	s.radius = 0.009
+	s.height = 0.018
+	s.radial_segments = 12
+	s.rings = 6
+	var dm := m.duplicate() as StandardMaterial3D
+	dm.albedo_color = Color(1.0, 0.86, 0.45, 1.0)
+	dm.render_priority = 101
+	s.material = dm
+	_dot.mesh = s
+	_dress(_dot)
+	_dot.visible = false
+	_pass_t = 0.0
 
 func stop() -> void:
 	if _vp == null:
 		return
 	board(false)
-	for n: Node in [_vp, _board_vp, _flat, _board, _edge, _ray]:
+	for n: Node in [_vp, _board_vp, _flat, _board, _edge, _ray, _dot]:
 		n.queue_free()
 	_vp = null
+	for c: Variant in _veils:
+		if is_instance_valid(c):
+			_veil(c, false)
+	_veils.clear()
+	for q: Variant in _passes:
+		if is_instance_valid(q):
+			(q as VisualInstance3D).layers = _passes[q]
+	_passes.clear()
 	_known.clear()
 	_down = [false, false]
 
@@ -135,7 +165,8 @@ func _layers() -> void:
 	var now := {}
 	now[root.find_world_2d().canvas] = [0, 0, root.canvas_transform]
 	for l: CanvasLayer in root.find_children("*", "CanvasLayer", true, false):
-		if l.get_viewport() == root and l.visible and not l.has_meta(&"vr_mirror"):
+		if l.get_viewport() == root and l.visible and not l.has_meta(&"vr_mirror") and l.name != &"LensFlare":
+			_cover(l, root.get_visible_rect().size * 0.8, 0)
 			now[l.get_canvas()] = [l.layer, l.get_index(), l.get_final_transform()]
 	for c: RID in _known.keys():
 		if not now.has(c):
@@ -150,6 +181,39 @@ func _layers() -> void:
 			RenderingServer.viewport_set_canvas_transform(to, c, n[2])
 			_known[c] = n
 
+# Darkness behind a menu, brightness, sunglasses: made to lie over the whole screen. Here they'd hang in front of you as a black box.
+func _cover(n: Node, big: Vector2, deep: int) -> void:
+	for c in n.get_children():
+		if not c is CanvasItem or not (c as CanvasItem).visible:
+			continue
+		if c is Control and (c as Control).size.x >= big.x and (c as Control).size.y >= big.y and not _veils.has(c):
+			var m := (c as Control).material as ShaderMaterial
+			if m and m.shader and m.shader.code.contains("screen_texture"):
+				_veils[c] = 1
+				_veil(c, true)
+			elif c is ColorRect:
+				_veils[c] = 0
+				_veil(c, true)
+		if deep < 2:
+			_cover(c, big, deep + 1)
+
+func _veil(c: CanvasItem, on: bool) -> void:
+	if _veils[c] == 1:
+		RenderingServer.canvas_item_set_visible(c.get_canvas_item(), c.visible and not on)
+	else:
+		RenderingServer.canvas_item_set_self_modulate(c.get_canvas_item(), Color(1, 1, 1, 0) if on else c.self_modulate)
+
+# The game lays some effects over the finished picture: cloud shadows, heat haze, the view under water. They're made for one flat picture.
+# In a headset they turn into a black box that stays in front of your eyes. The headset leaves out this layer, so that's where they go.
+func _screens() -> void:
+	for q: Variant in _passes.keys():
+		if not is_instance_valid(q):
+			_passes.erase(q)
+	for m: MeshInstance3D in mod.get_tree().root.find_children("*", "MeshInstance3D", true, false):
+		if m.mesh is QuadMesh and m.layers & Layers.R_MAIN_ONLY and (m.custom_aabb.size.x > 90.0 or m.extra_cull_margin > 1000.0) and not _passes.has(m):
+			_passes[m] = m.layers
+			m.layers = Layers.R_SCREEN_PASS
+
 static func menu() -> bool:
 	return not Core.mouse_should_be_captured()
 
@@ -162,6 +226,10 @@ func update(dt: float) -> void:
 	if _t <= 0.0:
 		_t = 0.25
 		_layers()
+	_pass_t -= dt
+	if _pass_t <= 0.0:
+		_pass_t = 3.0
+		_screens()
 	var head: Transform3D = mod.head()
 	var m := menu()
 	var aspect := float(_vp.size.x) / maxf(_vp.size.y, 1.0)
@@ -191,6 +259,7 @@ func update(dt: float) -> void:
 			var b := Basis(Vector3.UP, _yaw) * Basis(Vector3.RIGHT, clampf(l.y, -0.9, 0.9) * 0.75)
 			_flat.global_transform = f * Transform3D(b, h.origin - b.z * 1.15)
 	_mat.set_shader_parameter("much", 1.0 if m else 0.9)
+	_mat.set_shader_parameter("game", 0.0 if m else 1.0)
 	_board.visible = board_on
 	if board_on:
 		_board.global_transform = f * _stand
@@ -210,6 +279,7 @@ func _ahead(h: Transform3D, far: float) -> Transform3D:
 
 func _point(m: bool) -> void:
 	_ray.visible = false
+	_dot.visible = false
 	if m and mod.track.sim or not m and not board_on:
 		if _down[_who]:
 			_click(false, false)
@@ -239,11 +309,24 @@ func _point(m: bool) -> void:
 	if not (_at[_who] as Vector2).is_finite() and (_at[1 - _who] as Vector2).is_finite() and not _down[_who]:
 		_who = 1 - _who
 	var at: Vector2 = _at[_who]
+	# From the moment you start pulling the trigger until you really move, it stays on what you aimed at.
+	var part: float = mod.track.hands[_who].trigger
+	if part < 0.12 or not at.is_finite():
+		_held = Vector2.INF
+	elif not _held.is_finite():
+		_held = at
+	elif _held.x > -1.0 and (at - _held).length() > 0.045:
+		_held = Vector2(-2.0, -2.0)        # you're dragging something
+	if _held.is_finite() and _held.x > -1.0:
+		at = _held
+		_at[_who] = at
 	if at.is_finite():
 		var a: Transform3D = mod.aim(_who)
 		var hit := quad.global_transform * Vector3((at.x - 0.5) * size.x, (0.5 - at.y) * size.y, 0.0)
 		var way := hit - a.origin
 		_ray.visible = way.length() > 0.02
+		_dot.visible = true
+		_dot.global_position = hit
 		if _ray.visible:
 			var up := way.normalized()
 			var side := up.cross(Vector3.UP if absf(up.y) < 0.95 else Vector3.RIGHT).normalized()
@@ -258,6 +341,8 @@ func _point(m: bool) -> void:
 			e.screen_relative = e.relative
 			e.button_mask = MOUSE_BUTTON_MASK_LEFT if _down[_who] else 0
 			_last = px
+			if not on_board and mod.track.sim == null:
+				Input.warp_mouse(px)          # parts of the game ask where the mouse is, and that has to be the same spot
 			_send(e, on_board)
 	var h: Object = mod.track.hands[_who]
 	var pull: bool = float(h.get("trigger")) > (0.35 if _down[_who] else 0.6)

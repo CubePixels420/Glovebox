@@ -1094,3 +1094,5 @@ Three cans in a rack. Fits the small trailer and the car trailer: hold it, look 
 SUV	Внедорожник
 A big square one from the nineties with a V8 and four driven wheels. Seven seats, a tailgate and a ball for a trailer.	Большой квадратный внедорожник девяностых с V8 и полным приводом. Семь мест, задняя дверь вверх и шар для прицепа.
 Tailgate	Задняя дверь
+Pointer up or down	Направление указки: выше или ниже
+In degrees. If your hand points higher or lower than you'd expect in the menus and in the game.	В градусах. Если рука указывает выше или ниже, чем вы ожидаете, в меню и в игре.

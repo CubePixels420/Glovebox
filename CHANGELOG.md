@@ -106,6 +106,8 @@
 - Trailers you can change: a small one and a car trailer with a ramp you drive cars onto. Put boards, a rack, a closed box or a canvas top on them, and a tool box, a spare wheel or cans on the front. They can be hung one behind the other.
 - Camper trailer: a small camper in the style of the RV, with two beds, a table for four, a kitchen and lights. You can walk around in it while somebody drives.
 - New: an SUV, a big square one from the nineties. V8, four driven wheels, seven seats, a tailgate that opens upwards and a ball for a trailer. Light bars and police paint fit it too.
+- VR: the two black boxes in front of your eyes are gone. You can bend over a table without your body walking along. The pointer has a dot on the exact spot, stays put while you pull the trigger, and can be tilted up or down in the settings. Things you pick up slide into your hand instead of jumping, and long tools like the shovel stay in it.
+- If the game stops while the Glovebox menu is opening, the menu opens without pictures the next time, and the log says where it happened.
 
 ## 1.8, December 29, 2026
 

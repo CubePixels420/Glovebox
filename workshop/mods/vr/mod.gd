@@ -72,6 +72,7 @@ func _ready() -> void:
 	glovebox.add_switch("vr_edges", "Dark edges while walking", "Good if you feel sick when you walk with the stick.", false, func(v: bool) -> void: ui.edges = v, PAGE)
 	glovebox.add_slider("vr_tall", "Taller or smaller", "In centimeters.", -40.0, 40.0, 1.0, 0.0, func(v: float) -> void: body.tall = v / 100.0, PAGE)
 	glovebox.add_switch("vr_left", "Left-handed", "The two sticks and the buttons under them change sides. The triggers stay: right is gas, left is brake.", false, func(v: bool) -> void: buttons.left = v, PAGE)
+	glovebox.add_slider("vr_tilt", "Pointer up or down", "In degrees. If your hand points higher or lower than you'd expect in the menus and in the game.", -45.0, 45.0, 1.0, 0.0, func(v: float) -> void: track.tilt = v, PAGE)
 	glovebox.add_switch("vr_dot", "Dot where your hand points", "", true, func(v: bool) -> void: show_dot = v, PAGE)
 	glovebox.add_switch("vr_self", "See yourself from outside", "While you try VR without a headset: a small picture of yourself in the corner.", true, func(v: bool) -> void: view.outside = v, PAGE)
 

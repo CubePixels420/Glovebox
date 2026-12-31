@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.54
+core	1.8.55
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	6f3de85682e9d89c5dacac7ae0ed36935a3513cd7b068e469f4426fc70a9bace	9015
-corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
+corefile	core	glovebox/loader.gd	9c3049f10db50d62a7b551a418deb3596b7fd042c985fd66745a5537bbb8c83a	9015
+corefile	core	glovebox/menu.gd	47fc8d23e93bf0685d326255e8715621ca2dea61d8edeee4fe5557e4b3099e14	27292
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	9c3553960d0f228f55336c51765d20cf691eee2a37a923248a87e8fa184de10d	129492
+corefile	core	glovebox/ru.txt	914e6528873202be5b5a46227a45c144022b7beb81021afec8f186150e0866da	129811
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -561,20 +561,20 @@ file	van	mod.gd	2efd5411d85884426bbed32c918f01e867a1ea6fb6e43347b74c164301ec1b14
 file	van	mod.txt	e42d60828a92fcadcafccd0e7a16a71e32dc01c5d9cf4f86561951a19052303e	240
 file	van	shield.gd	9954ddafd3245d167ade99618e41389db784bed93b0e639fc4b40641b64498dd	1111
 file	van	van.png	52da0757b49bad5912a2643b53b2cb57f700226c0cd806f03855f2cc82d3f7a6	30604
-mod	vr	1.0	VR	CubePixels420	Play in VR with your real hands: grab the steering wheel, the gear stick, doors and things, aim guns by hand, point at the menus. The others see your head and arms move. You can also try it without a headset.
+mod	vr	1.1	VR	CubePixels420	Play in VR with your real hands: grab the steering wheel, the gear stick, doors and things, aim guns by hand, point at the menus. The others see your head and arms move. You can also try it without a headset.
 part	vr
 file	vr	air.gd	86519c2e4ce4dadc9289686a454eac2148a2078604f4be62777c2cd3a4301523	196
-file	vr	body.gd	f07d3bddb08f6a2600489902a0a68019d75a904b3ccca722597771b9c619406d	5920
+file	vr	body.gd	4edbff32148aff5553ceb3857d2e2cd78b54765ac15f199439931e13e9d0a7ee	6985
 file	vr	buttons.gd	a62ce7ad68a90a224ae6ca617567413d69ad7c4ec118bf670c42f2a09293bfa1	6714
 file	vr	cockpit.gd	cbb1b40b3350c5d179989c1917dee01f04ef104242c99bd60f61dfa44ba8642e	9665
-file	vr	hands.gd	728fa15cc60faaf2b027e4ad86e192fb6549f9c0c35eee256be3f77473b1a44d	19950
+file	vr	hands.gd	d1f7d0dec0cd9268074365c4a125e2abb0348abeaf4b1f45540da6b7aa183517	21562
 file	vr	keys.gd	ed7fd48a0281328cc6fbde7dde00e121b9959862bdb624ed7d2cea5223d77a82	3318
-file	vr	mod.gd	5744d230f14bfe294f3bc31b32701f4f589a1722a85ea07ee3c4a285dcb3bf7f	10931
-file	vr	mod.txt	bc397857494d55e460600cb65aa145524e579766180aaf7af689610c06116de1	265
+file	vr	mod.gd	8da85eeebe0c34015331714dfdf7abe65e3e1c07af842c988e80136dbd970906	11153
+file	vr	mod.txt	9db0bf4fcb7e858530a7c2ed243ef8e9d536e0a2a8bd8c3c40968a87850f4ea4	265
 file	vr	others.gd	b53a8d4a199f177e7e98ed94a159f54467dfd29ecd5b2f5b03313a1bf5abf7f7	3847
-file	vr	sim.gd	ca18cdca541c2a0dc6548908e05da2d2f0980148c5306d1ebead77575e2c94eb	3940
-file	vr	track.gd	7fd224c7999f3fb9c77e8bf5429e9a508f87be23e9796b354a518ff515643f18	3511
-file	vr	ui.gd	508fae017cd86b5da8a026869538b9295f306ae5071474b812d6d4f4365f5d84	14155
+file	vr	sim.gd	0478d9d63db1702e83d55a36e085c5ef686079a9501f326af4e7941c17550c09	4027
+file	vr	track.gd	4e07398fb3da79f36723c34a8f59960fc3fc18414f5dd0de8e8477bf4811cb20	3654
+file	vr	ui.gd	488ec4f8a87452fe62760a06d093db9b054fd1072a1c22763d502cd511fd4b78	17806
 file	vr	view.gd	b4924e2ac5e3cefedcb3e86020ffeb232fb215c7db5c1294d0034550b5de472d	2837
 mod	weather	1.6	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part	weather
@@ -735,6 +735,8 @@ change	1.9.2, December 31, 2026	Limousine: the boxy four-door, two meters longer
 change	1.9.2, December 31, 2026	Trailers you can change: a small one and a car trailer with a ramp you drive cars onto. Put boards, a rack, a closed box or a canvas top on them, and a tool box, a spare wheel or cans on the front. They can be hung one behind the other.
 change	1.9.2, December 31, 2026	Camper trailer: a small camper in the style of the RV, with two beds, a table for four, a kitchen and lights. You can walk around in it while somebody drives.
 change	1.9.2, December 31, 2026	New: an SUV, a big square one from the nineties. V8, four driven wheels, seven seats, a tailgate that opens upwards and a ball for a trailer. Light bars and police paint fit it too.
+change	1.9.2, December 31, 2026	VR: the two black boxes in front of your eyes are gone. You can bend over a table without your body walking along. The pointer has a dot on the exact spot, stays put while you pull the trigger, and can be tilted up or down in the settings. Things you pick up slide into your hand instead of jumping, and long tools like the shovel stay in it.
+change	1.9.2, December 31, 2026	If the game stops while the Glovebox menu is opening, the menu opens without pictures the next time, and the log says where it happened.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

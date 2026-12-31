@@ -7,6 +7,7 @@ const TOUCH := 0.11          # metres around the palm you can feel
 const BIG := 9.0             # kg. Up to this it sticks to your hand, heavier things are dragged along
 const WRIST := Vector3(0, 0.075, 0.012)      # from the palm back to the wrist, as the grip sees it
 const SHOULDER := 0.24
+const SLIDE := 0.22          # seconds in which something goes from where it lay to how you hold it
 
 # The game asks where you aim. Through this the answer is: where the hand points.
 class Rig extends CameraRig:
@@ -36,6 +37,8 @@ var _phys := [Transform3D(), Transform3D()]
 var _aims := [Transform3D(), Transform3D()]
 var _door_t := 0.0
 var _seen := Vector3.INF     # where the pulling hand was, seen from your eyes
+var _since := 0              # when it was picked up
+var _last := Transform3D()   # where the hand had it last
 var _thrown: RigidBody3D
 var _thrown_t := 0
 var _hud: Node
@@ -294,7 +297,7 @@ func _pick(i: int, b: RigidBody3D) -> void:
 	var c: Node = it.call("_carryable", b)
 	var was: int = it.get("carry_mode")
 	var cm: Variant = c.get("mode") if c else null
-	var small := b.mass <= BIG and _size(b) < 1.1
+	var small := b.mass <= BIG and (_size(b) < 1.1 or b.find_child("RHPos", true, false) != null)
 	it.set("carry_mode", Interactor.CarryMode.FIXED if small else Interactor.CarryMode.PHYSICS)
 	if c:
 		c.set("mode", 0)
@@ -307,21 +310,26 @@ func _pick(i: int, b: RigidBody3D) -> void:
 		c.set("mode", cm)
 	mod.track.buzz(i)
 
-static func _size(b: Node3D) -> float:
+static func _box(b: Node3D) -> AABB:
 	var box := AABB()
 	for m in b.find_children("*", "VisualInstance3D", true, false):
 		var v := m as VisualInstance3D
-		if v is GeometryInstance3D and v.is_visible_in_tree():
+		if v is MeshInstance3D and v.is_visible_in_tree():
 			var a := (b.global_transform.affine_inverse() * v.global_transform) * v.get_aabb()
 			box = a if box.size == Vector3.ZERO else box.merge(a)
-	return box.get_longest_axis_size()
+	return box
+
+static func _size(b: Node3D) -> float:
+	return _box(b).get_longest_axis_size()
 
 # How it lies in the hand: just as you took it, or, from further away, the way the game would hold it.
 func _took(b: RigidBody3D, by_hand: bool) -> void:
 	var p: Transform3D = _spots[holding]
 	var x := b.get_global_transform_interpolated()
 	_rel = p.affine_inverse() * Transform3D(x.basis.orthonormalized(), x.origin)
-	_touched = by_hand and _rel.origin.length() < maxf(_size(b) * 0.6, 0.15) + 0.05
+	_touched = by_hand and _box(b).grow(0.10).has_point(b.global_transform.affine_inverse() * p.origin)
+	_since = Time.get_ticks_msec()
+	_last = x
 	_line = Vector3.ZERO
 	support = -1
 
@@ -372,6 +380,13 @@ func _dropped(b: RigidBody3D) -> void:
 		return
 	_thrown = null
 	var h := track(holding)
+	# The game puts it nearer to your eyes when something is in between. What counts here is the hand.
+	if int(it.get("held_mode")) == Interactor.CarryMode.FIXED:
+		var mid := _last * _box(b).get_center()
+		var q := PhysicsRayQueryParameters3D.create(palm(holding, true), mid, Layers.WORLD, [(pl as CollisionObject3D).get_rid(), b.get_rid()])
+		if pl.get_world_3d().direct_space_state.intersect_ray(q).is_empty():
+			b.global_transform = _last
+			b.reset_physics_interpolation()
 	var f: Basis = mod.body.frame(false).basis * mod.body.rest.basis.inverse()
 	var v := h.speed
 	if v.length() > 1.2:
@@ -380,7 +395,18 @@ func _dropped(b: RigidBody3D) -> void:
 	(func() -> void:
 		if is_instance_valid(b) and not b.freeze:
 			b.linear_velocity = (it.call("_frame_velocity", b.global_position, true) if is_instance_valid(it) else Vector3.ZERO) + f * v
-			b.angular_velocity = f * turn).call_deferred()
+			b.angular_velocity = f * turn
+			_calm(b, b.linear_velocity.length())).call_deferred()
+
+# Let go of halfway into a table it would be shot away.
+func _calm(b: RigidBody3D, v: float) -> void:
+	for n in 12:
+		await mod.get_tree().physics_frame
+		if not is_instance_valid(b) or b.freeze or b.has_meta(&"carried_by"):
+			return
+		if b.linear_velocity.length() > v + 1.2 + n * 0.2:
+			b.linear_velocity = b.linear_velocity.limit_length(v + 0.3)
+			b.angular_velocity = b.angular_velocity.limit_length(3.0)
 
 # Behind your shoulder and at your belt are your four pockets.
 func _pocket(i: int) -> bool:
@@ -468,7 +494,14 @@ func carry() -> void:
 		var g := _handle(b)
 		var turned := along() * r.basis
 		x = Transform3D(turned, p - turned * g)
+	# It slides into the hand. In one jump it looks as if it flies off.
+	var k := (Time.get_ticks_msec() - _since) / 1000.0 / SLIDE
+	if k < 1.0:
+		var was: Transform3D = _spots[holding] * _rel
+		x = Transform3D(x.basis.orthonormalized(), x.origin)
+		x = was.interpolate_with(x, k * k * (3.0 - 2.0 * k))
 	b.global_transform = x
+	_last = x
 	b.set_meta(&"carried_rel", (Transform3D(pl.call("carry_basis"), pl.call("eye_position")) as Transform3D).affine_inverse() * x)
 	var m := _muzzle(b)
 	if m.is_finite():
