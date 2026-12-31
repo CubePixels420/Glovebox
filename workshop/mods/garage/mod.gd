@@ -362,6 +362,7 @@ func _panel() -> Control:
 
 func _fill(list: Control) -> void:
 	for c in list.get_children():
+		list.remove_child(c)
 		c.queue_free()
 	var all := names()
 	if all.is_empty():
