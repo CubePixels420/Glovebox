@@ -1,16 +1,16 @@
 glovebox-workshop	1
-core	1.8.22
+core	1.8.23
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
-corefile	core	glovebox/hold.gd	df4c87c1e2af0e9102e4a7d75d9b822a265696df3ec37bfd45599997b197f4c6	3993
+corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d0608131f03bd1b0116	5338
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	db031e3ba7f24241daf0d5dc387bc52530e0687395ec15a101cfebffd0d42921	8913
+corefile	core	glovebox/loader.gd	aad100195768a5cc6f2ef5f57e8ed83f6b6d8d8341be9fb765935be3be07e207	8913
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	fd0f9fcad215a78f16dd080a9a94f3c454b6eed1ebe857364d6ab51903127a96	86247
+corefile	core	glovebox/ru.txt	8d82f5eb3e482172d92ef21e8bb9d1f021d5691b8414a93a2e78ed5efa3005d1	86341
 corefile	core	glovebox/share.gd	62250df6e377188d2acf60bf4419a4324cba7f1ad8f7d6ea1cb667bbb9d9e355	13303
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -228,16 +228,16 @@ file	peel	mod.txt	671191a14ce3b5be0dc60e2ff7a1a548626cb1fe802dd20a2b40f9672c55e5
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
-mod	police	1.7	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
+mod	police	1.8	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
 part	police
-file	police	cage.gd	d585832cf2bd329e19f6c7a809f4533efb3ff68a992118fc8555d69209060d5a	23326
+file	police	cage.gd	9b60cbffc6420c36c57491b8b67ea5273ad5418abe6d53767436e8c003e9337f	24815
 file	police	car.png	58d72263a7540a850406b9dcb44d4f68a60af01bcd8f721cbee18c721999d4ba	36052
 file	police	cruiser.gd	b57addbb9ccbffea70e20816a99aabd7c7671ac81b87822a3c1b332189e69aed	7982
 file	police	dress.gd	1f55635b1cc6ceceaeaaab093ff0434d28e895e1268a40058ede783c9bb1234b	4670
 file	police	livery.gd	bc6e06da6d8777624777dff46c97dc0bf0530a2898d5e835eeb88b967da43b69	11718
 file	police	man.png	650465c9256a02dc243a04db2463c5d39d64bd056e5d5c0bdc7552d795d73abd	20139
 file	police	mod.gd	ec8f15973f66f0965f3a0cafe94b9fc0747f83ad3f282f914c0b33d2945f1686	29584
-file	police	mod.txt	bf37280f291a05beebb0f9de573b7e0e5b49e8596b964e3ff4a476af976a0c61	369
+file	police	mod.txt	f3d877abf9820534603429ea364d75cfbc17bae32d2cb772193fef9ce6f6b9bf	369
 file	police	officer.gd	764cc193c31a4a211c3c835528832c4e72246bca2e2a7634ef863cde00b9dfb9	8561
 file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
 file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
@@ -417,6 +417,8 @@ change	1.9.1, December 30, 2026	Interiors 2.1: a radio you put in the Targonca i
 change	1.9.1, December 30, 2026	Car speakers 1.1: single speakers play anywhere in a car now, also when they just lie there, and F puts one in the trunk.
 change	1.9.1, December 30, 2026	Police 1.7: holding E for 5 seconds in the back of a police car doesn't let you out anymore, also when nobody is near. Somebody has to open it from outside.
 change	1.9.1, December 30, 2026	New, sandy cars 1.0: cars get sandy when you drive in the sand, first round the wheels and in the wheel wells, then along the sides and up the back. Dust storms leave a film on everything. Wash it off with a sponge or let the rain do it (suggested by Dreizeh).
+change	1.9.1, December 30, 2026	Police 1.8: you can't get from the back of a police car to its front seats anymore.
+change	1.9.1, December 30, 2026	Holding players without Glovebox at the start: they wait in a car next to the starter house now. Before, they waited wherever the host was when they joined.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

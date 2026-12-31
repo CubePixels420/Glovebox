@@ -232,7 +232,18 @@ func _input(e: InputEvent) -> void:
 	if not e.is_action_pressed(key, false) or not Core.mouse_should_be_captured():
 		return
 	var me := _me()
-	if me == null or not stuck(me):
+	if me == null:
+		return
+	# Whatever his hands think they're on: there's no way to a front seat from here.
+	if in_back(me) and car.has_method("aim_of"):
+		var a: Dictionary = car.call("aim_of", me)
+		if a.get("kind", "") == "seat" and not _behind((_seats()[int(a.index)] as Node3D).position):
+			var h := _hands(me)
+			print("[Glovebox] Police car: stopped a way to the front. Hands on ", h.get("target") if h else "nothing", ", bolt ", badge.get("bolt"), ", aims ", (car.get("_aims") as Dictionary).size())
+			rattle(car.to_global(Vector3(0.0, 0.5, 0.25)))
+			get_viewport().set_input_as_handled()
+			return
+	if not stuck(me):
 		return
 	var it := _hands(me)
 	var on: Variant = it.get("target") if it else null
@@ -250,6 +261,8 @@ func rattle(at: Vector3) -> void:
 	var me := _me()
 	if me and stuck(me):
 		get_node(^"/root/Core").call("toast", "The back doors only open from outside.")
+	elif me and in_back(me):
+		get_node(^"/root/Core").call("toast", "You can't get through the partition.")
 
 # ---------- hands don't go through it ----------
 
@@ -391,7 +404,27 @@ func _noise(on: Node3D, pitch: float, file: String, db: float, at := Vector3.INF
 	p.finished.connect(p.queue_free)
 	p.play()
 
+# And if somebody still gets from the back to the front, the host's game puts him back.
+var _sat := {}
+func _watch() -> void:
+	var net := get_node_or_null(^"/root/Net")
+	if net and bool(net.call("is_online")) and not bool(net.call("is_server")) or badge.get("on") != true:
+		_sat.clear()
+		return
+	var now := {}
+	var all: Array = car.get("occupants")
+	for i in all.size():
+		if is_instance_valid(all[i]):
+			var id: int = (all[i] as Object).get_instance_id()
+			now[id] = i
+			if _sat.has(id) and _behind((_seats()[_sat[id]] as Node3D).position) and not _behind((_seats()[i] as Node3D).position):
+				print("[Glovebox] Police car: somebody got from the back to the front, and was put back.")
+				car.call("server_set_seat", all[i], _sat[id])
+				now[id] = _sat[id]
+	_sat = now
+
 func _process(dt: float) -> void:
+	_watch()
 	_t -= dt
 	if _t <= 0.0:
 		_t = 0.4
