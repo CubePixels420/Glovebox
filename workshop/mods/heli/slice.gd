@@ -18,22 +18,81 @@ const LEGS := ["pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r"]
 
 var heli: Node3D
 var _tick := 0
+var _dead := false
+var _safe := 0.0                 # seconds after waking up in which the blades leave you alone
+var _ask := 0.0                  # seconds in which a seat is asked for
 var _seen := {}                  # bodies of other players that were looked at already
 
-func _physics_process(_dt: float) -> void:
+func _physics_process(dt: float) -> void:
 	_tick += 1
-	if not is_instance_valid(heli) or float(heli.get("rotor")) < SHARP or heli.get("broken") == true:
-		return
 	var needs := get_tree().current_scene.get_node_or_null(^"Needs") if get_tree().current_scene else null
-	if needs == null:
+	if needs == null or not is_instance_valid(heli):
+		return
+	_wakes(needs, dt)
+	if float(heli.get("rotor")) < SHARP or heli.get("broken") == true:
 		return
 	for p: Node in get_tree().get_nodes_in_group(&"player"):
-		if p is Node3D and p.get("remote") != true and p.get("seat") == null and float(needs.get("_dead_t")) < 0.0:
+		if _safe <= 0.0 and p is Node3D and p.get("remote") != true and p.get("seat") == null and float(needs.get("_dead_t")) < 0.0:
 			_me(p as Node3D, needs)
 	if _tick % 4 == 0:
 		_others(needs)
 	if _tick % 3 == 0 and _host():
 		_animals()
+
+# You wake up next to the player who's nearest. If he sits in here that would be on top of the rotor, so you get a seat instead.
+func _wakes(needs: Node, dt: float) -> void:
+	_safe = maxf(_safe - dt, 0.0)
+	var dead := float(needs.get("_dead_t")) >= 0.0
+	var woke := _dead and not dead
+	_dead = dead
+	var me: Variant = needs.get("player")
+	if not is_instance_valid(me) or not me is Node3D:
+		return
+	if woke and heli.global_position.distance_to((me as Node3D).global_position) < 30.0:
+		_safe = 5.0
+		if _with_mates(me):
+			_ask = 3.0
+			_tick = 0
+	if _ask <= 0.0:
+		return
+	_ask -= dt
+	if me.get("seat") != null:
+		_ask = 0.0
+		return
+	if _tick % 30 != 1 and not woke:
+		return
+	var who: Array = heli.get("occupants")
+	for i: int in [1, 2, 4, 3, 0]:
+		if i < who.size() and not is_instance_valid(who[i]):
+			heli.call("request_seat", me, i)
+			return
+	# Every seat is taken: on the ground beside it then.
+	_ask = 0.0
+	var at := heli.global_position + heli.global_basis.x.slide(Vector3.UP).normalized() * 7.0
+	var q := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 2.0, at + Vector3.DOWN * 600.0, Layers.WORLD)
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		me.global_position = (hit.position as Vector3) + Vector3.UP * 0.3
+		me.set("velocity", Vector3.ZERO)
+		(me as Node3D).reset_physics_interpolation()
+
+# Was it somebody in here you woke up next to? Then he's nearer than anybody outside.
+func _with_mates(me: Node3D) -> bool:
+	var who: Array = heli.get("occupants")
+	var best := INF
+	var here := false
+	var net := get_node_or_null(^"/root/Net")
+	if net == null or not net.get("entities") is Dictionary:
+		return false
+	for e: Variant in (net.get("entities") as Dictionary).values():
+		var p: Variant = e.get("body") if is_instance_valid(e) else null
+		if not is_instance_valid(p) or not p is Node3D or p == me or int(e.get("player_peer")) == 0:
+			continue
+		var d := (p as Node3D).global_position.distance_to(me.global_position)
+		if d < best:
+			best = d
+			here = p in who
+	return here and best < 12.0
 
 func _host() -> bool:
 	var net := get_node_or_null(^"/root/Net")

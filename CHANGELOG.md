@@ -59,6 +59,7 @@
 - Helicopter: the rotor blows up a lot of dust, and whoever gets into it is cut in half.
 - Driver bot: he flies the helicopter too, always flat out along the road. His dial is then how high he flies. He also comes back after loading a save, and players who join later see him.
 - Explosives: dying in a helicopter crash no longer says it was a rocket.
+- Helicopter: when you respawn on someone who's sitting in a helicopter, you get a free seat in it instead of landing on the rotor. If it's full, you wake up on the ground next to it.
 
 ## 1.8, December 29, 2026
 
