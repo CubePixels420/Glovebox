@@ -1,0 +1,326 @@
+# How to use the mods
+
+You don't have to read all of this. Find the thing you're holding and read that bit.
+
+## The basics
+
+- **The menu:** press **Esc** and open **Glovebox**. **Spawn** has all the things, **Tools** has buttons, and **My settings** has the switches.
+- **The settings icon** on a thing in the spawn list has its options, like color and size.
+- **Hover** over a thing in the spawn list and it tells you how it works.
+- **In somebody else's game** the host decides whether you may spawn things. He can allow it under **Players**.
+- **Keys** (you can change them in the game's settings): **E** use, **F** pick up, take off and put on, **G** put down exactly where you look, **R** reload, **P** pee.
+
+Lots of these also turn up at buildings along the road, so you don't need the menu.
+
+## Contents
+
+
+**Cars and other vehicles:** [Helicopter](#helicopter), [RV](#rv), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
+
+**Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
+
+**How a car looks:** [Car paint](#car-paint), [Window tint](#window-tint), [Windshield banner](#windshield-banner), [Spoilers](#spoilers), [Underglow](#underglow), [Sandy cars](#sandy-cars)
+
+**Music:** [Your own music](#your-own-music), [Subwoofer and amplifier](#subwoofer-and-amplifier), [Car speakers](#car-speakers)
+
+**Tools and things:** [Welding torch](#welding-torch), [Tow rope](#tow-rope), [Window hammer](#window-hammer), [Parachute](#parachute), [Carpets, chairs and tables](#carpets-chairs-and-tables), [Gas bladder](#gas-bladder), [Hose Mod](#hose-mod), [Hornet spray and scorpion snack](#hornet-spray-and-scorpion-snack)
+
+**Weapons and people:** [Guns](#guns), [Hand grenade](#hand-grenade), [Rocket launcher](#rocket-launcher), [Handcuffs](#handcuffs), [Police](#police), [Farmers on the road](#farmers-on-the-road)
+
+**Doors and the inside of cars:** [Hand doors](#hand-doors), [Door locks](#door-locks), [Interiors, mirrors and visors](#interiors-mirrors-and-visors)
+
+**World and settings:** [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
+
+## Cars and other vehicles
+
+### Helicopter
+
+<img src="workshop/mods/heli/heli.png" width="72" align="right" alt="">
+
+1. Sit in front on the left.
+2. Hold **Space**. It starts by itself, and once the rotor is up to speed it goes up. **Ctrl** goes down.
+3. **W** and **S** tilt it forward and back, **A** and **D** turn it. Let go of everything and it stays where it is.
+
+- **L** is the landing light. **K** is the searchlight: it goes where you look, press again and it stays there, once more and it's off.
+- Over your head are switches for the cabin light, the searchlight and the **gyro**. With the gyro off it stays tilted the way you leave it, and the left and right arrow keys roll it. You can do flips like that, and you can crash like that.
+- The **red lever** over your head stops the rotor. In the air that means you fall. Click it again to let go.
+- There's a **parachute** under every seat.
+- The **engine** is on the roof behind the rotor. Stand beside the helicopter, look at it and press **F** to take it out. It fits any car. A car's engine fits in the helicopter too, but it climbs a lot worse.
+- The **radiator** is on the roof in front of the rotor. Keep water in it, or the engine quits after about two minutes.
+- The fuel cap is on the right side behind the doors. It burns petrol, diesel or a mix.
+- If the rotor breaks or it falls over, land, sit down as the pilot and hold **Space** to mend it.
+- Stay away from the blades.
+
+### RV
+
+<img src="workshop/mods/rv/rv.png" width="72" align="right" alt="">
+
+Drive it like a car, or live in it. Doors, windows, drawers and cupboards open when you hold them and pull. You can sleep in the beds, and the toilet works. A fire extinguisher hangs by the door: hold the left mouse button to spray.
+
+### Peel P50
+
+<img src="workshop/mods/peel/peel.png" width="72" align="right" alt="">
+
+One seat, one door, three wheels. Get in and drive. The engine is next to you.
+
+### Van with a solid partition
+
+<img src="workshop/mods/van/van.png" width="72" align="right" alt="">
+
+A minivan with no windows behind the front seats and a wall in between. Look at the wall and press **F** to take it out.
+
+### Driver bot
+
+<img src="workshop/mods/driver-bot/bot.png" width="72" align="right" alt="">
+
+1. Spawn him, carry him to an empty driver seat and press **F** to put him in.
+2. Get in too. He only drives while somebody is in the vehicle.
+
+The panel on his right shoulder (on a motorbike it's on the tail):
+
+- **red button:** stop and go
+- **dial:** how fast he drives. In a helicopter it's how high he flies.
+- **turn button:** turn around
+- **small green button:** whether he stops at buildings
+
+How long he waits at each building is in the settings.
+
+### Saved cars
+
+Look at a car, or sit in it. Open **Esc**, **Glovebox**, **Tools**, **Saved cars**, type a name and press **Save this car**. It keeps everything on it and in it. **Spawn** in the same list brings it back in any world.
+
+## Engines and wheels
+
+### Fast engine
+
+<img src="workshop/mods/fast-parts/pictures/fast-engine.png" width="72" align="right" alt="">
+
+Take the car's own engine out (open the hood, look at it, **F**), then hold the fast engine at the empty place and press **F**. It runs on petrol, diesel or a mix.
+
+### Jet engine
+
+<img src="workshop/mods/fast-parts/pictures/jet-engine.png" width="72" align="right" alt="">
+
+The one from the helicopter. Goes in like any other engine. It needs a moment to spin up, then it pushes the car by itself. Don't stand behind it.
+
+### Supercharger and turbocharger
+
+<img src="workshop/mods/fast-parts/pictures/turbocharger.png" width="72" align="right" alt="">
+
+Take an engine **out** of a car. Hold the charger, look at the engine and press **F**, then put the engine back in. An engine takes one supercharger and two turbos. The supercharger is for quick starts, turbos are for top speed. To take one off, look at it and press **F**. They don't go on the jet.
+
+### Blow-off valves
+
+<img src="workshop/mods/fast-parts/pictures/blow-off-valve-gold.png" width="72" align="right" alt="">
+
+Hold one, look at an engine with a turbo on it that's out of the car, and press **F**. Each of the four sounds different. Take the valve off and the turbo goes stu-tu-tu.
+
+### NOS
+
+<img src="workshop/mods/nos/bottle.png" width="72" align="right" alt="">
+
+1. Put the bottle on the floor on the passenger side.
+2. Turn the valve with **E**. It purges out of the side of the hood.
+3. Floor it.
+
+A full bottle lasts five minutes with the valve open, so close it when you don't need it. To fill it, hold the refill tank, look at the bottle and keep the left mouse button down.
+
+### High-grip, NT03 and big rig wheels
+
+<img src="workshop/mods/fast-parts/pictures/high-grip-wheel.png" width="72" align="right" alt="">
+
+Take a wheel off and put the new one on. The settings icon on **High-grip wheel** in the spawn list picks what it's for, the rim, grip, size and width. NT03 and big rig wheels only look good, the grip is normal.
+
+### Wheel spacers
+
+<img src="workshop/mods/fast-parts/pictures/wheel-spacer.png" width="72" align="right" alt="">
+
+Take the wheel off, put the spacer on the hub, then put the wheel back. You can stack four.
+
+### Air lift
+
+<img src="workshop/mods/air-lift/remote.png" width="72" align="right" alt="">
+
+Take a wheel off, put an air bag on the hub and put the wheel back. One for each wheel, or use the button in the settings to put them on all wheels of the car you look at.
+
+Hold the remote: **scroll** picks the wheels, **left click** lifts, **right click** lowers. The settings also have camber.
+
+### Extra gear
+
+Nothing to do. Every car has one more gear on top.
+
+### Flat tires
+
+Shoot a tire and it goes flat. To fix it, take the wheel off and put a good one on.
+
+## How a car looks
+
+### Car paint
+
+In the spawn list, press the settings icon on a car. You can paint cars before you spawn them, paint the car you look at, and take its rust off.
+
+### Window tint
+
+Hold the roll of film, look at a window and press **E**. All windows get darker. Do it again to take it off. How dark, the color and the windshield are behind the settings icon.
+
+### Windshield banner
+
+<img src="workshop/mods/window-banner/banner.png" width="72" align="right" alt="">
+
+Hold it, look at a windshield and press **E**. **F** takes it off.
+
+### Spoilers
+
+<img src="workshop/mods/spoilers/gt-wing.png" width="72" align="right" alt="">
+
+Hold one near the trunk and press **F**. Paint it with a spray paint can.
+
+### Underglow
+
+<img src="workshop/mods/underglow/glow.png" width="72" align="right" alt="">
+
+Hold the remote and look at a car. **Left click** puts it on and switches between underglow, rock lights and both. **Scroll** is the color, **right click** the effect.
+
+### Sandy cars
+
+Cars get dirty in the sand. Wash them with a sponge, or wait for rain.
+
+## Music
+
+### Your own music
+
+1. Put mp3, ogg or wav files in the `glovebox/music` folder inside the game's folder.
+2. In a car with a radio, tune all the way down and keep scrolling.
+
+Everybody you play with hears it.
+
+### Subwoofer and amplifier
+
+<img src="workshop/mods/subwoofer/box.png" width="72" align="right" alt="">
+
+1. Open the trunk, hold the subwoofer box and press **F**. Or put it anywhere in the car with **G**.
+2. Put an amplifier in the same car with **G**. Without one there's no bass.
+3. Turn the knob on the amplifier. That's how loud the bass is.
+4. Turn the radio on.
+
+More boxes are louder. In a helicopter you can leave them anywhere in the cabin.
+
+### Car speakers
+
+<img src="workshop/mods/speakers/speaker-box.png" width="72" align="right" alt="">
+
+Same way: **F** at an open trunk, or **G** anywhere in the car. They make the radio louder and clearer, and they don't need an amplifier.
+
+## Tools and things
+
+### Welding torch
+
+<img src="workshop/mods/weld-torch/torch.png" width="72" align="right" alt="">
+
+Click a thing, then click where it goes. Hold the **middle mouse button** and move the mouse to turn it. **Shift** keeps it where it is now. **Right click** cuts it loose.
+
+### Tow rope
+
+<img src="workshop/mods/tow-rope/rope.png" width="72" align="right" alt="">
+
+Hold it, look at the front of a car and click, then at the hitch of the other car and click. Drive. Look at a hook and press **F** to take it off.
+
+### Window hammer
+
+<img src="workshop/mods/window-hammer/hammer.png" width="72" align="right" alt="">
+
+Hold it, look at a broken window and click. The first tap puts the glass back, the second takes the cracks away. It fixes shot door locks too.
+
+### Parachute
+
+Look under a seat of the helicopter and press **E** to put it on, or use the button on the Tools tab. When you fall, press **Space**. You go where you look, **W** is faster, **S** is slower. A bullet through it is bad news.
+
+### Carpets, chairs and tables
+
+<img src="workshop/mods/camping/chair_blue.png" width="72" align="right" alt="">
+
+Hold a carpet and click where one corner goes, then where the opposite corner goes. **F** on the floor of a car covers all of it. Hold **E** on a carpet to roll it up. Chairs and tables: look at the ground and press **E** to set them up, **E** to sit down.
+
+### Gas bladder
+
+Drink gas and it goes in your pee bar. Aim at an open tank or a can and hold **P** to put it back. Engines run on pee as well.
+
+### Hose Mod
+
+Tap **P** to get the hose out, tap again to put it away.
+
+### Hornet spray and scorpion snack
+
+Any spray kills hornets. Dead scorpions can be eaten: pick one up and click.
+
+## Weapons and people
+
+### Guns
+
+Fire with **left click** and reload with **R** while you just carry a gun. Hold **right click** to look down the sights.
+
+### Hand grenade
+
+<img src="workshop/mods/explosives/grenade.png" width="72" align="right" alt="">
+
+Hold **left click**: the pin comes out, and the longer you hold, the further it goes. Let go to throw. It goes off after four seconds. **Right click** puts the pin back.
+
+### Rocket launcher
+
+<img src="workshop/mods/explosives/launcher.png" width="72" align="right" alt="">
+
+**R** loads a rocket you look at or have with you. Hold **right click** to aim, **left click** to fire.
+
+### Handcuffs
+
+<img src="workshop/mods/handcuffs/handcuffs.png" width="72" align="right" alt="">
+
+Hold them, stand close to somebody and click. **E** takes him along and lets him go. With him behind you, press **E** on a seat to put him in, and **E** on him to take him out. **F** takes the cuffs off.
+
+### Police
+
+<img src="workshop/mods/police/car.png" width="72" align="right" alt="">
+
+They leave you alone until you shoot somebody. Then they chase you for five minutes. In a police car, **H** is the lights and siren. How many there are and how long they chase you is in the settings.
+
+### Farmers on the road
+
+They stop for nobody. Hit the side of the back end to spin one out, or brake in front of him. Win the fight and the car is yours. **Send a farmer** on the Tools tab brings one.
+
+## Doors and the inside of cars
+
+### Hand doors
+
+Hold **left click** on a door, hood or trunk and pull with the mouse. It stays where you let go.
+
+### Door locks
+
+From inside, look at the knob under the window and press **E**. The driver's one locks all doors. To get into a locked car, shoot the lock, or break the windshield or a front window and climb in.
+
+### Interiors, mirrors and visors
+
+Gloveboxes open: hold a thing, look into the open glovebox and put it in. Hold the window handle and move the mouse to roll the window. Hold a sun visor or the mirror and move it.
+
+## World and settings
+
+### World
+
+Sliders for how often buildings, towers and modded things turn up. Set them **before** you start a new world.
+
+### Weather
+
+How often dust storms come and how thick they are is in the settings. The Tools tab can start one, change the weather and set the time of day.
+
+### Creatures
+
+Switch wheelborgs, rabbits, scorpions, hornets and the others off, each on its own.
+
+### FPS boost
+
+Pick **Balanced** or **Most FPS** in the settings. **Check my FPS** on the Tools tab finds out what costs the most on your computer.
+
+### Crash damage, running, punching, extra slots, low gravity
+
+Each is a switch or slider on the Glovebox page of the settings.
+
+Something missing or wrong here? Write it in the suggestions box in the settings of the app, or open an issue.
