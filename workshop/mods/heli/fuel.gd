@@ -3,7 +3,7 @@ extends Node
 
 const LOW := [0.20, 0.10, 0.05]
 const EVERY := [0.0, 0.0, 4.0, 1.1]      # seconds between two beeps
-const EACH_MINUTE := 1.9     # litres it takes
+var each_minute := 1.9     # litres it takes
 const BEEP := "res://glovebox/mods/heli/beep.ogg"
 
 var heli: Node3D
@@ -49,7 +49,7 @@ func _process(dt: float) -> void:
 		_said = level
 	if runs and level > _said and _in_front():
 		_said = level
-		var left := maxi(roundi(float(heli.get("fuel")) / EACH_MINUTE), 1)
+		var left := maxi(roundi(float(heli.get("fuel")) / each_minute), 1)
 		var core := get_node_or_null(^"/root/Core")
 		if core and full > 0.0005:
 			core.call("toast", tr(["Low fuel. It lasts for about %d minutes.", "Very low fuel. It lasts for about %d minutes. Look for a place to land.", "Land now! The tank is nearly empty."][level - 1]) % ([left] if level < 3 else []))

@@ -6,8 +6,10 @@ const BOOMS := ^"/root/Glovebox/explosives"
 const GAME_BOOM := "res://assets/shared/sounds/explosiob.ogg"
 const FIRE := 22.0           # seconds
 const SMOKE := 110.0
-const MIDDLE := Vector3(0, 0.95, -0.9)
-const GONE := ["Rotor", "TailRotor", "Frdoor", "Rldoor"]
+var middle := Vector3(0, 0.95, -0.9)
+var gone := ["Rotor", "TailRotor", "Frdoor", "Rldoor"]
+var others := [[0.09, Vector3(0, 1.0, -2.4)], [0.17, Vector3(0, 2.2, 1.4)], [0.34, Vector3(1.4, 0.8, -0.6)], [0.62, Vector3(-0.8, 1.6, 0.6)]]
+var why := "a helicopter crash"
 
 static var _coal: StandardMaterial3D
 static var _soft: Texture2D
@@ -24,7 +26,7 @@ var _glow: OmniLight3D
 # Whoever moves it decides, once. The others hear about the blast from the Explosives mod and see the wreck in its state.
 func explode() -> void:
 	left = SMOKE
-	var at := heli.to_global(MIDDLE)
+	var at := heli.to_global(middle)
 	var booms := get_node_or_null(BOOMS)
 	if booms and booms.has_method("blast"):
 		booms.call("blast", 1, at, null)
@@ -36,7 +38,7 @@ func explode() -> void:
 
 # The tank, the engine and what's left in the nose go one after the other.
 func _more(booms: Node) -> void:
-	for q: Array in [[0.09, Vector3(0, 1.0, -2.4)], [0.17, Vector3(0, 2.2, 1.4)], [0.34, Vector3(1.4, 0.8, -0.6)], [0.62, Vector3(-0.8, 1.6, 0.6)]]:
+	for q: Array in others:
 		get_tree().create_timer(q[0]).timeout.connect(func() -> void:
 			if is_instance_valid(heli) and heli.is_inside_tree() and is_instance_valid(booms):
 				booms.call("blast", 1, heli.to_global(q[1]), null))
@@ -46,7 +48,7 @@ func _fireball() -> void:
 	var sc := heli.get_tree().current_scene as Node3D
 	if sc == null:
 		return
-	var at := heli.to_global(MIDDLE)
+	var at := heli.to_global(middle)
 	for glow: bool in [false, true]:
 		var p := _cloud(glow)
 		p.get_parent().remove_child(p)
@@ -112,20 +114,23 @@ func _paint() -> void:
 		var n := FastNoiseLite.new()
 		n.seed = 7
 		n.frequency = 0.018
-		n.fractal_octaves = 5
+		n.fractal_octaves = 6
+		n.fractal_gain = 0.68
 		var im := n.get_seamless_image(256, 256)
 		var o := Image.create(256, 256, false, Image.FORMAT_RGB8)
 		for y in 256:
 			for x in 256:
 				var v := im.get_pixel(x, y).r
-				o.set_pixel(x, y, Color(0.025, 0.023, 0.022).lerp(Color(0.13, 0.085, 0.06), smoothstep(0.5, 0.72, v)).lerp(Color(0.20, 0.19, 0.18), smoothstep(0.74, 0.9, v)))
+				o.set_pixel(x, y, Color(0.105, 0.088, 0.080).lerp(Color(0.215, 0.135, 0.095), smoothstep(0.36, 0.86, v)).lerp(Color(0.30, 0.27, 0.25), smoothstep(0.80, 0.98, v)))
 		o.generate_mipmaps()
 		_coal.albedo_texture = ImageTexture.create_from_image(o)
 		_coal.uv1_triplanar = true
 		_coal.uv1_scale = Vector3.ONE * 0.55
-		_coal.roughness = 0.97
+		_coal.roughness = 1.0
+		_coal.metallic_specular = 0.0        # soot doesn't shine. With the blue sky on it and the yellow sun it was green
+		_coal.emission_enabled = false
 		_coal.cull_mode = BaseMaterial3D.CULL_DISABLED
-	for n: String in GONE:
+	for n: String in gone:
 		var p := heli.get_node_or_null(NodePath(n)) as Node3D
 		if p:
 			p.visible = false
@@ -140,7 +145,7 @@ func _paint() -> void:
 # People and things that are in it stay as they are. The rotor is out of sight, and blades.gd still turns it.
 func _not_ours(n: Node) -> bool:
 	while n and n != heli:
-		if n is PhysicsBody3D or n.is_in_group(&"player") or str(n.name) in GONE:
+		if n is PhysicsBody3D or n.is_in_group(&"player") or str(n.name) in gone:
 			return true
 		n = n.get_parent()
 	return false
@@ -237,7 +242,7 @@ func _own_blast() -> void:
 	var sc := heli.get_tree().current_scene as Node3D
 	if sc == null:
 		return
-	var at := heli.to_global(MIDDLE)
+	var at := heli.to_global(middle)
 	if ResourceLoader.exists(GAME_BOOM):
 		var a := AudioStreamPlayer3D.new()
 		a.stream = load(GAME_BOOM)
@@ -262,4 +267,4 @@ func _own_blast() -> void:
 			var d := (p as Node3D).global_position.distance_to(at)
 			var much := 150.0 * pow(clampf(1.0 - d / 11.0, 0.0, 1.0), 1.3)
 			if much > 1.0:
-				needs.call("hurt", much, "a helicopter crash")
+				needs.call("hurt", much, why)

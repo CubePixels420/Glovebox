@@ -225,19 +225,19 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.13	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.14	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
 file	heli	body.gd	a769b78c7cce5eefc4f80165665055884aac3862c25ca40ed3d99fba382c4aa7	4809
-file	heli	burn.gd	a5d39cd6c2168a40deeb0a267408ad41639731e51ab13dc972fddac6f3d33969	9498
+file	heli	burn.gd	630d88ed1897317335f1a783a3cf42270863e81237f88d6a3a230efbf3748ed2	9707
 file	heli	cabin.glb	693d2690a9378f52f9e4dce28731f9a4d962267638c8970b1a874dd93f706fe8	701496
 file	heli	cabin.ogg	4376a580dc79af470a7f214c5c903676836708c8719221c0f8b6a0b50a0b1740	62269
 file	heli	chutes.gd	d7785a28bbd2e4d0d7877bed52d02cae2ae2471a636aa348540babf0bf74488f	3057
 file	heli	flight.gd	b3ca6dec715d0858d7d5380c3f8015bdc9b54915e9419aff076ed7b8051ac4e9	15886
-file	heli	fuel.gd	697e4ee01dc7a69877aa27b53105aa08a10dfd794646d5b313d7c4294fa6dc73	2215
+file	heli	fuel.gd	08f6f226b01e8431c975c9928921d76164b300343708eac93d11846fd04086d2	2213
 file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5cf764	139522
-file	heli	harm.gd	d5066b06b6c6bc23b4cfe7522dc4a212a560e0fba3d0c70bf146755c9999faf7	3111
+file	heli	harm.gd	e2fb186c0b7afde9c4da6e51121539e0d6285dc4269f765cc99cf95df322bf99	3200
 file	heli	heli.gd	df08fae885fedb82fb076838ad58f96fed881439a8c98d3cef0e1c9843b2fad0	29003
 file	heli	heli.glb	ce89a5cad00228560c903e48c3c99e4b7033cbdbbeedd9888cc3d56cbf40f598	1025244
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
@@ -245,7 +245,7 @@ file	heli	hint.gd	f23faa4a88cdc46697c59e2492eba6c4f1bee5fb597b0091b7bd202cabde18
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	5fb4f1f90ef1d62bbf0e992a352c2ed3be83e7edcca57e43fa01daf251c9dbf5	228
+file	heli	mod.txt	608b99326ee5f72f1b4504141de32537f3da1465013faf220c3b09a8d105746b	228
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
@@ -601,6 +601,7 @@ change	1.9.1, December 30, 2026	New: infinite pee. A switch in the settings, off
 change	1.9.1, December 30, 2026	Driver bot 2.0: he doesn't crash the RV any more with the big engines in it. He slows down before a bend and not in the middle of it, feels when the tires slip and steers against it, and takes bends slower once he has slid wide. When you press stop, he keeps steering along the road until it stands. He also goes round cars that stand in the middle of the road now, he used to wait behind them forever.
 change	1.9.1, December 30, 2026	Helicopter 1.13, RV, Peel P50: now and then one of these came out with the wheels and insides of another car when the game was loading that car somewhere down the road. The helicopter then stood 40 cm over the ground and tipped over. That can't happen any more.
 change	1.9.1, December 30, 2026	New: old airfields, very rare. A rusty hangar with a workbench and tools, a dirt strip marked with old tires, a fuel tank, a windsock and a helicopter pad. In four of ten there's no helicopter. In most of the others it's there with something missing: the engine, which sometimes lies in the hangar, or the radiator, and hardly any fuel. Once in a while it's complete with a nearly full tank. A button on the Tools tab says how far the nearest one is, and how often they come is in the settings. World 1.3, Glovebox 1.8.42.
+change	1.9.1, December 30, 2026	Fixed: a helicopter that burnt out looked green. It's black with soot and rust now. Helicopter 1.14.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

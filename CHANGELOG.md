@@ -84,6 +84,7 @@
 - Driver bot 2.0: he doesn't crash the RV any more with the big engines in it. He slows down before a bend and not in the middle of it, feels when the tires slip and steers against it, and takes bends slower once he has slid wide. When you press stop, he keeps steering along the road until it stands. He also goes round cars that stand in the middle of the road now, he used to wait behind them forever.
 - Helicopter 1.13, RV, Peel P50: now and then one of these came out with the wheels and insides of another car when the game was loading that car somewhere down the road. The helicopter then stood 40 cm over the ground and tipped over. That can't happen any more.
 - New: old airfields, very rare. A rusty hangar with a workbench and tools, a dirt strip marked with old tires, a fuel tank, a windsock and a helicopter pad. In four of ten there's no helicopter. In most of the others it's there with something missing: the engine, which sometimes lies in the hangar, or the radiator, and hardly any fuel. Once in a while it's complete with a nearly full tank. A button on the Tools tab says how far the nearest one is, and how often they come is in the settings. World 1.3, Glovebox 1.8.42.
+- Fixed: a helicopter that burnt out looked green. It's black with soot and rust now. Helicopter 1.14.
 
 ## 1.8, December 29, 2026
 
