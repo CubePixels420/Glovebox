@@ -118,6 +118,7 @@
 - **Everything works with The Long Drive's December 31 update again:** helicopter, old plane, RV, SUV, trailers, Peel P50, police, people on the road, extra inventory slots, extra gear and the world settings.
 - The game's engines work differently now, so the SUV and the RV got stronger ones and the supercharger was tuned again: more pull off the line than a turbo.
 - Fixed people on the road who sat in their cars and didn't drive off.
+- **Dev tools, the host decides who gets them:** Glovebox > Players has a row for your Steam friends now, one for everyone else and one for each player, and a button that takes everything away from everybody. It works together with the game's own new developer switch, so somebody you allowed something isn't taken away by its ghosts. (suggested by Dreizehh)
 
 ## 1.8, December 29, 2026
 

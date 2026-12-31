@@ -17,7 +17,7 @@ var glovebox: Node
 var guard := true
 var kick := false
 var back := true
-var data := {}               # { "*": what everybody may, id or name: { name, may } }
+var data := {}               # { "*": what everybody may, "friends": the host's Steam friends, id or name: { name, may } }
 var mine: Array = []         # what I may, in somebody else's game
 var limited := false         # the host has Glovebox and has said so
 var _taken := {}
@@ -41,6 +41,11 @@ func online() -> bool:
 func host() -> bool:
 	return not online() or bool(_net().call("is_server"))
 
+# When the host leaves, the game goes on with somebody else as host. That's still the first one's world, so what he allowed keeps counting
+# for the new one too. The game does the same with its developer mode.
+func boss() -> bool:
+	return host() and not (online() and _net().get("_took_over") == true)
+
 func _toast(t: String) -> void:
 	get_node(^"/root/Core").call("toast", t)
 
@@ -61,6 +66,8 @@ func _ready() -> void:
 	glovebox.add_switch("guard_spawns", "Limit what others can do", "The game has a hidden dev mode that anyone who joins can turn on. In your games they only get what you tick on Glovebox > Players.", true, func(on: bool) -> void:
 		guard = on
 		_send_all())
+	glovebox.add_switch("dev_ghosts", "Ghosts for cheaters", "Somebody who uses the developer mode without your permission gets taken away by ghosts, the way the game does it. Off: it just doesn't work for him.", true, func(on: bool) -> void:
+		ghosts = on)
 	glovebox.add_choice("flying", "When someone flies without permission", "People with Glovebox just stop flying. This is for people without it. Put them back: they land where they took off, every time they try.", ["Tell me", "Kick them", "Put them back"], 2, func(i: int) -> void:
 		kick = i == 1
 		back = i == 2)
@@ -71,6 +78,7 @@ func _ready() -> void:
 		net.connect(&"session_started", func(_h: bool) -> void: _shut())
 		net.connect(&"players_changed", _send_all)
 		net.connect(&"session_ended", func(_why: String) -> void:
+			_let.clear()
 			limited = false
 			mine = []
 			_fly.clear()
@@ -104,34 +112,113 @@ func rights(peer: int) -> Array:
 	if not guard or peer == 1:
 		return ids()
 	var e: Variant = entry(peer)
-	return e.may if e is Dictionary and e.get("may") is Array else data["*"]
+	return e.may if e is Dictionary and e.get("may") is Array else _group(FRIENDS if is_friend(peer) else 0)
+
+# Friends get the same as everybody else until the host says otherwise.
+const FRIENDS := -1
+func _group(g: int) -> Array:
+	if all_dev():
+		return ids()
+	return data["friends"] if g == FRIENDS and data.get("friends") is Array else data["*"]
+
+# The game's own switch for everybody who joins.
+func all_dev() -> bool:
+	return _net() != null and _net().get("clients_dev") == true
+
+# Tells the game of each player whether he may use developer mode. It has no word for "only this one", but it listens to the host.
+var ghosts := true
+var _let := {}
+func _tell_games() -> void:
+	var net := _net()
+	if not online() or not host() or net == null or not "clients_dev" in net or not net.has_method("send_big"):
+		_let.clear()
+		return
+	for p: int in _let.keys():
+		if not (net.get("players") as Dictionary).has(p):
+			_let.erase(p)
+	for p: int in net.get("players"):
+		if p == 1:
+			continue
+		var yes: bool = all_dev() if not guard else not rights(p).is_empty()
+		if yes != bool(_let.get(p, all_dev())):
+			_let[p] = yes
+			net.call("send_big", p, "clients_dev", yes)
+
+# Somebody who may delete things may delete cars too, but nobody deletes a player.
+func gone_ok(id: int) -> bool:
+	var ent: Variant = (_net().get("entities") as Dictionary).get(id)
+	return ent != null and int(ent.get("player_peer")) == 0
+
+var _friends := {}
+var _friends_at := -100000
+func _steam() -> Object:
+	var by: Variant = _net().get("backend") if _net() else null
+	return by.call("steam") if by and str(by.get("id")) == "steam" and by.has_method("steam") else null
+
+func is_friend(peer: int) -> bool:
+	var s := _steam()
+	if s == null or not s.has_method("getFriendCount") or not s.has_method("getFriendByIndex"):
+		return false
+	var id := key_of(peer)
+	if id.begins_with("name "):
+		return false
+	if Time.get_ticks_msec() - _friends_at > 20000:
+		_friends_at = Time.get_ticks_msec()
+		_friends.clear()
+		for i in int(s.call("getFriendCount", 4)):
+			_friends[str(s.call("getFriendByIndex", i, 4))] = true
+	return _friends.has(id)
 
 func lets(peer: int, right: String) -> bool:
 	return rights(peer).has(right)
 
 # What I may do myself.
 func may(right: String) -> bool:
-	return host() or (mine.has(right) if limited else false)
+	return boss() or (mine.has(right) if limited else false)
 
 # With another Glovebox in charge I keep to what he says. Without one the game's own rules count.
 func barred(right: String) -> bool:
-	return online() and not host() and limited and not mine.has(right)
+	return online() and not boss() and limited and not mine.has(right)
 
 func give(peer: int, right: String, on: bool) -> void:
-	var now: Array = (data["*"] if peer == 0 else rights(peer)).duplicate()
+	var now: Array = (_group(peer) if peer <= 0 else rights(peer)).duplicate()
 	if right == "":
 		now = ids() if on else []
 	elif on and not now.has(right):
 		now.append(right)
 	elif not on:
 		now.erase(right)
+	if peer <= 0 and all_dev() and now.size() < ids().size():
+		_no_all_dev()
 	if peer == 0:
 		data["*"] = now
+	elif peer == FRIENDS:
+		data["friends"] = now
 	else:
 		data[key_of(peer)] = { name = name_of(peer), may = now }
+	_keep_data()
+
+# Back to what his group may.
+func forget(peer: int) -> void:
+	data.erase(key_of(peer))
+	data.erase("name " + name_of(peer))
+	_keep_data()
+
+func nobody() -> void:
+	_no_all_dev()
+	data = { "*": [], "friends": [] }
+	_keep_data()
+
+# Ticking boxes for somebody means it's not the game's switch any more that counts.
+func _no_all_dev() -> void:
+	if all_dev() and _settings():
+		_settings().call("set_value", "dev/clients_dev", false)
+
+func _keep_data() -> void:
 	if _settings():
 		_settings().call("set_value", KEY, JSON.stringify(data))
 	_send_all()
+	_tick()
 
 func _send_all() -> void:
 	_shut()
@@ -139,6 +226,7 @@ func _send_all() -> void:
 		for p: int in _net().get("players"):
 			if p != 1:
 				_rights.rpc_id(p, rights(p))
+	_tell_games()
 
 @rpc("authority", "call_remote", "reliable")
 func _rights(list: Array) -> void:
@@ -259,11 +347,24 @@ func _process(dt: float) -> void:
 		return
 	_t = 0.25
 	if host():
+		_tell_games()
 		_shut()
 		if guard:
 			_watch()
-	elif limited:
+		if not ghosts:
+			_no_ghosts()
+	if not boss() and limited:
 		_keep()
+
+func _no_ghosts() -> void:
+	var h := get_tree().current_scene.get_node_or_null(^"Haunting") if get_tree().current_scene else null
+	if h == null or not h.get("_wanted") is Dictionary or not h.get("_kick_in") is Dictionary or not h.has_method("_off"):
+		return
+	(h.get("_wanted") as Dictionary).clear()
+	for p: int in (h.get("_kick_in") as Dictionary).keys():
+		h.rpc("_off", p)
+		h.call("_off", p)
+	(h.get("_kick_in") as Dictionary).clear()
 
 # Somebody without Glovebox who flies: his game does that, but he can be seen doing it.
 func _watch() -> void:
@@ -388,7 +489,7 @@ func _keep() -> void:
 		_no("menu", "everything in the dev menu. What you may do is on the Glovebox page")
 
 func _barred_any() -> bool:
-	return online() and not host() and limited and ids().any(func(r: String) -> bool: return not mine.has(r))
+	return online() and not boss() and limited and ids().any(func(r: String) -> bool: return not mine.has(r))
 
 # Nobody clicks a menu ten times a second by hand.
 var _clicks: Array[int] = []
@@ -433,11 +534,33 @@ func _input(event: InputEvent) -> void:
 func people(v: VBoxContainer) -> void:
 	var note := Label.new()
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	note.text = "What other people may do in your game. It's remembered for everyone you change." if guard else "Everybody may do everything, because Limit what others can do is off in the settings."
+	note.text = "What other people may do in your game, with the dev tools and with Glovebox. It's remembered for everyone you change." if guard else "Everybody may do everything, because Limit what others can do is off in the settings."
 	v.add_child(note)
 	if not guard:
 		return
+	_boxes.clear()
+	if all_dev():
+		var all := Label.new()
+		all.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		all.text = "The game's own setting Clients can use developer mode is on, so everybody may do everything. Take something away here and it goes off."
+		v.add_child(all)
+	var off := Button.new()
+	off.name = "Nobody"
+	off.text = "Take everything away from everybody"
+	off.tooltip_text = "Also from the people you allowed something before. You can still do everything yourself."
+	off.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	off.pressed.connect(func() -> void:
+		if off.has_meta(&"sure"):
+			nobody()
+			off.remove_meta(&"sure")
+			off.text = "Done"
+		else:
+			off.set_meta(&"sure", true)
+			off.text = "Press again to do it")
+	v.add_child(off)
 	_person(v, 0, "Everyone else")
+	if _steam() != null:
+		_person(v, FRIENDS, "Your Steam friends")
 	var some := false
 	var share := glovebox.get_node("Share")
 	var here: Dictionary = _net().get("players") if online() else {}
@@ -457,6 +580,15 @@ func people(v: VBoxContainer) -> void:
 		l.text = "Nobody has joined yet. People show up here when they do."
 		v.add_child(l)
 
+var _boxes := {}             # whose ticks are on the page right now
+func _tick() -> void:
+	for p: int in _boxes:
+		var now := _group(p) if p <= 0 else rights(p)
+		for i in ALL.size():
+			var b: Variant = _boxes[p][i]
+			if is_instance_valid(b):
+				(b as CheckBox).set_pressed_no_signal(now.has(ALL[i][0]))
+
 func _person(v: VBoxContainer, peer: int, title: String) -> void:
 	v.add_child(HSeparator.new())
 	var top := HBoxContainer.new()
@@ -466,10 +598,10 @@ func _person(v: VBoxContainer, peer: int, title: String) -> void:
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(l)
 	var row := HFlowContainer.new()
-	row.name = "May%d" % peer
+	row.name = "May%d" % peer if peer >= 0 else "MayFriends"
 	row.add_theme_constant_override("h_separation", 14)
 	v.add_child(row)
-	var now: Array = data["*"] if peer == 0 else rights(peer)
+	var now := _group(peer) if peer <= 0 else rights(peer)
 	var boxes := []
 	for r: Array in ALL:
 		var b := CheckBox.new()
@@ -479,15 +611,18 @@ func _person(v: VBoxContainer, peer: int, title: String) -> void:
 		b.toggled.connect(func(on: bool) -> void: give(peer, r[0], on))
 		row.add_child(b)
 		boxes.append(b)
+	_boxes[peer] = boxes
 	for e: Array in [["Everything", true], ["Nothing", false]]:
 		var q := Button.new()
 		q.text = e[0]
-		q.pressed.connect(func() -> void:
-			give(peer, "", e[1])
-			for b: CheckBox in boxes:
-				b.set_pressed_no_signal(e[1]))
+		q.pressed.connect(func() -> void: give(peer, "", e[1]))
 		top.add_child(q)
-	if peer != 0:
+	if peer > 0:
+		var u := Button.new()
+		u.text = "Same as the others"
+		u.tooltip_text = "Forget what you picked for him. He gets what your friends or everyone else get."
+		u.pressed.connect(func() -> void: forget(peer))
+		top.add_child(u)
 		var k := Button.new()
 		k.text = "Kick"
 		k.pressed.connect(func() -> void: _net().call("kick", peer))

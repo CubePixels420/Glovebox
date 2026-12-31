@@ -1109,3 +1109,14 @@ A bendy track with curbs, tire walls and stands, and a round pad in the middle. 
 That map isn't there.	Этой карты нет.
 City	Город
 Twenty-five blocks with shops, offices and a palm boulevard. A road runs over the middle, and there's a parking garage you can drive up. The roof has a gap in the wall and a ramp.	Двадцать пять кварталов: магазины, офисы и бульвар с пальмами. Посередине проходит эстакада, а на парковку можно заехать до самой крыши. На крыше в ограждении есть проём и трамплин.
+What other people may do in your game, with the dev tools and with Glovebox. It's remembered for everyone you change.	Что другие могут делать в вашей игре: в режиме разработчика и в Glovebox. Для каждого, кому вы что-то поменяли, это запоминается.
+Take everything away from everybody	Забрать всё у всех
+Also from the people you allowed something before. You can still do everything yourself.	В том числе у тех, кому вы что-то разрешали раньше. Сами вы по-прежнему можете всё.
+Press again to do it	Нажмите ещё раз для подтверждения
+Done	Готово
+Your Steam friends	Ваши друзья в Steam
+Same as the others	Как у остальных
+Forget what you picked for him. He gets what your friends or everyone else get.	Сбросить то, что вы выбрали для этого игрока. Он получит то же, что ваши друзья или все остальные.
+The game's own setting Clients can use developer mode is on, so everybody may do everything. Take something away here and it goes off.	В самой игре включена настройка «Clients can use developer mode», поэтому всем разрешено всё. Уберите здесь что-нибудь, и она выключится.
+Ghosts for cheaters	Призраки для читеров
+Somebody who uses the developer mode without your permission gets taken away by ghosts, the way the game does it. Off: it just doesn't work for him.	Того, кто пользуется режимом разработчика без вашего разрешения, забирают призраки, как это задумано в игре. Выключено: у него просто ничего не получится.

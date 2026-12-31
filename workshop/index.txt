@@ -1,19 +1,19 @@
 glovebox-workshop	1
-core	1.8.59
+core	1.8.60
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
-corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
+corefile	core	glovebox/gate.gd	2d573fd43cb1bd5e7356deb7ba987c32eb3f7a3caee2e5be3ad0a15c30e853bb	1821
 corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d0608131f03bd1b0116	5338
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	fbeac59f232d9ec190a32652c8133f683b381e1c6f9484e1225d759ee35b98ca	9015
+corefile	core	glovebox/loader.gd	5d42420034594b0752c7e3708d65ddc04b5e2aca953045b2e4dbe0bfe88d2313	9015
 corefile	core	glovebox/menu.gd	e1620f456d2f3e7a3e75108c990a746060526ea97ccbce1e55ccfee17b88ccf9	34996
-corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	f456ca367edc3f03ed933034dbbb8dbbc1333610825c41cda47018dc88e942f7	131546
+corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
+corefile	core	glovebox/ru.txt	153d4756bfc6415c45284943322f1c69f91916fe5591bdfca398c81c2936bdb3	133502
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -772,6 +772,7 @@ change	1.9.2, December 31, 2026	The pictures in the spawn list come back by them
 change	1.9.2, December 31, 2026	**Everything works with The Long Drive's December 31 update again:** helicopter, old plane, RV, SUV, trailers, Peel P50, police, people on the road, extra inventory slots, extra gear and the world settings.
 change	1.9.2, December 31, 2026	The game's engines work differently now, so the SUV and the RV got stronger ones and the supercharger was tuned again: more pull off the line than a turbo.
 change	1.9.2, December 31, 2026	Fixed people on the road who sat in their cars and didn't drive off.
+change	1.9.2, December 31, 2026	**Dev tools, the host decides who gets them:** Glovebox > Players has a row for your Steam friends now, one for everyone else and one for each player, and a button that takes everything away from everybody. It works together with the game's own new developer switch, so somebody you allowed something isn't taken away by its ghosts. (suggested by Dreizehh)
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
