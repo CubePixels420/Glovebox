@@ -98,7 +98,7 @@ func _others(needs: Node) -> void:
 			continue
 		_seen[(c as Object).get_instance_id()] = true
 		var low := c as Node3D
-		if low.get_node_or_null(^"Head") != null or low.has_meta(&"halved") or _through(low.global_position, 1.8, 0.7) < 0.0:
+		if low.get_node_or_null(^"Head") != null or low.has_meta(&"halved") or _through(low.global_position, 1.8, 1.1) < 0.0:
 			continue
 		var who: Variant = needs.call("_player_of", peer)
 		var body := (who as Node).get_node_or_null(^"HumanModel") as Node3D if is_instance_valid(who) else null
