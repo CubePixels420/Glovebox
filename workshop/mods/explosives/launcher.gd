@@ -22,6 +22,7 @@ class Memory extends Node:
 		get_parent().call("take_state", d.get("loaded", false) == true)
 
 var full := true
+var fuse := -1.0         # a blast close by sets off the rocket in it
 var _aim := 0.0
 var _kick := 0.0
 var _right := false
@@ -67,10 +68,25 @@ func get_interact_text() -> String:
 func take_state(yes: bool) -> void:
 	var was := full
 	full = yes
+	fuse = -1.0
 	if yes and not was and is_inside_tree():
 		_load_t = 0.0
 		Fx.play(self, "load.ogg", global_position, 6.0, 0.0, 0.85)
 	_show()
+
+func lit(secs: float) -> void:
+	if full and (fuse < 0.0 or secs < fuse):
+		fuse = secs
+
+func _physics_process(dt: float) -> void:
+	if fuse < 0.0 or mod() == null:
+		return
+	fuse -= dt
+	if fuse <= 0.0 and full and mod().call("mine", self):
+		fuse = -1.0
+		var at := global_transform * (MUZZLE + Vector3(0, 0.05, 0.1))
+		mod().call("loaded", self, false, null)
+		mod().call("blast", 1, at, null)
 
 func _show() -> void:
 	if not is_inside_tree():

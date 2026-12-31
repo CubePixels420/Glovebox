@@ -53,7 +53,7 @@ file	driver-bot	pilot.gd	96e1693949df74aa1ded8440e3ec4b0890a26ffabd63e8133866722
 file	driver-bot	rig.gd	0c36fb3c99b6b158339d13580dba110a383a4cb07d32363096ad221ccf6587b8	11144
 file	driver-bot	seat.gd	44708bdd679d68598d136e4f61af053bf78b179b53063a5093975ce243cb7826	2530
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
-mod	explosives	1.6	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
+mod	explosives	1.7	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part	explosives
 file	explosives	boom.ogg	50667a682edd810092c0990b331af1b4caf4755b3d58dc4add3f094e2449b1ad	35175
 file	explosives	boom_far.ogg	429843f4422dcec9e195cfdb6c780de171932afe90863dd844d90857f5fc2e90	21091
@@ -63,19 +63,19 @@ file	explosives	fx.gd	dc1fb53f5e80b8ca7f983078dccf6defa1799c584a377a9ea602c1e45f
 file	explosives	grenade.gd	23703f5b671e9caacf3683f3320bd223963244e5c64ffc4de916a929b4ca3865	5310
 file	explosives	grenade.glb	8ecd53d63a0350cf7ded50f04b72f574d636ce7f8b0272801b15aa7723d21ac9	115880
 file	explosives	grenade.png	01f440b5a239545f6e33206da911852f0d7ddbd8dc12f77acfc8309d8a4130b3	44405
-file	explosives	hurt.gd	a09b11a8fd6a93c5a75f4effd3235e088b7824f1277ec939fc33111994bcc633	10035
-file	explosives	item.gd	02f6fed766858d61ada9316d5d02a7819d3b79f505974748ddc467d436dedee9	3757
+file	explosives	hurt.gd	91c6bc247713b8d49904ab5dd1456e7b239562898210a7daedf4a1ac73d5a4d1	11019
+file	explosives	item.gd	ef4e3a4cbad3051b3b803ad2c1875379b186ba057ef78c4c5e34fe67d6e35fb9	3823
 file	explosives	launch.ogg	758ad8f5ba4a5de720faff6536de99b422e7493e05a5d3a272c5731f3822a9e0	15167
-file	explosives	launcher.gd	64087abf593a9deb53319384e6c77d95fd6756eb6b9a53111f1b84b233ab8708	8721
+file	explosives	launcher.gd	c7384584220d642baa8bc9b010600a88e614d5fb14b748fce8654b56f2cc807d	9199
 file	explosives	launcher.glb	e168ba266aa524c4baaeb248166748c0aafa8b5d12aec000509eda0bd2d0dc2f	149668
 file	explosives	launcher.png	7778ccdc59924c153929958810444790e76749606413de75e5abe9491eaf8e36	28508
 file	explosives	load.ogg	da126e98f0b792b0dfc7a33f66b1e2b022e54bc85d280ebb7edbd5c6f3a581a7	8638
 file	explosives	mod.gd	76414134c6930a8f3ca68329efa80df3b08167b98557f9c93b6a71200a2e6aee	8162
-file	explosives	mod.txt	b28b8d084c76689bafd3bd53092276438a858a7d867ee9ad9cdc6365e0ad1ecb	260
+file	explosives	mod.txt	88a03914bb14a8ab3ce9a1ddf8e46b251562badf30c92c659a994605ca1e8697	260
 file	explosives	ping.ogg	3727a1d05845039a10f07ffb9365e1ce773d3456b60d42d84941e21dc426eb43	7476
 file	explosives	puff.png	049338d64172ca8639f52ae572a71d8170a3b119813561558be34ae0479d0919	240939
 file	explosives	ring.ogg	c78a03bf8740330bd978759d3f97adc73f676174c2313efca844199f9cf23e34	20084
-file	explosives	rocket.gd	4ca2dd5b30fca1cf0edf1efe2c7cdab8f272a0482b1a8145bd73a29271c9ccab	1188
+file	explosives	rocket.gd	4768f769b8106e8935e33ccdf498b2bbd2eac6581731b3a0b98ac43b79b27bce	1220
 file	explosives	rocket.glb	d7abdf21f849405ad9b9163479f4453e9cc3e364ec46917f790d89a995ef5298	70760
 file	explosives	rocket.png	209433ed85ee873d18c44eb6cb47aae8fedd5722ded32d8e82efbee11e7ff763	28855
 file	explosives	scorch.png	ca3b68d93b306d27955ad2f8125f98b83b991b78287476a585e7300e7d685559	45640
@@ -419,6 +419,7 @@ change	1.9.1, December 30, 2026	Police 1.7: holding E for 5 seconds in the back 
 change	1.9.1, December 30, 2026	New, sandy cars 1.0: cars get sandy when you drive in the sand, first round the wheels and in the wheel wells, then along the sides and up the back. Dust storms leave a film on everything. Wash it off with a sponge or let the rain do it (suggested by Dreizeh).
 change	1.9.1, December 30, 2026	Police 1.8: you can't get from the back of a police car to its front seats anymore.
 change	1.9.1, December 30, 2026	Holding players without Glovebox at the start: they wait in a car next to the starter house now. Before, they waited wherever the host was when they joined.
+change	1.9.1, December 30, 2026	Explosives 1.7: a blast sets off everything explosive near it: grenades with the pin still in, thrown ones that are still counting, rockets, loaded launchers and rockets that fly past. A wall in between protects them.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
