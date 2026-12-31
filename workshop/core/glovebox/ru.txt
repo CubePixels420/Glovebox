@@ -965,3 +965,8 @@ Press the brake pedal all the way down, then let it go.	Нажмите педа�
 Press the clutch all the way down, then let it go. No clutch? Press Space.	Нажмите сцепление до упора и отпустите. Нет сцепления? Нажмите пробел.
 Esc: stop	Esc: прервать
 Done. Your steering wheel is set up.	Готово. Руль настроен.
+Steering wheel: how hard it pushes back	Руль: сила обратной связи
+In percent. Force feedback needs Glovebox 1.9.2 or newer: start the game with Play in Glovebox and leave it open.	В процентах. Для обратной связи нужен Glovebox 1.9.2 или новее: запускайте игру кнопкой «Играть» в Glovebox и не закрывайте его.
+Steering wheel: push the other way	Руль: толкать в другую сторону
+If it pulls you into a bend instead of out of it, turn this on.	Если руль тянет в поворот, а не из него, включите.
+%s: force feedback is on.	%s: обратная связь включена.
