@@ -47,7 +47,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 - There's a **parachute** under every seat.
 - The **engine** is on the roof behind the rotor. Stand beside the helicopter, look at it and press **F** to take it out. It fits any car. A car's engine fits in the helicopter too, but it climbs a lot worse.
 - The **radiator** is on the roof in front of the rotor. Keep water in it, or the engine quits after about two minutes.
-- The fuel cap is on the right side behind the doors. It burns petrol, diesel or a mix.
+- The fuel cap is the red one on the right side behind the doors. Look at it and press **E**. It burns petrol, diesel or a mix.
 - If the rotor breaks or it falls over, land, sit down as the pilot and hold **Space** to mend it.
 - Stay away from the blades.
 
