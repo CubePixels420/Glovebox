@@ -4,6 +4,7 @@ extends Node3D
 const Rig := preload("rig.gd")
 const Box := preload("box.gd")
 const Yard := preload("yard.gd")
+const Wings := preload("wings.gd")
 const LANE := 1.8            # metres right of the middle of the road
 const STOP_NEAR := 70.0      # a building this close to the road is one to stop at
 const HARD := 2.6            # m/s2 it brakes with
@@ -18,7 +19,7 @@ var mod: Node
 
 # What the game asks of a driver.
 var remote := false
-var intent := { move = Vector2.ZERO, jump = false }
+var intent := { move = Vector2.ZERO, jump = false, crouch = false, lift = 0.0 }
 func eye_position_physics() -> Vector3: return global_position
 func look_basis_physics() -> Basis: return car.global_basis
 func look_basis() -> Basis: return car.global_basis
@@ -67,10 +68,15 @@ var _pass: Node3D            # the car he's overtaking
 var _hit_v := 0.0            # how fast the thing in front of him moves away, m/s
 var _cap := INF              # how fast the traffic lets him go
 var _traffic_t := 0.0
+var wings: RefCounted        # flies it, if it's a helicopter
 
 func _ready() -> void:
 	position = place.position + Vector3(0, 0.66, 0.05)
 	process_physics_priority = -10     # before the car reads its driver
+	if Wings.fits(car):
+		wings = Wings.new()
+		wings.pilot = self
+		wings.car = car
 	box = Box.new()
 	box.name = "Box"
 	box.pilot = self
@@ -104,6 +110,7 @@ func _leave() -> void:
 	if is_instance_valid(car) and _seated():
 		(car.get("occupants") as Array)[0] = null
 	intent.move = Vector2.ZERO
+	intent.lift = 0.0
 	going = false
 
 # A motorbike with one saddle has no room for you, so he rides that on his own, while you're around.
@@ -144,10 +151,14 @@ func _physics_process(dt: float) -> void:
 		# Another player's game drives it. Here it only keeps the seat taken.
 		going = false
 		intent.move = Vector2.ZERO
+		intent.lift = 0.0
 		if who[0] == null and _near():
 			who[0] = self
 		elif _seated() and not _near():
 			who[0] = null
+		return
+	if wings != null:
+		_fly(dt, who)
 		return
 	var on := _aboard()
 	# With nobody around it lets go, so a parked car can rest.
@@ -179,6 +190,45 @@ func _physics_process(dt: float) -> void:
 		_stop()
 		return
 	_drive(dt)
+
+# A helicopter. He doesn't let go of it before it's back on the ground.
+func _fly(dt: float, who: Array) -> void:
+	var on := _aboard()
+	if not on and not wings.up() and not _near():
+		if _seated():
+			car.set("ignition", false)
+			_leave()
+		return
+	if who[0] == null:
+		who[0] = self
+	intent.jump = false
+	if wings.wrecked(dt):
+		going = false
+		return
+	if not on or box.halted:
+		if going:
+			say("Landing. It only flies with someone inside." if not on else "Landing. The red button makes him fly on.")
+		going = false
+		wings.land(dt)
+		return
+	if wings.dry():
+		say("The tank is nearly empty, so I'm landing." if wings.up() else "Not enough fuel to fly. Fill it up.")
+		going = false
+		wings.land(dt)
+		return
+	if not going:
+		var scene := get_tree().current_scene
+		road = scene.get_node_or_null(^"Road") if scene else null
+		if road == null or not road.has_method("_line") or not road.has_method("_nearest"):
+			road = null
+			say("There's no road here.")
+			wings.land(dt)
+			return
+		going = true
+		_told = ""
+		_pick_way(_along())
+		wings.begin()
+	wings.go(dt)
 
 # In the air, on its side or on its roof he keeps his hands still. Lying there for a few seconds it's put back on its wheels.
 func _crashed(dt: float) -> bool:

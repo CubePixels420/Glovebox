@@ -1,0 +1,627 @@
+extends "res://addons/tld_items/tld_car.gd"
+# The helicopter. Under the skin it's one of the game's own cars without wheels, so doors, seats, fuel, lights, paint, saving and
+# playing together all work the way they do everywhere else. What flies it is in here and in flight.gd.
+
+const Body := preload("body.gd")
+const Model := preload("model.gd")
+const Flight := preload("flight.gd")
+const Hint := preload("hint.gd")
+const Wear := preload("wear.gd")
+const Fuel := preload("fuel.gd")
+const Burn := preload("burn.gd")
+const DIR := "res://glovebox/mods/heli/"
+const DONOR := "res://assets/items/cars/full/targonca_full/targonca_full.tscn"
+const KILOS := 1300.0
+const TANK := 120.0          # litres
+const FIRST := 45.0          # in the tank of a new one
+const DOWN := &"crouch"      # the key you crouch with on foot. Up is the handbrake key of the cars
+const EYES := Vector3(0.0, 0.70, 0.04)      # over the hips
+
+static var _shell: PackedScene
+static var explodes := true  # the switch in the settings
+
+# ---------- what the others in this folder read ----------
+
+var rotor := 0.0             # how fast the rotor turns, 0 to 1
+var collective := 0.0        # -1 down to 1 up
+var air_speed := 0.0         # m/s
+var height := 0.0            # metres over the ground, under the skids
+var starting := false
+var stick := Vector2.ZERO    # turn to the right, nose up
+var climb := 0.0             # m/s
+var hurt := 0.0              # 0 to 1
+var broken := false          # the rotor hit something
+var landed := true
+var burnt := false           # it came down from high up and there's only a wreck left
+
+var fly: RefCounted
+var hint: CanvasLayer
+var _needles: RefCounted
+var _blades := false
+var _bay := AABB()
+var _net_rotor := 0.0
+var burning: Node3D
+var fuel_watch: Node
+var _crank := 0.0
+
+func _init() -> void:
+	kind = "targonca_full"
+	fly = Flight.new()
+	fly.set("heli", self)
+
+func _build() -> void:
+	if Body.donor == null:
+		Body.donor = load(DONOR)
+		var n := Node3D.new()
+		n.set_script(Body)
+		_shell = PackedScene.new()
+		_shell.pack(n)
+		n.free()
+	# The game builds a car from this file, so for a moment the file is the helicopter.
+	_shell.take_over_path(DONOR)
+	super()
+	Body.donor.take_over_path(DONOR)
+	_after()
+
+func _ready() -> void:
+	super()
+	# Around the cabin and not out to the end of the tail, or people beside the tail would be pushed away by thin air.
+	_body_box = AABB(Vector3(-1.02, 0.0, -3.3), Vector3(2.04, 2.65, 5.3))
+	# Where things that lie around ride along: the floor of the cabin with the seats on it, and the luggage room.
+	cargo_zones = [AABB(Vector3(-0.80, 0.55, -2.65), Vector3(1.60, 1.35, 2.55))]
+	if _bay.size != Vector3.ZERO:
+		cargo_zones.append(_bay)
+	hint = Hint.new()
+	hint.name = "Keys"
+	hint.set("heli", self)
+	add_child(hint)
+
+func _after() -> void:
+	_ground = 0.0
+	handbrake_on = true
+	use_picks_up = false
+	fuel_cap = TANK
+	if fuel == START_FUEL:
+		fuel = FIRST
+	for o: VehicleOpening in openings_():
+		o.removable = false
+		o.open_angle = deg_to_rad(95.0 if str(o.name) == "Trunk" else 72.0) * signf(o.open_angle)
+	for n: String in Body.APART:
+		var p := Model.piece(n)
+		if p:
+			add_child(p)
+			for m: Node in p.find_children("*", "MeshInstance3D", true, false):
+				m.set_meta(&"tld_no_wear", true)
+				m.remove_meta(&"tld_cond")
+				(m as MeshInstance3D).visibility_range_end = 0.0
+	fuel_watch = Fuel.new()
+	fuel_watch.name = "HeliFuel"
+	fuel_watch.set("heli", self)
+	add_child(fuel_watch)
+	burning = Burn.new()
+	burning.name = "HeliBurn"
+	burning.set("heli", self)
+	add_child(burning)
+	if FileAccess.file_exists(DIR + "needles.gd"):
+		_needles = (load(DIR + "needles.gd") as GDScript).new()
+		_needles.call("setup", self, get_node(^"Body"))
+	for q: Array in [["wear.gd", "HeliWear"], ["lights.gd", "HeliLights"], ["sound.gd", "HeliSound"], ["wash.gd", "HeliWash"], ["slice.gd", "HeliSlice"], ["blades.gd", "HeliBlades"]]:
+		if not has(q[0]):
+			continue
+		var s := load(DIR + str(q[0])) as GDScript
+		if s == null or not s.can_instantiate():
+			continue
+		var n: Variant = s.new()
+		if n is Node:
+			(n as Node).name = q[1]
+			(n as Node).set("heli", self)
+			add_child(n)
+			_blades = _blades or q[0] == "blades.gd"
+
+static func has(f: String) -> bool:
+	return FileAccess.file_exists(DIR + f)
+
+# How old it looks, and the colours it has.
+func _apply_wear() -> void:
+	var kept := not _cond_saved.is_empty()
+	super()
+	Wear.style(self, kept)
+
+func _part_of(n: Node) -> String:
+	return str(n.get_meta(&"wear_part")) if n.has_meta(&"wear_part") else super(n)
+
+func openings_() -> Array:
+	return get_children().filter(func(c: Node) -> bool: return c is VehicleOpening)
+
+# ---------- how it's made ----------
+
+func _rear_driven() -> bool:
+	return false
+
+func _tune(n: int, com: Node3D) -> void:
+	super(n, com)
+	base_mass = KILOS
+	center_of_mass_offset = Vector3(0, 1.25, -0.25)
+	third_person_distance = 12.5
+	third_person_height = 2.6
+	brakes_when_empty = true
+	air_drag = 0.0
+
+func _engine() -> void:
+	super()
+	engine_force = 0.0
+	engine_power = 0.0
+	_base_force = 0.0
+	_base_power = 0.0
+	fuel_cap = TANK
+
+# What you bump into and stand on: [left, right, back, front, bottom, top], and "s" for what you can look and reach through.
+const SHAPES := [
+	[-1.12, -0.98, -1.58, 1.40, 0.0, 0.09], [0.98, 1.12, -1.58, 1.40, 0.0, 0.09],
+	[-0.78, 0.78, -2.75, -0.15, 0.50, 0.65], [-0.62, 0.62, -3.15, -2.70, 0.55, 1.05],
+	[-0.78, 0.78, -2.05, 1.60, 2.03, 2.14], [-0.80, 0.80, -0.14, -0.06, 0.55, 2.10], [-0.66, 0.66, -0.06, 1.70, 0.55, 2.10], [-0.35, 0.35, -0.61, 1.36, 2.12, 2.62], [-0.30, 0.30, 1.36, 1.95, 2.00, 2.30],
+	[-0.86, -0.78, -0.27, -0.10, 0.60, 2.10], [0.78, 0.86, -0.27, -0.10, 0.60, 2.10],
+	[-0.87, -0.80, -1.29, -1.21, 0.60, 2.10], [0.80, 0.87, -1.29, -1.21, 0.60, 2.10],
+	[-0.74, 0.74, -2.80, -2.72, 1.05, 1.50, "s"], [-0.70, 0.70, -2.50, -2.42, 1.50, 1.90, "s"],
+	[-0.44, 0.44, -2.70, -2.36, 0.90, 1.30],
+	[-0.30, 0.30, 1.60, 3.50, 1.50, 2.05], [-0.18, 0.18, 3.50, 6.60, 1.70, 2.06], [-0.05, 0.05, 6.10, 6.90, 1.10, 3.30], [-1.12, 1.12, 5.05, 5.45, 1.86, 1.94]]
+
+func _take_shapes(body: Node3D, _doors: Array = []) -> void:
+	for o in body.find_children("*", "CollisionObject3D", true, false):
+		if is_instance_valid(o) and o.get_parent():
+			o.get_parent().remove_child(o)
+			o.free()
+	var i := 0
+	_bay = _find_bay(body)
+	var hole := _bay
+	if hole.size != Vector3.ZERO:
+		# Open on the left. The wall to the cabin and the one on the right stay.
+		hole = AABB(Vector3(-1.3, _bay.position.y, -0.06), Vector3(1.92, _bay.size.y, _bay.end.z + 0.06))
+	for w: Array in SHAPES:
+		var a := Vector3(w[0], w[4], w[2])
+		var b := Vector3(w[1], w[5], w[3])
+		for box: AABB in _around(AABB(a, b - a), hole):
+			_box_shape(i, box.size, Transform3D(Basis(), box.get_center()), w.size() > 6)
+			i += 1
+	# The front ends of the skids go up.
+	for x: float in [-1.05, 1.05]:
+		_box_shape(i, Vector3(0.12, 0.07, 0.50), Transform3D(Basis(Vector3.RIGHT, 0.45), Vector3(x, 0.14, -1.79)), false)
+		i += 1
+
+# The room for luggage behind the left rear door, from the piece that lines it.
+func _find_bay(body: Node3D) -> AABB:
+	var m := body.get_node_or_null(^"Bay") as MeshInstance3D
+	if m == null or m.mesh == null:
+		return AABB()
+	var b := m.transform * m.get_aabb()
+	for c in m.get_children():
+		if c is MeshInstance3D and (c as MeshInstance3D).mesh:
+			b = b.merge(m.transform * (c as MeshInstance3D).transform * (c as MeshInstance3D).get_aabb())
+	return b
+
+# What's left of a solid box when there's a hole in it.
+static func _around(b: AABB, hole: AABB) -> Array[AABB]:
+	var out: Array[AABB] = []
+	if hole.size == Vector3.ZERO or not b.intersects(hole):
+		return [b]
+	var lo := b.position
+	var hi := b.end
+	for k: int in [2, 1, 0]:
+		for far: bool in [false, true]:
+			var a := lo
+			var e := hi
+			if far:
+				a[k] = maxf(hole.end[k], lo[k])
+			else:
+				e[k] = minf(hole.position[k], hi[k])
+			if e[k] - a[k] > 0.01:
+				out.append(AABB(a, e - a))
+		lo[k] = maxf(lo[k], hole.position[k])
+		hi[k] = minf(hi[k], hole.end[k])
+	return out
+
+func _box_shape(i: int, size: Vector3, where: Transform3D, see: bool) -> void:
+	var c := CollisionShape3D.new()
+	var b := BoxShape3D.new()
+	b.size = size.abs()
+	c.shape = b
+	c.name = "BodyShape%d" % i
+	c.transform = where
+	if see:
+		c.set_meta(&"see_through", true)
+	add_child(c)
+
+func _look_box(_body: Node3D) -> AABB:
+	return AABB(Vector3(-0.92, 0.45, -3.25), Vector3(1.84, 1.70, 3.15))
+
+func _add_seats(_sits: Array[Vector3], _steer_node: Node3D) -> void:
+	for i in Body.HIPS.size():
+		var p: Vector3 = Body.HIPS[i]
+		var side := signf(p.x) if absf(p.x) > 0.05 else 1.0
+		var seat := VehicleSeat.new()
+		seat.name = "Seat%d" % i
+		seat.index = i
+		seat.title = "Pilot" if i == 0 else "Seat %d" % (i + 1)
+		seat.position = p + EYES
+		var out: Array[Vector3] = []
+		for s: float in [side, -side]:
+			for q: Array in [[1.55, 0.1], [1.55, 0.6], [1.95, -0.3], [2.1, 0.8]]:
+				out.append(Vector3(s * float(q[0]), 0.0, p.z + float(q[1])))
+		out.append(Vector3(0, 2.7, p.z))
+		seat.exits = PackedVector3Array(out)
+		seat.head_min = Vector3(-0.35, -0.3, -0.45)
+		seat.head_max = Vector3(0.35, 0.10, 0.25)
+		seat.window_x = 0.80
+		seat.enter_look = Vector2(0.0, -0.12)
+		seat.cushion_offset = Vector3(0, -0.78, -0.06)
+		seat.cushion_size = Vector3(0.46, 0.2, 0.5)
+		seat.has_backrest = true
+		add_child(seat)
+		var sp := Marker3D.new()
+		sp.name = "SitPoint%d" % i
+		add_child(sp)
+		sp.position = p
+	for q: Array in [["LeftFootRest", "Pedal_L1"], ["RightFoot", "Pedal_L2"]]:
+		var m := Marker3D.new()
+		m.name = q[0]
+		add_child(m)
+		var ped := get_node_or_null(NodePath("Body/" + str(q[1]))) as Node3D
+		m.position = (ped.position if ped else Vector3(-0.52 if q[0] == "LeftFootRest" else -0.32, 0.72, -2.35)) + Vector3(0, 0.10, 0.10)
+
+func legs_setup() -> Dictionary:
+	return { pedals = { gas = "RightFoot", brake = "RightFoot" }, left_rest = "LeftFootRest", floor = 0.67, feel_seat = false,
+		sits = ["SitPoint0", "SitPoint1", "SitPoint2", "SitPoint3", "SitPoint4"] }
+
+func hand_targets(character: Node) -> Array:
+	if seat_of(character) != 0:
+		return []
+	var c := get_node_or_null(^"Body/Collective_L") as Node3D
+	var s := get_node_or_null(^"Body/Cyclic_L") as Node3D
+	if c == null or s == null:
+		return []
+	return [[c, Vector3(0.0, 0.14, -0.42)], [s, Vector3(0.0, 0.36, -0.03)]]
+
+# Its own sounds are in sound.gd. Of the car's, the doors and the bumps stay.
+func _helpers() -> void:
+	super()
+	for n: String in ["Tracks", "Dust", "Skids", "Exhaust"]:
+		var h := get_node_or_null(NodePath(n))
+		if h:
+			remove_child(h)
+			h.queue_free()
+	var s := get_node_or_null(^"Sounds")
+	for n: String in ["_idle", "_rev", "_starter", "_reverse", "_roll", "_slide", "_skid", "_wet", "_spray", "_brake"] if s else []:
+		var p := s.get(n) as AudioStreamPlayer3D
+		if p:
+			p.unit_size = 0.001
+			p.max_distance = 0.01
+
+func engine_sound() -> Dictionary:
+	return {}
+
+# The lamp under the nose looks down a little.
+func _aim_headlamps() -> void:
+	super()
+	for s in get_children():
+		if s is SpotLight3D and str(s.name).begins_with("HeadLamp"):
+			s.rotation.x = -0.28
+
+# ---------- getting in and out ----------
+
+# In through the door that belongs to the seat, or whichever side you stand on.
+func through_doorway(lfrom: Vector3, ldir: Vector3, t: float) -> bool:
+	if _look_box(null).grow(-0.05).has_point(lfrom):
+		return true
+	var side := signf(lfrom.x)
+	if absf(ldir.x) < 0.05 or side == 0.0:
+		return false
+	var k := (side * 0.88 - lfrom.x) / ldir.x
+	if k < 0.0 or k > t + 0.1:
+		return false
+	var at := lfrom + ldir * k
+	if at.y < 0.6 or at.y > 2.0 or at.z < -2.5 or at.z > -0.2:
+		return false
+	return door_open(side < 0.0, at.z < -1.25)
+
+func door_open(left: bool, front: bool) -> bool:
+	var o := get_node_or_null(NodePath(("Fl" if left else "Fr") + "door" if front else ("Rl" if left else "Rr") + "door")) as VehicleOpening
+	return o == null or not o.mounted or o.amount > 0.3
+
+# The one in the middle of the bench gets out like the others.
+func own_door(seat: int) -> int:
+	if seat != 3:
+		return super(seat)
+	for left: bool in [false, true]:
+		if door_open(left, false):
+			return openings.find(get_node_or_null(^"Rldoor" if left else ^"Rrdoor"))
+	return openings.find(get_node_or_null(^"Rrdoor"))
+
+func _apply_seats(now: Array) -> void:
+	super(now)
+	if hint:
+		hint.call("sat", driver())
+
+func can_interact(by: Node) -> bool:
+	can_be_picked_up = false
+	return super(by)
+
+func inside() -> bool:
+	var me := _local_occupant()
+	if me == null:
+		return false
+	var rig := me.get_node_or_null(^"CameraRig")
+	return rig == null or not bool(rig.call("is_third_person_view"))
+
+# ---------- the keys ----------
+
+# Space goes up and Ctrl goes down in here. Nothing of what a car does with those keys happens.
+func _read_driver() -> void:
+	throttle_input = 0.0
+	steer_input = 0.0
+	gas_input = 0.0
+	brake_input = 0.0
+	rev_input = 0.0
+	hold_brake = 0.0
+	by_hand = false
+	handbrake_input = landed
+	handbrake_on = landed
+	if _remote:
+		return
+	var turn := 0.0
+	var nose := 0.0
+	var lift := 0.0
+	var d := driver()
+	if d != null and d.get("remote") != true:
+		var intent: Variant = d.get("intent")
+		if intent != null:
+			turn = float(intent.move.x)
+			nose = -float(intent.move.y)
+			lift = float(intent.get("jump") == true) - float(intent.get("crouch") == true)
+			var fine: Variant = intent.get("lift")      # the driver bot gives it a little or a lot
+			if fine is float and lift == 0.0:
+				lift = fine
+		if d.is_in_group(&"player"):
+			if Core.mouse_should_be_captured() and not Core.is_moving_blocked():
+				var t := Input.get_axis(STEER_LEFT, STEER_RIGHT)
+				var n := Input.get_axis(action_throttle, action_brake)
+				var up := Input.get_axis(DOWN, HANDBRAKE) if InputMap.has_action(DOWN) else Input.get_action_strength(HANDBRAKE)
+				turn = t if absf(t) > absf(turn) else turn
+				nose = n if absf(n) > absf(nose) else nose
+				lift = up if absf(up) > absf(lift) else lift
+				_set_horn(horn_button or Input.is_action_pressed(action_horn))
+			else:
+				_set_horn(horn_button)
+		# Like in a car, going somewhere starts it.
+		if (lift > 0.1 or nose < -0.1) and not engine_on and not starter and not broken and _can_run() and has_power() and not _auto_start:
+			_auto_start = true
+			ignition = true
+			starter = true
+			_starter_left = 0.0
+		elif lift <= 0.1 and nose >= -0.1:
+			_auto_start = false
+	else:
+		_set_horn(horn_button)
+	stick = Vector2(clampf(turn, -1.0, 1.0), clampf(nose, -1.0, 1.0))
+	collective = clampf(lift, -1.0, 1.0)
+
+# ---------- the engine ----------
+
+# It runs on anything that burns.
+func _can_run() -> bool:
+	return not has_meta(&"engine_drowned") and not broken and fuel > 0.02 and tank_water < (fuel + tank_water) * 0.2
+
+func _engine_sim(dt: float) -> void:
+	if driver() == null and not engine_on and not starter:
+		ignition = false
+	if engine_on and not ignition:
+		engine_on = false
+	if starter and _starter_left > 0.0:
+		_starter_left = maxf(_starter_left - dt, 0.0)
+		if _starter_left == 0.0 and _crank <= 0.0:
+			starter = false
+	if starter and ignition and not engine_on and has_power():
+		cranking = 0.5
+		_crank += dt
+		if _crank > 1.8:
+			starter = false
+			engine_on = _can_run()
+			_crank = 0.0
+	else:
+		cranking = 0.0
+		_crank = 0.0
+		if engine_on:
+			starter = false
+	if engine_on and not _can_run():
+		engine_on = false
+	starting = starter or engine_on and rotor < 0.95 and not broken
+	fuel_rate = 0.0
+	if engine_on:
+		# 0.6 litres a minute standing, up to 2.2 when it works hard.
+		var used := minf((0.6 + 1.0 * rotor + 0.6 * maxf(collective, 0.0)) / 60.0 * dt, fuel)
+		fuel_oil = maxf(fuel_oil - used * _oil_share(), 0.0)
+		fuel_diesel = maxf(fuel_diesel - used * _diesel_share(), 0.0)
+		fuel = maxf(fuel - used, 0.0)
+		fuel_rate = used / maxf(dt, 0.0001)
+	engine_temp = lerpf(engine_temp, 82.0 + 14.0 * maxf(collective, 0.0) + 40.0 * hurt if engine_on else AIR_TEMP, 1.0 - exp(-dt / (14.0 if engine_on else 90.0)))
+	rpm = rotor * 6000.0
+
+func gauge(n: String) -> float:
+	match n:
+		"rotor":
+			return rotor
+		"speed":
+			return air_speed * 3.6
+		"height":
+			return maxf(height, 0.0)
+		"fuel":
+			return (fuel + tank_water) / maxf(fuel_cap, 1.0)
+		"temp":
+			return engine_temp
+		"climb":
+			return climb
+	return 0.0
+
+# ---------- every step ----------
+
+func _physics_process(dt: float) -> void:
+	super(dt)
+	if napping or step_dt <= 0.0:
+		return
+	fly.call("step", step_dt)
+
+func _may_nap() -> bool:
+	return super() and rotor <= 0.01
+
+func _may_sleep() -> bool:
+	return landed and rotor <= 0.01 and not engine_on and super()
+
+# High up nobody needs the ground to be there yet.
+func _wait_for_ground() -> void:
+	if _load_hold <= 0.0 and not landed and (_terrain == null or not is_instance_valid(_terrain) or not _terrain.has_collision_at(global_position, 3.5)):
+		if _terrain == null or not is_instance_valid(_terrain):
+			_terrain = get_tree().get_first_node_in_group(&"alapok_terrain")
+		if _terrain_wait or _under_hold:
+			_terrain_wait = false
+			_under_hold = false
+			freeze = false
+		return
+	super()
+
+func set_remote(remote: bool) -> void:
+	super(remote)
+	fly.call("calm", 0.6)
+
+func on_origin_shift(offset: Vector3) -> void:
+	super(offset)
+	fly.call("shifted", offset)
+
+func break_rotor(why: String) -> void:
+	if broken or _remote:
+		return
+	broken = true
+	engine_on = false
+	ignition = false
+	starter = false
+	hurt = maxf(hurt, 0.6)
+	var g := get_node_or_null(^"/root/Glovebox")
+	if g:
+		g.call("say", "[Helicopter] The rotor broke: %s. %.0f km/h, %.0f m up." % [why, linear_velocity.length() * 3.6, height])
+
+func has_power() -> bool:
+	return not burnt and super()
+
+# From high up into the ground. Only whoever moves it says so, so it happens once.
+func explode(why: String) -> void:
+	if burnt or _remote or not explodes:
+		return
+	break_rotor(why)
+	burnt = true
+	broken = true
+	hurt = 1.0
+	rotor = 0.0
+	engine_on = false
+	starter = false
+	ignition = false
+	fuel = 0.0
+	fuel_oil = 0.0
+	fuel_diesel = 0.0
+	fly.call("calm", 1.5)
+	burning.call("explode")
+
+# New blades. Whoever moves the helicopter does it, and that's the pilot.
+func mend_it() -> void:
+	if _remote or burnt:
+		return
+	broken = false
+	hurt = 0.0
+	rotor = 0.0
+	engine_on = false
+	starter = false
+	if tipped():
+		flip_upright()
+	landed = true
+	fly.call("calm", 2.0)
+
+func tipped() -> bool:
+	return global_basis.y.y < 0.6
+
+func _process(dt: float) -> void:
+	super(dt)
+	if _remote:
+		rotor = lerpf(rotor, _net_rotor, 1.0 - exp(-dt * 4.0))
+		starting = cranking > 0.0 or engine_on and rotor < 0.95
+	if _needles:
+		_needles.call("show_it", dt)
+	if not _blades:
+		for q: Array in [[^"Rotor", Vector3.UP, 24.0], [^"TailRotor", Vector3.RIGHT, 60.0]]:
+			var n := get_node_or_null(q[0]) as Node3D
+			if n:
+				n.rotate_object_local(q[1], float(q[2]) * rotor * dt)
+	_look_broken()
+
+var _seen_broken := false
+
+# Two of its blades are gone and the third one is bent.
+func _look_broken() -> void:
+	if broken == _seen_broken:
+		return
+	_seen_broken = broken
+	var r := get_node_or_null(^"Rotor") as Node3D
+	for i in 3:
+		var b := r.find_child("Blade_%d" % (i + 1), true, false) as Node3D if r else null
+		if b == null:
+			continue
+		if not b.has_meta(&"whole"):
+			b.set_meta(&"whole", b.transform)
+		var w: Transform3D = b.get_meta(&"whole")
+		b.transform = w.scaled_local(Vector3(0.22 + 0.14 * i, 1, 0.22 + 0.14 * i)) if broken else w
+
+# ---------- for the save and for the others ----------
+
+func save_data() -> Dictionary:
+	var d := super()
+	d["heli"] = { rotor = rotor, hurt = hurt, broken = broken, landed = landed, burnt = burnt }
+	return d
+
+func load_data(data: Dictionary) -> void:
+	super(data)
+	fuel_cap = TANK
+	var h: Variant = data.get("heli")
+	if h is Dictionary:
+		rotor = clampf(float(h.get("rotor", 0.0)), 0.0, 1.0)
+		hurt = clampf(float(h.get("hurt", 0.0)), 0.0, 1.0)
+		broken = h.get("broken", false) == true
+		landed = h.get("landed", true) == true
+		if h.get("burnt", false) == true:
+			burnt = true
+			broken = true
+			burning.call("seen", true, false)
+	fly.call("calm", 1.5)
+
+func net_spawn_extra() -> Dictionary:
+	var d := super()
+	d["fuel"] = fuel
+	return d
+
+func get_net_extra() -> Array:
+	var x := super()
+	x.insert(x.size() - 1, ["heli", snappedf(rotor, 0.01), snappedf(collective, 0.1), stick, snappedf(hurt, 0.01), broken, landed, 0 if not burnt else 2 if float(burning.get("left")) > 0.0 else 1])
+	return x
+
+func apply_net_extra(x: Array) -> void:
+	super(x)
+	if x.size() < 2 or not x[-2] is Array or (x[-2] as Array).size() < 7 or not is_same(typeof(x[-2][0]), TYPE_STRING) or x[-2][0] != "heli" or not _remote:
+		return
+	var h: Array = x[-2]
+	_net_rotor = clampf(float(h[1]), 0.0, 1.0)
+	collective = clampf(float(h[2]), -1.0, 1.0)
+	if h[3] is Vector2 and (h[3] as Vector2).is_finite():
+		stick = (h[3] as Vector2).limit_length(1.5)
+	hurt = clampf(float(h[4]), 0.0, 1.0)
+	broken = h[5] == true
+	landed = h[6] == true
+	if h.size() > 7 and h[7] is int and int(h[7]) > 0 and not burnt:
+		burnt = true
+		rotor = 0.0
+		_net_rotor = 0.0
+		burning.call("seen", true, int(h[7]) == 2)
