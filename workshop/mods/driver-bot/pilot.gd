@@ -65,9 +65,12 @@ var _nose := 0.6
 var minds := true            # he looks out for other cars. Farmers don't
 var _to_side := 1.0          # where he's heading: 1 is his own lane, -1 the other one
 var _pass: Node3D            # the car he's overtaking
+var _by := -1.0              # and where he goes past it
 var _hit_v := 0.0            # how fast the thing in front of him moves away, m/s
 var _cap := INF              # how fast the traffic lets him go
 var _traffic_t := 0.0
+var _more := 0.0             # what he turns the wheels on top, rad
+var _trust := 1.0            # how much of the grip he counts on. Less once it has slid wide in a bend
 var wings: RefCounted        # flies it, if it's a helicopter
 
 func _ready() -> void:
@@ -313,7 +316,42 @@ func _stop() -> void:
 		intent.move = Vector2.ZERO
 		_hold()
 	else:
-		intent.move = Vector2(0, -clampf(absf(v) * 0.12, 0.25, 0.7) * signf(v))
+		# He keeps it on the road until it stands. What the bend needs of the grip isn't there for the brakes.
+		var used := clampf(v * absf(car.angular_velocity.y) / maxf(_holds.x, 1.0), 0.0, 1.0)
+		intent.move = Vector2(_keeps(v), -clampf(absf(v) * 0.12, 0.25, 0.7) * maxf(sqrt(1.0 - used * used), 0.3) * signf(v))
+
+# How he turns the wheel to stay in his lane, or on the dirt track, when he isn't going anywhere any more.
+func _keeps(v: float) -> float:
+	if v < 0.8 or way == 0.0 or road == null or not is_instance_valid(road):
+		return 0.0
+	var s := _along()
+	var spot: Vector3
+	if track.is_empty():
+		if _off_road(s) > 12.0:
+			return 0.0
+		spot = _lane(s + way * clampf(5.0 + v * 0.75 + _long * 0.6, 8.0, 78.0), _side)
+	else:
+		var p: Vector2 = _track_at(_track_pos() + clampf(4.0 + v * 0.8 + _long * 0.5, 6.0, 14.0))[0]
+		spot = Vector3(p.x, 0.0, p.y)
+	var a := _toward(spot, v)
+	return a.x if absf(a.y) < 1.4 else 0.0
+
+# How far he turns the wheel to get to a spot, and in which direction it is.
+func _toward(spot: Vector3, v: float) -> Vector2:
+	spot.y = _here().y
+	var goal := car.to_local(FloatingOrigin.to_local_of(car, spot))
+	var ang := atan2(goal.x, -goal.z)
+	var lim: float = float(car.get("max_steer")) * clampf(1.0 - absf(v) / float(car.get("steer_fade_speed")), 0.35, 1.0)
+	var off := maxf(Vector2(goal.x, goal.z).length(), 3.0)
+	var angle := atan(2.0 * _long * sin(ang) / off)
+	# Fast, the tyres slip and the car turns less than the wheels say. He feels that, and turns them until it comes round.
+	if v > 10.0 and absf(ang) < 0.6 and str(car.get("vclass")) != "bike":
+		var miss := 2.0 * v * sin(ang) / off + car.angular_velocity.dot(car.global_basis.y)
+		_more = clampf(_more + miss * get_physics_process_delta_time() * 0.9, -0.09, 0.09)
+		angle += clampf(miss * 0.30, -0.10, 0.10) + _more
+	else:
+		_more = 0.0
+	return Vector2(clampf(angle / maxf(lim, 0.05), -1.0, 1.0), ang)
 
 func say(t: String) -> void:
 	# Never the same thing twice in a row, not even after he has said something else.
@@ -499,7 +537,7 @@ func _drive(dt: float) -> void:
 		_look_t = 2.0
 		_find_stops(s)
 	var want: float = box.aim() / 3.6
-	var far := clampf(5.0 + absf(v) * 0.75 + _long * 0.6, 8.0, 60.0)
+	var far := clampf(5.0 + absf(v) * 0.75 + _long * 0.6, 8.0, 78.0)
 	_side_t = maxf(_side_t - dt, 0.0)
 	if not minds:
 		if _side_t <= 0.0:
@@ -529,7 +567,7 @@ func _drive(dt: float) -> void:
 		waiting = -1.0
 		yard = null
 		if absf(v) > 0.8:
-			intent.move = Vector2(0, -0.6 * signf(v))
+			intent.move = Vector2(_keeps(v), -0.6 * signf(v))
 			return
 		_about = false
 		way = -way
@@ -551,9 +589,13 @@ func _drive(dt: float) -> void:
 		want = minf(minf(want, _bend), _cap)
 		# Off his lane in a fast bend: a little slower until he's back on it.
 		var off := absf(((_here() - _lane(s, _side)) * Vector3(1, 0, 1)).dot((_line(s)[1] as Vector3).cross(Vector3.UP)))
+		if off > 1.3 and v > 12.0 and absf(v * car.angular_velocity.y) > _holds.x * 0.35:
+			_trust = maxf(_trust - dt * 0.35, 0.5)
+		else:
+			_trust = minf(_trust + dt * 0.003, 1.0)
 		if off > 1.0 and v > 15.0:
 			want = minf(want, v * lerpf(1.0, 0.8, clampf(off - 1.0, 0.0, 1.0)))
-		spot = _lane(s + way * far, _side)
+		spot = _lane(s + way * far * lerpf(1.0, 0.7, clampf(off * 0.4 - 0.2, 0.0, 1.0)), _side)
 	else:
 		want = minf(want, 9.5)
 		far = clampf(4.0 + absf(v) * 0.8 + _long * 0.5, 6.0, 14.0)
@@ -592,16 +634,14 @@ func _drive(dt: float) -> void:
 				at_stop = e[1]
 				say("A building. Stopping for %d seconds." % int(waiting))
 	# Steering: at that spot.
-	spot.y = _here().y
-	var goal := car.to_local(FloatingOrigin.to_local_of(car, spot))
-	var ang := atan2(goal.x, -goal.z)
+	var to_spot := _toward(spot, v)
+	var ang := to_spot.y
 	if yard == null and waiting < 0.0 and absf(v) < 1.5 and Time.get_ticks_msec() > _no_way and (absf(ang) > 1.0 or not _clear):
 		_plan(s)
 	if yard != null:
 		_manoeuvre(dt, v)
 		return
-	var lim: float = float(car.get("max_steer")) * clampf(1.0 - absf(v) / float(car.get("steer_fade_speed")), 0.35, 1.0)
-	var turn := clampf(atan(2.0 * _long * sin(ang) / maxf(Vector2(goal.x, goal.z).length(), 3.0)) / maxf(lim, 0.05), -1.0, 1.0)
+	var turn := to_spot.x
 	if absf(ang) > 1.4:
 		turn = signf(ang)
 		want = minf(want, 4.0)
@@ -618,7 +658,7 @@ func _drive(dt: float) -> void:
 		else:
 			intent.move = Vector2(turn, -clampf(absf(v) * 0.25, 0.25, 0.8))
 		# Blocked by something that doesn't move: a little back, then round it.
-		if waiting < 0.0 and free < 6.0:
+		if waiting < 0.0 and (free < 6.0 or _cap < 0.3 and _pass == null):
 			_still += dt
 			if _still > 4.0:
 				_still = 0.0
@@ -661,10 +701,11 @@ func _traffic(s: float, v: float, free_speed: float) -> void:
 	var lead_v := 0.0
 	var lead_car: Node3D
 	var lead_len := 2.3
+	var lead_at := LANE          # how far right of the middle it is
 	var oncoming := []           # [how far, how fast it comes]
 	var passing := []
 	for c: Node in get_tree().get_nodes_in_group(&"vehicle"):
-		if c == car or not c is RigidBody3D or (c as Node3D).global_position.distance_squared_to(car.global_position) > 90000.0:
+		if c == car or not c is RigidBody3D or (c as Node3D).global_position.distance_squared_to(car.global_position) > 422500.0:
 			continue
 		var w := _where(c as Node3D, s)
 		if absf(w[1]) > 5.0 or w[0] < -40.0:
@@ -686,6 +727,7 @@ func _traffic(s: float, v: float, free_speed: float) -> void:
 			lead_v = maxf(w[2], 0.0)
 			lead_car = c
 			lead_len = w[3]
+			lead_at = w[1]
 	var hard := maxf(HARD, _holds.y * 0.5 * box.eager())
 	# Still going round one?
 	if _pass != null:
@@ -695,22 +737,47 @@ func _traffic(s: float, v: float, free_speed: float) -> void:
 			var left: float = passing[0] + passing[3] + _long + 8.0
 			var t := left / maxf(maxf(free_speed, v) - maxf(passing[2], 0.0), 1.5)
 			var meets := oncoming.any(func(o: Array) -> bool: return o[0] < (v + o[1]) * (t + 1.0) + 10.0)
-			if meets and passing[0] > passing[3] + _front * 0.5:
+			if meets and _by < 0.3 and passing[0] > passing[3] + _front * 0.5:
 				_pass = null         # not enough room after all: back behind it
 			else:
-				_to_side = -1.0
+				_to_side = _by
+	# One that just stands there, maybe right in the middle: past it where there's more room, over the edge of the road if need be.
+	var room := 2.3
+	if lead_v < 0.6 and lead < INF:
+		var wide: float = ((car.get("_body_box") as AABB).size.x + _width(lead_car)) * 0.5 + 0.45
+		room = wide - 0.2
+		if _pass == null and lead < 45.0 + v * 2.5:
+			var right := lead_at + wide
+			var left := lead_at - wide
+			if right <= 3.5:
+				_pass = lead_car
+				_by = maxf(right / LANE, 1.0)
+				_to_side = _by
+			elif left >= -3.5 and not oncoming.any(func(o: Array) -> bool: return o[0] < lead + 40.0 + o[1] * 6.0):
+				_pass = lead_car
+				_by = minf(left / LANE, 1.0)
+				_to_side = _by
 	if _pass == null and lead < INF:
 		var gain := free_speed - lead_v
 		if lead < 14.0 + v * 2.2 and gain > 2.5:
 			var t := (lead + 2.0 * lead_len + 2.0 * _long + 12.0) / gain + 1.5
 			if _lane_free(s, free_speed * t, oncoming, free_speed, t):
 				_pass = lead_car
+				_by = -1.0
 				_to_side = -1.0
 	# Behind it, or not yet out of its way: no closer than that.
-	if lead < INF and (_pass == null or _side > -0.35 and absf(mine - LANE) < 2.3):
+	if lead < INF and (_pass == null or absf(mine - lead_at) < room):
 		var keep := 5.0 + lead_v * 0.9
 		var near := lead - (keep if _pass == null else 3.0)
 		_cap = minf(_cap, sqrt(lead_v * lead_v + 2.0 * hard * 0.7 * near) if near > 0.0 else maxf(lead_v + near * 0.6, 0.0))
+		if _pass != null and lead_v < 0.6 and lead > 0.8:
+			_cap = maxf(_cap, 1.6)       # he can only get round it if he keeps rolling
+	elif _pass != null and lead_v < 0.6 and lead < 12.0:
+		_cap = minf(_cap, 11.0)          # close past it, not at full speed
+
+func _width(c: Node) -> float:
+	var b: Variant = c.get("_body_box") if c else null
+	return (b as AABB).size.x if b is AABB else 1.9
 
 # Nothing coming, and the road straight enough to see that, for as long as it takes.
 func _lane_free(s: float, reach: float, oncoming: Array, speed: float, t: float) -> bool:
@@ -771,34 +838,47 @@ func _bends(s: float, v: float) -> float:
 		_holds_t = Time.get_ticks_msec() / 1000.0 + 0.6
 		_holds = _grip()
 	var eager: float = box.eager()
-	var side := lerpf(minf(SIDEWAYS, _holds.x * 0.6), _holds.x * 0.86, eager)
-	var hard := lerpf(minf(HARD, _holds.y * 0.6), _holds.y * 0.72, eager)
-	var reach := clampf(v * v / (2.0 * hard) + 35.0, 60.0, 420.0)
-	var out := 999.0
+	var side := lerpf(minf(SIDEWAYS, _holds.x * 0.6), _holds.x * 0.62, eager) * _trust
+	var hard := lerpf(minf(HARD, _holds.y * 0.6), _holds.y * 0.68, eager)
+	var full := maxf(_holds.x * _trust, side)
+	var reach := clampf(v * v / (2.0 * hard) * 1.35 + 45.0, 60.0, 750.0)
+	# First what every bit of road ahead allows by itself: [speed squared, how much it bends, how long it is].
+	var most := PackedFloat32Array()
+	var bent := PackedFloat32Array()
+	var long := PackedFloat32Array()
 	var step := 7.0
 	var was: Vector3 = _line(s - way * step * 0.5)[1]
 	var d := 0.0
 	# The tops of hills: over a certain speed the car takes off there. It keeps at least a part of its weight on the wheels.
-	var light := lerpf(0.35, 0.62, eager) * 9.81
+	var light := lerpf(0.35, 0.55, eager) * 9.81
 	var y0: float = (_line(s - way * step)[0] as Vector3).y
 	var y1: float = (_line(s)[0] as Vector3).y
 	var slope := (y1 - y0) / step
 	while d < reach:
+		var top := 999.0 * 999.0
 		var y2: float = (_line(s + way * (d + step))[0] as Vector3).y
 		var after := (y2 - y1) / step
 		if slope - after > 0.004:
-			out = minf(out, sqrt(light * step / (slope - after) + 2.0 * hard * maxf(d - 5.0, 0.0)))
+			top = minf(top, light * step / (slope - after))
 		slope = after
 		y1 = y2
 		var now: Vector3 = _line(s + way * (d + step * 0.5))[1]
 		var turn := was.angle_to(now)
 		if turn > 0.004:
-			out = minf(out, sqrt(side * step / turn + 2.0 * hard * maxf(d - 5.0, 0.0)))
+			top = minf(top, side * step / turn)
+		most.append(top)
+		bent.append(turn / step)
+		long.append(step)
 		was = now
 		d += step
 		if d > 150.0:
-			step = 11.0
-	return out
+			step = 11.0 if d < 350.0 else 16.0
+	# Then back from the far end: before a bend he has to be slow enough, and in a bend the brakes only get what the bend leaves them.
+	var q := 999.0 * 999.0
+	for i in range(most.size() - 1, -1, -1):
+		var used := clampf(q * bent[i] / full, 0.0, 1.0)
+		q = minf(most[i], q + 2.0 * hard * (long[i] if i > 0 else 2.0) * maxf(sqrt(1.0 - used * used), 0.15))
+	return sqrt(q)
 
 # Gas and brake. Downhill he lets it roll a little over his speed, then brakes once, gently, until it's back under it. Never on and off.
 func _foot(err: float, want: float, v: float, dt: float) -> float:
@@ -812,6 +892,9 @@ func _foot(err: float, want: float, v: float, dt: float) -> float:
 		to = -clampf(0.10 - err * 0.10, 0.12, 0.35) if err > -4.0 else -clampf(-err * 0.16, 0.35, 0.9)
 		if eager > 0.2:
 			to = minf(to, -clampf(-err * 0.35 * eager, 0.12, 1.0))
+		# Braking hard in a bend pushes it straight on.
+		var bend := clampf(v * absf(car.angular_velocity.y) / maxf(_holds.x * _trust, 1.0), 0.0, 1.0)
+		to = -minf(-to, maxf(sqrt(1.0 - bend * bend), 0.18))
 	if to > 0.0:
 		# What the bend uses of the grip isn't there for the engine. And a wheel that spins gets less gas.
 		var used := clampf(v * absf(car.angular_velocity.y) / maxf(_holds.x, 1.0), 0.0, 1.0)
@@ -970,7 +1053,7 @@ func _not_these() -> Array[RID]:
 
 # How far it is to something in front of the car, looking along where it steers. INF when the way is clear.
 func _free(v: float) -> float:
-	var reach := clampf(v * v / (2.0 * maxf(HARD, _holds.y * 0.5 * box.eager())) + 9.0, 9.0, 120.0)
+	var reach := clampf(v * v / (2.0 * maxf(HARD, _holds.y * 0.5 * box.eager())) + 9.0, 9.0, 260.0)
 	var out := _not_these()
 	for p: Node in get_tree().get_nodes_in_group(&"player"):
 		if p is CollisionObject3D and (p.get("seat") != null or car.to_local((p as Node3D).global_position).z > -_front):
