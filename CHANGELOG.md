@@ -48,6 +48,7 @@
 - New: handcuffs. Cuff farmers, workers and police officers, take them along, and put them in any car seat or the back of a police car. Officers drop a pair when they die.
 - New: window tint. Hold the roll, look at a car's window and press E. How dark, the color and the windshield are in its settings. Sun visors hardly shake with the bass anymore.
 - Carpets: click one corner, see how big it gets, click the opposite corner. They also go on floors in buildings, cars, buses and the RV. Subs and speakers are as loud in third person as from the seat.
+- Driving on the road throws the sand off the wheels: the tyres first, then the rims and wheel arches. Faster is quicker.
 
 ## 1.8, December 29, 2026
 
