@@ -344,7 +344,7 @@ Gloveboxes open: hold a thing, look into the open glovebox and put it in. Hold t
 
 ### Airfields
 
-Very rarely there's an old airfield beside the road: a rusty hangar, a dirt strip and a helicopter pad. Sometimes a helicopter or an [old plane](#old-plane) stands there, mostly with something missing, and once in a while one is complete. **Where's the nearest airfield?** on the Tools tab tells you how far it is. How often they turn up is in the settings.
+Very rarely there's an old airfield beside the road: a rusty hangar, a dirt strip and a helicopter pad. Sometimes a helicopter or an [old plane](#old-plane) stands there, mostly with something missing, and once in a while one is complete. **Jump to airfield** takes you to the nearest one: Glovebox menu, Dev tab, Places. How often they turn up is in the settings.
 
 ### World
 
