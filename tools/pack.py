@@ -19,6 +19,13 @@ OTHERS = {"fast-parts/wheels.glb": " The NT03 rim is from Enkei Nt03+m Wheels by
 MAIN = '''extends Node
 # Starts Glovebox. If it's already here by itself, from its own app, that one stays and this one does nothing.
 
+# With an older Glovebox folder still in the game's folder, those files would win over the ones in this zip. Mounted once more like this,
+# the zip's own files win. It only holds Glovebox's files, so nothing of the game or of other mods is touched.
+func _init() -> void:
+	var m: Variant = ModLoaderStore.mod_data.get("CubePixels420-Glovebox")
+	if m and str(m.zip_path) != "":
+		ProjectSettings.load_resource_pack(str(m.zip_path), true)
+
 func _ready() -> void:
 	if get_tree().root.has_node(^"Glovebox"):
 		print("[Glovebox] It already runs on its own, so the one from the mod loader stays off.")
@@ -68,7 +75,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     v = version()
     got = {
-        "glovebox/packed.txt": "Glovebox runs inside another mod loader, from this file. It keeps its log, music and saved cars in user://glovebox.\n".encode(),
+        "glovebox/packed.txt": ("Glovebox runs inside another mod loader, from this file. It keeps its log, music and saved cars in user://glovebox.\nmods=%s\n"
+                                % ",".join(sorted(os.listdir(os.path.join(SHOP, "mods"))))).encode(),
         "mods-unpacked/%s/mod_main.gd" % ID: ("# " + MADE + "\n" + MAIN).encode(),
         "mods-unpacked/%s/manifest.json" % ID: json.dumps({
             "name": "Glovebox", "namespace": "CubePixels420", "version_number": v,
