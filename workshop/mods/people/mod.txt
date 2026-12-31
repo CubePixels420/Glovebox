@@ -1,0 +1,5 @@
+name=People
+version=1.0
+author=CubePixels420
+about=Farmers, workers and officers fall like people do: they wave their arms on the way down, a hard landing hurts or kills them, and in deep water they drown.
+part=yes

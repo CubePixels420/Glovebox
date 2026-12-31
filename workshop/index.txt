@@ -326,6 +326,11 @@ file	peel	mod.txt	87a74c875bbbc3130cfc67f464934477f27053dad2f984ce0091f8d7fb8be6
 file	peel	model.gd	36e97616bdad45507e2e50d9e86bcd0daeecc0a30b0c4d6f768768f21fe621ca	2468
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
+mod	people	1.0	People	CubePixels420	Farmers, workers and officers fall like people do: they wave their arms on the way down, a hard landing hurts or kills them, and in deep water they drown.
+part	people
+file	people	fall.gd	d949ed0ae3c8226e2970af293a00d0e4619fa72feb0c39b72dd4ee62c5296999	4458
+file	people	mod.gd	d92179f91805bca9e3f211642bb30d76c132400988b9aba37a885d16f03736b7	467
+file	people	mod.txt	316a6afd6b87b05b559aeb66d398d928eec7af4a2b9cb4be9ced15ec125d1610	215
 mod	police	1.10	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
 part	police
 file	police	cage.gd	9ef9b19d40284d0489d02cd11812513ecbd1bf5a62ebe4e626174712af1ad0ba	25556
@@ -561,6 +566,7 @@ change	1.9.1, December 30, 2026	Helicopter: subs, amps and speakers stay whereve
 change	1.9.1, December 30, 2026	Helicopter: its engine and tail can be shot. It smokes first, then it spins and falls. It also spins and falls when the pilot jumps out in the air.
 change	1.9.1, December 30, 2026	Helicopter: people sitting inside no longer lose their heads to the rotor, its music carries about four times as far, and the underglow sits on the skids.
 change	1.9.1, December 30, 2026	Driver bot: in the helicopter he lands at buildings, waits and takes off again. The green button works there too.
+change	1.9.1, December 30, 2026	**New: people fall like people.** Farmers, workers and officers wave their arms on the way down, a hard landing hurts or kills them, and in deep water they drown.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
