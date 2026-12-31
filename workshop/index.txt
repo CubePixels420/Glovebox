@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.40
+core	1.8.41
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
@@ -9,10 +9,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	d1bb4d166e02d84beeab1aaec26120c205db0400392282c5d4f1e88230cf8dfd	5989
-corefile	core	glovebox/loader.gd	4d7d60b91efd709859e768a6e2c9850435f60e4692f2efd0b45ceeedf8cb11ad	8976
+corefile	core	glovebox/loader.gd	a7d4ccedac335cffad88faef240f3f12206b360a4899857f39acef7861a27d25	8976
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	9133990bb89778cc8800258517ab01a4eb8a8cc84952e4180e58398c4cb7dfa7	107803
+corefile	core	glovebox/ru.txt	a83f2482cb6b04f190aa6e94407fc0c053fe03bc9a05f450ff8dad54b1a8d85a	108217
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -266,6 +266,10 @@ file	hornet-spray	mod.txt	bb11d01b98abb4500dfdde6bbb1701e03830ca8acb7286c1ab6c8c
 mod	hose-mod	1.17	Hose Mod	CubePixels420 with Codex	Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
 file	hose-mod	mod.gd	ea32949248e62e86459138bc0a403a43246abfe01c840b491b3b932c48a24885	17717
 file	hose-mod	mod.txt	e1ce83aa043f3537fc4e105c71ed4d8f561dbbbba7cc465f256f35f93156e41b	197
+mod	infinite-pee	1.0	Infinite pee	CubePixels420	You never run out of pee. Off until you turn it on in the settings.
+part	infinite-pee
+file	infinite-pee	mod.gd	b55e1c36bac0264d4a7565d7de3568a5e957d3fc215beee1c44af98135edf23d	1139
+file	infinite-pee	mod.txt	e00e6e6008278d7ec0f93d489b84dc18e218a71447e99118d05030f2add8e8c3	134
 mod	interiors	2.3	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
@@ -466,13 +470,13 @@ file	van	mod.gd	2efd5411d85884426bbed32c918f01e867a1ea6fb6e43347b74c164301ec1b14
 file	van	mod.txt	e42d60828a92fcadcafccd0e7a16a71e32dc01c5d9cf4f86561951a19052303e	240
 file	van	shield.gd	9954ddafd3245d167ade99618e41389db784bed93b0e639fc4b40641b64498dd	1111
 file	van	van.png	52da0757b49bad5912a2643b53b2cb57f700226c0cd806f03855f2cc82d3f7a6	30604
-mod	weather	1.5	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
+mod	weather	1.6	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part	weather
 file	weather	cabin.gd	a6e273053effe287f661b3d2de03f84e3eb370a56a424487e8c98946c52169f2	2924
-file	weather	dust.gd	9f6ee2a905c1d60db33648e3ecf40d983729eb9d2e36b1f1283e4a0d2cbbc3d4	17433
+file	weather	dust.gd	d2ef1cdb9e469bdaf8dc091ac09059465e6c7751f518b4b1fee9825032c78343	18177
 file	weather	grit.ogg	28011f0c6e27a934fa6b29061ce19d069f33c6361e075b65bea4cf8d53e3faaa	170372
 file	weather	mod.gd	947f87ba4157d55f583ca3182d342f1174c56f5908d55e7b7f789015ce142735	11724
-file	weather	mod.txt	fdd2dfe5745f4edf906f2b3c28f5fff0a41738e29a8445401dff90d3815541a9	256
+file	weather	mod.txt	627e8fb54c0e0871d0c6250a01c3775e81bfbb31489bcdd92771e62b33f96471	256
 file	weather	roof.ogg	045a9050b9a4815e44f59df3edfa2b2ef973ed1e535aa0960c8509c9d83ef916	164544
 file	weather	wind.ogg	4efad73910f2c29725c15bbcec6f33c6f9b1c4462cfc70db90ff172c1b36eb69	343957
 mod	weld-torch	1.1	Welding torch	CubePixels420	A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
@@ -591,6 +595,7 @@ change	1.9.1, December 30, 2026	Helicopter 1.10: helicopters are loud. You hear 
 change	1.9.1, December 30, 2026	Tow rope 1.2, helicopter 1.11: a helicopter lifts a car with people in it now. Before, a car with a driver hung on it as if it was as heavy as the helicopter itself. It carries up to three tons on a rope. When it's shot down or nobody flies it, it tips nose down and rolls over while it spins, and doesn't stay level any more.
 change	1.9.1, December 30, 2026	Helicopter 1.12, fast parts 3.5: the engine and the exhaust are under a metal cover again. On the left there's a flap: hold it, pull it up, and take the engine out through there. The jet engine is made of the game's own old, rusty metal now, with an oil tank and an oil cap where they belong. Parachute 1.2: parachutes and their packs are made of real cloth.
 change	1.9.1, December 30, 2026	Glovebox 1.8.40: another VIP has the tag in front of their name.
+change	1.9.1, December 30, 2026	New: infinite pee. A switch in the settings, off until you turn it on: the pee bar doesn't go down any more. Weather 1.6: dust storms are 100 meters high. In a helicopter you can climb out of one, and the air up there is clear and calm. Glovebox 1.8.41.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
