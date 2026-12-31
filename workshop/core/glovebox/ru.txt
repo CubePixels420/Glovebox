@@ -1121,3 +1121,5 @@ The game's own setting Clients can use developer mode is on, so everybody may do
 Ghosts for cheaters	Призраки для читеров
 Somebody who uses the developer mode without your permission gets taken away by ghosts, the way the game does it. Off: it just doesn't work for him.	Того, кто пользуется режимом разработчика без вашего разрешения, забирают призраки, как это задумано в игре. Выключено: у него просто ничего не получится.
 In pixels. Bolts, handles and other small parts aren't drawn once they look smaller than this, and smoke, sparks, stains and lamps go out far away. 0 draws them all.	В пикселях. Болты, ручки и другие мелочи не рисуются, когда выглядят меньше этого, а дым, искры, пятна и лампы вдали отключаются. 0: рисовать всё.
+Your %s is older than the host's. Close the game and update Glovebox in the Workshop.	Ваш %s старее, чем у хоста. Закройте игру и обновите Glovebox в Мастерской.
+The host has mods that your Glovebox doesn't have: %s.	У хоста есть моды, которых нет в вашем Glovebox: %s.

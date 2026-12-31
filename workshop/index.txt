@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.61
+core	1.8.62
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,11 +10,11 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	d75134e995fd3c9317a86c3470d04626913d0794f6162caecfb066a2e8c3cd13	9015
-corefile	core	glovebox/menu.gd	e1620f456d2f3e7a3e75108c990a746060526ea97ccbce1e55ccfee17b88ccf9	34996
+corefile	core	glovebox/loader.gd	25adc8fe6399d2c11f698e00b315b5972ee9ab1e6c16add0396346dfe0a7167f	9470
+corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
-corefile	core	glovebox/ru.txt	b05bd4a660b63c0821815de5016a51ffad73aad10d5a611acf04e48bcbdac1e8	133928
-corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
+corefile	core	glovebox/ru.txt	7b94d6d95e05eb832a26a5e6c78c131c86b3422182705fe0137308362db729dc	134278
+corefile	core	glovebox/share.gd	3e0eeb2539ad89b0865e4e54c84ec287999a44ae6c2b3a8fbcb37e0fd2fdc812	13730
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
 corefile	core	glovebox/tags.txt	aaae20f36cf9e181c9fa09ccc1973565eb7dc4892808cac264b54850066fd4d9	378
@@ -205,10 +205,10 @@ file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f
 file	fps-boost	mod.gd	a7ed37d5b44cbab5e00a0f9e51da1051f787e1ff7e69e36fac5ab4b4198308cd	15914
 file	fps-boost	mod.txt	2e7e5d1e0289f389bb8fea90e3af7282184e17779be7eee6e3784c029dc86f3e	237
 file	fps-boost	rest.gd	240c2612d1cfb3739d4a7bf9489a2f249cdd72da4b5acaacb7596923f5f199a3	5189
-mod	garage	1.4	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
+mod	garage	1.5	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
 part	garage
-file	garage	mod.gd	406fb9c197cdafe855d669818520421097596d3756549d23f6720674aae8c015	16034
-file	garage	mod.txt	a6550e93c6f0b864e11db62cb9778fb46c843bdfa70c6233d995568e70fa9b87	355
+file	garage	mod.gd	58c29666e4ff998f13dce268716d37afd5d7e8a04f42c088668e90ea512b409b	16224
+file	garage	mod.txt	0d54ccb85d79d69427d6f30cf9229ad3a61bbda0f231c963fdb91eef2ffabe63	355
 file	garage	shot.gd	c31d24b1b027cc835811b75e4272f985c04aa199067748e694dd33e075d67390	3989
 file	garage	undo.gd	d8dd6c4556d348e97315f4770e77d5435f98a4c2a1885693d14d29400a57c5aa	15985
 mod	gas-bladder	1.1	Gas bladder	CubePixels420	Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back. Engines run on pee too: aim at an open fuel tank.
@@ -507,7 +507,7 @@ file	spoilers	mod.gd	dd8634f595de3605d56139779be636c2a1d485df192ae5d688b9e53a32f
 file	spoilers	mod.txt	bf887a8191413004f250892a9658912b79c7e1311bc9ebd7d569a2d7c9a39aa0	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.9	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.10	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
@@ -516,8 +516,8 @@ file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e67
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
 file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
-file	subwoofer	mod.txt	057d0fc8f4739b77990f5b563560cac309d039dd8b6e5ab5cfae20b1232956cb	363
-file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
+file	subwoofer	mod.txt	7d2270d4c59138015c1a7370071607ea937e243b0358fa1eef6d6193878db6b4	364
+file	subwoofer	music.gd	9ccc9c1bb71178dafd9888b8478d294bd74ad9fff7f7c1fdc0f5b0883fa4fc1d	13423
 file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
 file	subwoofer	shake.gd	0acff0124c11edafb6e72d2d9ed2eb7eefe915b46542414994e4c585e0abe183	4142
@@ -536,11 +536,11 @@ file	suv	mod.txt	afc107e03fb36b4583671f794389187c63c0fa9592c62a33790a92aeb975fba
 file	suv	model.gd	5eb082a26110189122f55257237c9e4ad52cb0bd1e20488d485a6fc462770c17	3238
 file	suv	suv.glb	54c6004b0b0a9eff7b85168f38b2ccb96738d4521596d495d8663a6d322043d6	1095556
 file	suv	suv.png	abbd2469d4a868ade1d0e73b6250e76a81f514fa9d7d218dbcb4f912fdb775d9	46610
-mod	tow-rope	1.2	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
+mod	tow-rope	1.3	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
 file	tow-rope	line.gd	85946ee27668926816fc7235340de9197ce520a6ecc6656cadf450e291760ad4	12902
 file	tow-rope	mod.gd	7be580c328c5aa7c9cd0bde3f8bc0ec09e63285f656ba3bd5a0885d8123c3e09	861
-file	tow-rope	mod.txt	fdfb791e5b17065e25f31c761630847c50beebc1659fee8a69ae20b36c3ab83d	229
-file	tow-rope	rope.gd	1e6ef39eb0ecbdde012f44f20f825ca78a59a4753b1597ab4f91862b07da5076	9731
+file	tow-rope	mod.txt	fbba30acc2d3e272f38e45637cb6ac0d49a8ac95d81bdd128c1d712e30d0af82	229
+file	tow-rope	rope.gd	a398ae9794c71b2269b8c3783e256b01e6d783e51fea460b1f2720a9903305cd	9735
 file	tow-rope	rope.glb	0a332c3d516e2d139d9aa91ab855060b4df1c3b70665e1c436d2bfe4133a335d	310080
 file	tow-rope	rope.png	3c5787b510adee47a17924c9eb86b1666ca750072d91aecae9a81d2950c1daaa	58616
 mod	trailers	1.1	Trailers	CubePixels420	A small trailer, a car trailer and a little camper. Put boards, a rack, a box or a canvas top on them.
@@ -778,6 +778,9 @@ change	1.9.2, December 31, 2026	Window hammer: it repairs windows again after th
 change	1.9.2, December 31, 2026	VR: it works again after the game's update. Before this, turning it on could close the game
 change	1.9.2, December 31, 2026	Helicopter and plane: they climb properly again. The game's update held them down like a car that got thrown into the air
 change	1.9.2, December 31, 2026	VR: with a headset you play with the game's own hands now, which came with its December 31 update. Glovebox's hands stay out of the way, so buttons don't do two things at once. You can still try VR without a headset
+change	1.9.2, December 31, 2026	Glovebox can also run as one mod inside the TLD mod loader now. It then keeps your saved cars and music in the game's own data folder
+change	1.9.2, December 31, 2026	Tow rope: no more errors while you hold it on the updated game
+change	1.9.2, December 31, 2026	The Glovebox menu says which version it is and who made it
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

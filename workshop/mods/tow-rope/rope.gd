@@ -14,7 +14,7 @@ class Grip extends Node3D:
 	func _enter_tree() -> void:
 		add_to_group(&"aim_mesh")
 	func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
-		return rope.call("aimed", from, dir, most)
+		return rope.call("line_at", from, dir, most)
 	func can_interact(_by: Node) -> bool:
 		return true
 	func get_interact_text() -> String:
@@ -98,7 +98,7 @@ func _solid() -> void:
 func net_spawned(_d: Dictionary) -> void:
 	pass
 
-func aimed(from: Vector3, dir: Vector3, most: float) -> float:
+func line_at(from: Vector3, dir: Vector3, most: float) -> float:
 	if not _out or has_meta(&"carried_by"):
 		return INF
 	var pts: PackedVector3Array = line.call("curve")

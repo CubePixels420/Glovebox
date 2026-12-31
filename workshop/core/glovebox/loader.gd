@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "1.8.61"
+const VERSION := "1.8.62"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -9,7 +9,10 @@ const CARS := ["tld_car.gd", "car01_vehicle.gd", "car01e_vehicle.gd"]
 const NEEDS := ["res://addons/alapok_vehicle/vehicle.gd", "res://addons/alapok_vehicle/vehicle_mount.gd", "res://addons/alapok_vehicle/vehicle_opening.gd", "res://addons/alapok_character/usable.gd", "res://addons/tld_items/tld_car.gd"]
 const PAGE := "Glovebox"
 
+const OWN := "user://glovebox"       # where a packed one keeps its log, your music and your saved cars
+
 var home := ""
+var packed := false                 # it runs inside another mod loader, from one zip file, and can't write next to itself
 var items: Array[Dictionary] = []   # buttons on the Mods page: { label, what, about }
 var tools: Array[Dictionary] = []   # buttons on the Mods page that do something: { label, run, about }
 var panels: Array[Dictionary] = []  # extra tabs on the Mods page: { make, tab }
@@ -22,7 +25,10 @@ var _loading := ""                  # heading for the mod that's being loaded
 func _ready() -> void:
 	name = &"Glovebox"
 	home = (get_script() as Script).resource_path.get_base_dir()
-	var f := FileAccess.open(home.path_join("log.txt"), FileAccess.WRITE)
+	packed = FileAccess.file_exists(home.path_join("packed.txt"))
+	if packed:
+		DirAccess.make_dir_recursive_absolute(OWN)
+	var f := FileAccess.open(place().path_join("log.txt"), FileAccess.WRITE)
 	if f:
 		f.close()
 	say("Glovebox %s on %s %s" % [VERSION, ProjectSettings.get_setting("application/config/name", "?"), ProjectSettings.get_setting("application/config/version", "?")])
@@ -51,11 +57,15 @@ func _ready() -> void:
 	get_tree().node_added.connect(_added)
 	say("Ready.")
 
+# Where it may write.
+func place() -> String:
+	return OWN if packed else home
+
 # ---------- mods: glovebox/mods/<name>/mod.gd ----------
 
 func _mods() -> void:
 	var names := {}
-	for d: String in [ProjectSettings.globalize_path(home), OS.get_executable_path().get_base_dir().path_join("glovebox"), home]:
+	for d: String in [home] if packed else [ProjectSettings.globalize_path(home), OS.get_executable_path().get_base_dir().path_join("glovebox"), home]:
 		if not DirAccess.dir_exists_absolute(d.path_join("mods")):
 			continue
 		for n in DirAccess.get_directories_at(d.path_join("mods")):
@@ -193,7 +203,7 @@ func once(key: String, text: String) -> void:
 
 func say(t: String) -> void:
 	print("[Glovebox] ", t)
-	var p := home.path_join("log.txt")
+	var p := place().path_join("log.txt")
 	var f := FileAccess.open(p, FileAccess.READ_WRITE)
 	if f:
 		f.seek_end()

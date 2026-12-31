@@ -170,9 +170,14 @@ func _list(theirs: Dictionary) -> void:
 	_answer.rpc_id(1, need.is_empty())
 	if not older.is_empty() and not _said.has("old"):
 		_said["old"] = true
-		_toast("Your %s is older than the host's. Close the game and open Glovebox to update." % " and ".join(older))
+		_toast(("Your %s is older than the host's. Close the game and update Glovebox in the Workshop." if glovebox.packed else "Your %s is older than the host's. Close the game and open Glovebox to update.") % " and ".join(older))
 	need = need.filter(func(id: String) -> bool: return not _refused.has(id))
 	if need.is_empty() or _busy or _ask:
+		return
+	if glovebox.packed:           # all in one file, so single mods can't be added
+		for id in need:
+			_refused[id] = true
+		_toast("The host has mods that your Glovebox doesn't have: %s." % ", ".join(need.map(func(id: String) -> String: return str(theirs[id][0]).left(40))))
 		return
 	if _always:
 		_bring(need)

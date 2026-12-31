@@ -79,7 +79,7 @@ static var _fell := -1
 var _marks := 0
 
 func _opening() -> String:
-	return str(glovebox.home).path_join("opening.txt")
+	return str(glovebox.call("place")).path_join("opening.txt")
 
 func _version() -> String:
 	return str((glovebox.get_script() as GDScript).get_script_constant_map().get("VERSION", ""))
@@ -148,6 +148,14 @@ func page() -> Control:
 			_show_tab(body, t))
 		row.add_child(b)
 	_show_tab(body, now)
+	var by := Label.new()
+	by.name = "By"
+	by.text = "Glovebox %s, made by CubePixels420" % _version()
+	by.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	by.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	by.modulate.a = 0.55
+	by.add_theme_font_size_override("font_size", 13)
+	v.add_child(by)
 	return v
 
 func _empty(body: Control) -> void:
