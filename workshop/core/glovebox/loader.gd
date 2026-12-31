@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "1.8.62"
+const VERSION := "1.8.63"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -65,7 +65,10 @@ func place() -> String:
 
 func _mods() -> void:
 	var names := {}
-	for d: String in [home] if packed else [ProjectSettings.globalize_path(home), OS.get_executable_path().get_base_dir().path_join("glovebox"), home]:
+	if packed:          # an older folder of ours may still be on the disk, and what's in there doesn't count
+		for n in FileAccess.get_file_as_string(home.path_join("packed.txt")).get_slice("mods=", 1).strip_edges().split(","):
+			names[n] = true
+	for d: String in [] if packed else [ProjectSettings.globalize_path(home), OS.get_executable_path().get_base_dir().path_join("glovebox"), home]:
 		if not DirAccess.dir_exists_absolute(d.path_join("mods")):
 			continue
 		for n in DirAccess.get_directories_at(d.path_join("mods")):

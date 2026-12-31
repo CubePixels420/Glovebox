@@ -127,6 +127,7 @@
 - Glovebox can also run as one mod inside the TLD mod loader now. It then keeps your saved cars and music in the game's own data folder
 - Tow rope: no more errors while you hold it on the updated game
 - The Glovebox menu says which version it is and who made it
+- Inside the TLD mod loader, an older Glovebox folder in the game no longer gets in the way
 
 ## 1.8, December 29, 2026
 

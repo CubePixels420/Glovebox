@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.62
+core	1.8.63
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,7 +10,7 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	25adc8fe6399d2c11f698e00b315b5972ee9ab1e6c16add0396346dfe0a7167f	9470
+corefile	core	glovebox/loader.gd	b7921cdff891c0345c0a143e0df14f3bb4ad567cf50dc77b9f4fb6c2bfdf9148	9711
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
 corefile	core	glovebox/ru.txt	7b94d6d95e05eb832a26a5e6c78c131c86b3422182705fe0137308362db729dc	134278
@@ -781,6 +781,7 @@ change	1.9.2, December 31, 2026	VR: with a headset you play with the game's own 
 change	1.9.2, December 31, 2026	Glovebox can also run as one mod inside the TLD mod loader now. It then keeps your saved cars and music in the game's own data folder
 change	1.9.2, December 31, 2026	Tow rope: no more errors while you hold it on the updated game
 change	1.9.2, December 31, 2026	The Glovebox menu says which version it is and who made it
+change	1.9.2, December 31, 2026	Inside the TLD mod loader, an older Glovebox folder in the game no longer gets in the way
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
