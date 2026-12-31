@@ -52,6 +52,7 @@
 - Hold a carpet, look at a car's floor and press F: the whole floor becomes that carpet. F with empty hands takes it out, F with another carpet swaps them. Also in the trunk and on truck beds.
 - Picking something up from a carpet takes that thing and not the carpet. Carpets in cars no longer sink through the floor or climb the wheel arches, and the end of the roll disappears when it's laid.
 - New: Creatures. Turn wheelborgs, rabbits, scorpions, ratbugs, wasps, crows and tumbleweeds off, each on its own. The saved cars page and the other tool pages scroll now, and pictures of saved cars with soft tops or sand on them come out right.
+- Cars with extra speakers are louder and a lot clearer from outside and further away, also with the doors shut.
 
 ## 1.8, December 29, 2026
 
