@@ -1,5 +1,5 @@
 name=Car speakers
-version=1.1
+version=1.2
 author=CubePixels420
 about=Speakers and flat speaker boxes. Put them in a car and its radio plays louder and clearer. They don't need an amplifier. The low bass is still the subwoofer's job.
 part=yes

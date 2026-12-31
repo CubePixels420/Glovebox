@@ -50,14 +50,15 @@ func _process(dt: float) -> void:
 	var c := heli.get("Controls") as GDScript
 	var say := ""
 	var landed: bool = heli.get("landed") == true
-	var bad: bool = heli.get("broken") == true or bool(heli.call("tipped"))
+	var shot: bool = heli.call("shot_dead")
+	var bad: bool = heli.get("broken") == true or shot or bool(heli.call("tipped"))
 	if heli.get("burnt") == true:
 		say = tr("It's burnt out. Nothing on it works any more.")
 		_t = 0.0
 	elif bad and landed:
 		# Up does nothing now, so it mends.
 		_mend = _mend + dt if float(heli.get("collective")) > 0.1 else 0.0
-		say = c.call("hint", tr("The rotor is broken. Hold {vehicle_handbrake} to put new blades on.") if heli.get("broken") == true else tr("It fell over. Hold {vehicle_handbrake} to set it up again."))
+		say = c.call("hint", tr("The rotor is broken. Hold {vehicle_handbrake} to put new blades on.") if heli.get("broken") == true else tr("The engine is shot to pieces. Hold {vehicle_handbrake} to mend it.") if shot else tr("It fell over. Hold {vehicle_handbrake} to set it up again."))
 		if _mend > 0.0:
 			say += "  %d%%" % mini(roundi(_mend / MEND * 100.0), 100)
 		if _mend >= MEND:
@@ -65,10 +66,14 @@ func _process(dt: float) -> void:
 			heli.call("mend_it")
 	elif heli.get("broken") == true:
 		say = tr("The rotor is broken!")
+	elif shot:
+		say = tr("It's shot down!")
 	else:
 		_mend = 0.0
 		if float(heli.get("fuel")) < 0.03:
 			say = tr("The tank is empty.")
+		elif heli.get("brake") == true and heli.get("asks") == true:
+			say = tr("The brake is on. Click the red lever over your head to let it go.")
 		elif heli.get("starting") == true and float(heli.get("collective")) > 0.1:
 			say = tr("The rotor is getting up to speed") + "  %d%%" % roundi(float(heli.get("rotor")) * 100.0)
 	if _t > 0.0:

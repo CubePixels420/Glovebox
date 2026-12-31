@@ -8,7 +8,7 @@ const FILES := ["heli.glb", "cabin.glb"]
 const MADE_OF := { "paint": ["car07paint", true], "band": ["car10paint", true], "low": ["car11paint", true], "lining": ["karpit", false], "dark": ["darkmetal", false],
 	"rubber": ["darkmetal", false], "chrome": ["metals", false], "metal": ["metals2", false], "seat": ["coloredleather", true], "wood": ["wood", false] }
 # What gets old together. Everything else outside goes with the body, and every door goes on its own.
-const ALIKE := { "Skids": "Skids", "SkidsMetal": "Skids", "BodyMetal": "Metal", "Floor": "Floor", "Walls": "Cabin", "Ceiling": "Cabin", "Dash": "Dash", "DashTrim": "Dash", "Belts": "Belts", "Bay": "Floor",
+const ALIKE := { "Skids": "Skids", "SkidsMetal": "Skids", "BodyMetal": "Metal", "Floor": "Floor", "Walls": "Cabin", "Ceiling": "Cabin", "Overhead": "Dash", "Lever_Brake": "Dash", "Dash": "Dash", "DashTrim": "Dash", "Belts": "Belts", "Bay": "Floor",
 	"Cyclic_L": "Sticks", "Cyclic_R": "Sticks", "Collective_L": "Sticks" }
 const SKIDS := "car06paint"
 const INSIDE_FAR := 70.0     # metres. From further off nobody sees the cabin

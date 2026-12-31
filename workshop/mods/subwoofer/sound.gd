@@ -177,6 +177,10 @@ static func power(gain: float, many: int) -> float:
 static func speakers(car: Node) -> float:
 	return 1.0 - pow(0.62, float(car.get_meta(&"glovebox_speakers", 0))) if car else 0.0
 
+# How many times further than from a car: from something in the sky the music carries.
+static func reach(car: Node) -> float:
+	return float(car.call("music_reach")) if car != null and car.has_method("music_reach") else 1.0
+
 static func sits_in(car: Node) -> bool:
 	return car != null and car.has_method("_local_occupant") and car.call("_local_occupant") != null
 
@@ -227,6 +231,9 @@ func _carry(dt: float) -> void:
 		r.set_meta(&"glovebox_open", open)
 		var spk := speakers(car)
 		var far := 6.0 if inside_of(car, cam) else lerpf(3.5, 11.0, open) * (1.0 + 1.3 * spk)
+		var loud := reach(car)
+		if loud > 1.0 and not inside_of(car, cam):
+			far *= loud
 		for n: String in ["_ch", "_ch2", "_static"]:
 			var p := r.get(n) as AudioStreamPlayer3D
 			if p:
@@ -234,6 +241,8 @@ func _carry(dt: float) -> void:
 					far = size_for(p, cam, 6.0, 1.4)
 				p.unit_size = lerpf(p.unit_size, far, 1.0 - exp(-dt * 6.0))
 				p.max_distance = lerpf(55.0, 160.0, open) + 150.0 * spk
+				if loud > 1.0 and not sits_in(car):
+					p.max_distance *= loud
 				p.max_db = 6.0
 				p.attenuation_filter_cutoff_hz = 20500.0 if sits_in(car) or spk > 0.0 else 12000.0
 
@@ -382,7 +391,8 @@ func _play(l: Dictionary, peak: float) -> void:
 	# As loud everywhere in and around the car, and quieter from there on.
 	p.volume_db = clampf(ch.volume_db + lerpf(-13.0, LOUDER, gain), -60.0, 6.0)
 	p.max_db = clampf(p.volume_db, -24.0, 6.0)
-	p.unit_size = size_for(p, get_viewport().get_camera_3d(), 9.0, 2.2) if sits_in(l.car) else 9.0
+	p.unit_size = size_for(p, get_viewport().get_camera_3d(), 9.0, 2.2) if sits_in(l.car) else 9.0 * lerpf(1.0, reach(l.car), 0.8)
+	p.max_distance = 170.0 * reach(l.car)
 	var at := ch.get_playback_position() + AudioServer.get_time_since_last_mix()
 	l.sync -= get_process_delta_time()
 	if not is_same(p.stream, ch.stream) or not p.playing:

@@ -52,7 +52,7 @@ func _still() -> void:
 
 # When it's broken or lies on its side there's nothing to fly. On the ground he puts it right after a while, like he does with a car.
 func wrecked(dt: float) -> bool:
-	if car.get("broken") != true and not bool(car.call("tipped")):
+	if car.get("broken") != true and not bool(car.call("tipped")) and not (car.has_method("shot_dead") and car.call("shot_dead")):
 		_bad = 0.0
 		return false
 	_still()
@@ -64,8 +64,28 @@ func wrecked(dt: float) -> bool:
 	if _bad > 6.0:
 		_bad = 0.0
 		car.call("mend_it")
-		pilot.say("Oops. New blades are on.")
+		pilot.say("Oops. It's mended.")
 	return true
+
+# The next building to land at: the one that's so near that he has to begin with it now. Or null.
+func next_stop(s: float) -> Variant:
+	var v := maxf(car.linear_velocity.dot(-(car.global_basis.z * Vector3(1, 0, 1)).normalized()), 0.0)
+	for e: Array in pilot.stops:
+		if not is_instance_valid(e[1]) or pilot.done.has((e[1] as Object).get_instance_id()):
+			continue
+		var left: float = (float(e[0]) - s) * pilot.way
+		if left > -60.0 and left < v * v / (2.0 * BRAKE) + 60.0:
+			return e
+	return null
+
+# Lands there and not where he is now.
+func at_building(q: float) -> void:
+	# With room to spare first: there are people, signs and fences around a building.
+	_spot = _place(pilot._line(q)[0], q, 11.0, 26)
+	if _spot == Vector3.INF:
+		_spot = _place(pilot._line(q)[0], q)
+	_down = 0.0
+	_rises = false
 
 func begin() -> void:
 	_tops.clear()
@@ -302,7 +322,7 @@ func land(dt: float) -> void:
 	var to := (_spot - w) * Vector3(1, 0, 1)
 	_down += dt
 	var over := to.length() < 2.6 or _down > 150.0
-	if over or float(car.get("height")) < 6.0 and to.length() < 7.0:
+	if over or float(car.get("height")) < 6.0 and to.length() < (7.0 if _down > 60.0 else 3.4):
 		_still()
 		pilot.intent.lift = -1.0 if flat < 1.8 or float(car.get("height")) < 4.0 else 0.0
 		return
@@ -312,27 +332,28 @@ func land(dt: float) -> void:
 	var need := w.y
 	if pilot.road:
 		var s: float = pilot._along()
+		var road_y := (pilot._line(s)[0] as Vector3).y      # the ground, and not how high he is himself
 		for x: float in [0.0, 20.0, 45.0, 80.0, 130.0, 200.0]:
 			if x < far + 20.0:
-				var e := _see(w + to.normalized() * minf(x, far), s, x > 0.0 and x < 50.0, [])
+				var e := _see(Vector3(w.x, road_y, w.z) + to.normalized() * minf(x, far), s, x > 0.0 and x < 50.0, [])
 				need = maxf(need, maxf(float(e[1]) + 9.0, float(e[2]) + OVER) - UP * 0.7 * maxf(x / maxf(v, 8.0) - 1.0, 0.0))
 	_height(need, w.y)
 
 # Here, or the nearest place along the road. In the mountains that can be a while.
-func _place(w: Vector3) -> Vector3:
-	var s: float = pilot._along() if pilot.road else 0.0
-	if _clear(w, s) or pilot.road == null:
+func _place(w: Vector3, at := NAN, room := 7.6, tries := 220) -> Vector3:
+	var s: float = at if not is_nan(at) else pilot._along() if pilot.road else 0.0
+	if _clear(w, s, room) or pilot.road == null:
 		return w
-	for i in 220:
+	for i in tries:
 		var q := s + ceilf(i * 0.5) * 9.0 * (1.0 if i % 2 == 0 else -1.0)
 		var l: Array = pilot._line(q)
 		if _slope(l[0]) > 0.13:
 			continue
 		for side: float in [3.4, -3.4, 0.0]:
 			var p := (l[0] as Vector3) + (l[1] as Vector3).cross(Vector3.UP) * side
-			if _clear(p, q):
+			if _clear(p, q, room):
 				return p
-	return w
+	return w if room < 8.0 else Vector3.INF
 
 # How steep the ground is there. Quick to find out, so it goes first.
 func _slope(p: Vector3) -> float:
@@ -343,7 +364,7 @@ func _slope(p: Vector3) -> float:
 	return Vector2(float(land_.call("height_at", at + Vector3(3, 0, 0))) - float(land_.call("height_at", at - Vector3(3, 0, 0))), float(land_.call("height_at", at + Vector3(0, 0, 3))) - float(land_.call("height_at", at - Vector3(0, 0, 3)))).length() / 6.0
 
 # Room for the rotor and the tail, no wires, and level enough.
-func _clear(p: Vector3, s: float) -> bool:
+func _clear(p: Vector3, s: float, room := 7.6) -> bool:
 	var land_: Object = car.get("_terrain")
 	var at := FloatingOrigin.to_local_of(car, p)
 	var space := car.get_world_3d().direct_space_state
@@ -371,7 +392,7 @@ func _clear(p: Vector3, s: float) -> bool:
 		return false
 	var shape := PhysicsShapeQueryParameters3D.new()
 	var c := CylinderShape3D.new()
-	c.radius = 7.6
+	c.radius = room
 	c.height = 14.0
 	shape.shape = c
 	shape.transform = Transform3D(Basis(), Vector3(at.x, hi + 1.7 + 7.0, at.z))

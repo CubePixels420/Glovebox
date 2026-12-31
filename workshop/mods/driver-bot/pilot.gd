@@ -205,6 +205,12 @@ func _fly(dt: float, who: Array) -> void:
 	if wings.wrecked(dt):
 		going = false
 		return
+	if car.get("brake") == true:          # somebody pulled the red lever
+		going = false
+		wings._still()
+		return
+	if waiting >= 0.0 and (not box.calls_in() or box.halted):
+		waiting = -1.0                       # he doesn't have to wait any more
 	if not on or box.halted:
 		if going:
 			say("Landing. It only flies with someone inside." if not on else "Landing. The red button makes him fly on.")
@@ -228,7 +234,50 @@ func _fly(dt: float, who: Array) -> void:
 		_told = ""
 		_pick_way(_along())
 		wings.begin()
+		if not wings.up():                    # it's standing at one of them now
+			_find_stops(_along())
+			for e: Array in stops:
+				if absf(float(e[0]) - _along()) < 90.0:
+					done[(e[1] as Object).get_instance_id()] = true
+	if _lands_at_stop(dt):
+		return
 	wings.go(dt)
+
+# At a building he comes down, waits like he does with a car, and takes off again.
+func _lands_at_stop(dt: float) -> bool:
+	if waiting >= 0.0:
+		if wings.up():
+			wings.land(dt)
+			return true
+		if waiting == INF:
+			waiting = box.wait()
+			say("A building. Stopping for %d seconds." % int(waiting))
+		waiting = maxf(waiting - dt, 0.0)
+		if waiting < 10.0 and waiting > 0.0:
+			say("Leaving in 10 seconds.")
+		if waiting > 0.0:
+			wings.land(dt)
+			return true
+		waiting = -1.0
+		say("Here we go.")
+		wings.begin()
+		return false
+	if not box.calls_in():
+		return false
+	var s := _along()
+	_look_t -= dt
+	if _look_t <= 0.0:
+		_look_t = 1.0
+		_find_stops(s)
+	var e: Variant = wings.next_stop(s)
+	if e == null:
+		return false
+	at_stop = e[1]
+	done[(e[1] as Object).get_instance_id()] = true
+	waiting = INF
+	wings.at_building(float(e[0]))
+	wings.land(dt)
+	return true
 
 # In the air, on its side or on its roof he keeps his hands still. Lying there for a few seconds it's put back on its wheels.
 func _crashed(dt: float) -> bool:
@@ -409,12 +458,12 @@ func _find_stops(s: float) -> void:
 			var b: Variant = set_.get("_built")[j]
 			if not b is Node3D or not is_instance_valid(b) or not (b as Node3D).is_inside_tree():
 				continue
-			if (b as Node3D).global_position.distance_to(car.global_position) > 450.0:
+			if (b as Node3D).global_position.distance_to(car.global_position) > (1000.0 if wings else 450.0):
 				continue
 			var w := FloatingOrigin.to_world_of(car, (b as Node3D).global_position)
 			var best := INF
 			var at := 0.0
-			for n in range(-6, 45):
+			for n in range(-6, 95 if wings else 45):
 				var q := s + way * n * 10.0
 				var p: Vector3 = _line(q)[0]
 				var d := Vector2(p.x - w.x, p.z - w.z).length()

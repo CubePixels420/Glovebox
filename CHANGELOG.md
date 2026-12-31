@@ -60,6 +60,12 @@
 - Driver bot: he flies the helicopter too, always flat out along the road. His dial is then how high he flies. He also comes back after loading a save, and players who join later see him.
 - Explosives: dying in a helicopter crash no longer says it was a rocket.
 - Helicopter: when you respawn on someone who's sitting in a helicopter, you get a free seat in it instead of landing on the rotor. If it's full, you wake up on the ground next to it.
+- Helicopter: the gaps round the doors are closed, and there's a proper switch panel under the roof.
+- Helicopter: the red lever over your head is a brake now. In the air it stops dead and hovers until you let go of it, on the ground it stops the engine and the rotor.
+- Helicopter: subs, amps and speakers stay wherever you let go of them in it, instead of jumping into the luggage room.
+- Helicopter: its engine and tail can be shot. It smokes first, then it spins and falls. It also spins and falls when the pilot jumps out in the air.
+- Helicopter: people sitting inside no longer lose their heads to the rotor, its music carries about four times as far, and the underglow sits on the skids.
+- Driver bot: in the helicopter he lands at buildings, waits and takes off again. The green button works there too.
 
 ## 1.8, December 29, 2026
 

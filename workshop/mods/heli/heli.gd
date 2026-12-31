@@ -32,6 +32,10 @@ var climb := 0.0             # m/s
 var hurt := 0.0              # 0 to 1
 var broken := false          # the rotor hit something
 var landed := true
+var brake := false           # the red lever over the seats: it stands still, in the air too, and on the ground the engine stops
+var adrift := false          # its pilot jumped out while it was flying
+var _pilot: Variant
+var asks := false            # somebody works the controls all the same
 var burnt := false           # it came down from high up and there's only a wreck left
 
 var fly: RefCounted
@@ -42,6 +46,7 @@ var _bay := AABB()
 var _net_rotor := 0.0
 var burning: Node3D
 var fuel_watch: Node
+var harm: Node
 var _crank := 0.0
 
 func _init() -> void:
@@ -105,7 +110,7 @@ func _after() -> void:
 	if FileAccess.file_exists(DIR + "needles.gd"):
 		_needles = (load(DIR + "needles.gd") as GDScript).new()
 		_needles.call("setup", self, get_node(^"Body"))
-	for q: Array in [["wear.gd", "HeliWear"], ["lights.gd", "HeliLights"], ["sound.gd", "HeliSound"], ["wash.gd", "HeliWash"], ["slice.gd", "HeliSlice"], ["blades.gd", "HeliBlades"]]:
+	for q: Array in [["wear.gd", "HeliWear"], ["lights.gd", "HeliLights"], ["sound.gd", "HeliSound"], ["wash.gd", "HeliWash"], ["slice.gd", "HeliSlice"], ["harm.gd", "HeliHarm"], ["blades.gd", "HeliBlades"]]:
 		if not has(q[0]):
 			continue
 		var s := load(DIR + str(q[0])) as GDScript
@@ -117,6 +122,8 @@ func _after() -> void:
 			(n as Node).set("heli", self)
 			add_child(n)
 			_blades = _blades or q[0] == "blades.gd"
+			if q[0] == "harm.gd":
+				harm = n
 
 static func has(f: String) -> bool:
 	return FileAccess.file_exists(DIR + f)
@@ -392,6 +399,11 @@ func _read_driver() -> void:
 			else:
 				_set_horn(horn_button)
 		# Like in a car, going somewhere starts it.
+		asks = absf(turn) + absf(nose) + absf(lift) > 0.1
+		if brake and not broken:
+			turn = 0.0
+			nose = 0.0
+			lift = 0.0
 		if (lift > 0.1 or nose < -0.1) and not engine_on and not starter and not broken and _can_run() and has_power() and not _auto_start:
 			_auto_start = true
 			ignition = true
@@ -408,11 +420,15 @@ func _read_driver() -> void:
 
 # It runs on anything that burns.
 func _can_run() -> bool:
-	return not has_meta(&"engine_drowned") and not broken and fuel > 0.02 and tank_water < (fuel + tank_water) * 0.2
+	return not has_meta(&"engine_drowned") and not broken and not shot_dead() and fuel > 0.02 and tank_water < (fuel + tank_water) * 0.2
 
 func _engine_sim(dt: float) -> void:
 	if driver() == null and not engine_on and not starter:
 		ignition = false
+	if brake and landed and (engine_on or starter):
+		engine_on = false
+		starter = false
+		_starter_left = 0.0
 	if engine_on and not ignition:
 		engine_on = false
 	if starter and _starter_left > 0.0:
@@ -467,13 +483,42 @@ func _physics_process(dt: float) -> void:
 	super(dt)
 	if napping or step_dt <= 0.0:
 		return
+	_mind_pilot()
 	fly.call("step", step_dt)
+
+# Changing seats is all right, then it comes down by itself. With nobody left who flew it, it's lost.
+func _mind_pilot() -> void:
+	var d: Variant = driver()
+	if d != null or landed:
+		adrift = false
+		_pilot = d
+	elif not adrift and _pilot != null:
+		if not is_instance_valid(_pilot) or not occupants.has(_pilot):
+			adrift = true
+			_pilot = null
+	if adrift and not _remote and (engine_on or starter):
+		engine_on = false
+		starter = false
+		ignition = false
+
+# Nothing holds it straight any more.
+func lost() -> bool:
+	return adrift or shot_dead()
 
 func _may_nap() -> bool:
 	return super() and rotor <= 0.01
 
 func _may_sleep() -> bool:
 	return landed and rotor <= 0.01 and not engine_on and super()
+
+# Where the tubes of the underglow go: one along the inside of each skid, and one across under the belly, front and back.
+func glow_places() -> Dictionary:
+	return { bars = [AABB(Vector3(-1.005, 0.045, -1.62), Vector3(0.024, 0.026, 2.85)), AABB(Vector3(0.981, 0.045, -1.62), Vector3(0.024, 0.026, 2.85))],
+		lamps = [Vector3(0, 0.44, -2.1), Vector3(0, 0.44, -0.9), Vector3(0, 0.46, 0.4)] }
+
+# Things you let go of in here stay right there.
+func holds_at(p: Vector3) -> bool:
+	return cargo_zones.any(func(z: AABB) -> bool: return z.grow(0.12).has_point(p))
 
 # High up nobody needs the ground to be there yet.
 func _wait_for_ground() -> void:
@@ -528,11 +573,25 @@ func explode(why: String) -> void:
 	fly.call("calm", 1.5)
 	burning.call("explode")
 
+# From the guns.
+func shot_at(at: Vector3, dir: Vector3) -> void:
+	if harm and not burnt:
+		harm.call("shot", at, dir)
+
+func shot_dead() -> bool:
+	return harm != null and bool(harm.call("dead"))
+
+# Its music is meant to be heard on the ground.
+func music_reach() -> float:
+	return 4.0
+
 # New blades. Whoever moves the helicopter does it, and that's the pilot.
 func mend_it() -> void:
 	if _remote or burnt:
 		return
 	broken = false
+	if harm:
+		harm.call("mend")
 	hurt = 0.0
 	rotor = 0.0
 	engine_on = false

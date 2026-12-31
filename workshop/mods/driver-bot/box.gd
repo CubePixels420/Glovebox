@@ -61,7 +61,7 @@ func eager() -> float:
 
 func _process(_dt: float) -> void:
 	if _here():
-		pilot.rig.show_stops(calls_in() and not flies())
+		pilot.rig.show_stops(calls_in())
 		(pilot.rig.part.Dial as Node3D).set_meta(&"turn", Basis((pilot.rig.rest.Dial as Transform3D).basis.inverse() * Vector3(0.6157, 0.788, 0), -deg_to_rad(lerpf(-45.0, 225.0, _turned()) - 90.0)))
 
 func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
@@ -70,7 +70,7 @@ func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
 		return INF
 	var best := INF
 	for n: String in ["Button", "Dial", "Turn", "Stops"]:
-		if not pilot.rig.part.has(n) or n == "Stops" and flies():
+		if not pilot.rig.part.has(n):
 			continue
 		var at: Vector3 = (pilot.rig.part[n] as Node3D).global_position
 		var along := (at - from).dot(dir)
