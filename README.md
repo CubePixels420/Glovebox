@@ -2,6 +2,8 @@
 
 Mods for The Long Drive, and an app that installs them.
 
+**Clips and news on TikTok: [@glovebox.tld](https://www.tiktok.com/@glovebox.tld)**
+
 ![Glovebox](art/play.png)
 
 ## Play with mods
