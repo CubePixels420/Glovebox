@@ -32,7 +32,7 @@ var climb := 0.0             # m/s
 var hurt := 0.0              # 0 to 1
 var broken := false          # the rotor hit something
 var landed := true
-var brake := false           # the red lever over the seats: it stands still, in the air too, and on the ground the engine stops
+var brake := false           # the red lever over the seats: the rotor stops dead, in the air too, and then it falls
 var adrift := false          # its pilot jumped out while it was flying
 var _pilot: Variant
 var asks := false            # somebody works the controls all the same
@@ -425,7 +425,7 @@ func _can_run() -> bool:
 func _engine_sim(dt: float) -> void:
 	if driver() == null and not engine_on and not starter:
 		ignition = false
-	if brake and landed and (engine_on or starter):
+	if brake and (engine_on or starter):
 		engine_on = false
 		starter = false
 		_starter_left = 0.0

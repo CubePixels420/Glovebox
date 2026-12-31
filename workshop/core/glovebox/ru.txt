@@ -908,9 +908,9 @@ Driver bot: There's something over the rotor. Move it out into the open.	Бот-
 Driver bot: The road ends here.	Бот-водитель: Дорога здесь кончается.
 Driver bot: Oops. New blades are on.	Бот-водитель: Ой. Поставил новые лопасти.
 How fast he goes on a straight road, in km/h, unless you turn the dial on his panel. He slows down for bends by himself. Above 200 he drives as fast as the tyres hold. In a helicopter he always flies flat out, and the dial is the height.	С какой скоростью он едет по прямой, в км/ч, если не крутить ручку на его панели. Перед поворотами он тормозит сам. Выше 200 едет так быстро, как держат шины. На вертолёте он всегда летит на полной скорости, а ручка задаёт высоту.
-Brake: stops it completely	Тормоз: полная остановка
+Rotor brake	Тормоз винта
 Let the brake go	Отпустить тормоз
-The brake is on. Click the red lever over your head to let it go.	Тормоз включён. Щёлкните красный рычаг над головой, чтобы отпустить его.
+The rotor brake is on! Click the red lever over your head to let it go.	Тормоз винта включён! Щёлкните красный рычаг над головой, чтобы отпустить его.
 Leave it here	Оставить здесь
 It's shot down!	Его подбили!
 The engine is shot to pieces. Hold {vehicle_handbrake} to mend it.	Двигатель расстрелян. Держите {vehicle_handbrake}, чтобы починить его.

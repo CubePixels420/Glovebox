@@ -111,6 +111,8 @@ func _turn_rotor(dt: float) -> void:
 	var r: float = heli.get("rotor")
 	if heli.get("broken") == true:
 		r = maxf(r - dt * 0.8, 0.0)
+	elif _held():
+		r = maxf(r - dt / 1.6, 0.0)
 	elif heli.get("landed") != true and bool(heli.call("lost")):
 		r = maxf(r - dt / 7.0, 0.0)
 	elif heli.get("engine_on") == true:
@@ -123,7 +125,7 @@ func _turn_rotor(dt: float) -> void:
 		else:
 			r = move_toward(r, 0.85, dt * 0.12) if fall > 4.0 else maxf(r - dt * 0.03, 0.0)
 	else:
-		r = maxf(r - (dt / 2.5 if _held() else dt / SPIN_DOWN * clampf(0.35 + r, 0.4, 1.0)), 0.0)
+		r = maxf(r - dt / SPIN_DOWN * clampf(0.35 + r, 0.4, 1.0), 0.0)
 	heli.set("rotor", r)
 
 # The red lever.
@@ -144,12 +146,14 @@ func _fly(dt: float) -> void:
 	if heli.get("broken") == true or bool(heli.call("lost")):
 		_drop(dt, v, h)
 		return
+	if _held():
+		_plunge(dt, v)
+		return
 	var hold := smoothstep(0.35, 0.8, r)                    # how much the rotor does for him
 	var pilot: bool = heli.call("driver") != null
 	var stick: Vector2 = heli.get("stick") if pilot else Vector2.ZERO
 	var lift: float = heli.get("collective") if pilot else -0.4      # with nobody at the stick it comes down by itself
 	var runs: bool = heli.get("engine_on") == true
-	var held := _held() and (runs or r > 0.93)
 	var flat := Vector3(-basis.z.x, 0, -basis.z.z)
 	flat = flat.normalized() if flat.length() > 0.05 else Vector3.FORWARD
 	var right := flat.cross(Vector3.UP)
@@ -207,7 +211,7 @@ func _fly(dt: float) -> void:
 				# Over rising ground it goes up with it.
 				_hold = maxf(_hold, _ground + minf(h, 1.2))
 				vy = clampf((_hold - heli.global_position.y) * 1.1, -3.0, 4.0)
-			var over := _hill(v) if not held else -INF
+			var over := _hill(v)
 			if over > vy:
 				vy = over
 				_hold = NAN
@@ -222,9 +226,6 @@ func _fly(dt: float) -> void:
 	# The air: it drags with the square of the speed, and against flying sideways.
 	var k := G * tan(NOSE) / (FAST * FAST)
 	var drag := -flat * ahead * absf(ahead) * k - right * aside * (0.30 + 0.45 * smoothstep(3.0, 20.0, absf(ahead)))
-	if held:                    # everything it has against going anywhere
-		_yaw = move_toward(_yaw, 0.0, dt * 4.0)
-		drag = (Vector3(-v.x, 0, -v.z) * 2.2).limit_length(11.0) - Vector3(up.x, 0, up.z) * thrust
 	heli.sleeping = false
 	heli.apply_central_force((up * thrust + drag) * heli.mass)
 
@@ -241,6 +242,20 @@ func _hill(v: Vector3) -> float:
 			out = maxf(out, (y + 4.0 + minf(fast * 0.1, 5.0) - heli.global_position.y) / t)
 	_steep = clampf((out - CLIMB) / CLIMB, 0.0, 1.0)
 	return minf(out, CLIMB) if out > 0.0 else -INF
+
+# With the rotor stopped there's nothing: no lift, and nothing that keeps it upright. The heavy nose goes down first.
+func _plunge(dt: float, v: Vector3) -> void:
+	_yaw = 0.0
+	_az = 0.0
+	_hold = NAN
+	_pitch = _nose()
+	_roll = _lean()
+	_pitch_v = 0.0
+	_roll_v = 0.0
+	heli.sleeping = false
+	heli.apply_central_force(-v * v.length() * 0.0035 * heli.mass)
+	var to_nose := (-heli.global_basis.z).cross(Vector3.DOWN)
+	heli.angular_velocity = (heli.angular_velocity + (to_nose * 0.75 + heli.global_basis.z * 0.35) * dt) * (1.0 - 0.12 * dt)
 
 # Without its blades it falls and spins round, slowed by the air so that there's something left of it.
 func _drop(dt: float, v: Vector3, h: float) -> void:

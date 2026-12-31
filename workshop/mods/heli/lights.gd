@@ -48,7 +48,7 @@ class Press extends Node3D:
 		return true
 	func get_interact_text() -> String:
 		if what == "brake":
-			return tr("Let the brake go") if lights.heli.get("brake") == true else tr("Brake: stops it completely")
+			return tr("Let the brake go") if lights.heli.get("brake") == true else tr("Rotor brake")
 		return tr("Cabin light") if what == "cabin" else tr("Searchlight")
 	func use_press(_by: Node) -> void:
 		lights.call("press", what)

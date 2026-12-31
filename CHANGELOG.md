@@ -67,6 +67,7 @@
 - Helicopter: people sitting inside no longer lose their heads to the rotor, its music carries about four times as far, and the underglow sits on the skids.
 - Driver bot: in the helicopter he lands at buildings, waits and takes off again. The green button works there too.
 - **New: people fall like people.** Farmers, workers and officers wave their arms on the way down, a hard landing hurts or kills them, and in deep water they drown.
+- Helicopter: the red lever now stops the engine and the rotor completely, also in the air. Then nothing holds it any more and it falls nose first, until you let go of the lever and start it again.
 
 ## 1.8, December 29, 2026
 
