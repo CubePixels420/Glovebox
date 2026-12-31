@@ -228,16 +228,16 @@ file	peel	mod.txt	671191a14ce3b5be0dc60e2ff7a1a548626cb1fe802dd20a2b40f9672c55e5
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
-mod	police	1.6	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
+mod	police	1.7	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
 part	police
-file	police	cage.gd	91f35619fa2a3178c029d55524b94026295ab1aea062430a5305041aa269f5ea	24653
+file	police	cage.gd	d585832cf2bd329e19f6c7a809f4533efb3ff68a992118fc8555d69209060d5a	23326
 file	police	car.png	58d72263a7540a850406b9dcb44d4f68a60af01bcd8f721cbee18c721999d4ba	36052
 file	police	cruiser.gd	b57addbb9ccbffea70e20816a99aabd7c7671ac81b87822a3c1b332189e69aed	7982
 file	police	dress.gd	1f55635b1cc6ceceaeaaab093ff0434d28e895e1268a40058ede783c9bb1234b	4670
 file	police	livery.gd	bc6e06da6d8777624777dff46c97dc0bf0530a2898d5e835eeb88b967da43b69	11718
 file	police	man.png	650465c9256a02dc243a04db2463c5d39d64bd056e5d5c0bdc7552d795d73abd	20139
 file	police	mod.gd	ec8f15973f66f0965f3a0cafe94b9fc0747f83ad3f282f914c0b33d2945f1686	29584
-file	police	mod.txt	16812bd52453a3b0f4a7d6e8f352fd3036155e2de1df464e1a23c1d8edbda7d0	369
+file	police	mod.txt	bf37280f291a05beebb0f9de573b7e0e5b49e8596b964e3ff4a476af976a0c61	369
 file	police	officer.gd	764cc193c31a4a211c3c835528832c4e72246bca2e2a7634ef863cde00b9dfb9	8561
 file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
 file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
@@ -409,6 +409,7 @@ change	1.9.1, December 30, 2026	Subwoofer 1.4: less distortion with one sub on f
 change	1.9.1, December 30, 2026	Radio knobs work in the Peel P50 and the Targonca now. Before, you could only take the radio out.
 change	1.9.1, December 30, 2026	Interiors 2.1: a radio you put in the Targonca isn't invisible anymore.
 change	1.9.1, December 30, 2026	Car speakers 1.1: single speakers play anywhere in a car now, also when they just lie there, and F puts one in the trunk.
+change	1.9.1, December 30, 2026	Police 1.7: holding E for 5 seconds in the back of a police car doesn't let you out anymore, also when nobody is near. Somebody has to open it from outside.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
