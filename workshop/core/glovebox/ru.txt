@@ -972,3 +972,41 @@ If it pulls you into a bend instead of out of it, turn this on.	Если рул�
 Old plane: how fast it answers	Старый самолёт: насколько резко он слушается
 In percent. Lower is calmer and heavier, higher rolls and turns quicker.	В процентах. Меньше — спокойнее и тяжелее, больше — резче крен и повороты.
 Braking	Торможение
+Turn VR on or off	Включить или выключить VR
+For a VR headset. Start its software first (SteamVR, or the Meta app), press this, then start the game again.	Для шлема VR. Сначала запустите его программу (SteamVR или приложение Meta), нажмите здесь и перезапустите игру.
+Try VR without a headset	Попробовать VR без шлема
+Turning with the stick	Поворот стиком
+Turning in steps makes fewer people feel sick than turning smoothly.	От поворота рывками укачивает меньше, чем от плавного.
+Smoothly	Плавно
+In steps of 30°	Рывками по 30°
+In steps of 45°	Рывками по 45°
+In steps of 90°	Рывками по 90°
+Walk where you	Идти туда, куда вы
+Which way forward is on the stick.	Какое направление на стике считается «вперёд».
+Look	Смотрите
+Point with your left hand	Показываете левой рукой
+The game's texts	Тексты игры
+Hints, health and messages: floating in front of you, or on your left wrist like a watch.	Подсказки, здоровье и сообщения: перед вами или на левом запястье, как часы.
+In front of you	Перед вами
+On your left wrist	На левом запястье
+Squeeze once to hold	Сжать один раз, чтобы держать
+On: squeeze once to pick something up and once more to let go. Off: you hold it for as long as you squeeze.	Вкл.: сожмите один раз, чтобы взять, и ещё раз, чтобы отпустить. Выкл.: вы держите предмет, пока сжимаете.
+How far the steering wheel turns	Насколько поворачивается руль
+In degrees, from all the way left to all the way right. With a real steering wheel its own setting counts.	В градусах, от крайнего левого до крайнего правого положения. С настоящим рулём действует его собственная настройка.
+Keep the horizon level	Держать горизонт ровно
+In a car, the plane or the helicopter you don't tilt along. Good if you feel sick.	В машине, самолёте и вертолёте вы не наклоняетесь вместе с ними. Помогает, если укачивает.
+Dark edges while walking	Тёмные края при ходьбе
+Good if you feel sick when you walk with the stick.	Помогает, если укачивает при ходьбе стиком.
+Taller or smaller	Выше или ниже
+In centimeters.	В сантиметрах.
+Left-handed	Для левшей
+The two sticks and the buttons under them change sides. The triggers stay: right is gas, left is brake.	Стики и кнопки под ними меняются местами. Курки остаются: правый это газ, левый это тормоз.
+Dot where your hand points	Точка там, куда показывает рука
+See yourself from outside	Видеть себя со стороны
+While you try VR without a headset: a small picture of yourself in the corner.	Пока вы пробуете VR без шлема: маленькая картинка с вами в углу.
+Center the view	Отцентрировать вид
+Mods and more	Моды и другое
+VR is off after you restart the game.	VR выключится после перезапуска игры.
+VR is on after you restart the game. Start your headset's software first.	VR включится после перезапуска игры. Сначала запустите программу шлема.
+Hold Z or X and move the mouse: that's your left and right hand.	Удерживайте Z или X и двигайте мышь: это ваша левая и правая рука.
+Your head and hands move with the mouse, so you can see how it works. Hold Z for the left hand or X for the right one and move the mouse. Left button: trigger. Right button: close or open the fist. Mouse wheel: nearer or further. Q opens the board with all the other keys. Press this again to stop.	Голова и руки двигаются мышью, чтобы вы увидели, как это работает. Удерживайте Z для левой руки или X для правой и двигайте мышь. Левая кнопка: курок. Правая кнопка: сжать или разжать кулак. Колесо: ближе или дальше. Q открывает панель со всеми остальными клавишами. Нажмите ещё раз, чтобы закончить.

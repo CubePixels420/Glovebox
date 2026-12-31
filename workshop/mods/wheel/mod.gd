@@ -131,8 +131,15 @@ func _look() -> void:
 		_keep_apart(int(layout.device))
 	# Steering with the mouse comes in the same way. It gets its turn when there's no wheel.
 	if Vehicle.driver_extra != _mine:
-		_before = Vehicle.driver_extra
-		Vehicle.driver_extra = _mine
+		# In VR the hands come after the wheel, so both work at the same time.
+		var o := Vehicle.driver_extra.get_object() if Vehicle.driver_extra.is_valid() else null
+		if o and o.has_method("after_wheel"):
+			if o.get("_prev") != _mine:
+				_before = o.get("_prev")
+				o.set("_prev", _mine)
+		else:
+			_before = Vehicle.driver_extra
+			Vehicle.driver_extra = _mine
 
 func _known(d: int) -> Dictionary:
 	if str(glovebox.kept("wheel/name", "")) == _tag(d):

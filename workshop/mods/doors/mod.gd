@@ -81,13 +81,19 @@ static func _opening(car: Node) -> VehicleOpening:
 static func _is_door(n: Node) -> bool:
 	return n is Door or (n.get_script() is Script and str((n.get_script() as Script).resource_path).ends_with("tld_lid_handle.gd"))
 
+# In VR it follows the hand that holds it.
+func _palm(by: Node) -> Vector3:
+	var v := get_node_or_null(^"/root/Glovebox/vr")
+	return v.call("pulling", by) if v and v.has_method("pulling") else Vector3.INF
+
 # One degree of mouse is one degree of door.
 func _pull(car: Node, o: VehicleOpening, look: Vector2, by: Node) -> void:
 	var u: Dictionary = car.get("_using")
 	var grab: Vector3 = u.get("grab", o.handle)
 	var frame: Transform3D = (car as Node3D).get_global_transform_interpolated()
-	var t := hand.move(o.get_instance_id(), look, o.amount, func(a: float) -> Vector3: return frame * o.handle_at(a, grab),
-			by.call("look_basis"), _eye(by), absf(o.open_angle))
+	var at := func(a: float) -> Vector3: return frame * o.handle_at(a, grab)
+	var palm := _palm(by)
+	var t := hand.follow(o.amount, at, palm) if palm.is_finite() else hand.move(o.get_instance_id(), look, o.amount, at, by.call("look_basis"), _eye(by), absf(o.open_angle))
 	var arrived := t != o.amount and (t <= 0.0 or t >= 1.0)
 	o.amount = t
 	o.target = t
@@ -102,7 +108,8 @@ func _pull_door(d: Node, look: Vector2, by: Node) -> void:
 		if not door.dragging:
 			return
 		door.call("_claim")
-		var t := hand.move(door.get_instance_id(), look, door.amount, door._handle_world, by.call("look_basis"), _eye(by),
+		var palm := _palm(by)
+		var t := hand.follow(door.amount, door._handle_world, palm, -1.0 if door.two_way else 0.0) if palm.is_finite() else hand.move(door.get_instance_id(), look, door.amount, door._handle_world, by.call("look_basis"), _eye(by),
 				deg_to_rad(door.open_rotation_degrees.length()), -1.0 if door.two_way else 0.0)
 		door.amount = t
 		door.target = t
@@ -113,8 +120,9 @@ func _pull_door(d: Node, look: Vector2, by: Node) -> void:
 		return
 	var body := lid.get_parent() as Node3D
 	var mid: Vector3 = lid.get("_mid")
-	var t := hand.move(lid.get_instance_id(), look, float(lid.get("_target")), func(a: float) -> Vector3:
-		return body.global_transform * ((lid.call("_pose_xf", a) as Transform3D) * mid), by.call("look_basis"), _eye(by), 1.7)
+	var at := func(a: float) -> Vector3: return body.global_transform * ((lid.call("_pose_xf", a) as Transform3D) * mid)
+	var palm := _palm(by)
+	var t := hand.follow(float(lid.get("_target")), at, palm) if palm.is_finite() else hand.move(lid.get_instance_id(), look, float(lid.get("_target")), at, by.call("look_basis"), _eye(by), 1.7)
 	lid.set("_target", t)
 	lid.set("_amount", t)
 

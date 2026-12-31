@@ -1,5 +1,5 @@
 name=Steering wheel
-version=1.1
+version=1.2
 author=CubePixels420
 about=Steering wheels with pedals, made for the Logitech G920. The car's wheel follows yours exactly, the pedals count by how far they're down, and with the Glovebox app open it pushes back.
 part=yes
