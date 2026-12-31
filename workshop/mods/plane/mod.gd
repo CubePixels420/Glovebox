@@ -13,6 +13,7 @@ func _ready() -> void:
 	# Other mods change what a car is while they load, so this waits for them.
 	_make.call_deferred()
 	glovebox.add_item("Old plane", SCENE, "Sit on the left. Hold Space for more throttle, Ctrl for less and to brake on the ground. W nose down, S nose up, A and D roll, the left and right arrows are the rudder. It wants about 100 km/h to take off.", "Vehicles")
+	glovebox.add_slider("plane_quick", "Old plane: how fast it answers", "In percent. Lower is calmer and heavier, higher rolls and turns quicker.", 50.0, 200.0, 10.0, 100.0, func(v: float) -> void: (load(DIR + "flight.gd") as GDScript).set("quick", v / 100.0))
 	glovebox.items[-1]["found"] = { chance = 0.0 }           # nowhere but at the airfields, it needs the room
 	if FileAccess.file_exists(DIR + "plane.png"):
 		glovebox.items[-1]["picture"] = DIR + "plane.png"

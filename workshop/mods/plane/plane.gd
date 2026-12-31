@@ -32,6 +32,7 @@ var air_speed := 0.0         # m/s
 var altitude := 0.0          # metres over the ground
 var climb := 0.0             # m/s
 var starting := false
+var brakes := 0.0            # 0 to 1, while Ctrl is held on the ground
 var stalls := false          # too slow for its wings
 var hurt := 0.0              # 0 to 1
 var broken := false          # the propeller hit something
@@ -165,7 +166,7 @@ func _rear_driven() -> bool:
 func _tune(n: int, com: Node3D) -> void:
 	super(n, com)
 	base_mass = KILOS
-	brake_force = KILOS * 5.0
+	brake_force = KILOS * 13.0        # two of its three wheels have most of it
 	var each := KILOS / 3.0
 	suspension_length = 0.24
 	suspension_rest = 0.15
@@ -204,8 +205,7 @@ func _add_battery() -> void:
 # What you bump into and stand on: [left, right, front, back, bottom, top], and "s" for what you can look and reach through.
 const SHAPES := [
 	[-0.56, 0.56, -1.36, 0.30, 0.63, 0.70], [-0.50, 0.50, 0.30, 0.98, 0.68, 0.79],
-	[0.50, 0.58, -2.50, -1.40, 0.80, 1.55], [-0.50, 0.50, -2.50, -1.40, 1.50, 1.61], [-0.50, 0.50, -2.20, -1.40, 0.72, 0.80], [-0.45, 0.45, -2.54, -2.46, 0.90, 1.50], [-0.56, 0.56, -1.42, -1.36, 0.70, 1.62],
-	[-0.32, -0.29, -2.20, -1.45, 0.42, 0.80], [0.29, 0.32, -2.20, -1.45, 0.42, 0.80], [-0.30, 0.30, -2.20, -1.45, 0.39, 0.43],
+	[0.50, 0.58, -2.50, -1.40, 0.80, 1.55], [-0.50, 0.50, -2.50, -1.40, 1.50, 1.61], [-0.50, 0.50, -2.20, -1.40, 0.72, 0.80], [-0.45, 0.45, -2.54, -2.50, 0.90, 1.50, "s"], [-0.56, 0.56, -1.42, -1.36, 0.70, 1.62],
 	[-0.53, 0.53, -1.34, -1.03, 1.10, 1.56], [-0.55, 0.55, -0.90, 1.00, 2.03, 2.12], [-0.50, 0.50, 0.97, 1.06, 0.75, 1.95],
 	[-0.62, -0.57, 0.03, 0.98, 0.70, 1.46], [0.57, 0.62, 0.03, 0.98, 0.70, 1.46], [-0.60, -0.55, 0.10, 0.80, 1.46, 1.92, "s"], [0.55, 0.60, 0.10, 0.80, 1.46, 1.92, "s"],
 	[-0.62, -0.55, -1.36, -0.89, 0.70, 1.58], [0.55, 0.62, -1.36, -0.89, 0.70, 1.58], [-0.50, 0.50, -1.30, -1.20, 1.58, 1.80, "s"], [-0.52, 0.52, -1.10, -1.00, 1.78, 2.00, "s"],
@@ -225,7 +225,7 @@ func _take_shapes(body: Node3D, _doors: Array = []) -> void:
 		_box_shape(i, b - a, Transform3D(Basis(), (a + b) * 0.5), w.size() > 6)
 		i += 1
 	# The engine and the radiator, only while they're in: you look at them through these.
-	for q: Array in [["engine_mount", AABB(Vector3(-0.40, 0.94, -2.34), Vector3(0.80, 0.52, 0.84))], ["coolant_mount", AABB(Vector3(-0.27, 0.47, -2.17), Vector3(0.53, 0.35, 0.10))]]:
+	for q: Array in [["engine_mount", AABB(Vector3(-0.40, 0.94, -2.29), Vector3(0.80, 0.52, 0.84))], ["coolant_mount", AABB(Vector3(-0.27, 1.02, -2.49), Vector3(0.53, 0.38, 0.10))]]:
 		_box_shape(i, (q[1] as AABB).size, Transform3D(Basis(), (q[1] as AABB).get_center()), true)
 		_part_shapes[q[0]] = get_child(-1)
 		i += 1
@@ -356,7 +356,7 @@ func inside() -> bool:
 # ---------- the keys ----------
 
 # Space is more throttle and Ctrl less. Nothing of what a car does with those keys happens. On the ground A and D steer with the tail
-# wheel, and with the throttle shut Ctrl brakes.
+# wheel, and Ctrl shuts the throttle and brakes.
 func _read_driver() -> void:
 	throttle_input = 0.0
 	gas_input = 0.0
@@ -394,7 +394,7 @@ func _read_driver() -> void:
 	var dt := get_physics_process_delta_time()
 	if d != null:
 		if engine_on or lift < 0.0:
-			gas = clampf(gas + lift * dt * 0.6, 0.0, 1.0)
+			gas = clampf(gas + lift * dt * (0.6 if lift > 0.0 or not down() else 2.0), 0.0, 1.0)
 		var wants: bool = lift > 0.1 and not engine_on and not broken and not burnt
 		if wants and not starter and not _auto_start and has_power():
 			_auto_start = true
@@ -408,8 +408,13 @@ func _read_driver() -> void:
 		gas = 0.0
 	handbrake_on = landed and gas < 0.03 and absf(forward_speed()) < 1.0 and lift <= 0.0
 	handbrake_input = handbrake_on
-	if landed and lift < -0.1 and gas < 0.02:
-		hold_brake = 0.6
+	brakes = move_toward(brakes, 1.0 if lift < -0.1 and down() else 0.0, dt * 3.0)
+	if brakes > 0.0:
+		hold_brake = brakes * float(fly.call("nose_room"))
+
+# Any wheel on the ground. When it bounces, for a moment longer.
+func down() -> bool:
+	return landed or bool(fly.call("near_ground"))
 
 static func _strong(a: float, b: float) -> float:
 	return a if absf(a) >= absf(b) else b

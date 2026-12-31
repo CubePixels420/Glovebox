@@ -81,7 +81,9 @@ func _process(dt: float) -> void:
 		elif plane.get("engine_on") == true and (lift != 0.0 or _t > 0.0):
 			_gas = 1.5
 	_gas = maxf(_gas - dt, 0.0)
-	if _gas > 0.0 and say == "":
+	if say == "" and float(plane.get("brakes")) > 0.2 and plane.linear_velocity.length() > 0.8:
+		say = tr("Braking")
+	elif _gas > 0.0 and say == "":
 		say = tr("Throttle") + "  %d%%" % roundi(float(plane.get("gas")) * 100.0)
 	if _t > 0.0:
 		_t -= dt
