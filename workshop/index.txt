@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.55
+core	1.8.56
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	9c3049f10db50d62a7b551a418deb3596b7fd042c985fd66745a5537bbb8c83a	9015
-corefile	core	glovebox/menu.gd	47fc8d23e93bf0685d326255e8715621ca2dea61d8edeee4fe5557e4b3099e14	27292
+corefile	core	glovebox/loader.gd	9566fc610dbdf3df39b24e74466f9107b20390ad9f0f78af102b78ecabac7015	9015
+corefile	core	glovebox/menu.gd	eef3877dd8bec9bfe65823e9c7ddfc18b1e6e9770d733f7e2514237251b1609c	28151
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	914e6528873202be5b5a46227a45c144022b7beb81021afec8f186150e0866da	129811
+corefile	core	glovebox/ru.txt	f6867e367762fdb016ae391217c9096f1f139183ccf5f95b38055374599ecfb6	131020
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -323,6 +323,28 @@ file	loose-guns	shield.gd	545b5f60cb803a618dd0e4919562ddd237e653733afbf95be16bbb
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
 file	low-gravity	mod.txt	b186e629c0442cdb2bf8bcd6cdf8a754b084946c3e424ff7c40775eb5df77194	172
+mod	maps	1.0	Maps	CubePixels420	Places to go to from the menu, with your car and your friends: a drift track, and more to come.
+part	maps
+file	maps	asphalt.jpg	fbe00443143c7c75dbd4974fc8ad5deaecd59f9ff908665cba8caf2909801065	405403
+file	maps	brick.jpg	4ccf7df7b86352f1f18f997510ff6e9554d5aa57a2553489723f8ae33aab35ff	348254
+file	maps	concrete.jpg	e22e8897e89dfa6c52489cb1d8d82cbc12063bad55c2eb076f8dbab7f6e9bf4b	259940
+file	maps	dirt.jpg	dcf8ce849c1d47fe3657f8d296805907078db30f97981b076637cbdb87ddd834	391132
+file	maps	drift.glb	bf1e69e88978dd88f8bbf3d83f23e778975b6273effc5276cbe7ed890f1200e5	2568984
+file	maps	drift.jpg	1206f2745934ee47346c46bc4dede9523e77c7b2341b672c4c42e6b6effca0d4	28386
+file	maps	drift.json	8493ba7f8400bca9b18f517bac37264f52616cfaeaa0da8b8e766a2b1a6a3ffb	83716
+file	maps	drift_ground.png	44b7ee4679ebc15e153d21e51b8f377162cc28c0233d4d2a4cadac85c9a0adcb	21105
+file	maps	fence.png	988caac8ab8d247c1088e8593cef85b5d637dd8326f9e0b450b44d563cce6f36	2716
+file	maps	look.gd	493aa9c9e8911dc76a8d9eb4cf942c86c951e525b8933ac433d87934fa7eb9bc	5030
+file	maps	metal.jpg	accde48549bff0cc8d2dc7f94babc58a0f6eced4f732b085fe1f65c3f6591181	56507
+file	maps	mod.gd	529aeb951ee51a450b2ab9c0adb8d01ab0e839d6416c3a7a9a51d8c234b3e699	3706
+file	maps	mod.txt	59567c10261da350c6121673a984b35e9b4dbf0c5db169eabfed74831c5b2f48	154
+file	maps	place.gd	d43089f926a293ec4d4af32ee5bf075a666c9d66fcbb40b3af12d2c4942503e5	6057
+file	maps	plaster.jpg	c846e9138bb3991d773ff6bff59f784d54d8b6f03579d190dd4ba44f4ccb0d0d	224713
+file	maps	props.glb	2da7cb9248f4208f437006b2d28d4d2c28e1a2113b18c4c0af2969a3568de173	223444
+file	maps	props.json	75510c1ee2c2195c91ad72ae4c7126685e69d64c70631c6f4862cbd82e40f1fa	795
+file	maps	shape.gd	42397a905e027d3162d0b0bf24e05dd5938522c40b73851c370a718baf02aebf	769
+file	maps	signs.png	68d1b7391201b1acce6872f6cc5ab71462239e3292580d6db5462aaf7f93abec	193529
+file	maps	world.gd	718edab0f3184001a4b5a8f8b5843c7c3f0a3ad5ae41474f7bfe94e0206ed94d	13734
 mod	mirrors	1.3	Mirrors and visors	CubePixels420	The rear-view mirror turns to the passenger, and sun visors stay where you put them.
 part	mirrors
 file	mirrors	mod.gd	a06f249bd0f9a98c82d7a43615b60d7fbbf61611983ab339e0330b42f93a2d77	6230
@@ -737,6 +759,8 @@ change	1.9.2, December 31, 2026	Camper trailer: a small camper in the style of t
 change	1.9.2, December 31, 2026	New: an SUV, a big square one from the nineties. V8, four driven wheels, seven seats, a tailgate that opens upwards and a ball for a trailer. Light bars and police paint fit it too.
 change	1.9.2, December 31, 2026	VR: the two black boxes in front of your eyes are gone. You can bend over a table without your body walking along. The pointer has a dot on the exact spot, stays put while you pull the trigger, and can be tilted up or down in the settings. Things you pick up slide into your hand instead of jumping, and long tools like the shovel stay in it.
 change	1.9.2, December 31, 2026	If the game stops while the Glovebox menu is opening, the menu opens without pictures the next time, and the log says where it happened.
+change	1.9.2, December 31, 2026	New: maps, on a tab of their own in the Glovebox menu. Press Go and you're there, with your car, its trailer and everyone in it. They're part of the same world, so everybody in the game sees them. The first one is a drift track with curbs, tire walls, pits, stands and floodlights. There's a switch for slippery roads there.
+change	1.9.2, December 31, 2026	The menu's pictures load bit by bit now instead of all at once when you open it. It could crash the game right after starting or joining.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

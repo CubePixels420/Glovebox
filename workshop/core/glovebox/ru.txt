@@ -1096,3 +1096,14 @@ A big square one from the nineties with a V8 and four driven wheels. Seven seats
 Tailgate	Задняя дверь
 Pointer up or down	Направление указки: выше или ниже
 In degrees. If your hand points higher or lower than you'd expect in the menus and in the game.	В градусах. Если рука указывает выше или ниже, чем вы ожидаете, в меню и в игре.
+Maps	Карты
+Maps...	Карты...
+Go	Поехали
+Back to where I was	Вернуться туда, где я был
+Start a world first.	Сначала начните мир.
+Slippery roads on the maps	Скользкие дороги на картах
+Less grip on the asphalt, so any car drifts. It only counts for the cars you drive.	Меньше сцепления с асфальтом, поэтому любая машина уходит в занос. Действует только на машины, которые ведёте вы.
+Takes you there. If you're driving, the car, its trailer and everyone in it come along.	Переносит вас туда. Если вы за рулём, то вместе с машиной, прицепом и всеми, кто в ней сидит.
+Drift track	Дрифт-трасса
+A bendy track with curbs, tire walls and stands, and a round pad in the middle. It has pits and floodlights.	Извилистая трасса с поребриками, стенами из шин и трибунами, а в середине круглая площадка. Есть боксы и прожекторы.
+That map isn't there.	Этой карты нет.

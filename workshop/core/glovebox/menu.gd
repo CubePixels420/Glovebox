@@ -16,11 +16,31 @@ func _ready() -> void:
 		glovebox.say("The game's menu has changed, so there is no Mods page.")
 		return
 	menu.call("add_page", ID, "Glovebox", page, 16, 1)
+	_ahead()
 	var net := _net()
 	if net:
 		net.connect(&"players_changed", _players_changed)
 		net.connect(&"session_ended", func(_why: String) -> void:
 			_redraw())
+
+# The pictures get ready bit by bit while you play, so opening the page is nothing special.
+func _ahead() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	await get_tree().create_timer(3.0).timeout
+	if plain():
+		return
+	var i := 0
+	while i < glovebox.items.size():
+		var it: Dictionary = glovebox.items[i]
+		var k := "glovebox " + str(it.label)
+		i += 1
+		if not Pictures.made.has(k) and it.has("picture"):
+			var t := Pictures.from_file(it)
+			if t:
+				Pictures.made[k] = t
+			for n in 5:
+				await get_tree().process_frame
 
 func _net() -> Node:
 	return get_node_or_null(^"/root/Net")
@@ -567,21 +587,32 @@ class Pictures extends Node:
 		if not s.has("own"):
 			return game.call("icon_for", s)
 		var k := key_of(s)
-		if not made.has(k) and s.own.has("picture") and FileAccess.file_exists(s.own.picture):
-			var img := Image.new()
-			if img.load_png_from_buffer(FileAccess.get_file_as_bytes(s.own.picture)) == OK:
-				img.generate_mipmaps()
-				made[k] = ImageTexture.create_from_image(img)
 		if not made.has(k) and not todo.any(func(e: Array) -> bool: return e[0] == k):
 			todo.append([k, s.own])
 		return made.get(k)
+
+	# One in a frame. All of them at once, while the game is still loading its own things, was too much for some computers.
+	static func from_file(it: Dictionary) -> Texture2D:
+		if not it.has("picture") or not FileAccess.file_exists(it.picture):
+			return null
+		var img := Image.new()
+		if img.load_png_from_buffer(FileAccess.get_file_as_bytes(it.picture)) != OK:
+			return null
+		img.generate_mipmaps()
+		return ImageTexture.create_from_image(img)
 
 	func _process(_dt: float) -> void:
 		if busy or todo.is_empty() or DisplayServer.get_name() == "headless":
 			return
 		busy = true
 		var e: Array = todo.pop_front()
-		var t := await _picture(e[1])
+		if made.has(e[0]):
+			icon_ready.emit(e[0], made[e[0]])
+			busy = false
+			return
+		var t: Texture2D = from_file(e[1])
+		if t == null:
+			t = await _picture(e[1])
 		if t:
 			made[e[0]] = t
 			icon_ready.emit(e[0], t)

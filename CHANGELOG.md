@@ -108,6 +108,8 @@
 - New: an SUV, a big square one from the nineties. V8, four driven wheels, seven seats, a tailgate that opens upwards and a ball for a trailer. Light bars and police paint fit it too.
 - VR: the two black boxes in front of your eyes are gone. You can bend over a table without your body walking along. The pointer has a dot on the exact spot, stays put while you pull the trigger, and can be tilted up or down in the settings. Things you pick up slide into your hand instead of jumping, and long tools like the shovel stay in it.
 - If the game stops while the Glovebox menu is opening, the menu opens without pictures the next time, and the log says where it happened.
+- New: maps, on a tab of their own in the Glovebox menu. Press Go and you're there, with your car, its trailer and everyone in it. They're part of the same world, so everybody in the game sees them. The first one is a drift track with curbs, tire walls, pits, stands and floodlights. There's a switch for slippery roads there.
+- The menu's pictures load bit by bit now instead of all at once when you open it. It could crash the game right after starting or joining.
 
 ## 1.8, December 29, 2026
 
