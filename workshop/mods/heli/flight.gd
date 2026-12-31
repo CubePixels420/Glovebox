@@ -149,6 +149,9 @@ func _fly(dt: float) -> void:
 	if _held():
 		_plunge(dt, v)
 		return
+	if bool(heli.call("acro")):
+		_free(dt, v, r)
+		return
 	var hold := smoothstep(0.35, 0.8, r)                    # how much the rotor does for him
 	var pilot: bool = heli.call("driver") != null
 	var stick: Vector2 = heli.get("stick") if pilot else Vector2.ZERO
@@ -242,6 +245,27 @@ func _hill(v: Vector3) -> float:
 			out = maxf(out, (y + 4.0 + minf(fast * 0.1, 5.0) - heli.global_position.y) / t)
 	_steep = clampf((out - CLIMB) / CLIMB, 0.0, 1.0)
 	return minf(out, CLIMB) if out > 0.0 else -INF
+
+# The gyro is off: the stick says how fast it turns and not how far, so it stays how it is when you let go. The rotor pulls to where
+# its roof points, as hard as Space and Ctrl say, and with neither just enough to carry it when it's upright.
+func _free(dt: float, v: Vector3, r: float) -> void:
+	var stick: Vector2 = heli.get("stick")
+	var lift: float = heli.get("collective")
+	var hold := smoothstep(0.35, 0.8, r)
+	var b := heli.global_basis.orthonormalized()
+	var spin := b * Vector3(stick.y * 1.9, -stick.x * 1.5, -float(heli.get("bank")) * 2.6)
+	heli.angular_velocity = heli.angular_velocity.lerp(spin, (1.0 - exp(-dt * 8.0)) * hold)
+	var pull := G * (1.0 + (0.95 * lift if lift > 0.0 else 0.9 * lift)) * smoothstep(0.1, 0.75, r) * (1.0 - 0.45 * float(heli.get("hurt")))
+	var k := G * tan(NOSE) / (FAST * FAST)
+	heli.sleeping = false
+	heli.apply_central_force((b.y * pull - v * v.length() * k - v * 0.04) * heli.mass)
+	_yaw = 0.0
+	_az = 0.0
+	_hold = NAN
+	_pitch = _nose()
+	_roll = _lean()
+	_pitch_v = 0.0
+	_roll_v = 0.0
 
 # With the rotor stopped there's nothing: no lift, and nothing that keeps it upright. The heavy nose goes down first.
 func _plunge(dt: float, v: Vector3) -> void:

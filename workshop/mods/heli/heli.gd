@@ -15,6 +15,8 @@ const KILOS := 1300.0
 const TANK := 120.0          # litres
 const FIRST := 45.0          # in the tank of a new one
 const DOWN := &"crouch"      # the key you crouch with on foot. Up is the handbrake key of the cars
+const ROLL_LEFT := &"heli_roll_left"
+const ROLL_RIGHT := &"heli_roll_right"
 const EYES := Vector3(0.0, 0.70, 0.04)      # over the hips
 
 static var _shell: PackedScene
@@ -33,6 +35,8 @@ var hurt := 0.0              # 0 to 1
 var broken := false          # the rotor hit something
 var landed := true
 var brake := false           # the red lever over the seats: the rotor stops dead, in the air too, and then it falls
+var gyro := true             # the switch over the seats. Off, nothing levels it: it stays how you tilt it, and it can roll over
+var bank := 0.0              # to the right, with the arrow keys, only without the gyro
 var adrift := false          # its pilot jumped out while it was flying
 var _pilot: Variant
 var asks := false            # somebody works the controls all the same
@@ -76,6 +80,10 @@ func _ready() -> void:
 	cargo_zones = [AABB(Vector3(-0.80, 0.55, -2.65), Vector3(1.60, 1.35, 2.55))]
 	if _bay.size != Vector3.ZERO:
 		cargo_zones.append(_bay)
+	InputSetup.add_action(ROLL_LEFT, [InputSetup.key(KEY_LEFT)])
+	InputSetup.add_action(ROLL_RIGHT, [InputSetup.key(KEY_RIGHT)])
+	InputSetup.set_label(ROLL_LEFT, "Roll left (gyro off)")
+	InputSetup.set_label(ROLL_RIGHT, "Roll right (gyro off)")
 	hint = Hint.new()
 	hint.name = "Keys"
 	hint.set("heli", self)
@@ -374,6 +382,7 @@ func _read_driver() -> void:
 	handbrake_on = landed
 	if _remote:
 		return
+	bank = 0.0
 	var turn := 0.0
 	var nose := 0.0
 	var lift := 0.0
@@ -392,6 +401,11 @@ func _read_driver() -> void:
 				var t := Input.get_axis(STEER_LEFT, STEER_RIGHT)
 				var n := Input.get_axis(action_throttle, action_brake)
 				var up := Input.get_axis(DOWN, HANDBRAKE) if InputMap.has_action(DOWN) else Input.get_action_strength(HANDBRAKE)
+				if acro():
+					bank = Input.get_axis(ROLL_LEFT, ROLL_RIGHT)
+					if bank != 0.0:      # the arrows steer as well, but not now
+						t = _keys(STEER_RIGHT) - _keys(STEER_LEFT)
+						turn = 0.0
 				turn = t if absf(t) > absf(turn) else turn
 				nose = n if absf(n) > absf(nose) else nose
 				lift = up if absf(up) > absf(lift) else lift
@@ -404,6 +418,7 @@ func _read_driver() -> void:
 			turn = 0.0
 			nose = 0.0
 			lift = 0.0
+			bank = 0.0
 		if (lift > 0.1 or nose < -0.1) and not engine_on and not starter and not broken and _can_run() and has_power() and not _auto_start:
 			_auto_start = true
 			ignition = true
@@ -415,6 +430,20 @@ func _read_driver() -> void:
 		_set_horn(horn_button)
 	stick = Vector2(clampf(turn, -1.0, 1.0), clampf(nose, -1.0, 1.0))
 	collective = clampf(lift, -1.0, 1.0)
+
+# Without the gyro, and with somebody at the stick who wants it that way. The driver bot always flies with it.
+func acro() -> bool:
+	var d: Variant = driver()
+	return not gyro and d != null and (d as Node).is_in_group(&"player")
+
+# One of the steering keys apart from the arrows.
+static func _keys(action: StringName) -> float:
+	for e: InputEvent in InputMap.action_get_events(action):
+		if e is InputEventKey:
+			var k := (e as InputEventKey).physical_keycode if (e as InputEventKey).physical_keycode != 0 else (e as InputEventKey).keycode
+			if k != KEY_LEFT and k != KEY_RIGHT and Input.is_physical_key_pressed(k):
+				return 1.0
+	return 0.0
 
 # ---------- the engine ----------
 
