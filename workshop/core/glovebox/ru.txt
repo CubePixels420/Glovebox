@@ -825,3 +825,6 @@ Slow down, that's too many at once.	Помедленнее, это слишко�
 Extra gear	Дополнительная передача
 One more gear on top for every car, bus and motorbike: calmer revs when you cruise and about 15 % more top speed. The automatic uses it by itself.	Ещё одна высшая передача для каждой машины, автобуса и мотоцикла: спокойнее обороты на трассе и примерно на 15 % выше максимальная скорость. Автомат включает её сам.
 The starter car keeps its four gears.	У стартовой машины остаются четыре передачи.
+Count me as a player	Считать меня игроком
+Glovebox counts how many people use it. Once a day it sends a scrambled code of your Steam account and nothing else. Off: it sends nothing.	Glovebox считает, сколько людей им пользуется. Раз в день он отправляет зашифрованный код твоего аккаунта Steam и больше ничего. Выключено: не отправляет ничего.
+Glovebox counts its players with a scrambled code. You can switch that off in its settings.	Glovebox считает своих игроков по зашифрованному коду. Это можно выключить в его настройках.

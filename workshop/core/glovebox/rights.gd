@@ -269,7 +269,7 @@ func _process(dt: float) -> void:
 func _watch() -> void:
 	for p: int in (_net().get("players") as Dictionary):
 		var who: Variant = _net().call("player_node", p) if p != 1 else null
-		if not is_instance_valid(who) or lets(p, "fly") or int(who.get("mode")) != CharacterController.Mode.NOCLIP:
+		if not is_instance_valid(who) or lets(p, "fly") or int(who.get("mode")) != CharacterController.Mode.NOCLIP and not _hovers(p, who):
 			_fly.erase(p)
 			if p != 1 and is_instance_valid(who) and who is Node3D and not _fetching.has(p) and int(who.get("mode")) == CharacterController.Mode.WALK and _on_ground(who):
 				_stood[p] = [FloatingOrigin.to_world_of(who, who.global_position), who.global_rotation.y]
@@ -277,7 +277,13 @@ func _watch() -> void:
 		var was: float = _fly.get(p, 0.0)
 		_fly[p] = was + 0.25
 		if back:
-			if was >= 0.25 and not _fetching.has(p) and _stood.has(p):
+			if was >= 0.25 and not _fetching.has(p):
+				if not _stood.has(p):        # never seen on the ground: next to the host then
+					var me := _net().call("player_node", 1) as Node3D
+					if me == null:
+						continue
+					_stood[p] = [FloatingOrigin.to_world_of(me, me.global_position + me.global_basis.x * 2.0), me.global_rotation.y]
+				_air.erase(p)
 				_put_back(p)
 			continue
 		if was < 2.0 and was + 0.25 >= 2.0:
@@ -287,6 +293,34 @@ func _watch() -> void:
 				_net().call("kick", p, "Flying isn't allowed in this game.")
 			else:
 				_toast("%s is flying. You can kick them on Glovebox > Players." % n)
+
+# Some fly while their game says they walk. High over the land, with nothing under him, getting somewhere and not coming down: that's flying.
+# Whoever falls, was thrown, or stands on a car or a building isn't. Standing on something he carries is.
+const HIGH := 12.0           # metres over the land. Far from the host his game doesn't know every bridge and roof
+const LONG := 4.0            # seconds
+var _air := {}               # player: [since when, where]
+func _hovers(p: int, who: Node3D) -> bool:
+	if int(who.get("mode")) != CharacterController.Mode.WALK or is_instance_valid(who.get("seat")) or is_instance_valid(who.get("_ride")) or _fetching.has(p):
+		_air.erase(p)
+		return false
+	var land := get_tree().get_first_node_in_group(&"alapok_terrain")
+	var over := who.global_position.y - float(land.call("height_at", who.global_position)) if land and land.has_method("height_at") else 0.0
+	var at := FloatingOrigin.to_world_of(who, who.global_position)
+	var rose: bool = not _stood.has(p) or at.y - (_stood[p][0] as Vector3).y > 6.0
+	if is_nan(over) or over < HIGH or not rose and over < 60.0:
+		_air.erase(p)
+		return false
+	var q := PhysicsRayQueryParameters3D.create(who.global_position + Vector3.UP * 0.3, who.global_position + Vector3.DOWN * 5.0, Layers.WORLD | Layers.VEHICLES)
+	if who is CollisionObject3D:
+		q.exclude = [(who as CollisionObject3D).get_rid()]
+	if not who.get_world_3d().direct_space_state.intersect_ray(q).is_empty():
+		_air.erase(p)
+		return false
+	var now := Time.get_ticks_msec() / 1000.0
+	if not _air.has(p) or (_air[p][1] as Vector3).y - at.y > 6.0:          # on his way down: from the start
+		_air[p] = [now, at]
+		return false
+	return now - float(_air[p][0]) > LONG and (_air[p][1] as Vector3).distance_to(at) > 8.0
 
 func _on_ground(who: Node3D) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(who.global_position + Vector3.UP * 0.3, who.global_position + Vector3.DOWN * 0.6, Layers.WORLD | Layers.VEHICLES)
@@ -305,9 +339,12 @@ func _put_back(p: int) -> void:
 	var at: Array = _stood[p]
 	var bike: Variant = net.call("spawn", BIKE, Transform3D(Basis(Vector3.UP, float(at[1])), FloatingOrigin.to_local_of(self, at[0]) + Vector3.UP * 0.4), 1, {})
 	if bike is RigidBody3D and bike.has_method("server_set_seat"):
+		bike.freeze = true           # far from the host there may be no ground here
 		if not _told.has("fly%d" % p):
 			_told["fly%d" % p] = true
 			_toast("%s tried to fly and was put back." % name_of(p))
+			var f: Variant = net.call("player_node", p)
+			glovebox.say("%s was flying (%s) and was put back." % [name_of(p), "the game's own flying" if is_instance_valid(f) and int(f.get("mode")) == CharacterController.Mode.NOCLIP else "while his game says he walks"])
 		await get_tree().create_timer(0.7).timeout      # so his game has it too
 		var who: Variant = net.call("player_node", p) if online() else null
 		if is_instance_valid(bike) and is_instance_valid(who):
