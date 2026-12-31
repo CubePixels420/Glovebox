@@ -11,8 +11,6 @@ const RAIL := 0.40           # up to here it's solid
 const LOW := -0.15
 const PIPE := 0.012
 const HATCH := Rect2(-0.15, 0.48, 0.30, 0.22)   # the little window in the middle
-const HOLD := 5.0            # seconds of holding the key when nobody's there to open
-const HELP := 80.0           # metres; whoever is further away than that is no help
 const AJAR := 0.05
 const DOORS: Array[StringName] = [&"Rrdoor", &"Rldoor"]
 # The inside of this car, right behind its front seats: how far the partition goes to the side, and how high there.
@@ -23,7 +21,6 @@ var car: Node3D
 var badge: Node3D            # livery.gd
 var vehicle: Node:           # what the player ends up aiming at: the bolt
 	get: return self
-var held_for := 0.0          # how long he's been holding the key
 
 var _latches: Array = []     # { door, node, bolt }
 var _at: Dictionary = {}
@@ -32,7 +29,6 @@ var _wall: CollisionShape3D
 var _heads: Array = []       # [seat, head_min, head_max] as they were
 var _t := 0.0
 var _down := 0.0             # seconds on its roof or its side
-var _holding := false
 var _rattled := 0
 var _shown := -1.0
 
@@ -218,17 +214,6 @@ func _wrecked() -> bool:
 func stuck(who: Node) -> bool:
 	return bolted() and in_back(who) and not _open() and not _wrecked()
 
-# Is there anybody who could come and open the door?
-func _alone(me: Node3D) -> bool:
-	var net := get_node_or_null(^"/root/Net")
-	if net == null or not bool(net.call("is_online")):
-		return true
-	for peer: Variant in (net.get("players") as Dictionary):
-		var p := net.call("player_node", int(peer)) as Node3D
-		if p != null and p != me and p.is_inside_tree() and p.global_position.distance_to(me.global_position) < HELP:
-			return false
-	return true
-
 func _me() -> Node3D:
 	for p: Node in get_tree().get_nodes_in_group(&"player"):
 		if p is Node3D and p.get("remote") != true:
@@ -252,10 +237,8 @@ func _input(e: InputEvent) -> void:
 	var it := _hands(me)
 	var on: Variant = it.get("target") if it else null
 	if is_same(on, _says):
-		_holding = true
 		return
 	if (on == null or is_same(on, it.get("held")) or bool(it.call("exit_first"))) and bool(car.call("exit_looking", me)):
-		_holding = true
 		rattle(car.to_global(Vector3(signf(car.to_local(me.global_position).x) * 0.7, 0.4, 0.6)))
 		get_viewport().set_input_as_handled()
 
@@ -266,24 +249,7 @@ func rattle(at: Vector3) -> void:
 	_noise(self, 1.5, RATTLE, -14.0, at)
 	var me := _me()
 	if me and stuck(me):
-		var text := "The back doors only open from outside."
-		if _alone(me):
-			text = str((load("res://addons/tld_items/tld_controls.gd") as GDScript).call("words", tr("Nobody is here to let you out. Hold {interact} for 5 seconds to get out.")))
-		get_node(^"/root/Core").call("toast", text)
-
-func _wait_for_it(dt: float) -> void:
-	if not _holding:
-		return
-	var me := _me()
-	if me == null or not Input.is_action_pressed(car.get("action_exit")) or not stuck(me):
-		_holding = false
-		held_for = 0.0
-		return
-	held_for = held_for + dt if _alone(me) else 0.0
-	if held_for >= HOLD:
-		_holding = false
-		held_for = 0.0
-		car.call("request_seat", me, -1)
+		get_node(^"/root/Core").call("toast", "The back doors only open from outside.")
 
 # ---------- hands don't go through it ----------
 
@@ -291,7 +257,6 @@ func _physics_process(dt: float) -> void:
 	if badge.get("on") != true:
 		return
 	_down = _down + dt if car.global_basis.y.normalized().y < 0.35 else 0.0
-	_wait_for_it(dt)
 	var me := _me()
 	if me == null or me.global_position.distance_to(car.global_position) > 6.0:
 		return

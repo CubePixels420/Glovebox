@@ -26,6 +26,7 @@
 - Radio knobs work in the Peel P50 and the Targonca now. Before, you could only take the radio out.
 - Interiors 2.1: a radio you put in the Targonca isn't invisible anymore.
 - Car speakers 1.1: single speakers play anywhere in a car now, also when they just lie there, and F puts one in the trunk.
+- Police 1.7: holding E for 5 seconds in the back of a police car doesn't let you out anymore, also when nobody is near. Somebody has to open it from outside.
 
 ## 1.8, December 29, 2026
 
