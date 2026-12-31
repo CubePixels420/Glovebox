@@ -211,14 +211,15 @@ file	hornet-spray	mod.txt	bb11d01b98abb4500dfdde6bbb1701e03830ca8acb7286c1ab6c8c
 mod	hose-mod	1.17	Hose Mod	CubePixels420 with Codex	Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
 file	hose-mod	mod.gd	ea32949248e62e86459138bc0a403a43246abfe01c840b491b3b932c48a24885	17717
 file	hose-mod	mod.txt	e1ce83aa043f3537fc4e105c71ed4d8f561dbbbba7cc465f256f35f93156e41b	197
-mod	interiors	2.1	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	2.2	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
 file	interiors	lamp.gd	a68e77eb160f2ca2ee3fc6ef2f5956636d4aeed97a5677f2e78e89bfd3f01da6	5066
 file	interiors	loads.gd	a2136ed0a6476d6f8fead9d2edae583b567d7ca5c610c1b65fbe7cca4b863727	1696
 file	interiors	mod.gd	888b47682d07c0c07a35f86bd5a93bb079048fa0e7f17cac72b3efdf9b4a6e82	2874
-file	interiors	mod.txt	612cfd26735f15108d13db2ccf5c9f8f9fd6513b456a2403280629e47840f6b4	162
-file	interiors	parts.gd	023277985dccf84279ccce0e46c692c086f0c65862eb88db1810211ae1e282b8	16803
+file	interiors	mod.txt	9e0520f99a4dfa687e9ee6ac5508a6230e1ec61bbaf116b7afe9f5c91397e595	162
+file	interiors	parts.gd	28b7a44951d76dd89e194e4fe495948b67d38bc36aebb8b3b958c8d6115a99c6	17094
+file	interiors	sill.gd	10caa10e1512665c2a20f960ff05f1f72f7612db5dfa0ed4c1cbf7bdd19474a9	1971
 file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec652442533ec55d	1646
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
@@ -265,12 +266,12 @@ file	nos	rig.gd	88ca2e35f461ca87f564c6e68466b914bbe7d280cf194761759860d70508b142
 file	nos	tank.gd	7e6a5bb61e1d4aabd3692d239232911574d23498203300f72f7e4924d27378ce	5376
 file	nos	tank.glb	b5d325dca606c007e5019fd4b5d1f23ce5904f080e57c1169312603a067cf37b	106556
 file	nos	tank.png	3596351230151412fc2e5f22d4f13a0474834e1b6225580e246c14025220a7df	44249
-mod	peel	1.5	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
-file	peel	body.gd	c6e8bb5c1681a7aeda5c554f0fdf560bfde8ad4277a973bcf759f4b3a4bdfb41	6178
+mod	peel	1.6	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
+file	peel	body.gd	98732dec78b1f9d94e3208ae03e060d47c83ce6e831fe2698e91e34ae693c355	7902
 file	peel	car.gd	b1df27e96699b30508dff7d975e344ab38589088da54a221c6e620e4ba9101ab	15059
 file	peel	dial.png	7b4d83edc2033769c1841263e1771a161e3f928baec6ba3417035658107ace7f	14442
 file	peel	mod.gd	33cb00e9513ca6b7b60656855e4a5c9f231ec6c0242e6b9d7f3873c35dacc9b5	694
-file	peel	mod.txt	671191a14ce3b5be0dc60e2ff7a1a548626cb1fe802dd20a2b40f9672c55e50a	284
+file	peel	mod.txt	e75659e88f5bd485444f38b020d7abc8b4d8b68624190ab36a5332ac6ec43fd3	284
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
@@ -480,6 +481,7 @@ change	1.9.1, December 30, 2026	Fast parts 3.3: superchargers, turbos, NOS and o
 change	1.9.1, December 30, 2026	Police 1.9: a police car's windows take five shots. The first one cracks them, and no bullet gets through until the fifth breaks them.
 change	1.9.1, December 30, 2026	Loose guns 1.11: fixed: bullets through a car window went past players in that car. They hit now.
 change	1.9.1, December 30, 2026	People who fly while their game says they walk get put back too. People without Glovebox get the link after 15 seconds instead of 30.
+change	1.9.1, December 30, 2026	The Peel P50 has a window crank on its door. Hold it and move the mouse, or scroll, and the window winds down into the door.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

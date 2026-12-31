@@ -4,6 +4,7 @@ extends RefCounted
 const OPENING := preload("res://addons/alapok_vehicle/vehicle_opening.gd")
 const WINDER := preload("winder.gd")
 const STORE := preload("store.gd")
+const EDGE := preload("sill.gd")
 const TURNS := TAU * 3.0
 const MOUNT := preload("res://addons/alapok_vehicle/vehicle_mount.gd")
 const CLICK := "res://assets/items/cars/_shared/loff02.ogg"
@@ -249,7 +250,9 @@ static func _lid_switch(car: Node3D, m: VehicleMount) -> int:
 
 static func _mat_file(m: MeshInstance3D) -> String:
 	var x := m.get_active_material(0)
-	return x.resource_path.get_file() if x else ""
+	if x == null:
+		return ""
+	return x.resource_path.get_file() if x.resource_path != "" else x.resource_name.trim_prefix("p_")
 
 static func _named(n: Node, names: Array) -> Node3D:
 	if n:
@@ -308,7 +311,7 @@ static func _windows(car: Node3D, body: Node3D) -> int:
 		for s: Array in small:
 			if (s[1] as AABB).get_center().distance_to(at) < 0.12:
 				turning.append(s[0])
-		_make(car, o, pane, _rims_of(pane, rims), _down(car, o, pane), at, turning, "Spot_glovebox_window_" + id, false)
+		_make(car, o, pane, _rims_of(pane, rims), _down(car, o, pane), at, turning, "Spot_glovebox_window_" + id, false, float(src.get_meta(EDGE.SILL, NAN)) if src else NAN)
 		n += 1
 	return n
 
@@ -371,7 +374,7 @@ static func _down(_car: Node3D, o: VehicleOpening, p: Dictionary) -> Vector3:
 	var h := maxf(hi - lo, 0.1)
 	return o.base.basis.inverse() * Vector3(- (xy / maxf(yy, 0.0001)) * h, - h, 0.0)
 
-static func _make(car: Node3D, o: VehicleOpening, p: Dictionary, rims: Array, move: Vector3, at: Vector3, turning: Array, nm: String, slides: bool) -> void:
+static func _make(car: Node3D, o: VehicleOpening, p: Dictionary, rims: Array, move: Vector3, at: Vector3, turning: Array, nm: String, slides: bool, sill := NAN) -> void:
 	var glass := []
 	for m: MeshInstance3D in p.list + rims:
 		glass.append([m, m.transform.origin])
@@ -400,6 +403,7 @@ static func _make(car: Node3D, o: VehicleOpening, p: Dictionary, rims: Array, mo
 		var c: Vector3 = (w[1] as Transform3D) * (w[0] as MeshInstance3D).get_aabb().get_center() - at
 		if c.length() > grip.length():
 			grip = c * 1.4
+	var cut := EDGE.cut(o.base, sill, glass) if not is_nan(sill) else Callable()
 	var pose := func(t: float) -> void:
 		st.t = t
 		for g: Array in glass:
@@ -409,6 +413,8 @@ static func _make(car: Node3D, o: VehicleOpening, p: Dictionary, rims: Array, mo
 		for w: Array in wind:
 			if is_instance_valid(w[0]):
 				(w[0] as Node3D).transform = Transform3D(Basis(), at) * Transform3D(turn, Vector3.ZERO) * Transform3D(Basis(), - at) * (w[1] as Transform3D)
+		if cut.is_valid():
+			cut.call(t)
 		if slides:
 			return
 		# Fully down, the glass is inside the door, so it isn't drawn.
