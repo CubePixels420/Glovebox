@@ -6,6 +6,8 @@ extends Node
 const KNOWN := ["g920", "g923", "g29", "g27", "g25", "driving force", "wheel", "thrustmaster", "t300", "t150", "t248", "tmx", "fanatec", "moza", "hori racing"]
 const CLUTCH := &"car_clutch"
 const NOBODY := 30           # a gamepad nobody has
+const LINK := 29             # the wheel that comes through the Glovebox app, because that one pushes back. The game takes it for one more gamepad
+const Feel := preload("feel.gd")
 const Setup := preload("setup.gd")
 
 var glovebox: Node
@@ -21,10 +23,19 @@ var _moved := {}             # [action, event]: the device it had
 var _gas := 0.0
 var _brake := 0.0
 var _setup: CanvasLayer
+var _link: Node
+var _feel: Node
+var _pressed := 0
+var _cross := -1
+var _greeted := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_mine = _drive
+	_feel = Feel.new()
+	_feel.name = "Feel"
+	_feel.set("mod", self)
+	add_child(_feel)
 	Input.joy_connection_changed.connect(func(d: int, there: bool) -> void:
 		if not there:
 			seen.erase(d)
@@ -33,6 +44,8 @@ func _ready() -> void:
 		on = v
 		_t = 0.0)
 	glovebox.add_slider("wheel_turn", "Steering wheel: how far to turn it", "In degrees, from all the way left to all the way right. A lower number turns the car more with less turning.", 180.0, 900.0, 30.0, 540.0, func(v: float) -> void: turn = v)
+	glovebox.add_slider("wheel_force", "Steering wheel: how hard it pushes back", "In percent. Force feedback needs Glovebox 1.9.2 or newer: start the game with Play in Glovebox and leave it open.", 0.0, 100.0, 5.0, 60.0, func(v: float) -> void: _feel.set("strength", v / 100.0))
+	glovebox.add_switch("wheel_flip", "Steering wheel: push the other way", "If it pulls you into a bend instead of out of it, turn this on.", false, func(v: bool) -> void: _feel.set("flip", v))
 	glovebox.add_tool("Set up a steering wheel", _start_setup, "Takes a minute: turn the wheel left and right and press each pedal once, and it knows which is which.")
 
 func _start_setup() -> void:
@@ -51,7 +64,7 @@ func learned(l: Dictionary) -> void:
 	glovebox.kept("wheel/layout", "")
 	glovebox.kept("wheel/name", "")
 	glovebox.keep("wheel/layout", JSON.stringify(l))
-	glovebox.keep("wheel/name", Input.get_joy_name(int(l.device)))
+	glovebox.keep("wheel/name", _tag(int(l.device)))
 	_t = 0.0
 
 func _input(e: InputEvent) -> void:
@@ -61,7 +74,17 @@ func _input(e: InputEvent) -> void:
 			seen[m.device] = {}
 		seen[m.device][int(m.axis)] = m.axis_value
 
+# Every wheel has a name, the one from the app too.
+func name_of(d: int) -> String:
+	return str(_link.get("wheel")) if d == LINK and _link else Input.get_joy_name(d)
+
+# What it was set up as. Through the app the pedals come in another order than straight from Windows.
+func _tag(d: int) -> String:
+	return ("app: " if d == LINK else "") + name_of(d)
+
 static func is_wheel(d: int) -> bool:
+	if d == LINK:
+		return true
 	var n := Input.get_joy_name(d).to_lower()
 	if KNOWN.any(func(k: String) -> bool: return n.contains(k)):
 		return true
@@ -69,6 +92,7 @@ static func is_wheel(d: int) -> bool:
 	return int(str(i.get("vendor_id", "0"))) == 0x046d and int(str(i.get("product_id", "0"))) in [0xc24f, 0xc260, 0xc261, 0xc262, 0xc266, 0xc267, 0xc26d, 0xc26e, 0xc29b, 0xc299]
 
 func _process(dt: float) -> void:
+	_from_app()
 	_t -= dt
 	if _t <= 0.0:
 		_t = 1.5
@@ -83,16 +107,23 @@ func _process(dt: float) -> void:
 
 # Which wheel is there, and is everything still the way it has to be?
 func _look() -> void:
+	if _link == null:
+		_link = get_node_or_null(^"/root/Glovebox/AppLink")
+		_feel.set("link", _link)
+	if _link:
+		_link.set("want", on)
 	var there := Input.get_connected_joypads()
+	if _link and _link.call("alive"):
+		there.push_front(LINK)
 	if not on:
 		_give_back()
 		layout = {}
-	elif layout.is_empty() or not int(layout.device) in there and not seen.has(int(layout.device)):
+	elif layout.is_empty() or not int(layout.device) in there and (int(layout.device) == LINK or not seen.has(int(layout.device))) or int(layout.device) != LINK and LINK in there:
 		layout = {}
 		for d in there:
-			if is_wheel(d) or Input.get_joy_name(d) == str(glovebox.kept("wheel/name", "")) and str(glovebox.kept("wheel/name", "")) != "":
+			if is_wheel(d) or _tag(d) == str(glovebox.kept("wheel/name", "")) and str(glovebox.kept("wheel/name", "")) != "":
 				layout = _known(d)
-				glovebox.say("[Wheel] Found %s." % Input.get_joy_name(d))
+				glovebox.say("[Wheel] Found %s." % name_of(d))
 				break
 	if layout.is_empty():
 		_give_back()
@@ -104,11 +135,13 @@ func _look() -> void:
 		Vehicle.driver_extra = _mine
 
 func _known(d: int) -> Dictionary:
-	if str(glovebox.kept("wheel/name", "")) == Input.get_joy_name(d):
+	if str(glovebox.kept("wheel/name", "")) == _tag(d):
 		var l: Variant = JSON.parse_string(str(glovebox.kept("wheel/layout", "")))
 		if l is Dictionary and l.has("steer") and l.has("gas") and l.has("brake"):
 			l["device"] = d
 			return l
+	if d == LINK:                    # in the order Windows has them
+		return { device = d, steer = [0, -1.0, 1.0], gas = [1, 1.0, -1.0], brake = [5, 1.0, -1.0], clutch = [6, 1.0, -1.0] }
 	if Input.is_joy_known(d):        # it comes as a gamepad: the pedals are its triggers
 		return { device = d, steer = [JOY_AXIS_LEFT_X, -1.0, 1.0], gas = [JOY_AXIS_TRIGGER_RIGHT, 0.0, 1.0], brake = [JOY_AXIS_TRIGGER_LEFT, 0.0, 1.0] }
 	return { device = d, steer = [0, -1.0, 1.0], gas = [1, 1.0, -1.0], brake = [2, 1.0, -1.0], clutch = [3, 1.0, -1.0] }
@@ -146,15 +179,65 @@ func pedal(n: String) -> float:
 	var k := clampf(inverse_lerp(float(p[1]), float(p[2]), v), 0.0, 1.0)
 	return clampf((k - 0.04) / 0.92, 0.0, 1.0)
 
+# What the app says goes to the game as if a gamepad had said it, so the buttons can be chosen in the controls.
+func _from_app() -> void:
+	if _link == null or not _link.call("alive"):
+		if _pressed != 0:
+			_buttons(0, -1)
+		return
+	if not seen.has(LINK):
+		seen[LINK] = {}
+		_t = 0.0
+	if not _greeted:
+		_greeted = true
+		Core.toast(tr("%s: force feedback is on.") % name_of(LINK))
+	var a: Array = _link.get("axes")
+	for i in a.size():
+		if absf(float(a[i]) - float((seen[LINK] as Dictionary).get(i, 9.0))) > 0.0001:
+			var e := InputEventJoypadMotion.new()
+			e.device = LINK
+			e.axis = i as JoyAxis
+			e.axis_value = a[i]
+			seen[LINK][i] = a[i]
+			if is_instance_valid(_setup):
+				Input.parse_input_event(e)
+	_buttons(int(_link.get("buttons")), int(_link.get("pov")))
+
+func _buttons(now: int, pov: int) -> void:
+	# The little cross counts as four more, the ones every gamepad has for it.
+	for q: Array in [[11, 0], [14, 90], [12, 180], [13, 270]]:
+		var down := pov >= 0 and absi(wrapi(pov - int(q[1]), -180, 180)) < 60
+		var was := _cross >= 0 and absi(wrapi(_cross - int(q[1]), -180, 180)) < 60
+		if down != was:
+			_button(q[0], down)
+	_cross = pov
+	for i in 32:
+		if (now ^ _pressed) >> i & 1:
+			_button(i if i < 11 else i + 10, now >> i & 1 == 1)
+	_pressed = now
+
+func _button(i: int, down: bool) -> void:
+	var e := InputEventJoypadButton.new()
+	e.device = LINK
+	e.button_index = i as JoyButton
+	e.pressed = down
+	Input.parse_input_event(e)
+
 # -1 all the way to the left, 1 to the right.
 func steering() -> float:
+	return clampf(turned(), -1.0, 1.0)
+
+# The same, and it goes on when you turn it further than the car's wheels go.
+func turned() -> float:
+	if layout.is_empty():
+		return 0.0
 	var s: Variant = layout.get("steer")
 	if not s is Array or (s as Array).size() < 3:
 		return 0.0
 	var v := axis(int(s[0]))
 	if is_nan(v):
 		return 0.0
-	return clampf((inverse_lerp(float(s[1]), float(s[2]), v) * 2.0 - 1.0) * 900.0 / maxf(turn, 90.0), -1.0, 1.0)
+	return (inverse_lerp(float(s[1]), float(s[2]), v) * 2.0 - 1.0) * 900.0 / maxf(turn, 90.0)
 
 func _drive(car: Object, steer: float, gas: float, brake: float) -> Array:
 	if not on or layout.is_empty() or is_instance_valid(_setup):

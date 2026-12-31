@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "1.8.45"
+const VERSION := "1.8.46"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -37,14 +37,14 @@ func _ready() -> void:
 		n.set("glovebox", self)
 		add_child(n)
 	_mods()
-	for part: String in ["rights.gd", "menu.gd", "steady.gd", "feet.gd", "share.gd", "lend.gd", "tags.gd", "hold.gd", "keep.gd", "count.gd"]:
+	for part: String in ["rights.gd", "menu.gd", "steady.gd", "feet.gd", "share.gd", "lend.gd", "tags.gd", "hold.gd", "keep.gd", "count.gd", "applink.gd"]:
 		var scr := load(home.path_join(part)) as GDScript
 		if scr and scr.can_instantiate():
 			var n: Node = scr.new()
 			n.set("glovebox", self)
 			if part == "menu.gd":
 				n.set("rights", get_node_or_null(^"Rights"))
-			n.name = { "menu.gd": "ModMenu", "steady.gd": "Steady", "feet.gd": "Feet", "share.gd": "Share", "rights.gd": "Rights", "lend.gd": "Lend", "tags.gd": "Tags", "hold.gd": "Hold", "keep.gd": "Keep", "count.gd": "Count" }[part]
+			n.name = { "menu.gd": "ModMenu", "steady.gd": "Steady", "feet.gd": "Feet", "share.gd": "Share", "rights.gd": "Rights", "lend.gd": "Lend", "tags.gd": "Tags", "hold.gd": "Hold", "keep.gd": "Keep", "count.gd": "Count", "applink.gd": "AppLink" }[part]
 			add_child(n)
 		else:
 			say("%s didn't load. Everything else still works." % part)
