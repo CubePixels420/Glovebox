@@ -47,6 +47,8 @@ class Press extends Node3D:
 	func can_interact(_by: Node) -> bool:
 		return true
 	func get_interact_text() -> String:
+		if what == "gyro":
+			return tr("Gyro off") if lights.heli.get("gyro") == true else tr("Gyro on")
 		if what == "brake":
 			return tr("Let the brake go") if lights.heli.get("brake") == true else tr("Rotor brake")
 		return tr("Cabin light") if what == "cabin" else tr("Searchlight")
@@ -67,6 +69,7 @@ func _ready() -> void:
 	_switch("Switch_Cabin", "cabin", Vector3.INF)
 	_switch("Switch_Search", "search", Vector3.INF)
 	_switch("Lever_Brake", "brake", Vector3.INF)
+	_switch("Switch_Gyro", "gyro", Vector3.INF)
 	_lever = _piece("Lever_Brake")
 	_lever_was = _lever.transform if _lever else Transform3D()
 	# The one on top doesn't reach far: without shadows it would shine through the roof.
@@ -208,6 +211,10 @@ func press(what: String) -> void:
 	if what == "cabin":
 		_claim()
 		cabin = not cabin
+	elif what == "gyro":
+		_claim()
+		heli.set("gyro", heli.get("gyro") != true)
+		_hint("Gyro on: it levels out by itself again." if heli.get("gyro") == true else "Gyro off! It stays how you tilt it. {vehicle_throttle} {vehicle_brake} tilt, {heli_roll_left} {heli_roll_right} roll, {vehicle_steer_left} {vehicle_steer_right} turn. It can roll over.")
 	elif what == "brake":
 		_claim()
 		heli.set("brake", heli.get("brake") != true)
@@ -288,7 +295,7 @@ func _process(dt: float) -> void:
 		_show(_dash, (awake or lamps) and _far < 15.0)
 		_glow("Lamp_Front", Color(1.0, 0.96, 0.85), 3.0, lamps)
 		for s: Array in _switches:
-			var on := cabin if s[2] == "cabin" else search != OFF
+			var on: bool = cabin if s[2] == "cabin" else heli.get("gyro") == true if s[2] == "gyro" else search != OFF
 			(s[0] as Node3D).transform = (s[1] as Transform3D) * Transform3D(Basis(Vector3.RIGHT, 0.45 if on else -0.45), Vector3.ZERO)
 	var pull := move_toward(_pull, 1.0 if heli.get("brake") == true else 0.0, dt * 5.0)
 	if _lever and pull != _pull:
@@ -370,19 +377,21 @@ func _follow() -> void:
 
 func save_data() -> Dictionary:
 	var on: bool = heli.get("brake") == true
-	return { cabin = cabin, search = FIXED if search != OFF else OFF, dir = dir, brake = on } if cabin or search != OFF or on else {}
+	return { cabin = cabin, search = FIXED if search != OFF else OFF, dir = dir, brake = on, gyro = heli.get("gyro") == true } if cabin or search != OFF or on or heli.get("gyro") != true else {}
 
 func load_data(d: Dictionary) -> void:
-	_take(d.get("cabin", false), d.get("search", OFF), 0, d.get("dir", dir), d.get("brake", false))
+	_take(d.get("cabin", false), d.get("search", OFF), 0, d.get("dir", dir), d.get("brake", false), d.get("gyro", true))
 
 func get_net_state() -> Array:
-	return [cabin, search, who, dir.snapped(Vector2.ONE * 0.005), heli.get("brake") == true]
+	return [cabin, search, who, dir.snapped(Vector2.ONE * 0.005), heli.get("brake") == true, heli.get("gyro") == true]
 
 func apply_net_state(state: Array, _age := 0.0) -> void:
 	if state.size() >= 4 and Time.get_ticks_msec() >= _until:
-		_take(state[0], state[1], state[2], state[3], state[4] if state.size() > 4 else false)
+		_take(state[0], state[1], state[2], state[3], state[4] if state.size() > 4 else false, state[5] if state.size() > 5 else true)
 
-func _take(c: Variant, s: Variant, w: Variant, d: Variant, b: Variant) -> void:
+func _take(c: Variant, s: Variant, w: Variant, d: Variant, b: Variant, y: Variant) -> void:
+	if y is bool:
+		heli.set("gyro", y)
 	if b is bool:
 		heli.set("brake", b)
 	if c is bool and s is int and w is int and d is Vector2 and (d as Vector2).is_finite():

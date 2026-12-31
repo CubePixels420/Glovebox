@@ -915,3 +915,9 @@ Leave it here	Оставить здесь
 It's shot down!	Его подбили!
 The engine is shot to pieces. Hold {vehicle_handbrake} to mend it.	Двигатель расстрелян. Держите {vehicle_handbrake}, чтобы починить его.
 Driver bot: Oops. It's mended.	Бот-водитель: Ой. Починил.
+Gyro off	Выключить гироскоп
+Gyro on	Включить гироскоп
+Roll left (gyro off)	Крен влево (без гироскопа)
+Roll right (gyro off)	Крен вправо (без гироскопа)
+Gyro on: it levels out by itself again.	Гироскоп включён: он снова выравнивается сам.
+Gyro off! It stays how you tilt it. {vehicle_throttle} {vehicle_brake} tilt, {heli_roll_left} {heli_roll_right} roll, {vehicle_steer_left} {vehicle_steer_right} turn. It can roll over.	Гироскоп выключен! Он остаётся в том наклоне, который вы задали. {vehicle_throttle} {vehicle_brake} наклон, {heli_roll_left} {heli_roll_right} крен, {vehicle_steer_left} {vehicle_steer_right} поворот. Он может перевернуться.
