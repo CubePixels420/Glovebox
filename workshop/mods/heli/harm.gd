@@ -40,6 +40,10 @@ func shot(at: Vector3, dir: Vector3) -> void:
 	else:
 		tail = mini(tail + 1, TAIL_DEAD)
 
+func hit_hard(n: int) -> void:
+	_claim()
+	hits = mini(hits + n, DEAD)
+
 func mend() -> void:
 	if hits > 0 or tail > 0:
 		_claim()
