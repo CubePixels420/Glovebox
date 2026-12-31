@@ -22,9 +22,12 @@ var _sent := 0.0
 var _by := 0.0
 
 func _ready() -> void:
+	var p := load((get_script() as Script).resource_path.get_base_dir().path_join("puddles.gd")) as GDScript if ResourceLoader.exists(PUDDLES) else null
+	if p and p.can_instantiate():
+		p.take_over_path(PUDDLES)
 	Look.made(false, 0.0)                # the noise takes a moment, so it's made while the game starts
 	process_physics_priority = 60        # after the game's sponge
-	glovebox.add_switch("sandy", "Cars get sandy", "Driving in the sand leaves it on the car, most of all round the wheels. A sponge or the rain takes it off.", true, func(yes: bool) -> void: on = yes)
+	glovebox.add_switch("sandy", "Cars get sandy", "Driving in the sand leaves it on the car, most of all round the wheels. A sponge, the rain or anything wet takes it off.", true, func(yes: bool) -> void: on = yes)
 	glovebox.add_choice("sandy_pace", "How fast cars get sandy", "At normal you see it after a few hundred metres in the sand. Heavy takes a few kilometres.", ["Slow", "Normal", "Fast"], 1, func(i: int) -> void: pace = [0.45, 1.0, 2.5][clampi(i, 0, 2)])
 
 func car_added(car: Node) -> void:
@@ -36,6 +39,38 @@ func car_added(car: Node) -> void:
 	s.mod = self
 	car.add_child(s)
 	_cars.append(s)
+
+# ---------- anything wet ----------
+
+const PER_PART := 0.45       # litres for one part of a car. A full bladder does all of it
+const PUDDLES := "res://addons/tld_items/tld_puddles.gd"
+
+func splash(at: Vector3, litres: float, kind: String) -> void:
+	if not on or litres <= 0.0 or kind == "oil":
+		return
+	var best: Node = null
+	var near := 0.75
+	for s: Variant in _cars:
+		if not is_instance_valid(s) or not is_instance_valid(s.get("car")) or float(s.call("most")) < 0.01:
+			continue
+		var car := s.get("car") as Node3D
+		if not car.is_inside_tree() or not car.get("_body_box") is AABB:
+			continue
+		var b := car.get("_body_box") as AABB
+		var l := car.global_transform.affine_inverse() * at
+		var d := l.distance_to(l.clamp(b.position, b.end))
+		if d < near:
+			near = d
+			best = s
+	if best == null:
+		return
+	if litres > 3.0:
+		clean(best.get("car"))
+		return
+	var left := litres / PER_PART
+	while left > 0.0 and float(best.call("most")) > 0.01:
+		best.call("rub", at, minf(left, 1.0))
+		left -= 1.0
 
 # For other mods: a car that's washed some other way.
 func clean(car: Node) -> void:

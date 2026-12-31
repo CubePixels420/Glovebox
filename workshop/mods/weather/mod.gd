@@ -74,6 +74,7 @@ func _ready() -> void:
 		var was: bool = dust.blowing
 		dust.toggle()
 		get_node(^"/root/Core").call("toast", "The storm dies down." if was else "A dust storm is coming. Get in a car."), "Starts a dust storm, or ends the one that's blowing.")
+	glovebox.add_panel(_panel, "Weather")
 	_shader = Shader.new()
 	_shader.code = DRAW
 	_roof = AudioStreamPlayer.new()
@@ -85,6 +86,96 @@ func _ready() -> void:
 			s.loop = true
 			_roof.stream = s
 	add_child(_roof)
+
+# ---------- weather and time to order ----------
+
+const RISES := 6.0           # the game's day goes from six to eight in the evening, and its night is shorter
+const SETS := 20.0
+
+func _day() -> Node:
+	var sc := get_tree().current_scene
+	return sc.get_node_or_null(^"DayNight") if sc else null
+
+# Only the host's game can. A guest who may use the tools asks it.
+func order(what: String, value: Variant = 0.0) -> void:
+	if not dust.call("_host"):
+		get_node(^"/root/Net").call("send_big", 1, Dust.KEY, [what, value])
+		return
+	if weather == null:
+		_find()
+	match what:
+		"clear":
+			if weather:
+				weather.call("_do_ask", "")
+			if dust.blowing:
+				dust.stop()
+		"light", "heavy":
+			if weather:
+				if dust.blowing:
+					dust.stop()
+				weather.call("_do_ask", what)
+		"dust":
+			if weather:
+				weather.call("_do_ask", "")
+			if not dust.blowing:
+				dust.start()
+		"hour":
+			var d := _day()
+			if d == null or not (value is float or value is int) or not is_finite(float(value)):
+				return
+			var h := fposmod(float(value), 24.0)
+			var c: Dictionary = (d.get_script() as Script).get_script_constant_map()
+			var day: float = c.get("DAY_MINUTES", 0.0)
+			var night: float = c.get("NIGHT_MINUTES", 0.0)
+			if day > 0.0 and night > 0.0:
+				d.set("minutes", day * (h - RISES) / (SETS - RISES) if h >= RISES and h < SETS else day + night * fposmod(h - SETS, 24.0) / (24.0 - SETS + RISES))
+
+func _panel() -> Control:
+	var all := VBoxContainer.new()
+	all.name = "Weather"
+	all.add_theme_constant_override("separation", 14)
+	var row := HFlowContainer.new()
+	all.add_child(row)
+	for b: Array in [["Clear up", "clear"], ["Light rain", "light"], ["Rain storm", "heavy"], ["Dust storm", "dust"]]:
+		_button(row, b[0], order.bind(b[1]))
+	var l := Label.new()
+	l.text = "Clear up stops the rain and the dust storm."
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	all.add_child(l)
+	all.add_child(HSeparator.new())
+	var line := HBoxContainer.new()
+	all.add_child(line)
+	var t := Label.new()
+	t.text = "Time of day"
+	t.custom_minimum_size.x = 130
+	line.add_child(t)
+	var s := HSlider.new()
+	s.max_value = 23.75
+	s.step = 0.25
+	s.custom_minimum_size = Vector2(320, 30)
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(s)
+	var clock := Label.new()
+	clock.custom_minimum_size.x = 64
+	line.add_child(clock)
+	var say := func(h: float) -> void: clock.text = "%02d:%02d" % [int(h), int(fmod(h, 1.0) * 60.0)]
+	var d := _day()
+	s.set_value_no_signal(float(d.call("hour")) if d and d.has_method("hour") else 12.0)
+	say.call(s.value)
+	s.value_changed.connect(func(h: float) -> void:
+		say.call(h)
+		order("hour", h))
+	var times := HFlowContainer.new()
+	all.add_child(times)
+	for b: Array in [["Morning", 7.0], ["Noon", 13.0], ["Evening", 19.0], ["Night", 0.0]]:
+		_button(times, b[0], func() -> void: s.value = b[1])
+	return all
+
+func _button(to: Control, text: String, run: Callable) -> void:
+	var q := Button.new()
+	q.text = text
+	q.pressed.connect(run)
+	to.add_child(q)
 
 # ---------- hooking onto the game's weather ----------
 
@@ -210,7 +301,7 @@ func _hear(dt: float, wet: float) -> void:
 		for p: Variant in [weather.get("_audio"), weather.get("_rumble")] + (weather.get("_thunder") if weather.get("_thunder") is Array else []):
 			if is_instance_valid(p) and p is AudioStreamPlayer and p.bus != BUS:
 				p.bus = BUS
-	var k := within if sound else 0.0
+	var k := maxf(within, dust.indoors * 0.8 if dust and dust.level > 0.0 else 0.0) if sound else 0.0
 	(AudioServer.get_bus_effect(b, 0) as AudioEffectLowPassFilter).cutoff_hz = 20000.0 * pow(700.0 / 20000.0, k)
 	AudioServer.set_bus_volume_db(b, -4.0 * k)
 	var heavy := 0.45

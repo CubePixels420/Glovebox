@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.23
+core	1.8.24
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
@@ -7,10 +7,10 @@ corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb891118
 corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d0608131f03bd1b0116	5338
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	aad100195768a5cc6f2ef5f57e8ed83f6b6d8d8341be9fb765935be3be07e207	8913
+corefile	core	glovebox/loader.gd	1af7bcfefb527f7c6e7f8b310d651d0b91aa796c88999ee58c649e6c3a0d3f34	8913
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	8d82f5eb3e482172d92ef21e8bb9d1f021d5691b8414a93a2e78ed5efa3005d1	86341
+corefile	core	glovebox/ru.txt	655b4c9bc289b43f5e593e5bbaf0bc9260a0ee4d596679db26918ad02345b23f	86870
 corefile	core	glovebox/share.gd	62250df6e377188d2acf60bf4419a4324cba7f1ad8f7d6ea1cb667bbb9d9e355	13303
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -278,10 +278,11 @@ file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	
 file	rv	stow.gd	b17ba8d12f3c2c9eda158707cf5fdc0d2161d2f7c2ad06f82df57ba6ac648479	15047
 file	rv	toilet.gd	e76416706f261b25d1051e422c628c7326ef434006ce05fe18d910bcff83cb83	7407
 file	rv	wear.gd	63b6a3eb8b9d90b150dd43dfe7c3a0bc34fdd0125db367e02acc5536501a8d14	5134
-mod	sandy	1.0	Sandy cars	CubePixels420	Driving through the sand leaves its marks: first in the wheel arches and behind the wheels, then along the sills and up the back, and after a long way or a dust storm a film on everything. Wash it off with a sponge, or let the rain do it. Suggested by Dreizeh.
+mod	sandy	1.1	Sandy cars	CubePixels420	Driving through the sand leaves its marks: first in the wheel arches and behind the wheels, then along the sills and up the back, and after a long way or a dust storm a film on everything. Wash it off with a sponge, or let the rain do it. Suggested by Dreizeh.
 part	sandy
-file	sandy	mod.gd	6a27ca53f479ac624fc883aaef16742ba14a704b982c788c5609431fb24a221d	5094
-file	sandy	mod.txt	08e42a9a9c80c5668704c4cf5c0eb4d821552839f4eb00db0c7f446cf0ed625c	325
+file	sandy	mod.gd	597c7b8550dd84d4db20b31546971cd2b759fffba3dff509369d798975de506d	6324
+file	sandy	mod.txt	698405cbfaf271362b5c605f2335cda0db3260bf574ff74399965d4276b4e738	325
+file	sandy	puddles.gd	a315c84d23ab9f92ac3a88a1db378c205962278f4fd0fb79b8c6be72b90f45c2	361
 file	sandy	sand.gd	dfb1f666586fbb141b259713cf9ceaafe0325de5a69d72cf2134c1c96537a746	18563
 file	sandy	skin.gd	8056c2eda1a1e1ee05ca4c14117c82a9c28148a0a7b0265715743aef7f832329	7585
 mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
@@ -351,13 +352,13 @@ file	van	mod.gd	2efd5411d85884426bbed32c918f01e867a1ea6fb6e43347b74c164301ec1b14
 file	van	mod.txt	e42d60828a92fcadcafccd0e7a16a71e32dc01c5d9cf4f86561951a19052303e	240
 file	van	shield.gd	9954ddafd3245d167ade99618e41389db784bed93b0e639fc4b40641b64498dd	1111
 file	van	van.png	52da0757b49bad5912a2643b53b2cb57f700226c0cd806f03855f2cc82d3f7a6	30604
-mod	weather	1.4	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
+mod	weather	1.5	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
 part	weather
 file	weather	cabin.gd	a6e273053effe287f661b3d2de03f84e3eb370a56a424487e8c98946c52169f2	2924
-file	weather	dust.gd	272c5b1e344ec14f8951a5817d1226a4bfe8472e0a836a5c1c515522b6758a38	15466
+file	weather	dust.gd	9f6ee2a905c1d60db33648e3ecf40d983729eb9d2e36b1f1283e4a0d2cbbc3d4	17433
 file	weather	grit.ogg	28011f0c6e27a934fa6b29061ce19d069f33c6361e075b65bea4cf8d53e3faaa	170372
-file	weather	mod.gd	63c29f480291f98e99ba70b7c32acb095d0b22805676d42077edbf3e3464efd3	8643
-file	weather	mod.txt	2e8a1c65f97514cf3dd894a697990c714f0552f90281cf2dc01c61d9a140e8a2	256
+file	weather	mod.gd	947f87ba4157d55f583ca3182d342f1174c56f5908d55e7b7f789015ce142735	11724
+file	weather	mod.txt	fdd2dfe5745f4edf906f2b3c28f5fff0a41738e29a8445401dff90d3815541a9	256
 file	weather	roof.ogg	045a9050b9a4815e44f59df3edfa2b2ef973ed1e535aa0960c8509c9d83ef916	164544
 file	weather	wind.ogg	4efad73910f2c29725c15bbcec6f33c6f9b1c4462cfc70db90ff172c1b36eb69	343957
 mod	weld-torch	1.1	Welding torch	CubePixels420	A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
@@ -420,6 +421,9 @@ change	1.9.1, December 30, 2026	New, sandy cars 1.0: cars get sandy when you dri
 change	1.9.1, December 30, 2026	Police 1.8: you can't get from the back of a police car to its front seats anymore.
 change	1.9.1, December 30, 2026	Holding players without Glovebox at the start: they wait in a car next to the starter house now. Before, they waited wherever the host was when they joined.
 change	1.9.1, December 30, 2026	Explosives 1.7: a blast sets off everything explosive near it: grenades with the pin still in, thrown ones that are still counting, rockets, loaded launchers and rockets that fly past. A wall in between protects them.
+change	1.9.1, December 30, 2026	Weather 1.5: dust storms stay out of buildings now. Inside the air is clear and the wind is quieter, and outside the window it still blows.
+change	1.9.1, December 30, 2026	Weather 1.5: new Weather page on the Glovebox tools: clear up, light rain, rain storm, dust storm, and the time of day.
+change	1.9.1, December 30, 2026	Sandy cars 1.1: anything wet washes the sand off: pee, a bucket, a water can.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
