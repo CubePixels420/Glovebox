@@ -225,7 +225,7 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.12	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.13	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
@@ -238,14 +238,14 @@ file	heli	flight.gd	b3ca6dec715d0858d7d5380c3f8015bdc9b54915e9419aff076ed7b8051a
 file	heli	fuel.gd	697e4ee01dc7a69877aa27b53105aa08a10dfd794646d5b313d7c4294fa6dc73	2215
 file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5cf764	139522
 file	heli	harm.gd	d5066b06b6c6bc23b4cfe7522dc4a212a560e0fba3d0c70bf146755c9999faf7	3111
-file	heli	heli.gd	fdc6db428806ec2a0f6b6f358b41fdfaffad6058fb941e7077e1d888db15d5e2	28507
+file	heli	heli.gd	df08fae885fedb82fb076838ad58f96fed881439a8c98d3cef0e1c9843b2fad0	29003
 file	heli	heli.glb	ce89a5cad00228560c903e48c3c99e4b7033cbdbbeedd9888cc3d56cbf40f598	1025244
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
 file	heli	hint.gd	f23faa4a88cdc46697c59e2492eba6c4f1bee5fb597b0091b7bd202cabde189e	3549
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	38e2f8e6053a82ed8324ceba59a9c678be23ca3d4b92af9d6c373f52a39d7768	228
+file	heli	mod.txt	5fb4f1f90ef1d62bbf0e992a352c2ed3be83e7edcca57e43fa01daf251c9dbf5	228
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
@@ -332,12 +332,12 @@ file	parachute	look.gd	57257d6f7a50558067eb45fab452c51be2659f8651f825824867e5449
 file	parachute	mod.gd	3acbcec717e3fa56f9024781d87fb69db7694528d53c4841d9c16dbd44415268	9919
 file	parachute	mod.txt	b1b405c7faa36cc2b3bb91f31b18aa6abbe33022a6e6c3dbeb88872d05b03c7c	293
 file	parachute	open.ogg	f61d47362baef609bd80dcad1fa12caa852f92e7fbc2fa906d5b734879d28d91	21095
-mod	peel	1.7	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
+mod	peel	1.8	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
 file	peel	body.gd	98732dec78b1f9d94e3208ae03e060d47c83ce6e831fe2698e91e34ae693c355	7902
-file	peel	car.gd	b1df27e96699b30508dff7d975e344ab38589088da54a221c6e620e4ba9101ab	15059
+file	peel	car.gd	d4107b2c60f103d1614937b71a4ca98fb925d5b5e117cbce4eb31fac581e2dcc	15451
 file	peel	dial.png	7b4d83edc2033769c1841263e1771a161e3f928baec6ba3417035658107ace7f	14442
 file	peel	mod.gd	33cb00e9513ca6b7b60656855e4a5c9f231ec6c0242e6b9d7f3873c35dacc9b5	694
-file	peel	mod.txt	87a74c875bbbc3130cfc67f464934477f27053dad2f984ce0091f8d7fb8be65f	284
+file	peel	mod.txt	d993bbe7c7e936eca494269dc6bb3bd3faea05dc5070933266bd8f90dc32556f	284
 file	peel	model.gd	36e97616bdad45507e2e50d9e86bcd0daeecc0a30b0c4d6f768768f21fe621ca	2468
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
@@ -370,13 +370,13 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.10	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.11	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	awning.jpg	0cee1a20e290eba8f79090b3e8e74b15ace84541d0b660b32a5bd54c9cc3898e	172769
 file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
 file	rv	canopy.gd	4319f92152b59fc3f9bfc34804497b952efc6cc2fed591f667624892abfff9d5	7366
-file	rv	car.gd	9a303d1712a5f9a93b1f2c8c322a9e577150352906672bf7a918bb96f18c46db	17134
+file	rv	car.gd	d914a30393430f8bf3c140ee349d31d27550559b1e5cde8e11a3d98d0119e5ea	17526
 file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
 file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
 file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
@@ -388,7 +388,7 @@ file	rv	hush.gd	69267f2366b01dc65cc470ce7acbd4da317992aef4ebc1a229d83ff7e9c68f10
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
 file	rv	mod.gd	555c8f3ed50cacdbeac0e342da062ad27101643edd6e1d22472de28b5198cf28	1474
-file	rv	mod.txt	4b04aab436974de81900bb9ba5cbfdb7d65499c34bd265a67f2323a75d893663	342
+file	rv	mod.txt	4edeef80408605028fdaa3302c3ddabf42d805fe0c77cc4d0fa4f944bd7ea317	342
 file	rv	model.gd	677cfff2c4fdaf23f8df43c3666ac8ad16460337156272471be70c23ae36dc45	2481
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	8071a819add27c58029457edf89225f5d6614eab469d72fe0eb7f58b509297b4	6752788
@@ -597,6 +597,7 @@ change	1.9.1, December 30, 2026	Helicopter 1.12, fast parts 3.5: the engine and 
 change	1.9.1, December 30, 2026	Glovebox 1.8.40: another VIP has the tag in front of their name.
 change	1.9.1, December 30, 2026	New: infinite pee. A switch in the settings, off until you turn it on: the pee bar doesn't go down any more. Weather 1.6: dust storms are 100 meters high. In a helicopter you can climb out of one, and the air up there is clear and calm. Glovebox 1.8.41.
 change	1.9.1, December 30, 2026	Driver bot 2.0: he doesn't crash the RV any more with the big engines in it. He slows down before a bend and not in the middle of it, feels when the tires slip and steers against it, and takes bends slower once he has slid wide. When you press stop, he keeps steering along the road until it stands. He also goes round cars that stand in the middle of the road now, he used to wait behind them forever.
+change	1.9.1, December 30, 2026	Helicopter 1.13, RV, Peel P50: now and then one of these came out with the wheels and insides of another car when the game was loading that car somewhere down the road. The helicopter then stood 40 cm over the ground and tipped over. That can't happen any more.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
