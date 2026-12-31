@@ -222,12 +222,12 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.6	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.7	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
 file	heli	body.gd	d86dc0c37e768ca7fe7a4c5a1c8d2fdbc1c40d49bd040a05e42d92e3fab2698d	4633
-file	heli	burn.gd	df9fff057046620bdc1d76697f1daed7a8aa2a26621bd3054d7bbe545bca5259	7072
+file	heli	burn.gd	a5d39cd6c2168a40deeb0a267408ad41639731e51ab13dc972fddac6f3d33969	9498
 file	heli	cabin.glb	693d2690a9378f52f9e4dce28731f9a4d962267638c8970b1a874dd93f706fe8	701496
 file	heli	cabin.ogg	4376a580dc79af470a7f214c5c903676836708c8719221c0f8b6a0b50a0b1740	62269
 file	heli	chutes.gd	d7785a28bbd2e4d0d7877bed52d02cae2ae2471a636aa348540babf0bf74488f	3057
@@ -242,7 +242,7 @@ file	heli	hint.gd	ec07d7429f650b56d390ff33bdd34c51c3d42dc3f8bc7240b360e81ac93ec3
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	4f48b8671d2c67d8eefcb5e4d4ae7697e60e6682b0ad22e00ff9f7652dade4da	227
+file	heli	mod.txt	1ae42428c3964e9c153b5266fed8a5b50a90f6412a9686fcfb2193e6cbff034d	227
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
@@ -287,15 +287,15 @@ file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a893
 file	locks	locks.gd	bcd665e678fc92d3fdd57d0de6f7eef9c963bf8afe1831ed3a1e551afc542562	17492
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
 file	locks	mod.txt	f17c8f1b2a179eb7baaaaacc7ac9380c54c7eaefcff73fdb50cbffb010e8c519	357
-mod	loose-guns	1.12	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
+mod	loose-guns	1.13	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	d4e9762b1fceff789e3ecc1a5be8d967a2df1035f7877c94f93356a7d8b976fe	1732
 file	loose-guns	ammo_box.jpg	48c1a8efe805c4498df58323c494209d0f49d0c642b3740c8901502d8e03bcbf	96466
 file	loose-guns	bow.gd	55800f9d31e9a8b9c028fdb89c22a8d100510c5803aefbf4e72cf2fcbc3e9525	384
-file	loose-guns	firearm.gd	63b4bb729cb3b839c18b8beda1cc89d9b6a7f41a79864ecd714a85861427c876	23352
+file	loose-guns	firearm.gd	e5e4be12385ca14e0604c3187bc3a5d4786b7280add0bb86e9e26155ec748403	23465
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	698a97b546234e843686871d91f105f178b52475c1e2a52ee11f62a0f1db3451	4020
-file	loose-guns	mod.txt	54152f2f54e3e1905b593a4e36233786899e4a3492a7516d3bc3c336ac218147	281
+file	loose-guns	mod.txt	40902c12017817ab7d98bda50f89b25ecd79ebfb8fcced188f54531b7c17a394	281
 file	loose-guns	shield.gd	545b5f60cb803a618dd0e4919562ddd237e653733afbf95be16bbb6ac8dd0ade	1154
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
@@ -318,12 +318,12 @@ file	nos	rig.gd	88ca2e35f461ca87f564c6e68466b914bbe7d280cf194761759860d70508b142
 file	nos	tank.gd	7e6a5bb61e1d4aabd3692d239232911574d23498203300f72f7e4924d27378ce	5376
 file	nos	tank.glb	b5d325dca606c007e5019fd4b5d1f23ce5904f080e57c1169312603a067cf37b	106556
 file	nos	tank.png	3596351230151412fc2e5f22d4f13a0474834e1b6225580e246c14025220a7df	44249
-mod	parachute	1.0	Parachute	CubePixels420	There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float down to where you look, W is faster, S is slower. There's also a button for one on the Tools tab.
+mod	parachute	1.1	Parachute	CubePixels420	There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float down to where you look, W is faster, S is slower. There's also a button for one on the Tools tab.
 part	parachute
 file	parachute	close.ogg	0059223a20d7eae5cd9c7fbf7747b40f4448691bb87f845bb0c1b7a7ef27b268	12003
-file	parachute	look.gd	601770cd4fef9314893926d882550a51b3c32f25124b1c9e346d5b136395f7a7	5302
-file	parachute	mod.gd	c582b1f789c7f1dfd5428c2bcab888f3416d2aa8c4d2d1396128634c86e0d268	7289
-file	parachute	mod.txt	88c696a4489a14a921a87afad6e1f7a173d89fc885464cdb1e1281e00da84025	293
+file	parachute	look.gd	98d70b3eef5a26391be08a093cd7c3887d8197d6be98e054b46b07a06fcee2aa	5936
+file	parachute	mod.gd	3acbcec717e3fa56f9024781d87fb69db7694528d53c4841d9c16dbd44415268	9919
+file	parachute	mod.txt	97eadabea86e9715ce8f0fa22101275940166d3cf3b6e7bb0eecf2f31d271608	293
 file	parachute	open.ogg	f61d47362baef609bd80dcad1fa12caa852f92e7fbc2fa906d5b734879d28d91	21095
 mod	peel	1.7	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
 file	peel	body.gd	98732dec78b1f9d94e3208ae03e060d47c83ce6e831fe2698e91e34ae693c355	7902
@@ -579,6 +579,8 @@ change	1.9.1, December 30, 2026	Helicopter: the red lever now stops the engine a
 change	1.9.1, December 30, 2026	Helicopter: a gyro switch on the overhead panel, the one on the red plate. Off, it flies like an FPV drone: W and S tilt it and it stays tilted, the left and right arrow keys roll it, A and D only turn it, and nothing stops it from rolling over.
 change	1.9.1, December 30, 2026	**New: parachutes.** There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float to where you look, W is faster, S is slower. Everybody sees your canopy.
 change	1.9.1, December 30, 2026	Helicopter: rockets and grenades damage it now. A direct hit blows it up.
+change	1.9.1, December 30, 2026	Helicopter: it goes up in a much bigger explosion, with a ball of fire and several blasts in a row.
+change	1.9.1, December 30, 2026	Parachute: it can be shot. The first hit makes a hole and you come down faster, the second tears it to rags, and you spin down with what's left of it.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

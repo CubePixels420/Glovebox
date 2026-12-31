@@ -28,15 +28,76 @@ func explode() -> void:
 	var booms := get_node_or_null(BOOMS)
 	if booms and booms.has_method("blast"):
 		booms.call("blast", 1, at, null)
+		_more(booms)
 	else:
 		_own_blast()
+	_fireball()
 	blacken()
+
+# The tank, the engine and what's left in the nose go one after the other.
+func _more(booms: Node) -> void:
+	for q: Array in [[0.09, Vector3(0, 1.0, -2.4)], [0.17, Vector3(0, 2.2, 1.4)], [0.34, Vector3(1.4, 0.8, -0.6)], [0.62, Vector3(-0.8, 1.6, 0.6)]]:
+		get_tree().create_timer(q[0]).timeout.connect(func() -> void:
+			if is_instance_valid(heli) and heli.is_inside_tree() and is_instance_valid(booms):
+				booms.call("blast", 1, heli.to_global(q[1]), null))
+
+# A ball of fire that rolls up, as wide as a house, and the light of it far around.
+func _fireball() -> void:
+	var sc := heli.get_tree().current_scene as Node3D
+	if sc == null:
+		return
+	var at := heli.to_global(MIDDLE)
+	for glow: bool in [false, true]:
+		var p := _cloud(glow)
+		p.get_parent().remove_child(p)
+		sc.add_child(p)
+		p.global_position = at
+		p.one_shot = true
+		p.explosiveness = 0.86
+		p.amount = 46 if glow else 60
+		p.lifetime = 2.0 if glow else 9.0
+		p.emission_box_extents = Vector3(1.8, 1.0, 2.4)
+		p.spread = 180.0
+		p.initial_velocity_min = 5.0 if glow else 3.0
+		p.initial_velocity_max = 15.0 if glow else 11.0
+		p.damping_min = 5.0
+		p.damping_max = 8.0
+		p.gravity = Vector3(0.2, 7.0 if glow else 3.2, 0.1)
+		p.scale_amount_min = 2.4 if glow else 3.0
+		p.scale_amount_max = 4.6 if glow else 5.5
+		if glow:                             # it swells while it burns, and only then goes out
+			var c := Curve.new()
+			c.max_value = 4.0
+			c.add_point(Vector2(0.0, 0.7))
+			c.add_point(Vector2(0.35, 2.4))
+			c.add_point(Vector2(1.0, 1.9))
+			p.scale_amount_curve = c
+			var g := Gradient.new()
+			g.offsets = PackedFloat32Array([0.0, 0.08, 0.45, 1.0])
+			g.colors = PackedColorArray([Color(1.0, 0.8, 0.45, 0.0), Color(1.0, 0.62, 0.2, 0.42), Color(0.95, 0.30, 0.05, 0.34), Color(0.35, 0.05, 0.0, 0.0)])
+			p.color_ramp = g
+		p.visibility_aabb = AABB(Vector3(-40, -10, -40), Vector3(80, 90, 80))
+		p.visibility_range_end = 2500.0
+		p.emitting = true
+		get_tree().create_timer(12.0).timeout.connect(p.queue_free)
+	var l := OmniLight3D.new()
+	l.light_color = Color(1.0, 0.62, 0.28)
+	l.light_energy = 22.0
+	l.omni_range = 85.0
+	sc.add_child(l)
+	l.global_position = at + Vector3.UP * 6.0
+	var tw := l.create_tween()
+	tw.tween_property(l, "light_energy", 6.0, 0.5)
+	tw.tween_property(l, "light_energy", 0.0, 1.6)
+	tw.tween_callback(l.queue_free)
 
 func seen(burnt: bool, smokes: bool) -> void:
 	if burnt and not _black:
 		left = SMOKE if smokes else 0.0
 		if smokes and not (get_node_or_null(BOOMS) and get_node(BOOMS).has_method("blast")):
 			_own_blast()
+		if smokes:
+			_fireball()
 		blacken()
 
 func blacken() -> void:
@@ -115,17 +176,14 @@ func _process(dt: float) -> void:
 
 static func _puff(glow: bool) -> Mesh:
 	if _soft == null:
-		var g := Gradient.new()
-		g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
-		g.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.45), Color(1, 1, 1, 0.0)])
-		var t := GradientTexture2D.new()
-		t.gradient = g
-		t.fill = GradientTexture2D.FILL_RADIAL
-		t.fill_from = Vector2(0.5, 0.5)
-		t.fill_to = Vector2(0.5, 0.0)
-		t.width = 64
-		t.height = 64
-		_soft = t
+		# Drawn here and now: a gradient texture is only there a few pictures later, and until then it would be squares.
+		var im := Image.create(64, 64, true, Image.FORMAT_RGBA8)
+		for y in 64:
+			for x in 64:
+				var d := clampf(1.0 - Vector2(x - 31.5, y - 31.5).length() / 31.0, 0.0, 1.0)
+				im.set_pixel(x, y, Color(1, 1, 1, 0.9 * d * d * (3.0 - 2.0 * d)))
+		im.generate_mipmaps()
+		_soft = ImageTexture.create_from_image(im)
 	if not _puffs.has(glow):
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

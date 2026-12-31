@@ -71,6 +71,8 @@
 - Helicopter: a gyro switch on the overhead panel, the one on the red plate. Off, it flies like an FPV drone: W and S tilt it and it stays tilted, the left and right arrow keys roll it, A and D only turn it, and nothing stops it from rolling over.
 - **New: parachutes.** There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float to where you look, W is faster, S is slower. Everybody sees your canopy.
 - Helicopter: rockets and grenades damage it now. A direct hit blows it up.
+- Helicopter: it goes up in a much bigger explosion, with a ball of fire and several blasts in a row.
+- Parachute: it can be shot. The first hit makes a hole and you come down faster, the second tears it to rags, and you spin down with what's left of it.
 
 ## 1.8, December 29, 2026
 
