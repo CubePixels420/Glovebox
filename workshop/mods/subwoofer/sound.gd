@@ -138,7 +138,7 @@ func _mix(dt: float) -> void:
 	# Clean up to 80 percent on the knob, however many boxes there are. From there on it growls, and more with every box.
 	var rough := smoothstep(0.8, 1.0, gain) * lerpf(0.42, 0.85, smoothstep(1.0, 1.36, hard))
 	var k := 1.0 - exp(-dt * 6.0)
-	var spk := 1.0 - pow(0.62, float(best.get_parent().get_meta(&"glovebox_speakers", 0))) if best and best.get_parent() else 0.0
+	var spk := speakers(best.get_parent()) if best else 0.0
 	_high.cutoff_hz = 20.0 if gain < 0.0 else lerpf(100.0, 155.0, full)
 	_push.volume_db = lerpf(_push.volume_db, 3.0 * loud + 6.0 * spk - (3.5 if gain >= 0.0 else 0.0) - 4.0 * smoothstep(0.15, 0.75, hard) * (1.0 - 0.45 * spk) - 7.0 * maxf(hard - 1.0, 0.0) + 1.8 * full * (1.0 - smoothstep(1.0, 1.3, hard)), k)
 	_clear.set_band_gain_db(3, 2.0 * spk)
@@ -148,7 +148,8 @@ func _mix(dt: float) -> void:
 	if best:
 		air = maxf(float(best.get_meta(&"glovebox_open", 1.0)), 1.0 if inside_of(best.get_parent(), cam) else 0.0)
 	_air = lerpf(_air, air, 1.0 - exp(-dt * 5.0))
-	_wall.cutoff_hz = lerpf(800.0, 20000.0, _air * _air)
+	# Good speakers get through doors and glass a lot clearer than the car's own small one.
+	_wall.cutoff_hz = lerpf(lerpf(800.0, 5200.0, spk), 20000.0, _air * _air)
 	_dirt.drive = ((0.22 * loud if gain < 0.0 else 0.0) + 0.6 * rough) * (1.0 - 0.75 * spk)
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(THIN), 4, _dirt.drive > 0.02)
 	_soft.drive = 0.6 * rough
@@ -171,6 +172,10 @@ static func power(gain: float, many: int) -> float:
 	return clampf(gain + 0.18 * log(maxf(many, 1)) / log(2.0) * smoothstep(0.0, 0.3, gain), 0.0, 1.5) if gain > 0.0 else 0.0
 
 # ---------- how far you hear it ----------
+
+# 0 with only the car's own speaker, and closer to 1 with every one that's added.
+static func speakers(car: Node) -> float:
+	return 1.0 - pow(0.62, float(car.get_meta(&"glovebox_speakers", 0))) if car else 0.0
 
 static func sits_in(car: Node) -> bool:
 	return car != null and car.has_method("_local_occupant") and car.call("_local_occupant") != null
@@ -220,16 +225,17 @@ func _carry(dt: float) -> void:
 		var car := r.get_parent()
 		var open := move_toward(float(r.get_meta(&"glovebox_open", 0.0)), openness(car), dt * 3.0)
 		r.set_meta(&"glovebox_open", open)
-		var far := 6.0 if inside_of(car, cam) else lerpf(3.5, 11.0, open)
+		var spk := speakers(car)
+		var far := 6.0 if inside_of(car, cam) else lerpf(3.5, 11.0, open) * (1.0 + 1.3 * spk)
 		for n: String in ["_ch", "_ch2", "_static"]:
 			var p := r.get(n) as AudioStreamPlayer3D
 			if p:
 				if sits_in(car):
 					far = size_for(p, cam, 6.0, 1.4)
 				p.unit_size = lerpf(p.unit_size, far, 1.0 - exp(-dt * 6.0))
-				p.max_distance = lerpf(55.0, 160.0, open)
+				p.max_distance = lerpf(55.0, 160.0, open) + 150.0 * spk
 				p.max_db = 6.0
-				p.attenuation_filter_cutoff_hz = 20500.0 if sits_in(car) else 12000.0
+				p.attenuation_filter_cutoff_hz = 20500.0 if sits_in(car) or spk > 0.0 else 12000.0
 
 # The car something is in: stuck to it, lying in its trunk, or just inside its shape.
 func car_of(b: Node3D) -> Node3D:
