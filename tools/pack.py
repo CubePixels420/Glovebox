@@ -2,10 +2,13 @@
 """Packs Glovebox and all of its mods into one mod for the TLD mod loader (github.com/TLDModding/tld-mod-loader).
 
     python3 tools/pack.py            -> out/CubePixels420-Glovebox.zip and out/fingerprints.txt
+    python3 tools/pack.py --put      the same, and puts them on the branch "tldworkshop", where the link in TLDWORKSHOP.md points
+
+The branch only ever holds the newest one, so the repository doesn't grow by 20 MB with every version.
 
 Every script gets a line that says who made it, and every model says it in its own data. The files in workshop/ stay as they are.
 """
-import hashlib, json, os, re, struct, sys, zipfile
+import hashlib, json, os, re, struct, subprocess, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOP = os.path.join(ROOT, "workshop")
@@ -117,5 +120,15 @@ def main():
     print("%s %s, %d files, %.1f MB" % (ID, v, len(got), os.path.getsize(zp) / 1e6))
 
 
+def put():
+    git = lambda *a, **k: subprocess.run(["git", "-C", ROOT, *a], check=True, capture_output=True, text=True, **k).stdout.strip()
+    rows = "".join("100644 blob %s\t%s\n" % (git("hash-object", "-w", os.path.join(OUT, f)), f) for f in sorted([ID + ".zip", "fingerprints.txt"]))
+    c = git("commit-tree", git("mktree", input=rows), "-m", "Glovebox %s for the TLD mod loader" % version())
+    git("push", "-f", "origin", c + ":refs/heads/tldworkshop")
+    print("on the branch tldworkshop:", c[:10])
+
+
 if __name__ == "__main__":
     main()
+    if "--put" in sys.argv:
+        put()

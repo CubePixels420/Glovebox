@@ -21,6 +21,10 @@ Everyone you play with should have the same mods. Mods update by themselves each
 
 You need your own copy of the game on Steam.
 
+### With TLD Workshop
+
+You already use [TLD Workshop](https://tldworkshop.com), or want mods from other people too? All of Glovebox also comes as one mod for it: **[download the zip](https://github.com/CubePixels420/Glovebox/raw/tldworkshop/CubePixels420-Glovebox.zip)** and follow **[the steps](TLDWORKSHOP.md)**.
+
 ### Without the app
 
 Download [Glovebox-new-test.zip](https://github.com/CubePixels420/Glovebox/raw/main/download/Glovebox-new-test.zip). In Steam, right-click the game and choose **Manage**, then **Browse local files**. Unzip everything into that folder, so `override.cfg` is next to `TheLongDrive.exe`. To take the mods out, delete `override.cfg` and the `glovebox` folder.
@@ -52,7 +56,7 @@ Glovebox also sets up mods for Steam's `beta` branch: BepInEx, an in-game menu, 
 
 **Mods:** follow the last section of [AGENTS.md](AGENTS.md). Players get them as soon as they're on `main`.
 
-**For the TLD mod loader:** `python3 tools/pack.py` packs everything into one mod, `out/CubePixels420-Glovebox.zip`. `tools/fingerprints.txt` lists the SHA-256 of every file in it.
+**For the TLD mod loader:** after publishing mods, `python3 tools/pack.py --put` packs everything into one mod and puts it where [TLDWORKSHOP.md](TLDWORKSHOP.md) links to.
 
 **The app:** raise the version in `src/Program.cs` and `src/app.rc`, add it to `CHANGELOG.md`, and run `build.sh`. Then make a GitHub release tagged `v` plus the version, such as `v1.5`, and attach `out/Glovebox.exe` and `out/version.txt` with those names.
 
