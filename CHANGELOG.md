@@ -123,6 +123,7 @@
 - Window hammer: it repairs windows again after the game's update, and you can't reach through a window once it's back
 - VR: it works again after the game's update. Before this, turning it on could close the game
 - Helicopter and plane: they climb properly again. The game's update held them down like a car that got thrown into the air
+- VR: with a headset you play with the game's own hands now, which came with its December 31 update. Glovebox's hands stay out of the way, so buttons don't do two things at once. You can still try VR without a headset
 
 ## 1.8, December 29, 2026
 

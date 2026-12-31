@@ -87,6 +87,10 @@ func _find() -> void:
 		if n.get_script() is Script and str((n.get_script() as Script).resource_path).ends_with("alapok_xr/xr.gd"):
 			xr = n
 
+# The game has hands of its own in a headset since December 31, 2026. Two pairs at once would press everything twice, so then these stay away.
+func _game_does_it() -> bool:
+	return is_instance_valid(xr.get("_vr"))
+
 func _switch() -> void:
 	var st := get_node_or_null(^"/root/Settings")
 	if st == null:
@@ -181,7 +185,7 @@ func pulling(by: Node) -> Vector3:
 
 func _early(dt: float) -> void:
 	_find()
-	var now: bool = xr != null and bool(xr.call("is_on")) and (track.sim != null or int(xr.get("mode")) == 1)
+	var now: bool = xr != null and bool(xr.call("is_on")) and (track.sim != null or int(xr.get("mode")) == 1 and not _game_does_it())
 	if now != on:
 		on = now
 		if on:
