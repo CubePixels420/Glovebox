@@ -194,16 +194,18 @@ func _process(dt: float) -> void:
 
 	var inside: bool = heli.has_method("inside") and bool(heli.call("inside"))
 	_in = move_toward(_in, 1.0 if inside else 0.0, dt * 5.0)
+	var g := heli.get_node_or_null(^"HeliGust")
+	var shut := _in * (1.0 - 0.55 * clampf(float(g.get("open")), 0.0, 1.0)) if g else _in
 	var low := AudioServer.get_bus_effect(AudioServer.get_bus_index(BUS), 0) as AudioEffectLowPassFilter
 	if low and (_in > 0.0 or _muffled):
 		_muffled = _in > 0.0
-		low.cutoff_hz = lerpf(20000.0, 1250.0, pow(_in, 0.4))
+		low.cutoff_hz = lerpf(20000.0, 1250.0, pow(shut, 0.4))
 
 	if _in > 0.0 or _mine == self:            # only the one you sit in turns it down
 		_mine = self if _in > 0.0 else null
 		var amp := AudioServer.get_bus_effect(AudioServer.get_bus_index(BUS), 1) as AudioEffectAmplify
 		if amp:
-			amp.volume_db = LOUDER * (1.0 - _in)
+			amp.volume_db = LOUDER * (1.0 - shut) - 4.0 * (_in - shut)
 
 	var cam := get_viewport().get_camera_3d()
 	var to := heli.to_local(cam.global_position) - HUB if cam else Vector3.ZERO

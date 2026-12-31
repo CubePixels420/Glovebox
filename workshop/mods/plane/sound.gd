@@ -101,7 +101,8 @@ func _process(dt: float) -> void:
 	_in = move_toward(_in, 1.0 if inside else 0.0, dt * 5.0)
 	if _in > 0.0 or _mine == self:
 		_mine = self if _in > 0.0 else null
-		_cabin(_in)
+		var g := plane.get_node_or_null(^"PlaneGust")
+		_cabin(_in * (1.0 - 0.55 * clampf(float(g.get("open")), 0.0, 1.0)) if g else _in)
 	var r := clampf(float(plane.get("rotor")), 0.0, 1.2)
 	var on: bool = plane.get("engine_on") == true
 	var cam := get_viewport().get_camera_3d()

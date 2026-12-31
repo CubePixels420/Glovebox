@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.47
+core	1.8.48
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	ad53292c4690c13d5e17483eef5b20340b2814d8c7f1970510f2c60e9d9f281a	9015
+corefile	core	glovebox/loader.gd	50272962c46d92f375b8d8ff1bce683e62ab170c64342a1bf29c9b013ec15933	9015
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	c8c02c2c0664725c48c6d89683dfd5284a6e69dc98ff6f2d6ccd5ed9a07a98b9	115295
+corefile	core	glovebox/ru.txt	8c94309c88c2b3a39410cc8f9bcc555a866662f3c3e7de810b5afb96d1f81a12	114955
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -226,7 +226,7 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.15	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.16	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
@@ -238,21 +238,23 @@ file	heli	chutes.gd	034526aac2260b6247c779720e01dcdd4ffa9d3c354f16e7f14e869bbca5
 file	heli	flight.gd	b3ca6dec715d0858d7d5380c3f8015bdc9b54915e9419aff076ed7b8051ac4e9	15886
 file	heli	fuel.gd	08f6f226b01e8431c975c9928921d76164b300343708eac93d11846fd04086d2	2213
 file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5cf764	139522
+file	heli	gust.gd	06a1d601325ad4a0a9eb91f0f1712ec5b6da1ba31ca04448278323de549f7aec	3134
+file	heli	gust.ogg	0c83ae768b6dca64209a3eca3774c451c19bb1e02f2cc7e0cab3afe5647d6eee	83802
 file	heli	harm.gd	e2fb186c0b7afde9c4da6e51121539e0d6285dc4269f765cc99cf95df322bf99	3200
-file	heli	heli.gd	df08fae885fedb82fb076838ad58f96fed881439a8c98d3cef0e1c9843b2fad0	29003
+file	heli	heli.gd	e46acd13624fb0eb3496965af96bbf36793071eed862c6c60e7469e20ca6d00b	29061
 file	heli	heli.glb	ce89a5cad00228560c903e48c3c99e4b7033cbdbbeedd9888cc3d56cbf40f598	1025244
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
 file	heli	hint.gd	f23faa4a88cdc46697c59e2492eba6c4f1bee5fb597b0091b7bd202cabde189e	3549
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	d28d4a95550470c3f2f21fa73585bb999e9aa4a7feeea08420bf8544ac726e59	228
+file	heli	mod.txt	be341debb83cf15afcaed8f010a5bfe49f356534dc36dc11a2d490b8c94e599e	228
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
 file	heli	slap.ogg	52951e19bbaf395eb9c1b4fe50d9ea2b5acba248bb0fc337bfd225dc71fef4b9	69757
 file	heli	slice.gd	e320b8b880c8148dd04ff662e740eaac3350544320bfad9bbfb487c4ed3286f4	15353
-file	heli	sound.gd	c7b58ef50142366f5f898b2362caac37b8bc462ae2356a77d08a0c7e4eb4b208	10905
+file	heli	sound.gd	8b1aba394522588de6360687e9141453cb0edadd6f73f6c007f197a65a145852	11060
 file	heli	swish.ogg	af457a7239fdc0380c4eefdbb25e97fc89f0cdc6a9db57d922a7762d1f8d3672	78546
 file	heli	tail.ogg	a0d4bdcc6e8d6110f97e12bee2c18ede20119c366085c935ef15d67cdc9c28ba	77668
 file	heli	thump.ogg	1e415060ba5a522b6a39ef0757ad01d8ef6c3f33297a7bd9b4b8a3eeaf1b7a64	18219
@@ -347,26 +349,28 @@ part	people
 file	people	fall.gd	d949ed0ae3c8226e2970af293a00d0e4619fa72feb0c39b72dd4ee62c5296999	4458
 file	people	mod.gd	d92179f91805bca9e3f211642bb30d76c132400988b9aba37a885d16f03736b7	467
 file	people	mod.txt	316a6afd6b87b05b559aeb66d398d928eec7af4a2b9cb4be9ced15ec125d1610	215
-mod	plane	1.2	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
+mod	plane	1.3	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
 part	plane
 file	plane	body.gd	d398d3ed6ceb6a63ee767276dc552d45b5f352f39fdfdbb8284eec143eae6862	5296
 file	plane	cabin.gd	087dbdc083044b900d877d25037762057d2bc11631b8fbae2be1aa57310347a1	6428
 file	plane	flight.gd	7781cd14f47e0e7730a92215474f08a6603fce69491b5ff76f78ed0d8956c115	13246
 file	plane	gauges.png	14d5289446df7ac2833ed4e965a7f5b3cf461c41b29e146e6304228b509c687b	132220
+file	plane	gust.gd	06a1d601325ad4a0a9eb91f0f1712ec5b6da1ba31ca04448278323de549f7aec	3134
+file	plane	gust.ogg	0c83ae768b6dca64209a3eca3774c451c19bb1e02f2cc7e0cab3afe5647d6eee	83802
 file	plane	hint.gd	66bb59a55da96f9d2e9e92fa6179e7cd0eb43b4aa60ea9d06f39b8eb6129fe2d	3843
 file	plane	hull.gd	0efa34fefe165a1ac22cd47534a6ced413a9b5fba9ab38f4ecabfd7d5f468d7a	3432
 file	plane	idle.ogg	5c9194952aad1e3cca8cc6416657edb3cd90e5d51c8d4dabf87d961148c736bf	44091
 file	plane	lights.gd	ab27fa796f75b4ea5215a7b212a5b495d92aea219946c6b67be24e454f8f30ba	992
 file	plane	mod.gd	849dea28db6e91141fda4ec396995c9198c40d435c912a1b7dc3e72467eec75a	1317
-file	plane	mod.txt	2c987503fc9568371f60366a7c952755d5af692714cfbe55adc0a2ee4fd07d7e	259
+file	plane	mod.txt	1ddfe32a4373b5afd2fb6f89ecc41ee14278f5234ded02a9b9fd31737b9a3058	259
 file	plane	model.gd	2206049ca58e8bd3ecffd2a69e0ce837ac67376e84c54375778af6d23709babe	5972
-file	plane	plane.gd	f6a67bb016a5fa1a855edf49585902431a0fe5045eb2922bd4028125f72bbf25	26745
+file	plane	plane.gd	7e167ba93606bf74930388fca6107e783fb17007b43bd30b1553dd7d96521ef3	26804
 file	plane	plane.glb	a8dc5cfb68f5e67751d0b56c5a0413afa6ad247d2609d50245817154deee538e	1324296
 file	plane	plane.png	4b272c44394cef9e76075a26175a2b40511df34f14651a6ae65455349511cf23	23596
 file	plane	prop.gd	6502eb3927a7cab366d55562f09c13072d8ac560051c58c3b14b3fc49a15e742	3590
 file	plane	prop.ogg	4cc39c8c0de6bb0b22b887c97a6df59a09cbe6ac4bc2cdc3df80f507e64f7db3	37155
 file	plane	slice.gd	21b35cddd9c77aa46f641a697039378f34545a970851ed76c9bf82113d3bc8c0	1056
-file	plane	sound.gd	1b2b9506cf7201cee0050e37f67be672dc689c4f33c5fb5894d8ca1fe9b0de70	4713
+file	plane	sound.gd	ae04f5c5541df1fa8ab19cad200220954c81a25370e203535b5dd284a5d5b34e	4831
 file	plane	starter.ogg	d1201d0afe423b6b99528506c41e9ac13ad4f046d47c6e7bb655802ead547577	16692
 file	plane	wear.gd	6aa47746c356f90ae970be5004060e66311be2427dfae5d601e87a93bc331b8e	1776
 file	plane	wind.ogg	f74820627a2d8b6d33aba5f526112a9557ba9321bad6f7c115003a2ae6a14fc2	43644
@@ -547,12 +551,12 @@ file	window-tint	mod.gd	639554bf71346f68ce93a9d92da49e5a38fd5e0c9df1be1329d7ddb5
 file	window-tint	mod.txt	7b0f659ff9c4f2f53dfe33398d155f064feaf686c808d49a64bfc5c0bf588146	227
 file	window-tint	tint.gd	78cec0c2d1e33b043483ec2e5a4ffd09e8e2037b03b86e560e9a1d625f01a417	9486
 file	window-tint	tint.png	3eab0039358f6c06edf166c566a762831e4191040d7f4e8c1358a4891cabaa98	2950
-mod	world	1.4	World	CubePixels420	Old airfields, very far apart, with a hangar, a dirt strip and sometimes a helicopter or an old plane. Choose how often those, buildings, towers and shacks turn up along the road, and find the modded cars and items out in the world. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
+mod	world	1.5	World	CubePixels420	Old airfields, very far apart, with a hangar, a dirt strip and sometimes a helicopter or an old plane. Choose how often those, buildings, towers and shacks turn up along the road, and find the modded cars and items out in the world. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
 part	world
 file	world	airfield.gd	dbd4665b5ddb31e793ef8f8af24d8fa11b865a6e383c6814e9c2e9144b761ef6	14875
 file	world	airfield.glb	4283d5c74b0192a71b892d28bd7fc92106263c13dd1495b38122d4ed380d24ff	1678340
-file	world	mod.gd	3d127b1acda3a1689845ea71ecf9fe9cc91d342bf760fc61b3e940ca0f870968	6776
-file	world	mod.txt	203ce6333903bfb13e313ab9b7aa0a3756418dd1b42b11fc885315eb708e6b67	395
+file	world	mod.gd	def447da06ebf548258ea1e7b1468faf90ea6a193f53ce8a265b7a0443948407	8246
+file	world	mod.txt	5d052bfd4162552ed266fea21e64a9f78beb65da78924f37268858215d2ba482	395
 file	world	sets.gd	7a21f819e2bb3c74a6d33b23cc48c006d644dee35811bd58c065aa610d9288ea	8548
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
@@ -644,6 +648,8 @@ change	1.9.2, December 31, 2026	New: steering wheels with pedals, made for the L
 change	1.9.2, December 31, 2026	Steering wheels push back when the game is started from Glovebox 1.9.2 or newer: the wheel pulls straight, more the faster you go, gets light when the front slides, shakes on sand and gravel, knocks on bumps and crashes, and stops at the end. How hard is in the settings. Steering wheel 1.1, Glovebox 1.8.46.
 change	1.9.2, December 31, 2026	Old plane: the scoop under the nose is gone, the radiator sits behind the two openings in the nose. It rolls and turns about half as fast and the controls take a moment, and there's a slider in the settings for that. Holding Ctrl on the ground shuts the throttle at once and brakes, about 100 meters from 100 km/h, without tipping onto its nose. Old plane 1.1, Glovebox 1.8.47.
 change	1.9.2, December 31, 2026	Old plane: things don't sink into it anymore. What you bump into now follows the real shape of the body, the roof corners, the belly, the windshield and the tail too.
+change	1.9.2, December 31, 2026	Helicopter and old plane: open a door while you're moving or high up and the wind roars in. The faster you go and the further it's open, the louder it gets, and the engine gets louder too.
+change	1.9.2, December 31, 2026	Dev tab, Places: Jump to airfield takes you to the nearest one. It replaces the tool that only told you how far it was.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

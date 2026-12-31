@@ -144,10 +144,10 @@ func _after() -> void:
 				n.set("smoke_at", Vector3(0, 1.35, -1.9))
 				n.set("over", 99.0)
 		add_child(n)
-	for q: Array in [["prop.gd", "PlaneProp"], ["sound.gd", "PlaneSound"]]:
+	for q: Array in [["prop.gd", "PlaneProp"], ["sound.gd", "PlaneSound"], ["gust.gd", "PlaneGust"]]:
 		var n: Node = (load(DIR + str(q[0])) as GDScript).new()
 		n.name = q[1]
-		n.set("plane", self)
+		n.set("ship" if q[0] == "gust.gd" else "plane", self)
 		add_child(n)
 
 func _apply_wear() -> void:

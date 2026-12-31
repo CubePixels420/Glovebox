@@ -127,7 +127,7 @@ func _after() -> void:
 	if FileAccess.file_exists(DIR + "needles.gd"):
 		_needles = (load(DIR + "needles.gd") as GDScript).new()
 		_needles.call("setup", self, get_node(^"Body"))
-	for q: Array in [["wear.gd", "HeliWear"], ["lights.gd", "HeliLights"], ["sound.gd", "HeliSound"], ["wash.gd", "HeliWash"], ["slice.gd", "HeliSlice"], ["harm.gd", "HeliHarm"], ["chutes.gd", "HeliChutes"], ["blades.gd", "HeliBlades"]]:
+	for q: Array in [["wear.gd", "HeliWear"], ["lights.gd", "HeliLights"], ["sound.gd", "HeliSound"], ["wash.gd", "HeliWash"], ["slice.gd", "HeliSlice"], ["harm.gd", "HeliHarm"], ["chutes.gd", "HeliChutes"], ["blades.gd", "HeliBlades"], ["gust.gd", "HeliGust"]]:
 		if not has(q[0]):
 			continue
 		var s := load(DIR + str(q[0])) as GDScript
@@ -136,7 +136,7 @@ func _after() -> void:
 		var n: Variant = s.new()
 		if n is Node:
 			(n as Node).name = q[1]
-			(n as Node).set("heli", self)
+			(n as Node).set("ship" if q[0] == "gust.gd" else "heli", self)
 			add_child(n)
 			_blades = _blades or q[0] == "blades.gd"
 			if q[0] == "harm.gd":

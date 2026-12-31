@@ -22,7 +22,6 @@ func _ready() -> void:
 	glovebox.add_slider("world/buildings", "Buildings", "Gas stations, houses, garages, shops and bus stops along the road." + tip, 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: chosen.Buildings = v, PAGE)
 	glovebox.add_slider("world/others", "Towers and shacks", "Water towers, antennas, cabins, ships and shacks." + tip, 0.0, 3.0, 0.25, 1.0, func(v: float) -> void: chosen.Others = v, PAGE)
 	glovebox.add_slider("world/airfields", "Airfields", "Old airfields with a rusty hangar, a dirt strip and sometimes a helicopter or an old plane. Very rare: 1 is about one every 50 kilometers." + " For new worlds: set it, then start one. Saved worlds keep theirs.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: chosen.Airfields = v, PAGE)
-	glovebox.add_tool("Where's the nearest airfield?", _nearest, "Tells you how far it is along the road, and which way.")
 	glovebox.add_slider("world/modded", "Modded cars and items", "The RV, the Peel and things from the mods turn up at buildings, garages and gas stations. 1 is about as often as the game's own, 0 is never. The high-grip wheels and the fast engine only come from this menu.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: sets.set("amount", v), PAGE)
 	_gather.call_deferred()
 	var saves := get_node_or_null(^"/root/Saves")
@@ -114,23 +113,68 @@ func _airfields(world: Node, often: float) -> void:
 	a.set("road", like.get("road"))
 	a.set("world_seed", like.get("world_seed"))
 	world.add_child(a)
+	_button.call_deferred(world)
 
-func _nearest() -> void:
-	var core := get_node_or_null(^"/root/Core")
-	var world := get_tree().current_scene
+# In the Dev tab, under Places, next to the game's own ones. The world's jump buttons do the rest: finding the player, getting out of the
+# car and waiting for the ground.
+func _button(world: Node) -> void:
+	var l := world.get_node_or_null(^"Locations")
+	var m := get_node_or_null(^"/root/Menu")
+	if l and m and m.has_method("add_dev_button") and l.has_method("go"):
+		m.call("add_dev_button", "glovebox_jump_airfield", "Jump to airfield", Callable(l, "go").bind(_to_airfield.bind(l)), "Places/Locations")
+
+func _to_airfield(l: Node) -> void:
+	var world := l.get("world") as Node
 	var a := world.get_node_or_null(^"Airfields") if world else null
-	var cam := get_viewport().get_camera_3d()
-	if core == null or cam == null:
-		return
+	var me := l.call("_me") as Node3D
 	if a == null or a.get("road") == null:
-		core.call("toast", tr("There are no airfields in this world."))
+		Core.toast(tr("There are no airfields in this world."))
 		return
-	var road: Node = a.get("road")
-	var here := int(road.call("_nearest", 990077, FloatingOrigin.to_world_of(cam, cam.global_position)))
-	var near := 1 << 40
-	for j in range(-60, 61):
-		if j != 0 and absi(int(a.call("_segment_of", j)) - here) < absi(near):
-			near = int(a.call("_segment_of", j)) - here
-	var l: Array = road.call("_line", here, 0.5)
-	var ahead := (l[1] as Vector3).dot(-cam.global_basis.z) * signf(near) >= 0.0
-	core.call("toast", (tr("The nearest airfield is about %d km ahead of you.") if ahead else tr("The nearest airfield is about %d km behind you.")) % maxi(roundi(absi(near) / 10.0), 1))
+	Core.toast(tr("Looking for the nearest airfield..."))
+	var here := FloatingOrigin.to_world_of(me, me.global_position)
+	var seg: float = float(l.call("_along")) / 100.0
+	var list: Array = []
+	for j in range(-80, 81):
+		if j != 0:
+			list.append([absf(float(a.call("_segment_of", j)) - seg), j])
+	list.sort()
+	for e: Array in list.slice(0, 6):
+		var j := int(e[1])
+		var s := int(a.call("_seg_first", j))
+		await l.call("_work_out", (s - 20) * 100.0, (s + 20) * 100.0)
+		if not is_instance_valid(a):
+			return
+		var plans: Dictionary = a.get("_plans")
+		if not plans.has(j):
+			plans[j] = a.call("_find_place", s)
+		var plan: Dictionary = plans[j]
+		if plan.is_empty():
+			continue
+		var at: Transform3D = plan.at
+		if at.origin.distance_to(here) < 260.0:      # you're already at this one
+			continue
+		var spot := at * Vector3(0.0, 0.0, 24.0)
+		var gen: Object = a.call("_generator")
+		if gen:
+			spot.y = float(gen.call("height", spot.x, spot.z))
+		spot.y += 0.8
+		var out := -at.basis.z
+		var yaw := atan2(-out.x, -out.z)
+		await l.call("_put", spot, yaw)
+		# Held there until there's ground to stand on.
+		var firm := 0
+		for n in 900:
+			await get_tree().physics_frame
+			me = l.call("_me") as Node3D if is_instance_valid(l) else null
+			if me == null:
+				return
+			var on := FloatingOrigin.to_local_of(me, spot)
+			var hit := me.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(on + Vector3.UP * 40.0, on + Vector3.DOWN * 6.0, Layers.WORLD))
+			firm = firm + 1 if not hit.is_empty() else 0
+			if firm >= 12:
+				me.call("teleport", (hit.position as Vector3) + Vector3.UP * 0.1, yaw)
+				break
+			me.call("teleport", on)
+		Core.toast(tr("Airfield"))
+		return
+	Core.toast(tr("There are no airfields in this world."))
