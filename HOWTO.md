@@ -31,7 +31,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 
 **Doors and the inside of cars:** [Hand doors](#hand-doors), [Door locks](#door-locks), [Interiors, mirrors and visors](#interiors-mirrors-and-visors)
 
-**World and settings:** [Who may do what](#who-may-do-what), [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
+**World and settings:** [Who may do what](#who-may-do-what), [Mods the others need](#mods-the-others-need), [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
 
 ## Cars and other vehicles
 
@@ -465,6 +465,14 @@ You decide who gets the dev tools in your games: spawning, deleting, god mode, f
 - From the start nobody but you may do anything. Who tries it anyway gets taken away by ghosts. That's the game's own idea, and you can turn it off with **Ghosts for cheaters** in **My settings**.
 - The game has a switch of its own, **Clients can use developer mode**, and that one is for everybody at once. As soon as you take something away on the Players page, it goes off.
 - It works for players without Glovebox too, but their game only knows all or nothing: if you give one of them only spawning, he could also try to fly. He's put back when he does.
+
+### Mods the others need
+
+When you join a game, Glovebox compares your mods from TLD Workshop with the host's. If you miss some, or have another version, it names them, and you pick **Play without them** or **Leave the game**. It doesn't download them; get them in TLD Workshop.
+
+- **Copy the list of my mods** under **Tools** copies what somebody needs to play with you. Paste it in a chat.
+- **Say which mods I'm missing** in **My settings** turns the message off.
+- You and the host both need Glovebox for this.
 
 ### Airfields
 

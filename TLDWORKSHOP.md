@@ -29,7 +29,7 @@ Nothing, it works right away. These are worth a look:
 
 - **You had the Glovebox app before?** Then its version is still in the game, and that one runs. To use the one from this page, close Glovebox, go to the game's folder (in Steam: right-click the game, **Manage**, **Browse local files**) and rename `override.cfg` to `override.cfg.off`. Rename it back to return to the app's version. Don't start the game with the Glovebox app in between.
 - **You're the host?** Under **Glovebox > Players** you choose who may spawn things, use tools and more. Without that, only you can.
-- **Playing with others:** everybody needs Glovebox, from here or from the app, and best the same version. Who doesn't have it can join, but doesn't see the mods.
+- **Playing with others:** everybody needs Glovebox, from here or from the app, and best the same version. Who doesn't have it can join, but doesn't see the mods. When you join, Glovebox also names the other mods from TLD Workshop that the host has and you don't.
 - **My settings** has a switch for nearly every mod, in case you don't want one of them.
 
 ## Updating
