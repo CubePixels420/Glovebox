@@ -37,6 +37,10 @@ var _shots: Array[AudioStreamPlayer3D] = []
 
 func _ready() -> void:
 	var here := (get_script() as Script).resource_path.get_base_dir()
+	const GLASS := "res://addons/tld_items/tld_glass.gd"
+	var tough := load(here.path_join("tough.gd")) as GDScript if ResourceLoader.exists(GLASS) else null
+	if tough and tough.can_instantiate():
+		tough.take_over_path(GLASS)
 	_farmers = get_node_or_null(^"/root/Glovebox/farmers")
 	if _farmers == null or _farmers.get("Man") == null or not ResourceLoader.exists(CAR):
 		glovebox.say("The police need the farmers mod, so there won't be any.")

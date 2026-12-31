@@ -303,6 +303,10 @@ func _at_cars(mine: Node3D, b: RigidBody3D, seen_from: Vector3, seen_dir: Vector
 		from = lag * seen_from
 		dir = (lag.basis * seen_dir).normalized()
 		var s := _seen_on(car, from, dir, minf(most, float(n[0]) + 12.0))
+		# A player in there: the game's own code hits him, and breaks the window on the way.
+		var sat: Dictionary = SEATED.along(player, from, from + dir * minf(most, float(n[0]) + 12.0), true)
+		if not sat.is_empty() and is_same(sat.vehicle, car) and float(sat.t) < minf(float(s.t), float(s.man_t)):
+			return [seen_from, seen_dir, false]
 		var man: Variant = s.man
 		var tire: Variant = s.wheel
 		var glass := get_tree().current_scene.get_node_or_null(^"Glass")

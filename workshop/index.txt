@@ -233,15 +233,15 @@ file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a893
 file	locks	locks.gd	bcd665e678fc92d3fdd57d0de6f7eef9c963bf8afe1831ed3a1e551afc542562	17492
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
 file	locks	mod.txt	f17c8f1b2a179eb7baaaaacc7ac9380c54c7eaefcff73fdb50cbffb010e8c519	357
-mod	loose-guns	1.10	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
+mod	loose-guns	1.11	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	d4e9762b1fceff789e3ecc1a5be8d967a2df1035f7877c94f93356a7d8b976fe	1732
 file	loose-guns	ammo_box.jpg	48c1a8efe805c4498df58323c494209d0f49d0c642b3740c8901502d8e03bcbf	96466
 file	loose-guns	bow.gd	55800f9d31e9a8b9c028fdb89c22a8d100510c5803aefbf4e72cf2fcbc3e9525	384
-file	loose-guns	firearm.gd	4d1d62b7edf5182300c87fd73d207a5be14c1af2ac62269760a4213adae2a934	22819
+file	loose-guns	firearm.gd	dbca73f7dd9b0057731011e1f3da6e7968e5bf38ccee2466532bb297cd818b93	23154
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	698a97b546234e843686871d91f105f178b52475c1e2a52ee11f62a0f1db3451	4020
-file	loose-guns	mod.txt	79f8146690ff9909c10812f30e3129821ebd05ef1642095f1bd22b34383d1cff	281
+file	loose-guns	mod.txt	03100c8fdaccdd8d92b845fde4474f1ca5e2d1ac25e3625e7e648d308f7172a6	281
 file	loose-guns	shield.gd	545b5f60cb803a618dd0e4919562ddd237e653733afbf95be16bbb6ac8dd0ade	1154
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
@@ -273,19 +273,20 @@ file	peel	mod.txt	671191a14ce3b5be0dc60e2ff7a1a548626cb1fe802dd20a2b40f9672c55e5
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
-mod	police	1.8	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
+mod	police	1.9	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
 part	police
-file	police	cage.gd	9b60cbffc6420c36c57491b8b67ea5273ad5418abe6d53767436e8c003e9337f	24815
+file	police	cage.gd	9ef9b19d40284d0489d02cd11812513ecbd1bf5a62ebe4e626174712af1ad0ba	25556
 file	police	car.png	58d72263a7540a850406b9dcb44d4f68a60af01bcd8f721cbee18c721999d4ba	36052
 file	police	cruiser.gd	b57addbb9ccbffea70e20816a99aabd7c7671ac81b87822a3c1b332189e69aed	7982
 file	police	dress.gd	1f55635b1cc6ceceaeaaab093ff0434d28e895e1268a40058ede783c9bb1234b	4670
 file	police	livery.gd	bc6e06da6d8777624777dff46c97dc0bf0530a2898d5e835eeb88b967da43b69	11718
 file	police	man.png	650465c9256a02dc243a04db2463c5d39d64bd056e5d5c0bdc7552d795d73abd	20139
-file	police	mod.gd	ec8f15973f66f0965f3a0cafe94b9fc0747f83ad3f282f914c0b33d2945f1686	29584
-file	police	mod.txt	f3d877abf9820534603429ea364d75cfbc17bae32d2cb772193fef9ce6f6b9bf	369
+file	police	mod.gd	220074ea188a6effab82d167de9be3070509133e3431f664d372f802c879a28a	29808
+file	police	mod.txt	6c0438825f49caf9273804b61c536501752b7c462efccd7e1f9e48e074c0e2fb	369
 file	police	officer.gd	764cc193c31a4a211c3c835528832c4e72246bca2e2a7634ef863cde00b9dfb9	8561
 file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
 file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
+file	police	tough.gd	1ae33130bff7c8ab53d1098a44f7807d03645c33f108e19324f9d7ab48761d38	1331
 file	police	word.png	a998d97973e83f7d18bebfa18cb62b43734d97ad20aa64f6c7ac6eca7871a8aa	14466
 mod	punching	1.2	Punching switch	CubePixels420	A setting that turns punching off.
 part	punching
@@ -475,6 +476,8 @@ change	1.9.1, December 30, 2026	Subwoofer 1.5: the bass is louder, and clean up 
 change	1.9.1, December 30, 2026	Fixed: things from mods that lay in the world or were stuck to a car were gone after saving and loading: subs, amps, speakers, NOS bottles, grenades, launchers, tow ropes, hammers and more. They all come back now, where they were and with their settings.
 change	1.9.1, December 30, 2026	New, extra gear 1.0: every car, bus and motorbike has one more gear on top. Calmer revs when you cruise, and about 15 % more top speed for most of them. Works with the automatic and with shifting by hand. You can switch it off in the settings.
 change	1.9.1, December 30, 2026	Fast parts 3.3: superchargers, turbos, NOS and other engines work with the extra gear.
+change	1.9.1, December 30, 2026	Police 1.9: a police car's windows take five shots. The first one cracks them, and no bullet gets through until the fifth breaks them.
+change	1.9.1, December 30, 2026	Loose guns 1.11: fixed: bullets through a car window went past players in that car. They hit now.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
