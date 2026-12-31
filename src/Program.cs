@@ -1,5 +1,5 @@
 using System; using System.Drawing; using System.IO; using System.Reflection; using System.Runtime.InteropServices; using System.Runtime.Versioning; using System.Threading; using System.Windows.Forms;
-[assembly: AssemblyTitle("Glovebox")] [assembly: AssemblyDescription("Mod loader for The Long Drive")] [assembly: AssemblyProduct("Glovebox")] [assembly: AssemblyCompany("CubePixels420")] [assembly: AssemblyCopyright("CubePixels420, github.com/CubePixels420/Glovebox")] [assembly: AssemblyVersion("1.9.1.0")] [assembly: AssemblyFileVersion("1.9.1.0")] [assembly: TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
+[assembly: AssemblyTitle("Glovebox")] [assembly: AssemblyDescription("Mod loader for The Long Drive")] [assembly: AssemblyProduct("Glovebox")] [assembly: AssemblyCompany("CubePixels420")] [assembly: AssemblyCopyright("CubePixels420, github.com/CubePixels420/Glovebox")] [assembly: AssemblyVersion("1.9.2.0")] [assembly: AssemblyFileVersion("1.9.2.0")] [assembly: TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 namespace Glovebox {
   static class Program {
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int s);
@@ -21,7 +21,7 @@ namespace Glovebox {
         stage.PickFolder = () => { using (var d = new FolderBrowserDialog { Description = Lang.T("Pick the folder that has TheLongDrive.exe in it"), ShowNewFolderButton = false }) return d.ShowDialog(f) == DialogResult.OK ? d.SelectedPath : null; };
         stage.Quit = f.Close; stage.PickFiles = () => { using (var d = new OpenFileDialog { Title = Lang.T("Add mods"), Filter = Lang.T("Mods") + " (*.zip;*.dll)|*.zip;*.dll", Multiselect = true }) return d.ShowDialog(f) == DialogResult.OK ? d.FileNames : null; };
         f.HandleCreated += (s, e) => { try { int dark = 1, cap = 0x14181c, txt = 0xd8e4ea; DwmSetWindowAttribute(f.Handle, 20, ref dark, 4); DwmSetWindowAttribute(f.Handle, 35, ref cap, 4); DwmSetWindowAttribute(f.Handle, 36, ref txt, 4); } catch (Exception) { } };
-        f.Shown += (s, e) => { stage.Focus(); stage.Begin(); }; f.Activated += (s, e) => { if (stage.S != null && f.Visible) stage.Refresh2(); }; Application.Run(f);
+        f.FormClosing += (s, e) => { if (e.CloseReason == CloseReason.UserClosing && !stage.MayClose()) e.Cancel = true; }; f.FormClosed += (s, e) => Wheel.Stop(); f.Shown += (s, e) => { stage.Focus(); stage.Begin(); }; f.Activated += (s, e) => { if (stage.S != null && f.Visible) stage.Refresh2(); }; Application.Run(f);
       }
     }
   }

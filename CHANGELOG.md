@@ -1,7 +1,8 @@
 # What's new
 
-## 1.9.1, December 30, 2026
+## 1.9.2, December 31, 2026
 
+- The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 - Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 - New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.
 - The Glovebox app is less than half the size and has no other programs packed inside, which is what some antivirus programs didn't like. The mod loader for the old version of the game is its own download now, fetched when you set up mods there.
