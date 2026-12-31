@@ -268,3 +268,12 @@ You already sent that one.	Это вы уже отправляли.
 That's too long to send. Make it a little shorter.	Слишком длинно. Сократите немного.
 One more click	Ещё одно нажатие
 Your browser has your suggestion filled in. Press the green button there to send it. You need a free GitHub account.	Предложение уже вписано в браузере. Нажмите там зелёную кнопку, чтобы отправить. Нужен бесплатный аккаунт GitHub.
+Force feedback for steering wheels	Обратная связь руля
+For the G920 and others. Use Play here, not Steam.	Для G920 и других. Запускайте игру отсюда.
+The wheel still steers, but it doesn't push back.	Руль работает, но без усилия.
+It takes effect next time you play.	Подействует при следующем запуске игры.
+%s is ready. Leave Glovebox open while you play.	%s готов. Не закрывайте Glovebox во время игры.
+Your steering wheel needs Glovebox	Рулю нужен Glovebox
+The game gets the wheel from Glovebox. If you close it now, the wheel stops working until you start the game again.	Игра получает руль от Glovebox. Если закрыть его сейчас, руль перестанет работать до следующего запуска игры.
+Minimize	Свернуть
+Close anyway	Всё равно закрыть

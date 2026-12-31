@@ -94,7 +94,9 @@ A minivan with no windows behind the front seats and a wall in between. Look at 
 
 - How far you have to turn it is a slider in the settings under Glovebox.
 - The buttons and paddles can be chosen in the game's own **Controls** page, for **Gear up**, **Gear down**, the horn and so on.
-- The wheel doesn't push back: the game's engine can't do force feedback for steering wheels.
+- **Force feedback** needs the Glovebox app, version 1.9.2 or newer. Start the game with **Play** in Glovebox and leave Glovebox open while you play. The wheel then pulls straight, gets light when the front slides, shakes on sand and gravel, and knocks when you crash. When it starts, the game says that force feedback is on.
+- Without the app the wheel still steers, but it doesn't push back. Set it up once each way, because the pedals come in another order.
+- How hard it pushes is a slider. If it pulls you *into* a bend, turn on **Steering wheel: push the other way**.
 - It's for cars. Fly the helicopter and the plane with the keys.
 
 ### Driver bot
