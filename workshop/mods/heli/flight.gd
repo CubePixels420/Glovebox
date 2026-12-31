@@ -3,6 +3,7 @@ extends RefCounted
 # turns as much as its speed needs, and without any key it levels out, brakes and holds its height.
 
 const G := 9.8
+const MOST := 3000.0         # kilos on a rope
 const CLIMB := 9.0           # m/s
 const SINK := 7.0
 const NOSE := 0.436          # 25 degrees
@@ -22,6 +23,7 @@ const HARD := 6.0            # m/s, if it hits the ground this hard
 const RAM := 14.0            # and this hard it does from anywhere
 
 var heli: RigidBody3D
+var _load := 0.0
 var _yaw := 0.0              # turning now, rad/s
 var _pitch := 0.0            # where the nose should be, and how fast that changes
 var _pitch_v := 0.0
@@ -230,11 +232,20 @@ func _fly(dt: float) -> void:
 	var k := G * tan(NOSE) / (FAST * FAST)
 	var drag := -flat * ahead * absf(ahead) * k - right * aside * (0.30 + 0.45 * smoothstep(3.0, 20.0, absf(ahead)))
 	heli.sleeping = false
-	heli.apply_central_force((up * thrust + drag) * heli.mass)
+	heli.apply_central_force((up * thrust + drag) * heli.mass + _carry(dt, r))
 
 # How fast it climbs with the engine that's in it.
 func _climb() -> float:
 	return CLIMB * maxf(float(heli.call("strength")), 0.15)
+
+# What hangs on it by a tow rope: the rotor carries that on top, up to three tons with the jet.
+func _carry(dt: float, r: float) -> Vector3:
+	var p: Variant = heli.get_meta(&"rope_pull", null)
+	var want := 0.0
+	if p is Array and Engine.get_physics_frames() - int(p[0]) < 4 and heli.get("engine_on") == true:
+		want = clampf(-(p[1] as Vector3).y, 0.0, MOST * G * float(heli.call("strength"))) * smoothstep(0.75, 0.95, r)
+	_load = lerpf(_load, want, 1.0 - exp(-dt * 10.0))
+	return Vector3.UP * _load
 
 # Going somewhere without holding up or down, it goes over a hill and not into it: how fast it has to climb for that.
 func _hill(v: Vector3) -> float:
@@ -263,7 +274,7 @@ func _free(dt: float, v: Vector3, r: float) -> void:
 	var pull := G * (1.0 + (0.95 * lift * float(heli.call("strength")) if lift > 0.0 else 0.9 * lift)) * smoothstep(0.1, 0.75, r) * (1.0 - 0.45 * float(heli.get("hurt")))
 	var k := G * tan(NOSE) / (FAST * FAST)
 	heli.sleeping = false
-	heli.apply_central_force((b.y * pull - v * v.length() * k - v * 0.04) * heli.mass)
+	heli.apply_central_force((b.y * pull - v * v.length() * k - v * 0.04) * heli.mass + _carry(dt, r))
 	_yaw = 0.0
 	_az = 0.0
 	_hold = NAN
@@ -286,12 +297,27 @@ func _plunge(dt: float, v: Vector3) -> void:
 	var to_nose := (-heli.global_basis.z).cross(Vector3.DOWN)
 	heli.angular_velocity = (heli.angular_velocity + (to_nose * 0.75 + heli.global_basis.z * 0.35) * dt) * (1.0 - 0.12 * dt)
 
-# Without its blades it falls and spins round, slowed by the air so that there's something left of it.
+# Shot down, without its blades or without anybody in it, it falls. Nothing keeps it level any more: it spins round its mast, the heavy
+# nose goes down, and it tips over one side while it turns.
 func _drop(dt: float, v: Vector3, h: float) -> void:
 	heli.sleeping = false
 	heli.apply_central_force(Vector3(-v.x * 0.15, maxf(-v.y - 6.0, 0.0) * 1.1, -v.z * 0.15) * heli.mass)
-	if h > 2.0:
-		heli.angular_velocity = heli.angular_velocity.lerp(Vector3(heli.angular_velocity.x * 0.6, 2.6, heli.angular_velocity.z * 0.6), 1.0 - exp(-dt * 1.2))
+	_yaw = 0.0
+	_az = 0.0
+	_hold = NAN
+	_pitch = _nose()
+	_roll = _lean()
+	_pitch_v = 0.0
+	_roll_v = 0.0
+	if h <= 2.0:
+		return
+	var b := heli.global_basis.orthonormalized()
+	var w := b.inverse() * heli.angular_velocity
+	var side := 1.0 if hash(heli.name) % 2 == 0 else -1.0
+	w.y = lerpf(w.y, 2.6, 1.0 - exp(-dt * 1.2))
+	w.x = clampf(w.x - 0.95 * dt, -2.2, 2.2)
+	w.z = clampf(w.z + side * 0.45 * dt, -1.6, 1.6)
+	heli.angular_velocity = b * w
 
 # ---------- the ground ----------
 

@@ -219,9 +219,12 @@ func _physics_process(dt: float) -> void:
 	if d > LONG:
 		# Stiff when both cars are here. Softer when the other one is somebody else's: it's always a little late.
 		var here: bool = mine[0] and mine[1]
-		var m := ma * mb / (ma + mb) if here else (ma if mine[0] else mb)
+		# Both sides pull equally hard, whoever works it out. Otherwise a helicopter feels a car with a driver as heavy as itself.
+		var m := ma * mb / (ma + mb)
 		var w := 13.0 if here else 5.5
-		var f := clampf(m * w * w * (d - LONG) + m * w * 1.3 * apart, 0.0, m * 55.0)
+		var f := clampf(m * w * w * (d - LONG) + m * w * (1.3 if here else 2.0) * apart, 0.0, m * 55.0)
+		for i in 2:
+			cars[i].set_meta(&"rope_pull", [Engine.get_physics_frames(), dir * f if i == 0 else -dir * f])      # the helicopter carries that
 		if mine[0]:
 			(cars[0] as RigidBody3D).apply_force(dir * f, a - (cars[0] as Node3D).global_position)
 		if mine[1]:

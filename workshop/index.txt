@@ -225,7 +225,7 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.10	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.11	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
@@ -234,7 +234,7 @@ file	heli	burn.gd	a5d39cd6c2168a40deeb0a267408ad41639731e51ab13dc972fddac6f3d339
 file	heli	cabin.glb	693d2690a9378f52f9e4dce28731f9a4d962267638c8970b1a874dd93f706fe8	701496
 file	heli	cabin.ogg	4376a580dc79af470a7f214c5c903676836708c8719221c0f8b6a0b50a0b1740	62269
 file	heli	chutes.gd	d7785a28bbd2e4d0d7877bed52d02cae2ae2471a636aa348540babf0bf74488f	3057
-file	heli	flight.gd	5e62f7b08574f473921e62c3d5d9a50bd3ad011e7ed1e26cb2e64f114bde3088	14888
+file	heli	flight.gd	8f264ef0286f5b8264a329091f0a86f7d86e027010b77511e07c61c4a7f676dd	15851
 file	heli	fuel.gd	697e4ee01dc7a69877aa27b53105aa08a10dfd794646d5b313d7c4294fa6dc73	2215
 file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5cf764	139522
 file	heli	harm.gd	d5066b06b6c6bc23b4cfe7522dc4a212a560e0fba3d0c70bf146755c9999faf7	3111
@@ -245,7 +245,7 @@ file	heli	hint.gd	f23faa4a88cdc46697c59e2492eba6c4f1bee5fb597b0091b7bd202cabde18
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	421b1239129bc69bfcda2a499b6ad359f9ae85a67fcb64b56147baf37f823868	228
+file	heli	mod.txt	dcd69a815c520bd468850c0c3bd8666ae2e4306cfe4926206ed263a85ad78ca1	228
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
@@ -445,10 +445,10 @@ file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
 file	subwoofer	view.gd	f7c124138ad2d386ed0275703491537ab3bb730bfed2617ef8ebaec07db1e370	4462
-mod	tow-rope	1.1	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
-file	tow-rope	line.gd	735fd22d3d677a1937e4e1c0cffa88b50562e5cdfeefbf0fe93b68da422505a3	12648
+mod	tow-rope	1.2	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
+file	tow-rope	line.gd	85946ee27668926816fc7235340de9197ce520a6ecc6656cadf450e291760ad4	12902
 file	tow-rope	mod.gd	7be580c328c5aa7c9cd0bde3f8bc0ec09e63285f656ba3bd5a0885d8123c3e09	861
-file	tow-rope	mod.txt	00d9e56a8210a2e8ce0c8518b295d85427fdc669957e19ef97215bde590870e2	229
+file	tow-rope	mod.txt	fdfb791e5b17065e25f31c761630847c50beebc1659fee8a69ae20b36c3ab83d	229
 file	tow-rope	rope.gd	1e6ef39eb0ecbdde012f44f20f825ca78a59a4753b1597ab4f91862b07da5076	9731
 file	tow-rope	rope.glb	0a332c3d516e2d139d9aa91ab855060b4df1c3b70665e1c436d2bfe4133a335d	310080
 file	tow-rope	rope.png	3c5787b510adee47a17924c9eb86b1666ca750072d91aecae9a81d2950c1daaa	58616
@@ -588,6 +588,7 @@ change	1.9.1, December 30, 2026	Helicopter 1.8: it has a real jet engine on the 
 change	1.9.1, December 30, 2026	New: [how to use the mods](HOWTO.md), a page with short steps for every one of them.
 change	1.9.1, December 30, 2026	Helicopter 1.9: a proper fuel filler. The red cap sits in a round recess with a metal ring, and it hangs beside the hole while it's off.
 change	1.9.1, December 30, 2026	Helicopter 1.10: helicopters are loud. You hear the blades chop from far away now, over your own car's engine too. In the cabin it's as loud as before.
+change	1.9.1, December 30, 2026	Tow rope 1.2, helicopter 1.11: a helicopter lifts a car with people in it now. Before, a car with a driver hung on it as if it was as heavy as the helicopter itself. It carries up to three tons on a rope. When it's shot down or nobody flies it, it tips nose down and rolls over while it spins, and doesn't stay level any more.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

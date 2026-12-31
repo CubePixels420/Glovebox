@@ -77,6 +77,7 @@
 - New: [how to use the mods](HOWTO.md), a page with short steps for every one of them.
 - Helicopter 1.9: a proper fuel filler. The red cap sits in a round recess with a metal ring, and it hangs beside the hole while it's off.
 - Helicopter 1.10: helicopters are loud. You hear the blades chop from far away now, over your own car's engine too. In the cabin it's as loud as before.
+- Tow rope 1.2, helicopter 1.11: a helicopter lifts a car with people in it now. Before, a car with a driver hung on it as if it was as heavy as the helicopter itself. It carries up to three tons on a rope. When it's shot down or nobody flies it, it tips nose down and rolls over while it spins, and doesn't stay level any more.
 
 ## 1.8, December 29, 2026
 
