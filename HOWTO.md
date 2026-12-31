@@ -23,7 +23,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 
 **Music:** [Your own music](#your-own-music), [Subwoofer and amplifier](#subwoofer-and-amplifier), [Car speakers](#car-speakers)
 
-**Tools and things:** [Welding torch](#welding-torch), [Tow rope](#tow-rope), [Window hammer](#window-hammer), [Parachute](#parachute), [Carpets, chairs and tables](#carpets-chairs-and-tables), [Gas bladder](#gas-bladder), [Infinite pee](#infinite-pee), [Hose Mod](#hose-mod), [Hornet spray and scorpion snack](#hornet-spray-and-scorpion-snack)
+**Tools and things:** [Welding torch](#welding-torch), [Tow rope](#tow-rope), [Window hammer](#window-hammer), [Parachute](#parachute), [Carpets, chairs and tables](#carpets-chairs-and-tables), [Gas bladder](#gas-bladder), [Distance traveled](#distance-traveled), [Infinite pee](#infinite-pee), [Hose Mod](#hose-mod), [Hornet spray and scorpion snack](#hornet-spray-and-scorpion-snack)
 
 **Weapons and people:** [Guns](#guns), [Hand grenade](#hand-grenade), [Rocket launcher](#rocket-launcher), [Handcuffs](#handcuffs), [Police](#police), [Farmers on the road](#farmers-on-the-road)
 
@@ -244,6 +244,10 @@ Hold a carpet and click where one corner goes, then where the opposite corner go
 ### Gas bladder
 
 Drink gas and it goes in your pee bar. Aim at an open tank or a can and hold **P** to put it back. Engines run on pee as well.
+
+### Distance traveled
+
+Turn on **Show how far you've traveled** in the settings under Glovebox, and the top right corner shows it. Walking, driving, riding along and flying all count, and it's saved with the world.
 
 ### Infinite pee
 
