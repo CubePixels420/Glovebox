@@ -23,7 +23,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 
 **Music:** [Your own music](#your-own-music), [Subwoofer and amplifier](#subwoofer-and-amplifier), [Car speakers](#car-speakers)
 
-**Tools and things:** [Welding torch](#welding-torch), [Tow rope](#tow-rope), [Window hammer](#window-hammer), [Parachute](#parachute), [Carpets, chairs and tables](#carpets-chairs-and-tables), [Gas bladder](#gas-bladder), [Hose Mod](#hose-mod), [Hornet spray and scorpion snack](#hornet-spray-and-scorpion-snack)
+**Tools and things:** [Welding torch](#welding-torch), [Tow rope](#tow-rope), [Window hammer](#window-hammer), [Parachute](#parachute), [Carpets, chairs and tables](#carpets-chairs-and-tables), [Gas bladder](#gas-bladder), [Infinite pee](#infinite-pee), [Hose Mod](#hose-mod), [Hornet spray and scorpion snack](#hornet-spray-and-scorpion-snack)
 
 **Weapons and people:** [Guns](#guns), [Hand grenade](#hand-grenade), [Rocket launcher](#rocket-launcher), [Handcuffs](#handcuffs), [Police](#police), [Farmers on the road](#farmers-on-the-road)
 
@@ -78,7 +78,7 @@ A minivan with no windows behind the front seats and a wall in between. Look at 
 
 The panel on his right shoulder (on a motorbike it's on the tail):
 
-- **red button:** stop and go
+- **red button:** stop and go. He keeps it on the road while he brakes
 - **dial:** how fast he drives. In a helicopter it's how high he flies.
 - **turn button:** turn around
 - **small green button:** whether he stops at buildings
@@ -245,6 +245,10 @@ Hold a carpet and click where one corner goes, then where the opposite corner go
 
 Drink gas and it goes in your pee bar. Aim at an open tank or a can and hold **P** to put it back. Engines run on pee as well.
 
+### Infinite pee
+
+A switch in **My settings**, off at first. The pee bar doesn't go down while you pee.
+
 ### Hose Mod
 
 Tap **P** to get the hose out, tap again to put it away.
@@ -309,7 +313,7 @@ Sliders for how often buildings, towers and modded things turn up. Set them **be
 
 ### Weather
 
-How often dust storms come and how thick they are is in the settings. The Tools tab can start one, change the weather and set the time of day.
+How often dust storms come and how thick they are is in the settings. A closed car keeps the dust out, and in a helicopter you can climb out of a storm: over 100 meters the air is clear. The Tools tab can start one, change the weather and set the time of day.
 
 ### Creatures
 
