@@ -3,6 +3,7 @@ extends Node
 
 const Look := preload("look.gd")
 const Hand := preload("hand.gd")
+const Board := preload("board.gd")
 const DIR := "res://glovebox/mods/camping/"
 const RV := "res://glovebox/mods/rv/rv.tscn"
 const CAMPS := 0.5           # of the RVs that stand around in the world have something next to them
@@ -11,13 +12,16 @@ var glovebox: Node
 var _scenes: Array[PackedScene] = []
 var _steps: AudioStreamPlayer
 var _step_at := 0.0
+var _board: Node
 
 func _ready() -> void:
+	_board = Board.new()
+	add_child(_board)
 	var things: GDScript = load(DIR + "furniture.gd")
 	var kinds: Dictionary = things.get_script_constant_map().KINDS
 	for k: String in Look.RUGS:
 		_scene("carpet_" + k, "carpet.gd")
-		glovebox.add_item(Look.RUGS[k][0], DIR + "carpet_%s.tscn" % k, "Up to 5 x 4 m. Hold it and click where one corner goes, then click where the opposite corner goes: that's how big it gets. Also on floors, in buildings and in cars. Hold E on it to roll it up, F takes it along.")
+		glovebox.add_item(Look.RUGS[k][0], DIR + "carpet_%s.tscn" % k, "Up to 5 x 4 m. Hold it and click where one corner goes, then click where the opposite corner goes: that's how big it gets. Also on floors, in buildings and in cars. Hold E on it to roll it up, F takes it along. F on a car's floor makes the whole floor of it.")
 		glovebox.items[-1]["picture"] = DIR + "carpet_%s.png" % k
 		glovebox.items[-1]["found"] = { chance = 0.09, big = true, with = ["Lawn chair, green"] if k in ["desert", "green"] else ["Wooden folding table"] if k == "grey" else [] }
 	var found := { chair_green = [0.14, ["Lawn chair, blue"]], chair_blue = [0.14, []], chair_orange = [0.14, ["Camping table"]],
@@ -55,6 +59,10 @@ func _on_carpet(at: Vector3) -> bool:
 	for c: Node in get_tree().get_nodes_in_group(&"glovebox_carpet"):
 		if bool(c.call("has_on", at)):
 			return true
+	for f: Node in get_tree().get_nodes_in_group(&"glovebox_floors"):
+		var car := f.get("car") as Node3D
+		if car and car.global_position.distance_squared_to(at) < 150.0 and int(f.call("at", car.global_transform.affine_inverse() * at)) >= 0:
+			return true
 	return false
 
 func carpet_laid() -> void:
@@ -70,6 +78,7 @@ func _online() -> bool:
 	return n != null and bool(n.call("is_online"))
 
 func car_added(car: Node) -> void:
+	_board.call("car_added", car)
 	if car.scene_file_path != RV or _online() and not bool(get_node(^"/root/Net").call("is_server")):
 		return
 	await get_tree().create_timer(1.5).timeout

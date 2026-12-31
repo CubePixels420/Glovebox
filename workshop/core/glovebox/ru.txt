@@ -857,3 +857,9 @@ Look at the ground or a floor to set the first corner.	Посмотрите на
 Drag it bigger.	Растяните побольше.
 Up to 5 x 4 m. Hold it and click where one corner goes, then click where the opposite corner goes: that's how big it gets. Also on floors, in buildings and in cars. Hold E on it to roll it up, F takes it along.	До 5 x 4 м. Возьмите в руки и кликните, где будет один угол, потом где противоположный: такого размера он и станет. Можно и на пол, в домах и машинах. Удерживайте E, чтобы свернуть, F забирает с собой.
 Outdoor carpets you drag as big as you want, outside, in buildings and in cars, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.	Уличные ковры любого размера: на улице, в домах и в машинах, садовые стулья, на которых можно сидеть, и складные столы. Идея: maxyman629.
+Make this the car's whole floor	Застелить этим весь пол машины
+Swap the car's carpet for this one	Заменить ковёр в машине на этот
+Take the carpet out of the car	Вынуть ковёр из машины
+There's no floor here to put it on.	Здесь нет пола, на который его можно положить.
+Up to 5 x 4 m. Hold it and click where one corner goes, then click where the opposite corner goes: that's how big it gets. Also on floors, in buildings and in cars. Hold E on it to roll it up, F takes it along. F on a car's floor makes the whole floor of it.	До 5 x 4 м. Возьмите в руки и кликните, где будет один угол, потом где противоположный: такого размера он и станет. Можно и на пол, в домах и машинах. Удерживайте E, чтобы свернуть, F забирает с собой. F на полу машины застилает им весь пол.
+Outdoor carpets you drag as big as you want, outside, in buildings and in cars, or as the whole floor of any car, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.	Уличные ковры любого размера: на улице, в домах и в машинах, или на весь пол любой машины, садовые стулья, на которых можно сидеть, и складные столы. Идея: maxyman629.

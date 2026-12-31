@@ -79,6 +79,7 @@ uniform float edge = 99.0;      // how far it is laid out, in metres
 uniform float radius = 0.078;
 uniform float folded = 0.0;     // 1: folded once, so the roll shows half of it
 uniform vec2 size = vec2(3.4, 2.35);      // of this one, in metres
+uniform float every = 0.0;      // a very long one has the pattern again and again, mirrored: this long each
 %s
 varying vec3 at;                // laid: metres along, metres across, which kind. roll: turn, along the roll, which kind
 
@@ -117,6 +118,8 @@ void fragment() {
 		}
 	} else {
 		if (at.x > edge) discard;
+		vec2 on = at.xy;
+		if (every > 0.0) on.x = abs(mod(at.x + every, 2.0 * every) - every);
 		if (at.z > 0.5 && at.z < 1.5) {        // fringes: threads with nothing in between
 			float k = at.y / 0.021;
 			float w = fwidth(k);
@@ -124,7 +127,7 @@ void fragment() {
 			if (w < 0.5 && d > 0.30) discard;
 			c = fringe.rgb * (0.75 + 0.25 * cos(d * 6.0)) * (0.9 + 0.1 * sin(floor(k) * 7.3));
 		} else {
-			c = texture(pic, pick(at.xy)).rgb * weave(at.xy, seen);
+			c = texture(pic, pick(on)).rgb * weave(at.xy, seen);
 			if (at.z > 1.5) c *= 0.45;           // the edge down to the ground
 			if (!FRONT_FACING) c *= 0.55;
 		}
