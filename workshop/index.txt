@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.25
+core	1.8.26
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
@@ -7,10 +7,10 @@ corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb891118
 corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d0608131f03bd1b0116	5338
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	99ee4375f571ace65e2c9b9aa7a1df48abc3b3557169bf2afb659333f4f7b8a9	8913
-corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
-corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	bf0eaa6e26e93dcf7d418186b5271c3f6158d6fea917f0318422cfd3942be12d	90011
+corefile	core	glovebox/loader.gd	8ce4ecf6b2e058aa2d91a2fd4d97c02017500e77054b05ad186265df1493fd78	8913
+corefile	core	glovebox/menu.gd	e36c36f27ddbfab92366cef52bfd115c2251632e5a9f64f6b27506a5c53bdf59	25257
+corefile	core	glovebox/rights.gd	852ea6233eccfc08505aba116c016cf31dda99cf118a78701cebc359eed7902a	25402
+corefile	core	glovebox/ru.txt	5bd7a6356919b9d744690a00420f6fabd2dcc5555fee7c5324d3386b23be214f	90263
 corefile	core	glovebox/share.gd	62250df6e377188d2acf60bf4419a4324cba7f1ad8f7d6ea1cb667bbb9d9e355	13303
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -463,6 +463,7 @@ change	1.9.1, December 30, 2026	Weather 1.5: dust storms stay out of buildings n
 change	1.9.1, December 30, 2026	Weather 1.5: new Weather page on the Glovebox tools: clear up, light rain, rain storm, dust storm, and the time of day.
 change	1.9.1, December 30, 2026	Sandy cars 1.1: anything wet washes the sand off: pee, a bucket, a water can.
 change	1.9.1, December 30, 2026	New, camping 1.0: outdoor carpets as big as the RV's awning that roll out where you look, in 8 styles, plus lawn chairs and a wooden chair you can sit on, and two folding tables. Some RVs in the world have a camp next to them (suggested by maxyman629).
+change	1.9.1, December 30, 2026	Spawning: an autoclicker can't flood the game anymore. Everybody can spawn about four things a second and a car every few seconds. The host's game enforces it for everyone, also for players without Glovebox.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

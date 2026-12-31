@@ -179,11 +179,45 @@ func _dev_scenes() -> Dictionary:
 		var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 		for t: Dictionary in tools.get("spawnables") if tools else []:
 			var what: Variant = t.get("what")
-			_listed[(what as PackedScene).resource_path if what is PackedScene else str(what.get("scene", "")) if what is Dictionary else ""] = true
+			var scene: Variant = what.get("scene") if what is Dictionary else what
+			_listed[(scene as PackedScene).resource_path if scene is PackedScene else str(scene) if scene is String else ""] = true
 	return _listed
 
 func spawn_ok(peer: int, path: String) -> bool:
-	return lets(peer, "spawn") or FREE.has(path) or not _dev_scenes().has(path)
+	return (lets(peer, "spawn") or FREE.has(path) or not _dev_scenes().has(path)) and room_for(peer, path)
+
+# An autoclicker on the spawn list used to bring the whole game to its knees. Each player has an allowance that fills up again by itself:
+# plenty for clicking by hand, too little for a machine. [how many at once, how many more each second]
+const PACE := { quick = [8.0, 4.0], long = [70.0, 1.0], cars = [3.0, 0.4], own = [60.0, 25.0] }
+var _pace := {}              # peer: { kind of allowance: what's left, t = when that was }
+var _slow_told := {}
+
+func room_for(peer: int, path: String, listed := false) -> bool:
+	var now := Time.get_ticks_msec() / 1000.0
+	if not _pace.has(peer):
+		_pace[peer] = { t = now }
+		for k: String in PACE:
+			_pace[peer][k] = PACE[k][0]
+	var a: Dictionary = _pace[peer]
+	for k: String in PACE:
+		a[k] = minf(float(a[k]) + (now - float(a.t)) * float(PACE[k][1]), float(PACE[k][0]))
+	a.t = now
+	# What the game itself asks for while you play (a smashed bottle, a cigarette) isn't on the list.
+	var needs: Array = ["quick", "long"] if listed or _dev_scenes().has(path) or path.begins_with("res://glovebox/") else ["own"]
+	if _is_car(path):
+		needs.append("cars")
+	for k: String in needs:
+		if float(a[k]) < 1.0:
+			if now - float(_slow_told.get(peer, -INF)) > 5.0:
+				_slow_told[peer] = now
+				_toast("Slow down, that's too many at once." if not online() or peer == multiplayer.get_unique_id() else "%s is spawning too fast. The rest is ignored." % name_of(peer))
+			return false
+	for k: String in needs:
+		a[k] = float(a[k]) - 1.0
+	return true
+
+static func _is_car(path: String) -> bool:
+	return path.contains("/cars/") and path.ends_with("_full.tscn") or path.contains("/cars/car09full") or path.contains("/cars/car11full") or path.contains("car01_vehicle") or path.ends_with("/rv.tscn") or path.ends_with("/peel.tscn") or path.contains("/cars/") and path.get_file().contains("full")
 
 # Eating something, or picking up a tumbleweed, makes it go away too. Cars never go away by themselves, and nobody eats from far off.
 func delete_ok(peer: int, id: int, force: bool) -> bool:
@@ -319,7 +353,34 @@ func _keep() -> void:
 func _barred_any() -> bool:
 	return online() and not host() and limited and ids().any(func(r: String) -> bool: return not mine.has(r))
 
+# Nobody clicks a menu ten times a second by hand.
+var _clicks: Array[int] = []
+var _ate := false
+func _too_fast(event: InputEvent) -> bool:
+	var b := event as InputEventMouseButton
+	if b and b.button_index == MOUSE_BUTTON_LEFT and not Core.mouse_should_be_captured():
+		if not b.pressed:
+			var was := _ate
+			_ate = false
+			return was
+		var now := Time.get_ticks_msec()
+		_clicks = _clicks.filter(func(t: int) -> bool: return now - t < 1000)
+		if _clicks.size() >= 9:
+			_ate = true
+			return true
+		_clicks.append(now)
+	elif InputMap.has_action(&"spawn_again") and event.is_action_pressed(&"spawn_again", false):
+		var tools: Node = get_node(^"/root/Menu").get("dev_tools")
+		var what: Variant = tools.get("last_spawned") if tools else null
+		if what != null:
+			var path: String = what.resource_path if what is PackedScene else str(what.get("scene", "")) if what is Dictionary else ""
+			return not room_for(multiplayer.get_unique_id(), path, true)
+	return false
+
 func _input(event: InputEvent) -> void:
+	if _too_fast(event):
+		get_viewport().set_input_as_handled()
+		return
 	if not _barred_any() or not event.is_pressed() or not bool(get_node(^"/root/Core").call("is_dev")):
 		return
 	for a: StringName in KEYS:
