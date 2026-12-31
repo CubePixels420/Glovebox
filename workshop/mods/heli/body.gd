@@ -42,7 +42,7 @@ func _over(n: Node) -> Transform3D:
 
 func _make() -> void:
 	for n: String in Model.names():
-		if n in APART:
+		if n in APART or n == "FuelCap":
 			continue
 		var p := Model.piece(n)
 		if n == "Door_Trunk":
@@ -115,42 +115,19 @@ func _places() -> void:
 
 # The fuel cap, on the right side behind the doors, wherever the skin is there.
 func _cap() -> void:
-	if cap_at == Vector3.INF:
-		cap_at = Vector3(0.8, 1.25, 0.35)
-		var best := -INF
-		for n: String in ["Body", "Body/Body_low", "Body/Body_band"]:
-			var skin := get_node_or_null(NodePath(n)) as MeshInstance3D
-			if skin == null or skin.mesh == null:
-				continue
-			var f := _over(skin) * skin.transform * skin.mesh.get_faces()
-			for i in range(0, f.size() - 2, 3):
-				var hit: Variant = Geometry3D.ray_intersects_triangle(Vector3(3, 1.25, 0.35), Vector3.LEFT, f[i], f[i + 1], f[i + 2])
-				if hit is Vector3 and (hit as Vector3).x > best:
-					best = (hit as Vector3).x
-		if best > 0.2:
-			cap_at.x = best
+	var p := Model.piece("FuelCap")
+	if p == null:
+		return
+	cap_at = p.position
 	var shut := Transform3D(Basis(), cap_at)
 	_mk("CarStuff/TankCap", shut)
 	var cap := _mk("CarStuff/TankCap/Cap", shut)
 	_mk("CarStuff/TankCap/ClosedPos", shut)
-	_mk("CarStuff/TankCap/OpenPos", Transform3D(Basis(Vector3.BACK, -1.3), cap_at + Vector3(0.03, -0.10, 0)))
-	var c := CylinderMesh.new()
-	c.top_radius = 0.045
-	c.bottom_radius = 0.052
-	c.height = 0.035
-	c.radial_segments = 12
-	c.rings = 1
-	var solid := ArrayMesh.new()        # the game throws plain cylinders out
-	solid.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, c.get_mesh_arrays())
-	var m := MeshInstance3D.new()
-	m.name = "FuelCap"
-	m.mesh = solid
-	var mat := StandardMaterial3D.new()
-	mat.resource_name = "p_chrome"
-	mat.albedo_color = Color(0.6, 0.6, 0.6)
-	mat.metallic = 0.7
-	mat.roughness = 0.4
-	solid.surface_set_material(0, mat)
-	m.set_meta(&"tld_cond", ["heli/FuelCap", "metals", false, []])
-	m.basis = Basis(Vector3.BACK, -PI * 0.5)
-	cap.add_child(m)
+	# Off, it hangs beside the hole.
+	_mk("CarStuff/TankCap/OpenPos", Transform3D(Basis(Vector3.RIGHT, 0.5), cap_at + Vector3(0.035, -0.01, 0.17)))
+	p.position = Vector3.ZERO
+	cap.add_child(p)
+	for m in p.get_children():       # side by side: the game moves every piece of a cap by itself
+		if m is Node3D:
+			p.remove_child(m)
+			cap.add_child(m)

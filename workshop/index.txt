@@ -225,11 +225,11 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.8	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.9	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
-file	heli	body.gd	e7a955133997fea1d80ef301ea33adf3edf33d761e4e320d385b882a0d7ff34c	5678
+file	heli	body.gd	f5c25c6f05c343556cd86e07f2b5e5cebe5bca3c36c331bae5ead70d815f215c	4741
 file	heli	burn.gd	a5d39cd6c2168a40deeb0a267408ad41639731e51ab13dc972fddac6f3d33969	9498
 file	heli	cabin.glb	693d2690a9378f52f9e4dce28731f9a4d962267638c8970b1a874dd93f706fe8	701496
 file	heli	cabin.ogg	4376a580dc79af470a7f214c5c903676836708c8719221c0f8b6a0b50a0b1740	62269
@@ -239,13 +239,13 @@ file	heli	fuel.gd	697e4ee01dc7a69877aa27b53105aa08a10dfd794646d5b313d7c4294fa6dc
 file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5cf764	139522
 file	heli	harm.gd	d5066b06b6c6bc23b4cfe7522dc4a212a560e0fba3d0c70bf146755c9999faf7	3111
 file	heli	heli.gd	578eb72a031d920b0f24a5e9344dc5c732e90e98a671d49f0dbfac9216a8c760	28341
-file	heli	heli.glb	8e7fcb723b5be85206e89701c517653eaee25416f2492514a7d1d9f55d6653c4	935276
+file	heli	heli.glb	ecc818652422ab8392712e42bcd71614e90d6369533c4316314644171e2df746	986104
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
 file	heli	hint.gd	f23faa4a88cdc46697c59e2492eba6c4f1bee5fb597b0091b7bd202cabde189e	3549
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	6daa7827d84b0e8a883feb16859989ca5addc89cb56b211f381b3e920ae11244	227
+file	heli	mod.txt	4118d95bd7a5a5c5a29938a565a00183f174faaf5560104e9a84b031d081b7d0	227
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
@@ -585,6 +585,8 @@ change	1.9.1, December 30, 2026	Helicopter: rockets and grenades damage it now. 
 change	1.9.1, December 30, 2026	Helicopter: it goes up in a much bigger explosion, with a ball of fire and several blasts in a row.
 change	1.9.1, December 30, 2026	Parachute: it can be shot. The first hit makes a hole and you come down faster, the second tears it to rags, and you spin down with what's left of it.
 change	1.9.1, December 30, 2026	Helicopter 1.8: it has a real jet engine on the roof now, and a radiator in front of the rotor. Take the engine out from the ground (look at it and press F) and put it in any car, or put a car's engine in the helicopter: it climbs a lot worse with one. Without water in the radiator it overheats after about two minutes and quits. A shot engine can be swapped for another one. Fast parts 3.4: the jet engine is in the menu too. In a car it pushes by itself, with fire out of the back, so it doesn't matter what the wheels stand on. It just needs a moment to spin up.
+change	1.9.1, December 30, 2026	New: [how to use the mods](HOWTO.md), a page with short steps for every one of them.
+change	1.9.1, December 30, 2026	Helicopter 1.9: a proper fuel filler. The red cap sits in a round recess with a metal ring, and it hangs beside the hole while it's off.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
