@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Packs Glovebox and all of its mods into one mod for the TLD mod loader (github.com/TLDModding/tld-mod-loader).
+
+    python3 tools/pack.py            -> out/CubePixels420-Glovebox.zip and out/fingerprints.txt
+
+Every script gets a line that says who made it, and every model says it in its own data. The files in workshop/ stay as they are.
+"""
+import hashlib, json, os, re, struct, sys, zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHOP = os.path.join(ROOT, "workshop")
+OUT = os.path.join(ROOT, "out")
+ID = "CubePixels420-Glovebox"
+HOME = "https://github.com/CubePixels420/Glovebox"
+MADE = "Glovebox for The Long Drive, made by CubePixels420. " + HOME
+# Models that have something of somebody else in them. Their maker has to stay named.
+OTHERS = {"fast-parts/wheels.glb": " The NT03 rim is from Enkei Nt03+m Wheels by flathat3d, sketchfab.com/flathat3d, CC BY 4.0."}
+
+MAIN = '''extends Node
+# Starts Glovebox. If it's already here by itself, from its own app, that one stays and this one does nothing.
+
+func _ready() -> void:
+	if get_tree().root.has_node(^"Glovebox"):
+		print("[Glovebox] It already runs on its own, so the one from the mod loader stays off.")
+		return
+	var g: Node = (load("res://glovebox/loader.gd") as GDScript).new()
+	g.name = "Glovebox"
+	get_tree().root.add_child.call_deferred(g)
+'''
+
+
+def version():
+    v = re.search(r'const VERSION := "([\d.]+)"', open(os.path.join(SHOP, "core/glovebox/loader.gd"), encoding="utf-8").read()).group(1)
+    return v if v.count(".") == 2 else v + ".0"
+
+
+def model(b, name):
+    """The maker goes in the model's own header, and once more on its last mesh."""
+    assert b[:4] == b"glTF", name
+    n = struct.unpack("<I", b[12:16])[0]
+    j = json.loads(b[20:20 + n])
+    j["asset"]["copyright"] = MADE + OTHERS.get(name, "")
+    if j.get("meshes") and name not in OTHERS:
+        e = j["meshes"][-1].setdefault("extras", {})
+        if isinstance(e, dict):
+            e["made_by"] = "CubePixels420"
+    t = json.dumps(j, separators=(",", ":"), ensure_ascii=False).encode()
+    t += b" " * (-len(t) % 4)
+    rest = b[20 + n:]
+    return b"glTF" + struct.pack("<II", 2, 20 + len(t) + len(rest)) + struct.pack("<I", len(t)) + b"JSON" + t + rest
+
+
+def files():
+    core = os.path.join(SHOP, "core/glovebox")
+    for f in sorted(os.listdir(core)):
+        if f != "README.txt":
+            yield "glovebox/" + f, os.path.join(core, f), f
+    mods = os.path.join(SHOP, "mods")
+    for d, ds, fs in os.walk(mods):
+        ds.sort()
+        for f in sorted(fs):
+            p = os.path.join(d, f)
+            r = os.path.relpath(p, mods).replace(os.sep, "/")
+            yield "glovebox/mods/" + r, p, r
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    v = version()
+    got = {
+        "glovebox/packed.txt": "Glovebox runs inside another mod loader, from this file. It keeps its log, music and saved cars in user://glovebox.\n".encode(),
+        "mods-unpacked/%s/mod_main.gd" % ID: ("# " + MADE + "\n" + MAIN).encode(),
+        "mods-unpacked/%s/manifest.json" % ID: json.dumps({
+            "name": "Glovebox", "namespace": "CubePixels420", "version_number": v,
+            "description": "A menu with cars, a helicopter, a plane, police, trailers, maps, parts and more, made for multiplayer. Everyone in the game needs it.",
+            "website_url": HOME, "dependencies": [],
+            "extra": {"godot": {"authors": ["CubePixels420"], "compatible_mod_loader_version": ["1.0.0"], "compatible_game_version": ["2026.12.31"]}},
+        }, indent="\t").encode() + b"\n",
+    }
+    credits = [MADE, ""]
+    for to, p, r in files():
+        b = open(p, "rb").read()
+        if r.endswith(".gd"):
+            b = ("# " + MADE + "\n").encode() + b
+        elif r.endswith(".glb"):
+            b = model(b, r)
+        elif r.endswith("/mod.txt"):
+            credits += [r[:-8] + ": " + l[8:] for l in b.decode().splitlines() if l.startswith("credits=")]
+        got[to] = b
+    got["glovebox/CREDITS.txt"] = ("\n".join(credits) + "\nwindow-banner: the fonts and their license are in mods/window-banner/CREDITS.txt\n").encode()
+    zp = os.path.join(OUT, ID + ".zip")
+    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for n in sorted(got):
+            i = zipfile.ZipInfo(n, (2000, 1, 1, 0, 0, 0))    # the same files always give the same zip
+            i.compress_type = zipfile.ZIP_STORED if n.endswith((".png", ".jpg", ".ogg")) else zipfile.ZIP_DEFLATED
+            z.writestr(i, got[n])
+    with open(os.path.join(OUT, "fingerprints.txt"), "w", newline="\n") as f:
+        f.write("%s %s\n%s\n\n" % (ID, v, MADE))
+        f.write("%s  %s.zip\n" % (hashlib.sha256(open(zp, "rb").read()).hexdigest(), ID))
+        for n in sorted(got):
+            f.write("%s  %s\n" % (hashlib.sha256(got[n]).hexdigest(), n))
+    print("%s %s, %d files, %.1f MB" % (ID, v, len(got), os.path.getsize(zp) / 1e6))
+
+
+if __name__ == "__main__":
+    main()

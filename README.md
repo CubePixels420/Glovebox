@@ -52,6 +52,8 @@ Glovebox also sets up mods for Steam's `beta` branch: BepInEx, an in-game menu, 
 
 **Mods:** follow the last section of [AGENTS.md](AGENTS.md). Players get them as soon as they're on `main`.
 
+**For the TLD mod loader:** `python3 tools/pack.py` packs everything into one mod, `out/CubePixels420-Glovebox.zip`. `tools/fingerprints.txt` lists the SHA-256 of every file in it.
+
 **The app:** raise the version in `src/Program.cs` and `src/app.rc`, add it to `CHANGELOG.md`, and run `build.sh`. Then make a GitHub release tagged `v` plus the version, such as `v1.5`, and attach `out/Glovebox.exe` and `out/version.txt` with those names.
 
 ## Credits
