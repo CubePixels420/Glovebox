@@ -1,0 +1,5 @@
+name=Limousine
+version=1.0
+author=CubePixels420
+about=A six meter limousine with a sofa, a bar and lights in the back.
+part=yes
