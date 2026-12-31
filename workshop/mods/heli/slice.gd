@@ -9,7 +9,7 @@ const CONE := 0.045
 const TAIL := Vector3(0.36, 2.10, 6.30)
 const TAIL_REACH := 0.92
 const SHARP := 0.25              # slower than this the blades only push
-const WHY := "a helicopter's rotor"
+var why := "a helicopter's rotor"
 const RAGDOLL := preload("res://addons/tld_items/tld_ragdoll.gd")
 const BLOOD := preload("res://addons/tld_items/tld_blood.gd")
 const SOUND := preload("res://addons/tld_items/tld_behead_sound.gd")
@@ -133,7 +133,7 @@ func _me(p: Node3D, needs: Node) -> void:
 	if not head and body and not Core.god_mode():
 		top = RAGDOLL.make(body, fling + Vector3.UP * 2.2)
 	needs.set("_fling", fling * 0.35)
-	needs.call("hurt", 1000.0, WHY, head)
+	needs.call("hurt", 1000.0, why, head)
 	var low: Variant = needs.get("_corpse")
 	if is_instance_valid(top) and is_instance_valid(low) and low is Node3D:
 		halve(low as Node3D, top)

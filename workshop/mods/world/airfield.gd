@@ -5,12 +5,15 @@ extends "res://addons/tld_items/tld_buildings.gd"
 const DIR_ := "res://glovebox/mods/world/"
 const SCENE := DIR_ + "airfield.tscn"
 const HELI := "res://glovebox/mods/heli/heli.tscn"
+const PLANE := "res://glovebox/mods/plane/plane.tscn"
 const EVERY := 480.0         # hundreds of metres between two of them
 const FAR := 62.0            # metres from the middle of the road to the middle of the strip
 const LONG := 290.0
 const SITE := Vector3(-15, 0, -44)         # where the hangar stands, from the middle of the strip
 const PAD := Vector3(22, 0, 9)             # and from the hangar
+const STAND := Vector3(-20, 0, 12)         # the plane's
 const KEY_AIR := 910000000
+const KEY_PLANE := 920000000
 const PICK := "res://assets/items/pickupable/"
 const MADE_OF := { "h_sheet": "res://assets/items/buildings/buildings_road_desert/turrethaz/rusted_plates_1024_diffuse.tres", "h_wall": "res://assets/items/buildings/buildings_road_desert/turrethaz/rusted_plates_1024_diffuse.tres",
 	"h_patch": "res://assets/shared/materials/metal2_3_old.tres", "h_red": "res://assets/shared/materials/metal4_rusty.tres", "h_wall2": "res://assets/shared/materials/metal4_rusty.tres", "h_iron": "res://assets/shared/materials/darkmetal4_rusty.tres",
@@ -281,30 +284,35 @@ func _trailers(_j: int, _b: Node3D) -> void:
 func _battery_loot(_j: int, _b: Node3D) -> void:
 	pass
 
-# Often there's no helicopter. When there is, mostly something is missing. Once in a while it's complete, with a full tank.
+# Often there's no helicopter. When there is, mostly something is missing. Once in a while it's complete, with a full tank. The same goes
+# for the old plane on the other side of the hangar.
 func _lot_cars(j: int, b: Node3D) -> void:
+	_park(j, b, HELI, KEY_AIR, PAD, 700, 0.4, 0.86)
+	_park(j, b, PLANE, KEY_PLANE, STAND, 730, 0.45, 0.80)
+
+func _park(j: int, b: Node3D, what: String, key: int, spot: Vector3, dice: int, none: float, whole: float) -> void:
 	var net := get_node_or_null(^"/root/Net")
-	if net and net.call("is_online") and not net.call("is_server") or _cars_done.has(KEY_AIR + j) or not ResourceLoader.exists(HELI):
+	if net and net.call("is_online") and not net.call("is_server") or _cars_done.has(key + j) or not ResourceLoader.exists(what):
 		return
-	var r := _rand(j, 700)
-	if r < 0.4:
-		_cars_done[KEY_AIR + j] = true
+	var r := _rand(j, dice)
+	if r < none:
+		_cars_done[key + j] = true
 		return
 	# Not before the ground has got its new shape, or that would throw it over.
-	var at := b.global_transform * (SITE + PAD)
+	var at := b.global_transform * (SITE + spot)
 	var calm := 0
 	while calm < 3:
 		await get_tree().create_timer(0.5).timeout
-		if not is_instance_valid(b) or not b.is_inside_tree() or _cars_done.has(KEY_AIR + j):
+		if not is_instance_valid(b) or not b.is_inside_tree() or _cars_done.has(key + j):
 			return
-		at = b.global_transform * (SITE + PAD)
+		at = b.global_transform * (SITE + spot)
 		var land := get_tree().get_first_node_in_group(&"alapok_terrain")
 		var ok: bool = land == null or not land.has_method("collision_settled_at") or bool(land.call("collision_settled_at", at, 8.0))
 		calm = calm + 1 if ok else 0
-	_cars_done[KEY_AIR + j] = true
-	var h := _bring(HELI, b.global_transform * Transform3D(Basis(Vector3.UP, PI + (_rand(j, 701) - 0.5)), SITE + PAD + Vector3(0, 0.25, 0)), {})
+	_cars_done[key + j] = true
+	var h := _bring(what, b.global_transform * Transform3D(Basis(Vector3.UP, PI + (_rand(j, dice + 1) - 0.5)), SITE + spot + Vector3(0, 0.25, 0)), {})
 	if h:
-		_leave_out(h, j, r > 0.86, b)
+		_leave_out(h, j, r > whole, b, dice, what == HELI)
 
 func _bring(path: String, xf: Transform3D, data: Dictionary) -> Node3D:
 	var net := get_node_or_null(^"/root/Net")
@@ -318,30 +326,30 @@ func _bring(path: String, xf: Transform3D, data: Dictionary) -> Node3D:
 	n.reset_physics_interpolation()
 	return n
 
-func _leave_out(h: Node3D, j: int, complete: bool, b: Node3D) -> void:
+func _leave_out(h: Node3D, j: int, complete: bool, b: Node3D, dice: int, jet: bool) -> void:
 	for i in 20:
 		await get_tree().physics_frame
 	if not is_instance_valid(h) or not h.is_inside_tree():
 		return
-	h.set("fuel", float(h.get("fuel_cap")) * (0.9 if complete else 0.01 + 0.05 * _rand(j, 710)))
+	h.set("fuel", float(h.get("fuel_cap")) * (0.9 if complete else 0.01 + 0.05 * _rand(j, dice + 10)))
 	if complete:
 		return
-	h.set("coolant", float(h.get("coolant_cap")) * 0.3 * _rand(j, 711))
+	h.set("coolant", float(h.get("coolant_cap")) * 0.3 * _rand(j, dice + 11))
 	h.set("oil", float(h.get("oil_cap")) * 0.4)
 	var works: Object = h.get("works")
 	var mounts: Array = h.get("mounts")
 	if works == null:
 		return
 	# The engine is out in two of three, and in half of those it lies on the stand in the hangar. The radiator is gone now and then too.
-	if _rand(j, 712) < 0.66:
+	if _rand(j, dice + 12) < 0.66:
 		var e := mounts.find(works.get("engine_mount"))
 		if e >= 0:
-			var stand := _rand(j, 713) < 0.5
+			var stand := _rand(j, dice + 13) < 0.5
 			var P: GDScript = load("res://glovebox/mods/fast-parts/jet.gd") if FileAccess.file_exists("res://glovebox/mods/fast-parts/jet.gd") else null
 			h.call("_change_mount", e, false, Color.WHITE)
-			if stand and P and is_instance_valid(b) and b.is_inside_tree():
+			if stand and jet and P and is_instance_valid(b) and b.is_inside_tree():
 				_bring("res://addons/tld_items/car01_part.tscn", b.global_transform * Transform3D(Basis(), SITE + (SPOTS.Stand as Vector3) + Vector3(0, 0.05, 0)), P.call("data"))
-	elif _rand(j, 714) < 0.8:
+	elif _rand(j, dice + 14) < 0.8:
 		var c := mounts.find(works.get("coolant_mount"))
 		if c >= 0:
 			h.call("_change_mount", c, false, Color.WHITE)

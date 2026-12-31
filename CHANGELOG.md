@@ -86,6 +86,7 @@
 - New: old airfields, very rare. A rusty hangar with a workbench and tools, a dirt strip marked with old tires, a fuel tank, a windsock and a helicopter pad. In four of ten there's no helicopter. In most of the others it's there with something missing: the engine, which sometimes lies in the hangar, or the radiator, and hardly any fuel. Once in a while it's complete with a nearly full tank. A button on the Tools tab says how far the nearest one is, and how often they come is in the settings. World 1.3, Glovebox 1.8.42.
 - Fixed: a helicopter that burnt out looked green. It's black with soot and rust now. Helicopter 1.14.
 - New switch in the settings, off at first: Show how far you've traveled. It's in the top right corner of the screen. Walking, driving, riding along and flying all count, and it's saved with the world. Distance traveled 1.0, Glovebox 1.8.43.
+- New: the old plane, a worn-out two-seater with a tail wheel and a car's V8 in the nose. Space is more throttle, Ctrl less. W and S nose down and up, A and D roll, the arrows are the rudder, and nothing limits you: loops, rolls and stalls all work. A gyro switch in the dash makes A and D turn it instead, and then it can't roll over. Doors, engine, radiator, wheels, battery and radio come out like on a car, the jet engine fits too, and there's a parachute under both seats. It stands at airfields now and then, and it's in the spawn menu. Old plane 1.0, World 1.4, Helicopter 1.15, Fast parts 3.6, Driver bot 2.1, NOS 1.2, Spoilers 1.4, Glovebox 1.8.44.
 
 ## 1.8, December 29, 2026
 

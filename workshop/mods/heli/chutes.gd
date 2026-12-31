@@ -4,7 +4,7 @@ extends Node3D
 
 const MOD := ^"/root/Glovebox/parachute"
 const LOOK := "res://glovebox/mods/parachute/look.gd"
-const UNDER := Vector3(0, -0.305, -0.13)      # from where you sit
+var under := Vector3(0, -0.305, -0.13)      # from where you sit
 const NEAR := 0.16
 
 var heli: Node3D
@@ -36,11 +36,11 @@ func _ready() -> void:
 	if not FileAccess.file_exists(LOOK):
 		return
 	var look := load(LOOK) as GDScript
-	var hips: Array = (load("res://glovebox/mods/heli/body.gd") as GDScript).get("HIPS")
+	var hips: Array = (heli.get("Body") as GDScript).get("HIPS")
 	for k in hips.size():
 		var p: Node3D = look.call("pack", true)
 		add_child(p)
-		p.position = (hips[k] as Vector3) + UNDER
+		p.position = (hips[k] as Vector3) + under
 		(p.get_child(0) as GeometryInstance3D).visibility_range_end = 18.0
 		_packs.append(p)
 		var s := Place.new()

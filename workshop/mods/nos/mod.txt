@@ -1,5 +1,5 @@
 name=NOS
-version=1.1
+version=1.2
 author=CubePixels420
 about=A nitrous bottle for the floor on the passenger side of any car. Turn the valve: it purges out of the side of the hood, and from then on it blows in when you floor it. More power, and more revs in every gear. A full bottle lasts five minutes with the valve open. Fill it up again with a refill tank.
 part=yes

@@ -21,7 +21,7 @@ func _ready() -> void:
 	var tip := " 1 is the game's own, 2 is twice as often, 0 is none. For new worlds: set it, then start one. Saved worlds keep theirs."
 	glovebox.add_slider("world/buildings", "Buildings", "Gas stations, houses, garages, shops and bus stops along the road." + tip, 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: chosen.Buildings = v, PAGE)
 	glovebox.add_slider("world/others", "Towers and shacks", "Water towers, antennas, cabins, ships and shacks." + tip, 0.0, 3.0, 0.25, 1.0, func(v: float) -> void: chosen.Others = v, PAGE)
-	glovebox.add_slider("world/airfields", "Airfields", "Old airfields with a rusty hangar, a dirt strip and sometimes a helicopter. Very rare: 1 is about one every 50 kilometers." + " For new worlds: set it, then start one. Saved worlds keep theirs.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: chosen.Airfields = v, PAGE)
+	glovebox.add_slider("world/airfields", "Airfields", "Old airfields with a rusty hangar, a dirt strip and sometimes a helicopter or an old plane. Very rare: 1 is about one every 50 kilometers." + " For new worlds: set it, then start one. Saved worlds keep theirs.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: chosen.Airfields = v, PAGE)
 	glovebox.add_tool("Where's the nearest airfield?", _nearest, "Tells you how far it is along the road, and which way.")
 	glovebox.add_slider("world/modded", "Modded cars and items", "The RV, the Peel and things from the mods turn up at buildings, garages and gas stations. 1 is about as often as the game's own, 0 is never. The high-grip wheels and the fast engine only come from this menu.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: sets.set("amount", v), PAGE)
 	_gather.call_deferred()
