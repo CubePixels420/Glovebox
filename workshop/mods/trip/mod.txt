@@ -1,0 +1,5 @@
+name=Distance traveled
+version=1.0
+author=CubePixels420
+about=Shows how far you've traveled in this world, in the top right corner. Off until you turn it on in the settings.
+part=yes
