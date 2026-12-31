@@ -63,6 +63,8 @@ func run(m: Node, which: int, where: Vector3) -> Dictionary:
 	for v in tree.get_nodes_in_group(&"vehicle"):
 		if v is RigidBody3D and (v as Node3D).is_inside_tree() and not v.has_meta(&"tld_slot_saved"):
 			_car(v as RigidBody3D, host, out)
+			if v.has_method("blown"):
+				v.call("blown", at, kind)
 	if host:
 		out.glass = _glass(sc)
 	return out

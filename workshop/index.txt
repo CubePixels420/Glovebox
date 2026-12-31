@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.37
+core	1.8.38
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
@@ -9,10 +9,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	d1bb4d166e02d84beeab1aaec26120c205db0400392282c5d4f1e88230cf8dfd	5989
-corefile	core	glovebox/loader.gd	85c03680b6a9b193faaf1982d6c026eb400f81851bd2a47457d4bd938d2f6548	8976
+corefile	core	glovebox/loader.gd	643d4253cb02ed173e9aafb37e855567f37a9c044ba0777016dea8d0ab1ccd07	8976
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	1d64d0429b95d4d2a8e5f0282ba2ea3c94d5c409f490e23d51fee2352bbc8230	106561
+corefile	core	glovebox/ru.txt	0caa50a1efc3b15ad50dfff9c756c4257c68352972d825797c0d5245a2cd48d7	107077
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -103,7 +103,7 @@ file	driver-bot	rig.gd	ecad7086421e7b6c672dc7a60d0fe910dfb4290b70d67a72b50124982
 file	driver-bot	seat.gd	9540e5ba4b50f76e15bfd0ed9ce40b983c8d3ea0744ed82b565f05f9530ccabd	2820
 file	driver-bot	wings.gd	0db77ce8d77b8c33cedc006a57404aa00284a997136a4af504bd5e6d973b5a2b	17020
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
-mod	explosives	1.8	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
+mod	explosives	1.9	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part	explosives
 file	explosives	boom.ogg	50667a682edd810092c0990b331af1b4caf4755b3d58dc4add3f094e2449b1ad	35175
 file	explosives	boom_far.ogg	429843f4422dcec9e195cfdb6c780de171932afe90863dd844d90857f5fc2e90	21091
@@ -113,7 +113,7 @@ file	explosives	fx.gd	dc1fb53f5e80b8ca7f983078dccf6defa1799c584a377a9ea602c1e45f
 file	explosives	grenade.gd	23703f5b671e9caacf3683f3320bd223963244e5c64ffc4de916a929b4ca3865	5310
 file	explosives	grenade.glb	8ecd53d63a0350cf7ded50f04b72f574d636ce7f8b0272801b15aa7723d21ac9	115880
 file	explosives	grenade.png	01f440b5a239545f6e33206da911852f0d7ddbd8dc12f77acfc8309d8a4130b3	44405
-file	explosives	hurt.gd	31d69e712cc527a0d83c0c7db0dbaabf28737512376246cf0622eb4b8ff42389	11346
+file	explosives	hurt.gd	90a1cd84f9b6a4b7fa33eaf753327e79357a6f9e4c1fbc9b002bffb24a0e6061	11405
 file	explosives	item.gd	ef4e3a4cbad3051b3b803ad2c1875379b186ba057ef78c4c5e34fe67d6e35fb9	3823
 file	explosives	launch.ogg	758ad8f5ba4a5de720faff6536de99b422e7493e05a5d3a272c5731f3822a9e0	15167
 file	explosives	launcher.gd	c7384584220d642baa8bc9b010600a88e614d5fb14b748fce8654b56f2cc807d	9199
@@ -121,7 +121,7 @@ file	explosives	launcher.glb	e168ba266aa524c4baaeb248166748c0aafa8b5d12aec000509
 file	explosives	launcher.png	7778ccdc59924c153929958810444790e76749606413de75e5abe9491eaf8e36	28508
 file	explosives	load.ogg	da126e98f0b792b0dfc7a33f66b1e2b022e54bc85d280ebb7edbd5c6f3a581a7	8638
 file	explosives	mod.gd	76414134c6930a8f3ca68329efa80df3b08167b98557f9c93b6a71200a2e6aee	8162
-file	explosives	mod.txt	f02b9f2d8ef3e8c87ed0c09956c61d4fde60fe0c29d5f35084d800c4a0819a6d	260
+file	explosives	mod.txt	ded061961d5944c248c290ca10a4e374d9988ffbb937683021a194a60972f169	260
 file	explosives	ping.ogg	3727a1d05845039a10f07ffb9365e1ce773d3456b60d42d84941e21dc426eb43	7476
 file	explosives	puff.png	049338d64172ca8639f52ae572a71d8170a3b119813561558be34ae0479d0919	240939
 file	explosives	ring.ogg	c78a03bf8740330bd978759d3f97adc73f676174c2313efca844199f9cf23e34	20084
@@ -222,26 +222,27 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.5	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.6	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
 file	heli	body.gd	d86dc0c37e768ca7fe7a4c5a1c8d2fdbc1c40d49bd040a05e42d92e3fab2698d	4633
 file	heli	burn.gd	df9fff057046620bdc1d76697f1daed7a8aa2a26621bd3054d7bbe545bca5259	7072
-file	heli	cabin.glb	9c64f0e92e7f7a1ce2b3fe62de4797f59a296d19d7eed4bb476a727efafa610d	698116
+file	heli	cabin.glb	693d2690a9378f52f9e4dce28731f9a4d962267638c8970b1a874dd93f706fe8	701496
 file	heli	cabin.ogg	4376a580dc79af470a7f214c5c903676836708c8719221c0f8b6a0b50a0b1740	62269
+file	heli	chutes.gd	d7785a28bbd2e4d0d7877bed52d02cae2ae2471a636aa348540babf0bf74488f	3057
 file	heli	flight.gd	88758cce366185f0f61a5a0359a745cf41fc804f369f42c0cbd237fc35db378a	14702
 file	heli	fuel.gd	697e4ee01dc7a69877aa27b53105aa08a10dfd794646d5b313d7c4294fa6dc73	2215
 file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5cf764	139522
-file	heli	harm.gd	dc3c8aab6241f2c7aec102f1dbb2217dc07356347be73f5fc0bb750d134f7568	2999
-file	heli	heli.gd	86c1e059a2d6db235d0f989a13d0cbddfd85c6aca8314f5ff1fdd8ad580d3400	24298
+file	heli	harm.gd	60428b4da153802d23b782b3b5b58749b50b065c6cd02f7c2c1131fd360dacbd	3070
+file	heli	heli.gd	280182670d9a84a0827e47e2f6222573ffc968a2b98db1cf7d78f31ac994b875	25029
 file	heli	heli.glb	c649ac9d131f166a8a0278490486016c2c4d72f00068783569a870e097b6a993	915544
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
 file	heli	hint.gd	ec07d7429f650b56d390ff33bdd34c51c3d42dc3f8bc7240b360e81ac93ec357	3346
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	f007dc1498d2d4e46cb245521c10b618bbb1a41384ab4c229fddc6afcb4dbd37	227
+file	heli	mod.txt	4f48b8671d2c67d8eefcb5e4d4ae7697e60e6682b0ad22e00ff9f7652dade4da	227
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
@@ -317,6 +318,13 @@ file	nos	rig.gd	88ca2e35f461ca87f564c6e68466b914bbe7d280cf194761759860d70508b142
 file	nos	tank.gd	7e6a5bb61e1d4aabd3692d239232911574d23498203300f72f7e4924d27378ce	5376
 file	nos	tank.glb	b5d325dca606c007e5019fd4b5d1f23ce5904f080e57c1169312603a067cf37b	106556
 file	nos	tank.png	3596351230151412fc2e5f22d4f13a0474834e1b6225580e246c14025220a7df	44249
+mod	parachute	1.0	Parachute	CubePixels420	There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float down to where you look, W is faster, S is slower. There's also a button for one on the Tools tab.
+part	parachute
+file	parachute	close.ogg	0059223a20d7eae5cd9c7fbf7747b40f4448691bb87f845bb0c1b7a7ef27b268	12003
+file	parachute	look.gd	601770cd4fef9314893926d882550a51b3c32f25124b1c9e346d5b136395f7a7	5302
+file	parachute	mod.gd	c582b1f789c7f1dfd5428c2bcab888f3416d2aa8c4d2d1396128634c86e0d268	7289
+file	parachute	mod.txt	88c696a4489a14a921a87afad6e1f7a173d89fc885464cdb1e1281e00da84025	293
+file	parachute	open.ogg	f61d47362baef609bd80dcad1fa12caa852f92e7fbc2fa906d5b734879d28d91	21095
 mod	peel	1.7	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
 file	peel	body.gd	98732dec78b1f9d94e3208ae03e060d47c83ce6e831fe2698e91e34ae693c355	7902
 file	peel	car.gd	b1df27e96699b30508dff7d975e344ab38589088da54a221c6e620e4ba9101ab	15059
@@ -569,6 +577,8 @@ change	1.9.1, December 30, 2026	Driver bot: in the helicopter he lands at buildi
 change	1.9.1, December 30, 2026	**New: people fall like people.** Farmers, workers and officers wave their arms on the way down, a hard landing hurts or kills them, and in deep water they drown.
 change	1.9.1, December 30, 2026	Helicopter: the red lever now stops the engine and the rotor completely, also in the air. Then nothing holds it any more and it falls nose first, until you let go of the lever and start it again.
 change	1.9.1, December 30, 2026	Helicopter: a gyro switch on the overhead panel, the one on the red plate. Off, it flies like an FPV drone: W and S tilt it and it stays tilted, the left and right arrow keys roll it, A and D only turn it, and nothing stops it from rolling over.
+change	1.9.1, December 30, 2026	**New: parachutes.** There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float to where you look, W is faster, S is slower. Everybody sees your canopy.
+change	1.9.1, December 30, 2026	Helicopter: rockets and grenades damage it now. A direct hit blows it up.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

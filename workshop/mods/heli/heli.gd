@@ -118,7 +118,7 @@ func _after() -> void:
 	if FileAccess.file_exists(DIR + "needles.gd"):
 		_needles = (load(DIR + "needles.gd") as GDScript).new()
 		_needles.call("setup", self, get_node(^"Body"))
-	for q: Array in [["wear.gd", "HeliWear"], ["lights.gd", "HeliLights"], ["sound.gd", "HeliSound"], ["wash.gd", "HeliWash"], ["slice.gd", "HeliSlice"], ["harm.gd", "HeliHarm"], ["blades.gd", "HeliBlades"]]:
+	for q: Array in [["wear.gd", "HeliWear"], ["lights.gd", "HeliLights"], ["sound.gd", "HeliSound"], ["wash.gd", "HeliWash"], ["slice.gd", "HeliSlice"], ["harm.gd", "HeliHarm"], ["chutes.gd", "HeliChutes"], ["blades.gd", "HeliBlades"]]:
 		if not has(q[0]):
 			continue
 		var s := load(DIR + str(q[0])) as GDScript
@@ -606,6 +606,26 @@ func explode(why: String) -> void:
 func shot_at(at: Vector3, dir: Vector3) -> void:
 	if harm and not burnt:
 		harm.call("shot", at, dir)
+
+# A grenade (0) or a rocket (1) went off. A rocket on it or right beside it is the end, a grenade has to be closer.
+const HULL := [AABB(Vector3(-0.95, 0.4, -3.3), Vector3(1.9, 2.35, 5.4)), AABB(Vector3(-0.35, 1.2, 2.0), Vector3(0.7, 1.4, 5.0))]
+func blown(at: Vector3, what: int) -> void:
+	if burnt or _remote:
+		return
+	var a := to_local(at)
+	var d := INF
+	for b: AABB in HULL:
+		d = minf(d, a.distance_to(a.clamp(b.position, b.end)))
+	d /= 1.0 if what == 1 else 0.55
+	if d < 2.2:
+		if explodes:
+			explode("a rocket" if what == 1 else "a grenade")
+		else:
+			break_rotor("a rocket" if what == 1 else "a grenade")
+	elif d < 4.5:
+		hurt = minf(hurt + 0.45, 1.0)
+		if harm:
+			harm.call("hit_hard", 6)
 
 func shot_dead() -> bool:
 	return harm != null and bool(harm.call("dead"))

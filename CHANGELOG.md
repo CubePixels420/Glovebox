@@ -69,6 +69,8 @@
 - **New: people fall like people.** Farmers, workers and officers wave their arms on the way down, a hard landing hurts or kills them, and in deep water they drown.
 - Helicopter: the red lever now stops the engine and the rotor completely, also in the air. Then nothing holds it any more and it falls nose first, until you let go of the lever and start it again.
 - Helicopter: a gyro switch on the overhead panel, the one on the red plate. Off, it flies like an FPV drone: W and S tilt it and it stays tilted, the left and right arrow keys roll it, A and D only turn it, and nothing stops it from rolling over.
+- **New: parachutes.** There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float to where you look, W is faster, S is slower. Everybody sees your canopy.
+- Helicopter: rockets and grenades damage it now. A direct hit blows it up.
 
 ## 1.8, December 29, 2026
 

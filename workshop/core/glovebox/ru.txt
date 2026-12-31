@@ -921,3 +921,8 @@ Roll left (gyro off)	Крен влево (без гироскопа)
 Roll right (gyro off)	Крен вправо (без гироскопа)
 Gyro on: it levels out by itself again.	Гироскоп включён: он снова выравнивается сам.
 Gyro off! It stays how you tilt it. {vehicle_throttle} {vehicle_brake} tilt, {heli_roll_left} {heli_roll_right} roll, {vehicle_steer_left} {vehicle_steer_right} turn. It can roll over.	Гироскоп выключен! Он остаётся в том наклоне, который вы задали. {vehicle_throttle} {vehicle_brake} наклон, {heli_roll_left} {heli_roll_right} крен, {vehicle_steer_left} {vehicle_steer_right} поворот. Он может перевернуться.
+Take the parachute	Взять парашют
+Put the parachute back	Положить парашют обратно
+Press {jump} to open the parachute!	Нажмите {jump}, чтобы раскрыть парашют!
+Put on or take off a parachute	Надеть или снять парашют
+There's also one under every seat of the helicopter. When you fall, press Space.	Такой же лежит под каждым сиденьем вертолёта. Когда падаете, нажмите пробел.
