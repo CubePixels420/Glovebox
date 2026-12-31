@@ -58,6 +58,7 @@ func run(m: Node, which: int, where: Vector3) -> Dictionary:
 			continue
 		seen[b] = true
 		out.things += int(_thing_hit(b, smash, host))
+	out.chain = _chain()
 	out.hurt = _me(sc)
 	for v in tree.get_nodes_in_group(&"vehicle"):
 		if v is RigidBody3D and (v as Node3D).is_inside_tree() and not v.has_meta(&"tld_slot_saved"):
@@ -65,6 +66,29 @@ func run(m: Node, which: int, where: Vector3) -> Dictionary:
 	if host:
 		out.glass = _glass(sc)
 	return out
+
+# Whatever else can go off close by does, one after the other from here outwards: grenades with the pin in, thrown ones that are still
+# counting, loose rockets, launchers with one in it, and rockets that fly past. A thick wall in between saves them.
+const CHAIN := [6.0, 8.0]
+func _chain() -> int:
+	var n := 0
+	for x: Node in tree.get_nodes_in_group(&"glovebox_explosive"):
+		var b := x as RigidBody3D
+		if b == null or b.is_queued_for_deletion() or b.has_meta(&"tld_slot_saved") or b.has_meta(&"tld_buried") or not b.has_method("lit") or b.get("full") == false or not mod.call("mine", b):
+			continue
+		var d := b.global_position.distance_to(at)
+		if d > CHAIN[kind] or d > 1.5 and not _open(b.global_position + Vector3.UP * 0.05):
+			continue
+		var secs := 0.06 + d * 0.035 + randf_range(0.0, 0.12)
+		var left: float = b.get("fuse")
+		if left < 0.0 or left > secs:
+			mod.call("light", b, secs)
+			n += 1
+	for f: Node in tree.get_nodes_in_group(&"glovebox_rocket"):
+		if f.get("own") == true and float(f.get("_t")) > 0.12 and f.get("_done") == false and (f as Node3D).global_position.distance_to(at) < CHAIN[kind] * 0.7:
+			f.call_deferred("_end", (f as Node3D).global_position)
+			n += 1
+	return n
 
 func _k(d: float) -> float:
 	return pow(clampf(1.0 - d / r, 0.0, 1.0), 1.3)
@@ -121,10 +145,6 @@ func _thing_hit(b: RigidBody3D, smash: Node, host: bool) -> bool:
 	var k := _k(b.global_position.distance_to(at))
 	if k <= 0.02 or not _open(b.global_position + Vector3.UP * 0.05):
 		return false
-	# Other grenades and rockets close by go off as well, a moment later.
-	if b.has_method("lit") and k > 0.35 and mod.call("mine", b):
-		if b.get("fuse") is float and float(b.get("fuse")) < 0.0:
-			mod.call("light", b, randf_range(0.12, 0.4))
 	if b.has_meta(&"carried_by") or b.has_meta(&"tld_buried"):
 		return false
 	if smash and host and k > 0.28 and b.is_in_group(&"tld_breakable") and not b.has_meta(&"smashed"):

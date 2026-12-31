@@ -37,6 +37,9 @@ func looks(what: String, far := 60.0) -> Node3D:
 		v.set_meta(&"tld_no_wear", true)
 	return m
 
+func _enter_tree() -> void:
+	add_to_group(&"glovebox_explosive")
+
 func mod() -> Node:
 	return get_node_or_null(^"/root/Glovebox/explosives")
 

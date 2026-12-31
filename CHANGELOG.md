@@ -30,6 +30,7 @@
 - New, sandy cars 1.0: cars get sandy when you drive in the sand, first round the wheels and in the wheel wells, then along the sides and up the back. Dust storms leave a film on everything. Wash it off with a sponge or let the rain do it (suggested by Dreizeh).
 - Police 1.8: you can't get from the back of a police car to its front seats anymore.
 - Holding players without Glovebox at the start: they wait in a car next to the starter house now. Before, they waited wherever the host was when they joined.
+- Explosives 1.7: a blast sets off everything explosive near it: grenades with the pin still in, thrown ones that are still counting, rockets, loaded launchers and rockets that fly past. A wall in between protects them.
 
 ## 1.8, December 29, 2026
 

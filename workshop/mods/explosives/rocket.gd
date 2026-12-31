@@ -34,7 +34,8 @@ func get_interact_text() -> String:
 	return "Pick up: rocket"
 
 func lit(secs: float) -> void:
-	fuse = secs
+	if fuse < 0.0 or secs < fuse:
+		fuse = secs
 
 func _physics_process(dt: float) -> void:
 	if fuse < 0.0 or mod() == null:
