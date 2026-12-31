@@ -80,11 +80,16 @@ func drive(dt: float, storm: float, rain: float) -> void:
 		sides += (1.0 - sides) * (1.0 - exp(-m * lift / 2300.0))
 		back += (1.0 - back) * (1.0 - exp(-m * lift / 1700.0))
 		film += (0.75 - minf(film, 0.75)) * (1.0 - exp(-m * lift / 14000.0))
-	elif road > 0 and speed > 3.0:
-		tyres *= exp(-speed * dt / 350.0)
-		var gust := smoothstep(16.0, 45.0, speed) * dt
-		film *= exp(-gust / 1500.0)
-		wheels *= exp(-gust / 2600.0)
+	elif road > 0 and speed > 1.0:
+		# On the road the wheels throw it off: the tyres first, then the rims and the arches. The faster they turn, the more of it.
+		var m := speed * dt * clampf(0.5 + speed / 20.0, 0.5, 2.0)
+		tyres *= exp(-m / 130.0)
+		wheels *= exp(-m / 550.0)
+		if wheels < 0.02:
+			wheels = 0.0
+		if tyres < 0.02:
+			tyres = 0.0
+		film *= exp(-smoothstep(16.0, 45.0, speed) * dt / 1500.0)
 	if storm > 0.05 and not mod.under_roof(car):
 		var s := storm * dt * fast
 		film += (1.0 - film) * (1.0 - exp(-s / 170.0))

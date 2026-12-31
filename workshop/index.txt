@@ -336,12 +336,12 @@ file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	
 file	rv	stow.gd	b17ba8d12f3c2c9eda158707cf5fdc0d2161d2f7c2ad06f82df57ba6ac648479	15047
 file	rv	toilet.gd	e76416706f261b25d1051e422c628c7326ef434006ce05fe18d910bcff83cb83	7407
 file	rv	wear.gd	63b6a3eb8b9d90b150dd43dfe7c3a0bc34fdd0125db367e02acc5536501a8d14	5134
-mod	sandy	1.1	Sandy cars	CubePixels420	Driving through the sand leaves its marks: first in the wheel arches and behind the wheels, then along the sills and up the back, and after a long way or a dust storm a film on everything. Wash it off with a sponge, or let the rain do it. Suggested by Dreizeh.
+mod	sandy	1.2	Sandy cars	CubePixels420	Driving through the sand leaves its marks: first in the wheel arches and behind the wheels, then along the sills and up the back, and after a long way or a dust storm a film on everything. Wash it off with a sponge, or let the rain do it. Suggested by Dreizeh.
 part	sandy
 file	sandy	mod.gd	597c7b8550dd84d4db20b31546971cd2b759fffba3dff509369d798975de506d	6324
-file	sandy	mod.txt	698405cbfaf271362b5c605f2335cda0db3260bf574ff74399965d4276b4e738	325
+file	sandy	mod.txt	5b12659e2f0087179ec6382b8b35ede322105c17f88028d9f995bff7c56eecec	325
 file	sandy	puddles.gd	a315c84d23ab9f92ac3a88a1db378c205962278f4fd0fb79b8c6be72b90f45c2	361
-file	sandy	sand.gd	dfb1f666586fbb141b259713cf9ceaafe0325de5a69d72cf2134c1c96537a746	18563
+file	sandy	sand.gd	38a9de65dee7d665e09de85c4346dca21377f86a9544a023cd47e6c6c54a602c	18788
 file	sandy	skin.gd	8056c2eda1a1e1ee05ca4c14117c82a9c28148a0a7b0265715743aef7f832329	7585
 mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
 part	scorpion-snack
@@ -502,6 +502,7 @@ change	1.9.1, December 30, 2026	The Peel P50 has a window crank on its door. Hol
 change	1.9.1, December 30, 2026	New: handcuffs. Cuff farmers, workers and police officers, take them along, and put them in any car seat or the back of a police car. Officers drop a pair when they die.
 change	1.9.1, December 30, 2026	New: window tint. Hold the roll, look at a car's window and press E. How dark, the color and the windshield are in its settings. Sun visors hardly shake with the bass anymore.
 change	1.9.1, December 30, 2026	Carpets: click one corner, see how big it gets, click the opposite corner. They also go on floors in buildings, cars, buses and the RV. Subs and speakers are as loud in third person as from the seat.
+change	1.9.1, December 30, 2026	Driving on the road throws the sand off the wheels: the tyres first, then the rims and wheel arches. Faster is quicker.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
