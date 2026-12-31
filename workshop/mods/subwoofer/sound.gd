@@ -10,7 +10,6 @@ const BUS := &"GloveboxSub"
 const THIN := &"GloveboxSubRadio"
 const RADIOS := &"glovebox_radio"
 const ALL := &"GloveboxCarAudio"
-const RATTLE := -3.0
 const LOUDER := 9.0          # dB over the radio with the gain all the way up, before the amplifier on the bus
 
 var _t := 0.0
@@ -29,8 +28,8 @@ var _low: AudioEffectLowPassFilter
 var _amp: AudioEffectAmplify
 var _growl: AudioEffectDistortion
 var _stop: AudioEffectHardLimiter
+var _round: AudioEffectLowPassFilter
 var _duck: AudioEffectAmplify
-var _noise: AudioStream
 var _air := 1.0              # 0: you're outside and it's all shut
 var _hits := 0.0             # the bass right now, quick up and a bit slower down
 
@@ -75,8 +74,8 @@ func _ready() -> void:
 	_low.db = AudioEffectFilter.FILTER_24DB
 	AudioServer.add_bus_effect(i, _low)
 	var hump := AudioEffectEQ6.new()       # a ported box is loudest just above where it's tuned
-	hump.set_band_gain_db(0, 3.0)
-	hump.set_band_gain_db(1, 4.0)
+	hump.set_band_gain_db(0, 4.5)
+	hump.set_band_gain_db(1, 6.0)
 	AudioServer.add_bus_effect(i, hump)
 	_amp = AudioEffectAmplify.new()
 	AudioServer.add_bus_effect(i, _amp)
@@ -85,11 +84,11 @@ func _ready() -> void:
 	_growl.keep_hf_hz = 16000.0
 	AudioServer.add_bus_effect(i, _growl)
 	AudioServer.set_bus_effect_enabled(i, 3, false)
-	var round_off := AudioEffectLowPassFilter.new()
-	round_off.cutoff_hz = 420.0
-	round_off.resonance = 0.5
-	round_off.db = AudioEffectFilter.FILTER_12DB
-	AudioServer.add_bus_effect(i, round_off)
+	_round = AudioEffectLowPassFilter.new()
+	_round.cutoff_hz = 420.0
+	_round.resonance = 0.5
+	_round.db = AudioEffectFilter.FILTER_12DB
+	AudioServer.add_bus_effect(i, _round)
 	_stop = AudioEffectHardLimiter.new()
 	AudioServer.add_bus_effect(i, _stop)
 	var ear := AudioEffectSpectrumAnalyzer.new()     # listens for the beat before anything is done to it
@@ -136,13 +135,12 @@ func _mix(dt: float) -> void:
 	# How hard the bass works, with the gain and with every box that's added. 1 is one box with the gain all the way up.
 	var hard := power(gain, many)
 	var full := smoothstep(0.45, 1.15, hard)
-	var dirty := smoothstep(0.2, 1.5, hard)
-	# One box stays fairly clean. It's the second and the third that make it growl.
-	var rough := dirty * lerpf(0.55, 1.0, smoothstep(1.0, 1.36, hard))
+	# Clean up to 80 percent on the knob, however many boxes there are. From there on it growls, and more with every box.
+	var rough := smoothstep(0.8, 1.0, gain) * lerpf(0.42, 0.85, smoothstep(1.0, 1.36, hard))
 	var k := 1.0 - exp(-dt * 6.0)
 	var spk := 1.0 - pow(0.62, float(best.get_parent().get_meta(&"glovebox_speakers", 0))) if best and best.get_parent() else 0.0
 	_high.cutoff_hz = 20.0 if gain < 0.0 else lerpf(100.0, 155.0, full)
-	_push.volume_db = lerpf(_push.volume_db, 3.0 * loud + 6.0 * spk - (3.5 if gain >= 0.0 else 0.0) - (4.5 + 2.0 * dirty) * full * (1.0 - 0.45 * spk) - 7.0 * maxf(hard - 1.0, 0.0) + 1.8 * full * (1.0 - smoothstep(1.0, 1.3, hard)), k)
+	_push.volume_db = lerpf(_push.volume_db, 3.0 * loud + 6.0 * spk - (3.5 if gain >= 0.0 else 0.0) - 4.0 * smoothstep(0.15, 0.75, hard) * (1.0 - 0.45 * spk) - 7.0 * maxf(hard - 1.0, 0.0) + 1.8 * full * (1.0 - smoothstep(1.0, 1.3, hard)), k)
 	_clear.set_band_gain_db(3, 2.0 * spk)
 	_clear.set_band_gain_db(4, 5.5 * spk)
 	_clear.set_band_gain_db(5, 7.0 * spk)
@@ -151,15 +149,17 @@ func _mix(dt: float) -> void:
 		air = maxf(float(best.get_meta(&"glovebox_open", 1.0)), 1.0 if inside_of(best.get_parent(), cam) else 0.0)
 	_air = lerpf(_air, air, 1.0 - exp(-dt * 5.0))
 	_wall.cutoff_hz = lerpf(800.0, 20000.0, _air * _air)
-	_dirt.drive = (0.22 * loud * lerpf(1.0, 0.7, clampf(hard, 0.0, 1.0)) + 0.45 * rough) * (1.0 - 0.75 * spk)
+	_dirt.drive = ((0.22 * loud if gain < 0.0 else 0.0) + 0.6 * rough) * (1.0 - 0.75 * spk)
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(THIN), 4, _dirt.drive > 0.02)
-	_soft.drive = 0.28 * clampf(hard, 0.0, 1.0) + 0.22 * smoothstep(1.0, 1.36, hard)
+	_soft.drive = 0.6 * rough
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(ALL), 0, _soft.drive > 0.02)
-	_low.cutoff_hz = lerpf(92.0, 160.0, dirty)
-	_amp.volume_db = lerpf(9.0, 28.0, hard / 1.5)
-	_growl.drive = 0.92 * rough
-	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(BUS), 4, dirty > 0.01)
-	_stop.ceiling_db = lerpf(-5.0, -0.3, clampf(hard / 1.2, 0.0, 1.0))
+	_low.cutoff_hz = lerpf(95.0, 175.0, smoothstep(0.15, 0.9, hard))
+	_amp.volume_db = lerpf(9.0, 25.0, smoothstep(0.0, 0.85, hard)) + 4.0 * maxf(hard - 0.85, 0.0)
+	# A touch of it all the time packs the bass tighter, which only makes it louder. The filter behind it takes away what you'd hear of that.
+	_growl.drive = 0.30 * smoothstep(0.1, 0.6, hard) * (1.0 - rough) + 0.92 * rough
+	_round.cutoff_hz = lerpf(190.0, 420.0, smoothstep(0.0, 0.4, rough))
+	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(BUS), 4, _growl.drive > 0.01)
+	_stop.ceiling_db = lerpf(-6.0, -0.3, clampf(hard / 0.65, 0.0, 1.0))
 	if _duck:
 		var inside := 1.0 - smoothstep(2.0, 7.0, near)
 		_duck.volume_db = lerpf(_duck.volume_db, -(9.0 * loud + 5.0 * full) * inside, k)
@@ -300,7 +300,7 @@ func _wire() -> void:
 				if is_same(o.box, b) and is_same(o.amp, a) and is_same(o.car, c):
 					l = o
 			if l.is_empty():
-				l = { box = b, amp = a, car = c, player = null, wires = [], was = Transform3D(), sync = 0.0, radio = null, rattle = null, lid = null, shake = null }
+				l = { box = b, amp = a, car = c, player = null, wires = [], was = Transform3D(), sync = 0.0, radio = null, lid = null, shake = null }
 			_cables(l)
 			keep.append(l)
 	for o: Dictionary in _links:
@@ -309,7 +309,7 @@ func _wire() -> void:
 	_links = keep
 
 func _drop(l: Dictionary) -> void:
-	for n: Variant in [l.player, l.rattle] + l.wires:
+	for n: Variant in [l.player] + l.wires:
 		if is_instance_valid(n):
 			n.queue_free()
 	_thin(l, null)
@@ -391,7 +391,7 @@ func _thin(l: Dictionary, ch: AudioStreamPlayer3D) -> void:
 
 # ---------- the trunk ----------
 
-# Turned up, the car shakes with the bass (shake.gd) and the trunk lid rattles. Without a trunk it's the door, hatch or hood next to the box.
+# Turned up, the car shakes with the bass (shake.gd), and the trunk lid most of all. Without a trunk it's the door, hatch or hood next to the box.
 func _lid(l: Dictionary) -> Node3D:
 	var best: Node3D = null
 	var near := INF
@@ -407,7 +407,6 @@ func _lid(l: Dictionary) -> Node3D:
 	return best
 
 func _shake(l: Dictionary, much: float) -> void:
-	_rattle(l, much)
 	if much <= 0.01:
 		if l.shake:
 			l.shake.still()
@@ -424,39 +423,6 @@ func _shake(l: Dictionary, much: float) -> void:
 	if l.shake == null:
 		l.shake = Shake.new(l.car, l.lid if is_instance_valid(l.lid) else null)
 	l.shake.now(_since, much, get_viewport().get_camera_3d())
-
-# The lid slaps on its lock and the plate buzzes, on every note of the bass.
-func _rattle(l: Dictionary, much: float) -> void:
-	var p: Variant = l.rattle
-	if not is_instance_valid(p):
-		if much <= 0.01:
-			return
-		if _noise == null:
-			_noise = AudioStreamOggVorbis.load_from_file("res://glovebox/mods/subwoofer/rattle.ogg")
-			if _noise == null:
-				return
-			_noise.set("loop", true)
-		p = AudioStreamPlayer3D.new()
-		p.name = "Rattle"
-		p.stream = _noise
-		p.unit_size = 5.0
-		p.max_distance = 60.0
-		p.max_db = 3.0
-		p.bus = ALL
-		(l.car as Node).add_child(p)
-		l.rattle = p
-	if much <= 0.01:
-		if p.playing:
-			p.stop()
-		return
-	if is_instance_valid(l.lid):
-		p.global_position = l.lid.global_position
-	else:
-		p.global_position = l.box.global_position
-	p.volume_db = linear_to_db(clampf(much, 0.001, 1.0)) + RATTLE
-	p.pitch_scale = 0.96 + 0.08 * much
-	if not p.playing:
-		p.play(randf() * 3.0)
 
 func _still(l: Dictionary) -> void:
 	if l.shake:
