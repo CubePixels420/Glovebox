@@ -87,6 +87,9 @@ func _ray(b: RigidBody3D, from: Vector3, dir: Vector3, energy: float, first: boo
 	var car := _my_car()
 	if _shielded(car, b, from, dir):
 		return
+	var chutes := get_node_or_null(^"/root/Glovebox/parachute")
+	if chutes:
+		chutes.call("bullet", from, dir, FAR)
 	if car:
 		var m := _lag(car)
 		from = m.affine_inverse() * _out_of(car, b, m * from, (m.basis * dir).normalized())

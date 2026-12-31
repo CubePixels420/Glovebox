@@ -7,7 +7,7 @@ const WIDE := 3.3
 const ROPES := 5.4           # metres from the shoulders to the edge
 static var _mats := {}
 static var _pack: ArrayMesh
-static var _top: ArrayMesh
+static var _top := {}            # whole, with a hole, in rags
 static var _sounds := {}
 
 static func mat(n: String, c: Color, two := false) -> StandardMaterial3D:
@@ -88,14 +88,19 @@ static func pack(_under: bool) -> Node3D:
 	return n
 
 # Seen from the shoulders it hangs on: a round one, in two colours, with a hole in the top, and its ropes.
-static func canopy() -> Node3D:
-	if _top == null:
+static func tear(c: Node3D, how: int) -> void:
+	(c.get_child(0) as MeshInstance3D).mesh = _cloth(clampi(how, 0, 2))
+
+static func _cloth(how: int) -> ArrayMesh:
+	if not _top.has(how):
 		var rings := [[0.30, ROPES + 2.05], [1.35, ROPES + 1.85], [2.35, ROPES + 1.28], [WIDE, ROPES + 0.30], [WIDE * 0.985, ROPES + 0.05]]
 		var gores := func(st: SurfaceTool, odd: int) -> void:
 			for g in GORES:
 				if g % 2 != odd:
 					continue
 				for r in rings.size() - 1:
+					if how == 1 and (g == 3 and r in [1, 2] or g == 4 and r == 2) or how == 2 and (g in [2, 3, 4, 9] and r > 0 or g in [5, 8, 11] and r > 1 or g == 12 and r == 2):
+						continue
 					var p := []
 					for q: Array in [[g, r], [g + 1, r], [g + 1, r + 1], [g, r + 1]]:
 						var a := TAU * float(q[0]) / GORES
@@ -103,6 +108,10 @@ static func canopy() -> Node3D:
 					# Each one is blown out a little between its two seams.
 					var mid: Vector3 = (p[0] + p[1] + p[2] + p[3]) * 0.25
 					mid += Vector3(mid.x, (mid.y - ROPES) * 0.9 + 0.3, mid.z).normalized() * (0.05 + 0.05 * r)
+					if how == 2:              # the edges hang down in tatters
+						for i in 4:
+							p[i] += Vector3(sin(g * 7.0 + i * 2.0 + r), 0.0, cos(g * 5.0 + i * 3.0)) * 0.16 * r
+							p[i].y -= 0.35 * r * absf(sin(g * 3.1 + i))
 					for i in 4:
 						_face(st, [p[i], p[(i + 1) % 4], mid])
 		var ropes := func(st: SurfaceTool) -> void:
@@ -114,11 +123,14 @@ static func canopy() -> Node3D:
 				var other := (top - low).cross(side).normalized() * 0.008
 				_face(st, [low - side, low + side, top + side, top - side])
 				_face(st, [low - other, low + other, top + other, top - other])
-		_top = _make([[mat("cream", Color(0.80, 0.76, 0.64), true), gores.bind(0)], [mat("orange", Color(0.72, 0.27, 0.07), true), gores.bind(1)], [mat("rope", Color(0.62, 0.60, 0.52), true), ropes]])
+		_top[how] = _make([[mat("cream", Color(0.80, 0.76, 0.64), true), gores.bind(0)], [mat("orange", Color(0.72, 0.27, 0.07), true), gores.bind(1)], [mat("rope", Color(0.62, 0.60, 0.52), true), ropes]])
+	return _top[how]
+
+static func canopy() -> Node3D:
 	var n := Node3D.new()
 	n.name = "Parachute"
 	var m := MeshInstance3D.new()
-	m.mesh = _top
+	m.mesh = _cloth(0)
 	m.extra_cull_margin = 2.0
 	n.add_child(m)
 	n.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF

@@ -1,5 +1,5 @@
 name=Parachute
-version=1.0
+version=1.1
 author=CubePixels420
 about=There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float down to where you look, W is faster, S is slower. There's also a button for one on the Tools tab.
 part=yes

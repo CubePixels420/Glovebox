@@ -11,6 +11,8 @@ const DRIVE := 6.0           # m/s ahead
 const NO := 0
 const WORN := 1
 const OPEN := 2
+const HOLED := 3             # a bullet went through: it leaks and comes down faster
+const TORN := 4              # and now it's in rags
 
 var glovebox: Node
 var _is := {}                # player: NO, WORN or OPEN. 0 is you when you're on your own
@@ -61,13 +63,52 @@ func wears() -> bool:
 func wear(yes: bool) -> void:
 	_be(WORN if yes else NO)
 
+# Somebody's bullet, from here in this direction, as far as nothing stops it.
+func bullet(from: Vector3, dir: Vector3, far: float) -> void:
+	for p: int in _tops:
+		var c: Variant = _tops[p]
+		if not is_instance_valid(c) or state(p) < OPEN or state(p) == TORN:
+			continue
+		var at := _through(c as Node3D, from, dir.normalized(), far)
+		if at == Vector3.INF:
+			continue
+		var w := get_viewport().get_world_3d().direct_space_state
+		if not w.intersect_ray(PhysicsRayQueryParameters3D.create(from, at, Layers.WORLD)).is_empty():
+			continue
+		if p == me_id():
+			_shot()
+		elif _online():
+			_net().call("send_big", p if _host() else 1, KEY, ["shot", p])
+
+# Where it meets the cloth: the upper half of a flat ball.
+func _through(c: Node3D, from: Vector3, dir: Vector3, far: float) -> Vector3:
+	var size := Vector3(Look.WIDE, 1.9, Look.WIDE)
+	var mid := c.global_transform.origin + Vector3.UP * (Look.ROPES + 0.1)
+	var a := (from - mid) / size
+	var d := dir / size
+	var h := a.dot(d) / d.length_squared()
+	var q := h * h - (a.length_squared() - 1.0) / d.length_squared()
+	if q < 0.0:
+		return Vector3.INF
+	for t: float in [-h - sqrt(q), -h + sqrt(q)]:
+		var at := from + dir * t
+		if t > 0.0 and t < far and at.y > mid.y - 0.15:
+			return at
+	return Vector3.INF
+
+func _shot() -> void:
+	var s := state(me_id())
+	if s == OPEN or s == HOLED:
+		_be(s + 1)
+		_noise(false)
+
 func _be(what: int) -> void:
 	var p := me_id()
 	if state(p) == what:
 		return
 	var was := state(p)
 	_is[p] = what
-	if what == OPEN or was == OPEN:
+	if what == OPEN or was >= OPEN and what < OPEN:
 		_noise(what == OPEN)
 	if _online():
 		_net().call("send_big", 0 if _host() else 1, KEY, ["is", p, what])
@@ -78,11 +119,16 @@ func _heard(sender: int, key: String, v: Variant) -> void:
 	if v[0] == "all" and sender == 1 and v.size() == 2 and v[1] is Dictionary:
 		for p: Variant in v[1]:
 			if p is int and p != me_id() and v[1][p] is int:
-				_is[p] = clampi(v[1][p], NO, OPEN)
+				_is[p] = clampi(v[1][p], NO, TORN)
+	elif v[0] == "shot" and v.size() == 2 and v[1] is int:
+		if v[1] == me_id():
+			_shot()
+		elif _host():
+			_net().call("send_big", v[1], KEY, v)
 	elif v[0] == "is" and v.size() == 3 and v[1] is int and v[2] is int:
 		if v[1] == me_id() or sender != 1 and sender != v[1]:
 			return
-		_is[v[1]] = clampi(v[2], NO, OPEN)
+		_is[v[1]] = clampi(v[2], NO, TORN)
 		if _host():
 			_net().call("send_big", 0, KEY, v)
 
@@ -112,7 +158,7 @@ func _physics_process(dt: float) -> void:
 			get_node(^"/root/Core").call("toast", c.call("hint", tr("Press {jump} to open the parachute!")))
 		return
 	if not _falls(m):
-		_be(WORN)
+		_be(WORN if state(me_id()) != TORN else NO)       # rags are no use to anybody
 		return
 	# It goes where you look. The game pulls him down in every step, this takes that off again.
 	var intent: Variant = m.get("intent")
@@ -122,11 +168,20 @@ func _physics_process(dt: float) -> void:
 	var want := look * Vector3(clampf(go.x, -1.0, 1.0) * 3.0, 0.0, -(DRIVE + fwd * (4.0 if fwd > 0.0 else 5.0)))
 	var sink := SINK + maxf(fwd, 0.0) * 2.0 + minf(fwd, 0.0) * 1.2
 	var v := m.velocity
+	var s := state(me_id())
+	if s == HOLED:
+		sink += 3.6
+		want *= 0.8
+	elif s == TORN:
+		# It drags a little and nothing more, and what's left of it turns him round and round.
+		sink = 38.0
+		want = look * Vector3(2.5 * sin(_t * 2.1), 0.0, 2.5 * cos(_t * 1.7))
+		m.set("yaw", float(m.get("yaw")) + dt * (1.7 + 0.7 * sin(_t * 1.3)))
 	v.x = lerpf(v.x, want.x, 1.0 - exp(-dt * 1.3))
 	v.z = lerpf(v.z, want.z, 1.0 - exp(-dt * 1.3))
-	v.y = lerpf(v.y, -sink, 1.0 - exp(-dt * 2.6)) + float(m.get("gravity")) * dt
+	v.y = lerpf(v.y, -sink, 1.0 - exp(-dt * (2.6 if s != TORN else 1.1))) + float(m.get("gravity")) * dt
 	m.velocity = v
-	if needs:                            # how fast he fell before doesn't count any more
+	if needs and s != TORN:              # how fast he fell before doesn't count any more
 		needs.set("_fall_v", v.y)
 		needs.set("_fall_top", FloatingOrigin.to_world_of(m, m.global_position).y)
 
@@ -144,7 +199,7 @@ func _process(dt: float) -> void:
 		var who := _who(p)
 		var s := state(p) if who else NO
 		_back(p, who, s)
-		_over(p, who, s == OPEN, dt)
+		_over(p, who, s, dt)
 		if who == null and p != me_id():
 			_is.erase(p)
 
@@ -173,7 +228,8 @@ func _back(p: int, who: Node3D, s: int) -> void:
 		m.layers = (sk.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).layers if not sk.find_children("*", "MeshInstance3D", true, false).is_empty() else 1
 	_packs[p] = a
 
-func _over(p: int, who: Node3D, open: bool, dt: float) -> void:
+func _over(p: int, who: Node3D, s: int, dt: float) -> void:
+	var open := s >= OPEN
 	var c: Variant = _tops.get(p)
 	if not is_instance_valid(c):
 		if not open:
@@ -185,6 +241,9 @@ func _over(p: int, who: Node3D, open: bool, dt: float) -> void:
 		_tops[p] = c
 	var full := move_toward(float(c.get_meta(&"full")), 1.0 if open else 0.0, dt * (0.9 if open else 1.6))
 	c.set_meta(&"full", full)
+	if open and int(c.get_meta(&"how", OPEN)) != s:
+		c.set_meta(&"how", s)
+		Look.tear(c, s - OPEN)
 	if full <= 0.0 or who == null:
 		c.queue_free()
 		_tops.erase(p)
@@ -193,6 +252,12 @@ func _over(p: int, who: Node3D, open: bool, dt: float) -> void:
 	var sway := Basis(Vector3.RIGHT, 0.05 * sin(_t * 1.1 + p)) * Basis(Vector3.BACK, 0.06 * sin(_t * 0.83 + p * 2.0))
 	var k := smoothstep(0.0, 1.0, full)
 	var wide := lerpf(0.08, 1.0, k * k)
+	if s == TORN:
+		# Rags on their ropes: narrow and long, whipping about, and it turns.
+		var f := 0.34 + 0.07 * sin(_t * 13.0) + 0.05 * sin(_t * 21.0 + 1.0)
+		var lean := Basis(Vector3.RIGHT, 0.30 * sin(_t * 3.1)) * Basis(Vector3.BACK, 0.34 * sin(_t * 2.3 + 1.0))
+		(c as Node3D).global_transform = Transform3D(Basis(Vector3.UP, _t * 2.6) * lean * Basis.from_scale(Vector3(f, 1.12 + 0.06 * sin(_t * 17.0), f * 1.35)), at)
+		return
 	(c as Node3D).global_transform = Transform3D(Basis(Vector3.UP, float(who.get("yaw"))) * sway * Basis.from_scale(Vector3(wide, lerpf(0.75, 1.0, k), wide)), at)
 
 func _noise(open: bool) -> void:
