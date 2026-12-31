@@ -226,7 +226,7 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.17	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.18	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
@@ -241,14 +241,14 @@ file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5
 file	heli	gust.gd	06a1d601325ad4a0a9eb91f0f1712ec5b6da1ba31ca04448278323de549f7aec	3134
 file	heli	gust.ogg	0c83ae768b6dca64209a3eca3774c451c19bb1e02f2cc7e0cab3afe5647d6eee	83802
 file	heli	harm.gd	e2fb186c0b7afde9c4da6e51121539e0d6285dc4269f765cc99cf95df322bf99	3200
-file	heli	heli.gd	94953514b5df8ea07b43c7b5cfb16431d5deb0bcd901b5bda9b68215dbda12dd	29171
+file	heli	heli.gd	f61edb95984a4b5959edae27f43e46d31bfd0cb9ef9d7a140d0630af72ac6c78	29284
 file	heli	heli.glb	ce89a5cad00228560c903e48c3c99e4b7033cbdbbeedd9888cc3d56cbf40f598	1025244
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
 file	heli	hint.gd	f23faa4a88cdc46697c59e2492eba6c4f1bee5fb597b0091b7bd202cabde189e	3549
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	fa07ec9d08e9c6f2a79163e73783027f2cdcd6330593938d299b5512b031e8be	228
+file	heli	mod.txt	408de466a3be7052504a73f8c9291a85c994620b5034efb1c7c667a11ac663f6	228
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
@@ -387,7 +387,7 @@ part	people
 file	people	fall.gd	d949ed0ae3c8226e2970af293a00d0e4619fa72feb0c39b72dd4ee62c5296999	4458
 file	people	mod.gd	d92179f91805bca9e3f211642bb30d76c132400988b9aba37a885d16f03736b7	467
 file	people	mod.txt	316a6afd6b87b05b559aeb66d398d928eec7af4a2b9cb4be9ced15ec125d1610	215
-mod	plane	1.4	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
+mod	plane	1.5	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
 part	plane
 file	plane	body.gd	d398d3ed6ceb6a63ee767276dc552d45b5f352f39fdfdbb8284eec143eae6862	5296
 file	plane	cabin.gd	087dbdc083044b900d877d25037762057d2bc11631b8fbae2be1aa57310347a1	6428
@@ -400,9 +400,9 @@ file	plane	hull.gd	0efa34fefe165a1ac22cd47534a6ced413a9b5fba9ab38f4ecabfd7d5f468
 file	plane	idle.ogg	5c9194952aad1e3cca8cc6416657edb3cd90e5d51c8d4dabf87d961148c736bf	44091
 file	plane	lights.gd	ab27fa796f75b4ea5215a7b212a5b495d92aea219946c6b67be24e454f8f30ba	992
 file	plane	mod.gd	849dea28db6e91141fda4ec396995c9198c40d435c912a1b7dc3e72467eec75a	1317
-file	plane	mod.txt	24b98d330eb902c5df8d8197543b219b4ea51eb535887b634844c57f878881fe	259
+file	plane	mod.txt	8cfa4c49d02c256bac6f720dcd94845b72d964c5c3e9fb679882e6704373beac	259
 file	plane	model.gd	2206049ca58e8bd3ecffd2a69e0ce837ac67376e84c54375778af6d23709babe	5972
-file	plane	plane.gd	7f79b1ed96f8d7c69a9d4f946d7408ca1907c8d1e7231113a744ff02c05dcebb	26914
+file	plane	plane.gd	8a2447d3261b2f9ef26a78cc72343a531ab044e210feaadc51661cca95e3615e	27027
 file	plane	plane.glb	a8dc5cfb68f5e67751d0b56c5a0413afa6ad247d2609d50245817154deee538e	1324296
 file	plane	plane.png	4b272c44394cef9e76075a26175a2b40511df34f14651a6ae65455349511cf23	23596
 file	plane	prop.gd	6502eb3927a7cab366d55562f09c13072d8ac560051c58c3b14b3fc49a15e742	3590
@@ -776,6 +776,7 @@ change	1.9.2, December 31, 2026	**Dev tools, the host decides who gets them:** G
 change	1.9.2, December 31, 2026	**More FPS:** smoke, sparks, stains and small lamps aren't drawn any more when they're too far away to see, and what Glovebox adds to a car (locks, boost, air lift, spacers) stops working on parked cars far from you. The slider for it is Skip tiny far parts. (suggested by Dreizehh)
 change	1.9.2, December 31, 2026	Window hammer: it repairs windows again after the game's update, and you can't reach through a window once it's back
 change	1.9.2, December 31, 2026	VR: it works again after the game's update. Before this, turning it on could close the game
+change	1.9.2, December 31, 2026	Helicopter and plane: they climb properly again. The game's update held them down like a car that got thrown into the air
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

@@ -576,6 +576,10 @@ func gauge(n: String) -> float:
 
 # ---------- every step ----------
 
+# The game holds back a car that shoots up into the air. This one is meant to.
+func _not_flung() -> void:
+	pass
+
 func _physics_process(dt: float) -> void:
 	super(dt)
 	if napping or step_dt <= 0.0:
