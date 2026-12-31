@@ -222,7 +222,7 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.0	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.1	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
@@ -240,12 +240,12 @@ file	heli	hint.gd	fff4185b953fc03891d014ca57e6d12f6a78b5db238d8b9ace084f59a88b44
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	fafbea897dbbbe59d97b5b093bd581ff9356f99db17c85d5df3802ad14c13f49	13033
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	6f43cdedf39a8a4c8f43d2625587aa0db83f6b0cc3f2bdc30d5e62036a503d60	227
+file	heli	mod.txt	a5426d53a34c4d7b0635230eeb9b71dab1dd32f0e9e6862e2fc3a7204d67f7ee	227
 file	heli	model.gd	7f27adccc5068e7ba0aef67b638a704c61b4a807dca0a1c64d2f45587250572f	9635
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
 file	heli	slap.ogg	52951e19bbaf395eb9c1b4fe50d9ea2b5acba248bb0fc337bfd225dc71fef4b9	69757
-file	heli	slice.gd	041d658cb9c0f684afabf713d0a7a6dd409f4cc9021eb789364f7f314ed2c4c0	12895
+file	heli	slice.gd	f13cf49f2f7636c5d6b320e28b34a3d1fe17f894d368847fe646a67843f28aff	12895
 file	heli	sound.gd	b5868cf68ab366ab0be29af658d2eba6c00fc854450a455ab706e868a83eb120	10031
 file	heli	swish.ogg	af457a7239fdc0380c4eefdbb25e97fc89f0cdc6a9db57d922a7762d1f8d3672	78546
 file	heli	tail.ogg	a0d4bdcc6e8d6110f97e12bee2c18ede20119c366085c935ef15d67cdc9c28ba	77668
