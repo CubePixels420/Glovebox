@@ -934,11 +934,10 @@ Infinite pee	Бесконечная моча
 The pee bar stays at least half full and doesn't go down while you pee. Good for filling tanks too, if engines run on pee.	Шкала мочи всегда заполнена хотя бы наполовину и не убывает, пока вы писаете. Можно и баки заправлять, если двигатели работают на моче.
 Airfields	Аэродромы
 Old airfields with a rusty hangar, a dirt strip and sometimes a helicopter or an old plane. Very rare: 1 is about one every 50 kilometers. For new worlds: set it, then start one. Saved worlds keep theirs.	Старые аэродромы с ржавым ангаром, грунтовой полосой и иногда вертолётом или старым самолётом. Очень редкие: 1 это примерно один на 50 километров. Для новых миров: настройте, затем начните новый. В сохранённых мирах всё остаётся как было.
-Where's the nearest airfield?	Где ближайший аэродром?
-Tells you how far it is along the road, and which way.	Говорит, сколько до него по дороге и в какую сторону.
 There are no airfields in this world.	В этом мире нет аэродромов.
-The nearest airfield is about %d km ahead of you.	Ближайший аэродром примерно в %d км впереди вас.
-The nearest airfield is about %d km behind you.	Ближайший аэродром примерно в %d км позади вас.
+Jump to airfield	На аэродром
+Looking for the nearest airfield...	Поиск ближайшего аэродрома...
+Airfield	Аэродром
 Show how far you've traveled	Показывать пройденное расстояние
 In the top right corner of the screen. Walking, driving, riding along and flying all count, and it's saved with the world.	В правом верхнем углу экрана. Считается всё: пешком, за рулём, пассажиром и в полёте. Сохраняется вместе с миром.
 Old plane	Старый самолёт
