@@ -168,7 +168,8 @@ A minivan with no windows behind the front seats and a wall in between. Look at 
 - **Doors, hoods and lids** follow your hand while you squeeze or hold the top button. Window cranks and sun visors too.
 - **Guns** point where your hand points. Long ones can be held with the other hand too. To open one that folds, hold **A** and bend your wrist.
 - **Pockets:** let go of something behind your shoulder or at your belt and it goes into a free slot. Reach there with an empty hand to take it out again.
-- **Menus** float in front of you. Point at them and pull the trigger.
+- **Menus** float in front of you. Point at them and pull the trigger. The dot shows the exact spot. If your hand points too high or too low, change **Pointer up or down** in the VR settings.
+- **Bend over** to reach further, over a table or into an engine bay. Your feet stay where they are until you step.
 - **A real steering wheel works at the same time.** Put the controllers down and your hands in the game go to the wheel by themselves. The triggers still work as pedals.
 - The others see your head and your arms move, also without this mod.
 - Settings for turning, a level horizon, dark edges, your height, left-handed and more are under **Glovebox > My settings > VR**. If it doesn't run smoothly, turn down the game's graphics, shadows and draw distance first.
