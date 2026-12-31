@@ -18,7 +18,7 @@ func _ready() -> void:
 		glovebox.items[-1]["picture"] = pic
 
 func car_added(car: Node) -> void:
-	if str(car.get("vclass")) == "trailer":
+	if str(car.get("vclass")) == "trailer" or car.has_method("tail_dead"):       # he can't fly the old plane
 		return
 	await get_tree().process_frame
 	if is_instance_valid(car) and not (car.get("seats") as Array).is_empty():

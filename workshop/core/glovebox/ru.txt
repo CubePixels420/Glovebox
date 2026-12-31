@@ -933,7 +933,7 @@ The engine got too hot. Fill the radiator with water and let it cool down.	Дв�
 Infinite pee	Бесконечная моча
 The pee bar stays at least half full and doesn't go down while you pee. Good for filling tanks too, if engines run on pee.	Шкала мочи всегда заполнена хотя бы наполовину и не убывает, пока вы писаете. Можно и баки заправлять, если двигатели работают на моче.
 Airfields	Аэродромы
-Old airfields with a rusty hangar, a dirt strip and sometimes a helicopter. Very rare: 1 is about one every 50 kilometers. For new worlds: set it, then start one. Saved worlds keep theirs.	Старые аэродромы с ржавым ангаром, грунтовой полосой и иногда вертолётом. Очень редкие: 1 это примерно один на 50 километров. Для новых миров: настройте, затем начните новый. В сохранённых мирах всё остаётся как было.
+Old airfields with a rusty hangar, a dirt strip and sometimes a helicopter or an old plane. Very rare: 1 is about one every 50 kilometers. For new worlds: set it, then start one. Saved worlds keep theirs.	Старые аэродромы с ржавым ангаром, грунтовой полосой и иногда вертолётом или старым самолётом. Очень редкие: 1 это примерно один на 50 километров. Для новых миров: настройте, затем начните новый. В сохранённых мирах всё остаётся как было.
 Where's the nearest airfield?	Где ближайший аэродром?
 Tells you how far it is along the road, and which way.	Говорит, сколько до него по дороге и в какую сторону.
 There are no airfields in this world.	В этом мире нет аэродромов.
@@ -941,3 +941,14 @@ The nearest airfield is about %d km ahead of you.	Ближайший аэрод�
 The nearest airfield is about %d km behind you.	Ближайший аэродром примерно в %d км позади вас.
 Show how far you've traveled	Показывать пройденное расстояние
 In the top right corner of the screen. Walking, driving, riding along and flying all count, and it's saved with the world.	В правом верхнем углу экрана. Считается всё: пешком, за рулём, пассажиром и в полёте. Сохраняется вместе с миром.
+Old plane	Старый самолёт
+Sit on the left. Hold Space for more throttle, Ctrl for less and to brake on the ground. W nose down, S nose up, A and D roll, the left and right arrows are the rudder. It wants about 100 km/h to take off.	Садитесь слева. Пробел прибавляет газ, Ctrl убавляет и тормозит на земле. W нос вниз, S нос вверх, A и D крен, стрелки влево и вправо это руль направления. Для взлёта нужно около 100 км/ч.
+Gyro on: {vehicle_steer_left} {vehicle_steer_right} turn it, and it can't roll over any more.	Гироскоп включён: {vehicle_steer_left} {vehicle_steer_right} поворачивают, перевернуться больше нельзя.
+Gyro off: {vehicle_steer_left} {vehicle_steer_right} roll it, and nothing stops you.	Гироскоп выключен: {vehicle_steer_left} {vehicle_steer_right} кренят, и вас ничто не ограничивает.
+The propeller is broken. Hold {vehicle_handbrake} to put a new one on.	Винт сломан. Удерживайте {vehicle_handbrake}, чтобы поставить новый.
+It's shot full of holes. Hold {vehicle_handbrake} to patch it up.	Он весь в дырах от пуль. Удерживайте {vehicle_handbrake}, чтобы залатать.
+It's lying on its roof. Hold {vehicle_handbrake} to put it back on its wheels.	Он лежит на крыше. Удерживайте {vehicle_handbrake}, чтобы поставить его на колёса.
+The propeller is broken! Glide down.	Винт сломан! Планируйте вниз.
+Too slow! Nose down and more throttle.	Слишком медленно! Нос вниз и прибавьте газ.
+Throttle	Газ
+{vehicle_handbrake} more throttle   {crouch} less, and brakes   {vehicle_throttle} nose down   {vehicle_brake} nose up   {vehicle_steer_left} {vehicle_steer_right} roll   {heli_roll_left} {heli_roll_right} rudder	{vehicle_handbrake} больше газа   {crouch} меньше и тормоз   {vehicle_throttle} нос вниз   {vehicle_brake} нос вверх   {vehicle_steer_left} {vehicle_steer_right} крен   {heli_roll_left} {heli_roll_right} руль направления

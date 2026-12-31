@@ -97,7 +97,7 @@ func _ready() -> void:
 	process_priority = 20
 
 func _heli() -> bool:
-	return "collective" in car
+	return "collective" in car        # the plane too: its propeller does the pulling
 
 func _find() -> void:
 	_mount = null
@@ -178,7 +178,7 @@ func _burn(far: bool) -> void:
 	_glow.visible = fire > 0.12 and not far
 	if not _jet.visible:
 		return
-	var at := _look.global_transform * (Vector3(0, 0.01, 0.98) if _heli() else Vector3(0, 0, 0.42))       # there it comes out of the long pipe
+	var at := _look.global_transform * (Vector3(0, 0.01, 0.98) if _heli() and car.has_method("break_rotor") and "adrift" in car else Vector3(0, 0, 0.42))       # there it comes out of the long pipe
 	var b := _look.global_basis.orthonormalized()
 	var k := _look.global_basis.get_scale().x
 	var wave := 1.0 + 0.13 * sin(Time.get_ticks_msec() * 0.071) + 0.08 * sin(Time.get_ticks_msec() * 0.043)

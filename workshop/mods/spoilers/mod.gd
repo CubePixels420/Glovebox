@@ -23,7 +23,7 @@ func _ready() -> void:
 		glovebox.items[-1]["found"] = { chance = 0.35 }
 
 func car_added(car: Node) -> void:
-	if str(car.get("vclass")) in ["bike", "trailer"]:
+	if str(car.get("vclass")) in ["bike", "trailer"] or car.has_method("tail_dead"):       # the plane has wings enough
 		return
 	Place.put_on(car)
 

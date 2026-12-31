@@ -1,4 +1,4 @@
 name=Driver bot
-version=2.0
+version=2.1
 author=CubePixels420
 about=A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, keeps clear of other cars and overtakes the slow ones, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed, a button to turn around and a small green one that says whether he stops at buildings. On a motorbike the panel is on the tail. He flies a helicopter too: always flat out along the road, and then the dial is how high he flies.

@@ -31,7 +31,7 @@ func _ready() -> void:
 	get_tree().node_added.connect(_added)
 
 func car_added(car: Node) -> void:
-	if str(car.get("vclass")) in ["bike", "trailer"] or car.has_node(^"GloveboxNos"):
+	if str(car.get("vclass")) in ["bike", "trailer"] or car.has_node(^"GloveboxNos") or car.has_method("tail_dead"):       # it does nothing for a propeller
 		return
 	var m := Place.put_on(car)
 	var r := Node3D.new()
