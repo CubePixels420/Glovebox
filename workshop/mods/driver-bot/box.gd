@@ -14,6 +14,7 @@ var halted := false
 var touched := false        # somebody has pressed the button
 var turns := 0               # how often he was told to turn around
 var speed := 0.0             # km/h; 0: the speed from the settings
+var calls := -1              # stops at buildings: 1 yes, 0 no, -1 nobody has pressed it and the settings count
 var _what := ""
 var _until := 0
 var _moved := 0.0
@@ -30,6 +31,13 @@ func _here() -> bool:
 func limit() -> float:
 	return speed if speed > 0.0 else float(pilot.mod.speed)
 
+# Does he stop at buildings, and for how many seconds?
+func calls_in() -> bool:
+	return calls == 1 or calls < 0 and float(pilot.mod.wait) > 0.0
+
+func wait() -> float:
+	return float(pilot.mod.wait) if float(pilot.mod.wait) > 0.0 else 60.0
+
 # What he aims for on a straight, km/h.
 func aim() -> float:
 	return 2000.0 if limit() > FAST + 1.0 else limit()
@@ -40,6 +48,7 @@ func eager() -> float:
 
 func _process(_dt: float) -> void:
 	if _here():
+		pilot.rig.show_stops(calls_in())
 		(pilot.rig.part.Dial as Node3D).set_meta(&"turn", Basis((pilot.rig.rest.Dial as Transform3D).basis.inverse() * Vector3(0.6157, 0.788, 0), -deg_to_rad(lerpf(-45.0, 225.0, inverse_lerp(SLOW, FLAT_OUT, limit())) - 90.0)))
 
 func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
@@ -47,7 +56,7 @@ func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
 	if not is_inside_tree() or not _here():
 		return INF
 	var best := INF
-	for n: String in ["Button", "Dial", "Turn"]:
+	for n: String in ["Button", "Dial", "Turn", "Stops"]:
 		if not pilot.rig.part.has(n):
 			continue
 		var at: Vector3 = (pilot.rig.part[n] as Node3D).global_position
@@ -69,6 +78,8 @@ func get_interact_text() -> String:
 		return "Speed (scroll, or hold and move)"
 	if _what == "Turn":
 		return "Turn around"
+	if _what == "Stops":
+		return "Drive past the buildings" if calls_in() else "Stop at buildings"
 	return "Drive on" if halted else "Stop"
 
 func get_aim_value() -> String:
@@ -86,6 +97,9 @@ func use_press(_by: Node) -> void:
 	_claim()
 	if _what == "Turn":
 		turns += 1
+		_click()
+	elif _what == "Stops":
+		calls = 0 if calls_in() else 1
 		_click()
 	elif not _dial:
 		halted = not halted
@@ -142,15 +156,20 @@ func _claim() -> void:
 			c.call("take_control")
 
 func save_data() -> Dictionary:
-	return { halted = halted, speed = speed } if touched or speed > 0.0 else {}
+	return { halted = halted, speed = speed, calls = calls } if touched or speed > 0.0 or calls >= 0 else {}
 
 func load_data(d: Dictionary) -> void:
 	halted = bool(d.get("halted", false))
 	touched = true
 	speed = float(d.get("speed", 0.0))
+	_take_calls(d.get("calls", -1))
+
+func _take_calls(v: Variant) -> void:
+	if v is int or v is float:
+		calls = clampi(int(v), -1, 1)
 
 func get_net_state() -> Array:
-	return [halted, roundf(speed), turns]
+	return [halted, roundf(speed), turns, 0.0, calls]
 
 func apply_net_state(state: Array, _age := 0.0) -> void:
 	if state.size() < 2 or Time.get_ticks_msec() < _until:
@@ -160,3 +179,5 @@ func apply_net_state(state: Array, _age := 0.0) -> void:
 	speed = float(state[1])
 	if state.size() > 2:
 		turns = int(state[2])
+	if state.size() > 4:
+		_take_calls(state[4])

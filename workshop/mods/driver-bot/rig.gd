@@ -39,9 +39,53 @@ static func of(place: Node, in_car: RigidBody3D) -> RefCounted:
 				n.set_meta(&"as_built", (n as Node3D).transform)
 			r.part[str(n.name)] = n
 			r.rest[str(n.name)] = n.get_meta(&"as_built")
+	r._small_button()
 	r._wheel = in_car.get_node_or_null(^"SteeringPivot/SteeringWheel") as Node3D
 	r._sit(place)
 	return r
+
+# The little button between the dial and the one to turn around: whether he stops at buildings. Lit green when he does.
+func _small_button() -> void:
+	if not part.has("Turn") or not part.has("Dial"):
+		return
+	var b := root.get_node_or_null(^"Stops") as Node3D
+	if b == null:
+		b = Node3D.new()
+		b.name = "Stops"
+		var tilt := Basis(Vector3.BACK, deg_to_rad(-38.0))
+		var mid := ((rest.Turn as Transform3D).origin + (rest.Dial as Transform3D).origin) * 0.5
+		b.transform = Transform3D(tilt, mid + tilt * Vector3(0.037, 0.0, 0.0))
+		for q: Array in [["Ring", 0.0125, 0.010, 0.0, Color(0.05, 0.05, 0.055)], ["Cap", 0.0092, 0.010, 0.004, Color(0.1, 0.55, 0.16)]]:
+			var m := MeshInstance3D.new()
+			m.name = q[0]
+			var c := CylinderMesh.new()
+			c.top_radius = float(q[1]) * 0.92
+			c.bottom_radius = q[1]
+			c.height = q[2]
+			c.radial_segments = 12
+			c.rings = 0
+			m.mesh = c
+			var mat := StandardMaterial3D.new()
+			mat.albedo_color = q[4]
+			mat.roughness = 0.45
+			m.material_override = mat
+			m.position.y = q[3]
+			m.set_meta(&"tld_no_wear", true)
+			b.add_child(m)
+		b.set_meta(&"as_built", b.transform)
+		root.add_child(b)
+	part["Stops"] = b
+	rest["Stops"] = b.get_meta(&"as_built")
+
+func show_stops(on: bool) -> void:
+	var cap := (part.Stops as Node3D).get_node_or_null(^"Cap") as MeshInstance3D if part.has("Stops") and is_instance_valid(part.Stops) else null
+	var m := cap.material_override as StandardMaterial3D if cap else null
+	if m and m.emission_enabled != on:
+		m.emission_enabled = on
+		m.emission = Color(0.1, 0.8, 0.2)
+		m.emission_energy_multiplier = 1.4
+		m.albedo_color = Color(0.1, 0.55, 0.16) if on else Color(0.17, 0.2, 0.17)
+		cap.position.y = 0.0015 if on else 0.004          # pushed in when it's on
 
 func fine() -> bool:
 	return is_instance_valid(root) and not root.is_queued_for_deletion() and root.is_inside_tree()
@@ -153,11 +197,11 @@ func step(dt: float, brakes: bool, gas: bool) -> void:
 	# His back leans a little into bends, his head looks where the car is going.
 	var shake := sin(_t * 23.0) * minf(absf(v) * 0.00012, 0.003)
 	var torso := Basis.from_euler(Vector3(_nod, 0.0, _lean))
-	for n: String in ["Body", "Head", "ArmU_L", "ArmU_R", "Panel", "Button", "Dial", "Turn"]:
+	for n: String in ["Body", "Head", "ArmU_L", "ArmU_R", "Panel", "Button", "Dial", "Turn", "Stops"]:
 		if part.has(n):
 			var r: Transform3D = rest[n]
 			var own := Transform3D((part[n].get_meta(&"turn", Basis()) as Basis) * r.basis, r.origin)
-			(part[n] as Node3D).transform = _panel * own if _moved and n in ["Panel", "Button", "Dial", "Turn"] else Transform3D(torso, Vector3(0, shake, 0)) * own
+			(part[n] as Node3D).transform = _panel * own if _moved and n in ["Panel", "Button", "Dial", "Turn", "Stops"] else Transform3D(torso, Vector3(0, shake, 0)) * own
 	var look := clampf(_steer * 1.5, -0.9, 0.9) + sin(_t * 0.37) * 0.10 * float(absf(_steer) < 0.05)
 	var head: Node3D = part.Head
 	head.basis = torso * Basis.from_euler(Vector3(-0.04 + _nod, look, -_lean * 0.6)) * (rest.Head as Transform3D).basis

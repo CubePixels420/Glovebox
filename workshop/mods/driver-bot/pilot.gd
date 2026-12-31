@@ -471,16 +471,16 @@ func _drive(dt: float) -> void:
 			spot = Vector3(p.x, 0.0, p.y)
 	# The next building.
 	if waiting >= 0.0:
-		waiting -= dt
+		waiting = waiting - dt if box.calls_in() else 0.0      # told not to stop any more
 		want = 0.0
-		if waiting < 10.0:
+		if waiting < 10.0 and waiting > 0.0:
 			say("Leaving in 10 seconds.")
 		if waiting <= 0.0:
 			waiting = -1.0
 			if is_instance_valid(at_stop):
 				done[at_stop.get_instance_id()] = true
 			say("Here we go.")
-	elif float(mod.wait) > 0.0 and track.is_empty():
+	elif box.calls_in() and track.is_empty():
 		for e: Array in stops:
 			if not is_instance_valid(e[1]) or done.has((e[1] as Object).get_instance_id()):
 				continue
@@ -489,7 +489,7 @@ func _drive(dt: float) -> void:
 				continue
 			want = minf(want, sqrt(2.0 * HARD * 0.6 * maxf(left - 1.0, 0.0)))
 			if left < 4.0 and absf(v) < 0.8:
-				waiting = float(mod.wait)
+				waiting = box.wait()
 				at_stop = e[1]
 				say("A building. Stopping for %d seconds." % int(waiting))
 	# Steering: at that spot.
