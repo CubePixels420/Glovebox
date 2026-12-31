@@ -53,6 +53,7 @@
 - Picking something up from a carpet takes that thing and not the carpet. Carpets in cars no longer sink through the floor or climb the wheel arches, and the end of the roll disappears when it's laid.
 - New: Creatures. Turn wheelborgs, rabbits, scorpions, ratbugs, wasps, crows and tumbleweeds off, each on its own. The saved cars page and the other tool pages scroll now, and pictures of saved cars with soft tops or sand on them come out right.
 - Cars with extra speakers are louder and a lot clearer from outside and further away, also with the doors shut.
+- Driver bot: a small green button next to his speed dial. Lit, he stops at buildings. Dark, he drives past them. Press it while he's waiting and he drives on.
 
 ## 1.8, December 29, 2026
 
