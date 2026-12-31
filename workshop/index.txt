@@ -1,16 +1,17 @@
 glovebox-workshop	1
-core	1.8.26
+core	1.8.27
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d0608131f03bd1b0116	5338
+corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	8ce4ecf6b2e058aa2d91a2fd4d97c02017500e77054b05ad186265df1493fd78	8913
+corefile	core	glovebox/loader.gd	c9ae81199ed9bf224adc5164aab5c400d08b53b98b033ca1abd8f6119e7c453b	8943
 corefile	core	glovebox/menu.gd	e36c36f27ddbfab92366cef52bfd115c2251632e5a9f64f6b27506a5c53bdf59	25257
 corefile	core	glovebox/rights.gd	852ea6233eccfc08505aba116c016cf31dda99cf118a78701cebc359eed7902a	25402
-corefile	core	glovebox/ru.txt	5bd7a6356919b9d744690a00420f6fabd2dcc5555fee7c5324d3386b23be214f	90263
+corefile	core	glovebox/ru.txt	f4c3da77f751b4717835b78ff8757106cf8202b624f3e58b2445dc19b9b024e7	90887
 corefile	core	glovebox/share.gd	62250df6e377188d2acf60bf4419a4324cba7f1ad8f7d6ea1cb667bbb9d9e355	13303
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -118,6 +119,11 @@ file	explosives	rocket.gd	4768f769b8106e8935e33ccdf498b2bbd2eac6581731b3a0b98ac4
 file	explosives	rocket.glb	d7abdf21f849405ad9b9163479f4453e9cc3e364ec46917f790d89a995ef5298	70760
 file	explosives	rocket.png	209433ed85ee873d18c44eb6cb47aae8fedd5722ded32d8e82efbee11e7ff763	28855
 file	explosives	scorch.png	ca3b68d93b306d27955ad2f8125f98b83b991b78287476a585e7300e7d685559	45640
+mod	extra-gear	1.0	Extra gear	CubePixels420	Every car, bus and motorbike has one more gear on top, a tall one: calmer revs when you cruise, and about 15 % more top speed. The automatic uses it by itself.
+part	extra-gear
+file	extra-gear	car01.gd	6d18424da120651b6ee87a8f6b55f4b0d57c42ad7acdf3000815c54cf340ec75	919
+file	extra-gear	mod.gd	4af05192b008025c8f60025f7631316e7622a083877fbc4c16802bb5b8c2e45b	1584
+file	extra-gear	mod.txt	1abc91deacad18afdba51f95e4fc76d54f66f7b13a82b48d87fc6f3b9466c6c3	224
 mod	extra-slots	1.0	Extra slots	CubePixels420	More places in your inventory, on the keys after 4. One extra from the start, up to four with the slider in the settings.
 part	extra-slots
 file	extra-slots	hud.gd	0b682db45bf42d884c8ce743c6806f35b1e94ce56529b08d95704edfef01ed3d	11213
@@ -130,9 +136,9 @@ file	farmers	mod.gd	c3e4bced442aff6827d293a4a3464c40a73fb400a677a880670d6fbe078f
 file	farmers	mod.txt	2ddcd25cbffe21bf3821831624031fc3fcb6a3617b90f02cbf6dc77e133d2aa2	393
 file	farmers	slump.gd	b0c17f1e30a047df0584551e16c2e730427b7ef3c8aa6046d34bfd4627249b07	7235
 file	farmers	wheel.gd	be3a05f7080437b1783fb9ef595ad6a5e90c8e56252d803d353c93dfd006c21a	2748
-mod	fast-parts	3.2	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	3.3	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
-file	fast-parts	boost.gd	c4d945b19d05895bca6eae95f3183e2533b637e6eaf48eea84f3cb4ae409097d	27614
+file	fast-parts	boost.gd	5c200a6956cd7588c4395a6aa93d41dd302591bcba7985f5947022c489c3ac03	33981
 file	fast-parts	fitting.gd	c49fd70db907ec98a4ed760168bee911b8e6d027ebd64b2b85c5cc8e31ef1079	11921
 file	fast-parts	flames.gd	c297ad84b7f71aaed79a9276a2621f38993a60ec74e91deec5c641ded86754e1	5787
 file	fast-parts	flutter_long1.ogg	9ded20a08670c215932d32f7b26e9f564107fd4b532b9495f669198fd3b3fa58	21496
@@ -142,7 +148,7 @@ file	fast-parts	flutter_mid2.ogg	69359675c7630514f4405310a1e21cd47cbae6fff2657c7
 file	fast-parts	flutter_short1.ogg	7df5313a87c75e308c707fca6b1efc228496e2ca19418eb703c44964e32b4904	10819
 file	fast-parts	flutter_short2.ogg	098a28ef9c77371f57a26a67bcf5429890aebda71e596abc67ee9dad807dc2db	11535
 file	fast-parts	mod.gd	bfba99ef9f8667f606985f00256e209efb8ad08df0bde39b50fe3a2c537e7891	9471
-file	fast-parts	mod.txt	35a100d57f2aae276362267fe745f914c3bcff87fc8a5fe4544bae9373f4437a	607
+file	fast-parts	mod.txt	38c4669b4e004153375cfd35c1dff327ab37745c40a99e94211271fe4f51a902	607
 file	fast-parts	parts.gd	f8ac90620c42d54e1c80fab8dbef24084bdfd2b1923330d8eced2779b7cfa751	23932
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
@@ -466,6 +472,9 @@ change	1.9.1, December 30, 2026	New, camping 1.0: outdoor carpets as big as the 
 change	1.9.1, December 30, 2026	Spawning: an autoclicker can't flood the game anymore. Everybody can spawn about four things a second and a car every few seconds. The host's game enforces it for everyone, also for players without Glovebox.
 change	1.9.1, December 30, 2026	Camping 1.1: a carpet can be rolled up from anywhere you see it, not only right at your feet, and it's no longer invisible in your hands afterwards. You sit on the lawn chairs now and not in them.
 change	1.9.1, December 30, 2026	Subwoofer 1.5: the bass is louder, and clean up to 80 percent on the knob, however many subs you have. Only past that it starts to distort. The rattling noise is gone.
+change	1.9.1, December 30, 2026	Fixed: things from mods that lay in the world or were stuck to a car were gone after saving and loading: subs, amps, speakers, NOS bottles, grenades, launchers, tow ropes, hammers and more. They all come back now, where they were and with their settings.
+change	1.9.1, December 30, 2026	New, extra gear 1.0: every car, bus and motorbike has one more gear on top. Calmer revs when you cruise, and about 15 % more top speed for most of them. Works with the automatic and with shifting by hand. You can switch it off in the settings.
+change	1.9.1, December 30, 2026	Fast parts 3.3: superchargers, turbos, NOS and other engines work with the extra gear.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

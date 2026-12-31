@@ -38,6 +38,9 @@
 - Spawning: an autoclicker can't flood the game anymore. Everybody can spawn about four things a second and a car every few seconds. The host's game enforces it for everyone, also for players without Glovebox.
 - Camping 1.1: a carpet can be rolled up from anywhere you see it, not only right at your feet, and it's no longer invisible in your hands afterwards. You sit on the lawn chairs now and not in them.
 - Subwoofer 1.5: the bass is louder, and clean up to 80 percent on the knob, however many subs you have. Only past that it starts to distort. The rattling noise is gone.
+- Fixed: things from mods that lay in the world or were stuck to a car were gone after saving and loading: subs, amps, speakers, NOS bottles, grenades, launchers, tow ropes, hammers and more. They all come back now, where they were and with their settings.
+- New, extra gear 1.0: every car, bus and motorbike has one more gear on top. Calmer revs when you cruise, and about 15 % more top speed for most of them. Works with the automatic and with shifting by hand. You can switch it off in the settings.
+- Fast parts 3.3: superchargers, turbos, NOS and other engines work with the extra gear.
 
 ## 1.8, December 29, 2026
 

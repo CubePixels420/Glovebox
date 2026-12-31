@@ -18,6 +18,9 @@ const FAR := { "tb": 0.22, "t2": 0.16 }                 # how much higher the to
 const NOS := &"glovebox_nos"                            # the nos mod says here how hard it's blowing, 0 to 1
 const NOS_PUSH := 0.85
 const NOS_REVS := 0.22
+const GEAR := &"glovebox_gear"                          # the extra-gear mod says here how much faster its extra gear makes the car
+const AIR := 0.75                                       # how much more engine at the very top
+const TALL := 0.78                                      # that gear, as a part of the one below it
 const MARK := "|make_boost:"
 const NEAR := 25.0
 const TURNS := { "SpinCrank": 1.0, "SpinPump": 1.45, "SpinSteer": 2.2, "SpinAlt": 2.5, "SpinBlow": 1.6, "SpinLow": 1.0 }
@@ -420,11 +423,21 @@ func engine_changed() -> void:
 func more() -> float:
 	# How fast it's going for a car like this. Weak ones run out of breath long before the speed they could do.
 	var fast := absf(float(car.call("forward_speed")))
-	var v := clampf(maxf(fast / maxf(float(car.get("max_speed")), 5.0), (fast - 6.0) / 14.0 * 0.85 if fast < 20.0 else 0.85), 0.0, 1.0)
+	var v := clampf(maxf(fast / maxf(float(car.get("max_speed")) / _taller(), 5.0), (fast - 6.0) / 14.0 * 0.85 if fast < 20.0 else 0.85), 0.0, 1.0)
 	var out := float(PUSH.sc) * (1.0 - 0.75 * smoothstep(0.30, 0.95, v)) if "sc" in mods else 0.0
 	# The faster it goes, the more air there is to push away.
 	out += ((PUSH.tb if "tb" in mods else 0.0) + (PUSH.t2 if "t2" in mods else 0.0)) * spool * (1.0 + 2.6 * smoothstep(0.2, 0.9, v))
 	return out + NOS_PUSH * _nos()
+
+# What the extra gear asks for: past the speed the car used to end at, the air takes a lot more to push away.
+func air() -> float:
+	if not car.has_meta(GEAR):
+		return 0.0
+	var was := maxf(float(car.get("max_speed")) / _taller(), 3.0)
+	return AIR * smoothstep(0.86, 1.02, absf(float(car.call("forward_speed"))) / was)
+
+func _taller() -> float:
+	return maxf(float(car.get_meta(GEAR, 1.0)), 1.0)
 
 func _nos() -> float:
 	return clampf(float(car.get_meta(NOS, 0.0)), 0.0, 1.0)
@@ -441,7 +454,7 @@ func _reach() -> void:
 			var o: Array = _own.get(n, [now, now])
 			if now != float(o[1]):
 				o[0] = now      # somebody else changed it: that's the car's own now
-			var want := float(o[0]) * far * revs
+			var want := float(o[0]) * far * revs * _taller()
 			if want != now:
 				car.set(n, want)
 				want = float(car.get(n))
@@ -451,7 +464,104 @@ func _reach() -> void:
 	if works == null or not is_instance_valid(works):
 		return
 	_swap(works, "engine_info", [["max_rpm", revs]])
-	_swap(works, "base", [["diff", 1.0 / far], ["shift", revs]])      # it changes gear later too
+	var gear := TALL if car.has_meta(GEAR) else 1.0
+	_swap(works, "base", [["diff", 1.0 / far], ["gears", gear], ["shift", revs * _early(works, gear), _own_of("engine_info", "max_rpm", works)]])      # it changes gear later too
+	var b: Variant = works.get("base")
+	if not is_same(b, _counted):
+		_counted = b
+		_gears = (works.call("forward_ratios") as Array).size() if b is Dictionary and works.has_method("forward_ratios") else 0
+	if _gears > 0 and car.get("gear") is int and int(car.get("gear")) > _gears:
+		car.set("gear", _gears)      # it came from a player whose car has one more
+
+var _counted: Variant = null
+var _gears := 0
+var _when := []              # what the next number was worked out for
+var _early_k := 1.0
+var _speeds := []            # the gears it had: [how short, where it used to change up out of it]
+
+# Some change up so late that they'd never get to the last gear. With the extra one, every car is in it before the speed it used to end at.
+func _early(works: Object, gear: float) -> float:
+	if gear == 1.0 or not car.has_method("_gearing"):
+		return 1.0
+	var o: Array = _own.get("max_speed", [])
+	var had: Dictionary = (_own.get("base", [null, null, {}]) as Array)[2]
+	var now := [o[0] if o else 0.0, _own_of("engine_info", "max_rpm", works), had.get("gears"), car.get("_wheel_r"), _plain("_base_power"), _plain("_base_force")]
+	if now == _when:
+		return _early_k
+	_when = now
+	_early_k = 1.0
+	_speeds = []
+	var ratios: Array = []
+	for g: Variant in _own_of("base", "gears", works) if _own_of("base", "gears", works) is Array else []:
+		if float(g[0]) > 0.0:
+			ratios.append(float(g[0]))
+	var sh: Variant = _own_of("base", "shift", works)
+	var up := float(sh[1]) if sh is Array and float(sh[1]) > 0.0 else float(now[1]) * 0.65
+	var diff := float(had.get("diff")) if had.get("diff") != null else float((car.call("_gearing") as Dictionary).diff)
+	if ratios.is_empty() or up <= 0.0 or float(now[0]) <= 0.0:
+		return 1.0
+	var at := up / maxf(float(ratios[-1]) * diff, 0.01) * TAU * maxf(float(car.get("_wheel_r")), 0.1) / 60.0
+	for r: float in ratios:
+		_speeds.append([r, up / maxf(r * diff, 0.01) * TAU * maxf(float(car.get("_wheel_r")), 0.1) / 60.0])
+	_early_k = clampf(minf(0.84 * float(now[0]), 0.86 * _ends_at(ratios)) / maxf(at, 0.1), 0.5, 1.0)
+	# These end just before they'd change up.
+	if _plain("_base_power") <= 0.0:
+		_early_k = minf(_early_k, 0.92)
+	return _early_k
+
+# For an engine without a power of its own the game pulls less in a higher gear. These change up sooner than they used to, and into one
+# gear more: neither is to make them weaker. This is what they're missing against the gear they would have been in.
+func _as_before() -> float:
+	var g := int(car.get("gear"))
+	if g < 2 or _speeds.is_empty():
+		return 1.0
+	var was := mini(g, _speeds.size())
+	if car.get("by_hand") != true:
+		var v := absf(float(car.call("forward_speed")))
+		while was > 1 and v < float(_speeds[was - 2][1]):
+			was -= 1
+	return pow(maxf(float(_speeds[was - 1][0]) / (float(_speeds[g - 1][0]) if g <= _speeds.size() else float(_speeds[-1][0]) * TALL), 1.0), 0.8)
+
+# How strong the engine is without anything we add.
+func _plain(what: String) -> float:
+	var now: Variant = car.get(what)
+	if not now is float:
+		return 0.0
+	var set_ := _set_force if what == "_base_force" else _set_power
+	return (_force if what == "_base_force" else _power) if _set_force >= 0.0 and is_equal_approx(now, set_) else float(now)
+
+# Where the air holds it, for the ones that never get to the speed they're made for.
+func _ends_at(ratios: Array) -> float:
+	var force := _plain("_base_force")
+	var power := _plain("_base_power")
+	if force <= 0.0 or not car.get("wheels") is Array:
+		return INF
+	if power <= 0.0 and ratios.size() > 1:
+		force *= pow(clampf(float(ratios[-1]) / maxf(float(ratios[0]), 0.01), 0.05, 1.0), 0.8)
+	var n := (car.get("wheels") as Array).size()
+	var lo := 1.0
+	var hi := 150.0
+	for i in 24:
+		var v := (lo + hi) * 0.5
+		var pull := minf(force, power / v) if power > 0.0 else force
+		pull *= clampf(1.0 - v / maxf(float(car.get("top_speed")), 1.0), 0.0, 1.0)
+		if pull > n * v * float(car.get("rolling_resistance")) + float(car.get("mass")) * 9.8 * float(car.get("rolling_coef")) + v * v * float(car.get("air_drag")):
+			lo = v
+		else:
+			hi = v
+	return lo
+
+# A number as the car has it without us.
+func _own_of(what: String, key: String, works: Object) -> Variant:
+	var o: Array = _own.get(what, [])
+	var d: Variant = works.get(what)
+	if o.size() > 2 and is_same(d, o[0]) and (o[2] as Dictionary).get(key) != null and not _redone(o, key):
+		return o[2][key]
+	return (d as Dictionary).get(key) if d is Dictionary else null
+
+# Written again by the car itself, in the copy that's ours. The Peel does that with every other engine.
+static func _redone(o: Array, key: String) -> bool:
+	return o.size() > 3 and (o[3] as Dictionary).has(key) and not is_same(o[0].get(key), o[3][key])
 
 # The game shares these lists between all cars of a kind, so this one gets a copy with its own numbers in it.
 func _swap(works: Object, what: String, change: Array) -> void:
@@ -461,22 +571,37 @@ func _swap(works: Object, what: String, change: Array) -> void:
 	var o: Array = _own.get(what, [])
 	var ours := not o.is_empty() and is_same(now, o[0])
 	var plain := change.all(func(c: Array) -> bool: return float(c[1]) == 1.0)
-	if ours and o[1] == change or not ours and plain:
+	var again: Array = change.filter(func(c: Array) -> bool: return ours and _redone(o, c[0]))
+	if ours and o[1] == change and again.is_empty() or not ours and plain:
 		return
 	var d := (now as Dictionary) if ours else (now as Dictionary).duplicate()
 	var had: Dictionary = o[2] if ours else {}
+	var made := {}
+	for c: Array in again:
+		had.erase(c[0])
 	for c: Array in change:
 		var key := str(c[0])
+		var k := float(c[1])
 		if not had.has(key):
 			had[key] = d.get(key)
 			if key == "diff" and float(d.get(key, 0.0)) <= 0.0 and car.has_method("_gearing"):
 				had[key] = (car.call("_gearing") as Dictionary).diff      # it's written somewhere else for some cars
-		if had[key] is Array:
-			d[key] = (had[key] as Array).map(func(v: Variant) -> float: return float(v) * float(c[1]))
+		if key == "gears":
+			if had[key] is Array and not (had[key] as Array).is_empty():
+				d[key] = (had[key] as Array).duplicate()
+				if k != 1.0:
+					d[key].append([float(had[key][-1][0]) * k, "", ""])
+		elif key == "shift" and k != 1.0 and (not had[key] is Array or float(had[key][1]) <= 0.0) and c[2] != null:
+			d[key] = [float(c[2]) * 0.45 * k, float(c[2]) * 0.65 * k]         # what the game does when nothing's written
+		elif had[key] is Array:
+			d[key] = (had[key] as Array).map(func(v: Variant) -> float: return float(v) * k)
 		elif had[key] != null:
-			d[key] = float(had[key]) * float(c[1])
+			d[key] = float(had[key]) * k
+		if d.get(key) is Array:
+			made[key] = d[key]
 	works.set(what, d)
-	_own[what] = [d, change, had]
+	_own[what] = [d, change, had, made]
+	_counted = null
 
 func _physics_process(_dt: float) -> void:
 	_reach()
@@ -491,14 +616,17 @@ func _physics_process(_dt: float) -> void:
 		_force = now
 	if not is_equal_approx(nowp, _set_power):
 		_power = nowp
-	if mods.is_empty() and _nos() <= 0.0:
+	var push := air()
+	if nowp <= 0.0 and car.has_meta(GEAR) and _gears > 1:
+		push = (1.0 + push) * _as_before() - 1.0
+	if mods.is_empty() and _nos() <= 0.0 and push <= 0.0:
 		if _set_force >= 0.0:
 			car.set(f, _force)
 			car.set(p, _power)
 			_set_force = -1.0
 			_set_power = -1.0
 		return
-	var k := 1.0 + more()
+	var k := (1.0 + more()) * (1.0 + push)
 	_set_force = _force * k
 	_set_power = _power * k
 	car.set(f, _set_force)
