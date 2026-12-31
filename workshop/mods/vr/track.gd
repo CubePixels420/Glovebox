@@ -22,6 +22,7 @@ class Hand:
 var head := Transform3D(Basis(), Vector3(0, 1.65, 0))
 var hands := [Hand.new(), Hand.new()]
 var sim: Node
+var tilt := 0.0                       # degrees: controllers differ in where they point
 
 func read(dt: float) -> void:
 	if sim:
@@ -58,6 +59,7 @@ func _hand(h: Hand, t: XRPositionalTracker) -> void:
 	h.grip = _straight(g.get_adjusted_transform())
 	var a := _pose(t, [&"aim", &"default"])
 	h.aim = _straight(a.get_adjusted_transform()) if a else h.grip
+	h.aim.basis *= Basis(Vector3.RIGHT, deg_to_rad(tilt))
 	h.trigger = _much(t, [&"trigger", &"trigger_click"])
 	h.squeeze = _much(t, [&"grip", &"grip_click", &"grip_force"])
 	var s: Variant = t.get_input(&"primary")

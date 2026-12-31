@@ -3,7 +3,9 @@ extends RefCounted
 # In a seat the room is bolted to the car.
 
 const DUCK := 0.32           # metres your head goes down until you crouch in the game too
-const STAY := 0.04           # how far your head may lean before the body follows
+const STAY := 0.10           # how far your head may go upright before the body follows
+const HIP := 0.80            # metres from your hip to your eyes
+const LEAN := 0.70           # that far over a table at most
 
 var mod: Node
 var pl: Node3D
@@ -102,7 +104,7 @@ func update(dt: float) -> void:
 	elif m == CharacterController.Mode.WALK:
 		ducked = h.origin.y < -DUCK * (0.8 if ducked else 1.0)
 		pl.set("leaning", true)
-		var o := (Basis(Vector3.UP, -l.x) * h.origin * Vector3(1, 0, 1)).limit_length(0.3)
+		var o := (Basis(Vector3.UP, -l.x) * h.origin * Vector3(1, 0, 1)).limit_length(LEAN)
 		pl.set("head_offset", Vector3(o.x, (pl.get("head_offset") as Vector3).y, o.z))
 	else:
 		ducked = false
@@ -117,19 +119,37 @@ func step() -> void:
 	if int(pl.get("mode")) != CharacterController.Mode.WALK or pl.get("_load_hold") != null and float(pl.get("_load_hold")) > 0.0:
 		return
 	var o: Vector3 = now(mod.track.head).origin * Vector3(1, 0, 1)
-	if o.length() < STAY:
+	# Bending over from the hip your head goes forward and down. As much as fits with how low it is, is leaning, and your feet stay.
+	var low := maxf(-now(mod.track.head).origin.y, 0.0)
+	var stay := minf(STAY + sqrt(2.0 * HIP * low), LEAN)
+	if o.length() < stay:
+		_no_wall(o)
 		return
 	if o.length() > 1.5:              # the headset was put down and picked up somewhere else
 		room += o
 		return
-	var way := Basis(Vector3.UP, turn) * (o - o.normalized() * STAY * 0.5)
+	var way := Basis(Vector3.UP, turn) * (o - o.normalized() * maxf(stay - 0.02, 0.0))
 	var from := pl.global_position
 	var hit := (pl as CharacterBody3D).move_and_collide(way + Vector3.UP * 0.02)
 	pl.global_position.y = from.y
 	var went := Basis(Vector3.UP, -turn) * ((pl.global_position - from) * Vector3(1, 0, 1))
 	# Into a wall with your head: the room gives way, so you can't look through it.
-	room += went if hit == null else o
-	room_was += Vector3.ZERO
+	# Leaning over something is fine, as long as there's no wall in front of your eyes.
+	room += went
+	if hit:
+		_no_wall(o - went)
+
+func _no_wall(o: Vector3) -> void:
+	if o.length() < 0.08:
+		return
+	var to := Basis(Vector3.UP, turn) * o
+	var from := Vector3(pl.global_position.x, (frame(false) * now(mod.track.head).origin).y, pl.global_position.z)
+	var q := PhysicsRayQueryParameters3D.create(from, from + to + to.normalized() * 0.12, Layers.WORLD | Layers.VEHICLES, [(pl as CollisionObject3D).get_rid()])
+	var hit := pl.get_world_3d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		var free := maxf(from.distance_to(hit.position) - 0.12, 0.0)
+		if free < o.length():
+			room += o.normalized() * (o.length() - free)
 
 func snap(a: float) -> void:
 	# Around your head, not around the middle of the room.

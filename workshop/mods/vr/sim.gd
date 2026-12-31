@@ -14,6 +14,7 @@ var top := [false, false]
 var _head: XRPositionalTracker
 var _which := [false, false]
 var _t := 0.0
+var off := Vector3.ZERO      # the head from where it was, for trying things out
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -84,7 +85,7 @@ func fill(t: Object) -> void:
 	_t += get_process_delta_time()
 	# Nobody holds their head perfectly still.
 	var sway := Vector3(sin(_t * 0.7) * 0.004, sin(_t * 1.3) * 0.002, 0)
-	var h := Transform3D(Basis(Vector3.RIGHT, pitch) * Basis(Vector3.BACK, sin(_t * 0.5) * 0.012), Vector3(0, 1.65, 0) + sway)
+	var h := Transform3D(Basis(Vector3.RIGHT, pitch) * Basis(Vector3.BACK, sin(_t * 0.5) * 0.012), Vector3(0, 1.65, 0) + sway + off)
 	t.set("head", h)
 	_head.set_pose(&"default", h, Vector3.ZERO, Vector3.ZERO, XRPose.XR_TRACKING_CONFIDENCE_HIGH)
 	var hands: Array = t.get("hands")
