@@ -3,6 +3,8 @@ extends Node
 # Every box needs an amplifier in the same car, and the car needs its battery.
 
 const Look := preload("look.gd")
+const Shake := preload("shake.gd")
+const View := preload("view.gd")
 const GROUP := &"glovebox_sub"
 const BUS := &"GloveboxSub"
 const THIN := &"GloveboxSubRadio"
@@ -14,6 +16,8 @@ const LOUDER := 9.0          # dB over the radio with the gain all the way up, b
 var _t := 0.0
 var _links: Array = []       # { box, amp, car, player, wires, was }
 var _phase := 0.0
+var _since := 0.0
+var _view: View
 var _high: AudioEffectHighPassFilter
 var _wall: AudioEffectLowPassFilter
 var _push: AudioEffectAmplify
@@ -88,6 +92,14 @@ func _ready() -> void:
 	AudioServer.add_bus_effect(i, round_off)
 	_stop = AudioEffectHardLimiter.new()
 	AudioServer.add_bus_effect(i, _stop)
+	var ear := AudioEffectSpectrumAnalyzer.new()     # listens for the beat before anything is done to it
+	ear.buffer_length = 0.5
+	ear.fft_size = AudioEffectSpectrumAnalyzer.FFT_SIZE_1024
+	AudioServer.add_bus_effect(i, ear, 0)
+	_view = View.new()
+	_view.name = "View"
+	add_child(_view)
+	_view.listen(i, 0)
 	# In a car with the radio on full you hardly hear the engine.
 	var fx := AudioServer.get_bus_index(&"Effects")
 	if fx >= 0:
@@ -125,10 +137,12 @@ func _mix(dt: float) -> void:
 	var hard := power(gain, many)
 	var full := smoothstep(0.45, 1.15, hard)
 	var dirty := smoothstep(0.2, 1.5, hard)
+	# One box stays fairly clean. It's the second and the third that make it growl.
+	var rough := dirty * lerpf(0.55, 1.0, smoothstep(1.0, 1.36, hard))
 	var k := 1.0 - exp(-dt * 6.0)
 	var spk := 1.0 - pow(0.62, float(best.get_parent().get_meta(&"glovebox_speakers", 0))) if best and best.get_parent() else 0.0
 	_high.cutoff_hz = 20.0 if gain < 0.0 else lerpf(100.0, 155.0, full)
-	_push.volume_db = lerpf(_push.volume_db, 3.0 * loud + 6.0 * spk - (3.5 if gain >= 0.0 else 0.0) - (4.5 + 2.0 * dirty) * full * (1.0 - 0.45 * spk) - 7.0 * maxf(hard - 1.0, 0.0), k)
+	_push.volume_db = lerpf(_push.volume_db, 3.0 * loud + 6.0 * spk - (3.5 if gain >= 0.0 else 0.0) - (4.5 + 2.0 * dirty) * full * (1.0 - 0.45 * spk) - 7.0 * maxf(hard - 1.0, 0.0) + 1.8 * full * (1.0 - smoothstep(1.0, 1.3, hard)), k)
 	_clear.set_band_gain_db(3, 2.0 * spk)
 	_clear.set_band_gain_db(4, 5.5 * spk)
 	_clear.set_band_gain_db(5, 7.0 * spk)
@@ -137,14 +151,14 @@ func _mix(dt: float) -> void:
 		air = maxf(float(best.get_meta(&"glovebox_open", 1.0)), 1.0 if inside_of(best.get_parent(), cam) else 0.0)
 	_air = lerpf(_air, air, 1.0 - exp(-dt * 5.0))
 	_wall.cutoff_hz = lerpf(800.0, 20000.0, _air * _air)
-	_dirt.drive = (0.22 * loud + 0.45 * dirty) * (1.0 - 0.75 * spk)
+	_dirt.drive = (0.22 * loud * lerpf(1.0, 0.7, clampf(hard, 0.0, 1.0)) + 0.45 * rough) * (1.0 - 0.75 * spk)
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(THIN), 4, _dirt.drive > 0.02)
-	_soft.drive = 0.5 * clampf(hard, 0.0, 1.0)
+	_soft.drive = 0.28 * clampf(hard, 0.0, 1.0) + 0.22 * smoothstep(1.0, 1.36, hard)
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(ALL), 0, _soft.drive > 0.02)
 	_low.cutoff_hz = lerpf(92.0, 160.0, dirty)
 	_amp.volume_db = lerpf(9.0, 28.0, hard / 1.5)
-	_growl.drive = 0.92 * dirty
-	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(BUS), 3, dirty > 0.01)
+	_growl.drive = 0.92 * rough
+	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(BUS), 4, dirty > 0.01)
 	_stop.ceiling_db = lerpf(-5.0, -0.3, clampf(hard / 1.2, 0.0, 1.0))
 	if _duck:
 		var inside := 1.0 - smoothstep(2.0, 7.0, near)
@@ -240,6 +254,7 @@ func _process(dt: float) -> void:
 	if _amp:
 		_carry(dt)
 		_mix(dt)
+	_since = fmod(_since + dt, 1000.0)
 	_phase = fmod(_phase + dt * 47.0 * TAU, TAU * 1000.0)
 	for l: Dictionary in _links:
 		if is_instance_valid(l.box) and is_instance_valid(l.amp) and is_instance_valid(l.car):
@@ -285,7 +300,7 @@ func _wire() -> void:
 				if is_same(o.box, b) and is_same(o.amp, a) and is_same(o.car, c):
 					l = o
 			if l.is_empty():
-				l = { box = b, amp = a, car = c, player = null, wires = [], was = Transform3D(), sync = 0.0, radio = null, rattle = null, lid = null, parts = [] }
+				l = { box = b, amp = a, car = c, player = null, wires = [], was = Transform3D(), sync = 0.0, radio = null, rattle = null, lid = null, shake = null }
 			_cables(l)
 			keep.append(l)
 	for o: Dictionary in _links:
@@ -364,7 +379,9 @@ func _play(l: Dictionary, peak: float) -> void:
 	var hit := peak * clampf(gain * 1.3, 0.0, 1.0)
 	l.box.cone.position = Vector3(0, 0, sin(_phase) * 0.011 * hit)
 	l.amp.light(true, 1.0 if gain > 0.85 and peak > 0.6 else 0.0)
-	_shake(l, smoothstep(0.72, 1.0, power(gain, _in(l.car))) * smoothstep(0.2, 0.85, _hits) * (0.75 + 0.25 * _in(l.car)))
+	# From about half the gain, and more with every box.
+	var many := _in(l.car)
+	_shake(l, minf(smoothstep(0.4, 1.0, power(gain, many)) * smoothstep(0.15, 0.75, _hits) * (0.45 + 0.75 * _view.beat if _view else 1.0) * (0.6 + 0.4 * many), 2.6))
 
 func _in(car: Node) -> int:
 	return _links.filter(func(l: Dictionary) -> bool: return is_same(l.car, car)).size()
@@ -374,7 +391,7 @@ func _thin(l: Dictionary, ch: AudioStreamPlayer3D) -> void:
 
 # ---------- the trunk ----------
 
-# Turned all the way up, the trunk lid rattles with the bass. Without a trunk it's the door, hatch or hood next to the box.
+# Turned up, the car shakes with the bass (shake.gd) and the trunk lid rattles. Without a trunk it's the door, hatch or hood next to the box.
 func _lid(l: Dictionary) -> Node3D:
 	var best: Node3D = null
 	var near := INF
@@ -392,22 +409,21 @@ func _lid(l: Dictionary) -> Node3D:
 func _shake(l: Dictionary, much: float) -> void:
 	_rattle(l, much)
 	if much <= 0.01:
-		_still(l)
+		if l.shake:
+			l.shake.still()
 		return
-	if not is_instance_valid(l.lid) or l.lid.get("mounted") == false:
+	if l.shake == null or l.shake.old() or l.lid != null and (not is_instance_valid(l.lid) or l.lid.get("mounted") == false):
 		_still(l)
 		l.lid = _lid(l)
-		if l.lid == null:
-			return
-		for c: Node in (l.lid as Node).get_children():
-			if c is Node3D and not c is CollisionShape3D and not c is Area3D:
-				l.parts.append([c, (c as Node3D).transform])
-	# Only what you see moves, so it can't fall off or push anything.
-	var up := sin(_phase) * 0.0035 * much + randf_range(-0.0012, 0.0012) * much
-	var turn := Basis(Vector3.BACK, sin(_phase * 0.73) * 0.0035 * much) * Basis(Vector3.RIGHT, cos(_phase * 0.91) * 0.0045 * much)
-	for q: Array in l.parts:
-		if is_instance_valid(q[0]):
-			(q[0] as Node3D).transform = Transform3D(turn, Vector3(randf_range(-0.0008, 0.0008) * much, up, 0)) * (q[1] as Transform3D)
+	# With several boxes in one car, the first one shakes it for all of them.
+	for o: Dictionary in _links:
+		if is_same(o.car, l.car):
+			if not is_same(o, l):
+				return
+			break
+	if l.shake == null:
+		l.shake = Shake.new(l.car, l.lid if is_instance_valid(l.lid) else null)
+	l.shake.now(_since, much, get_viewport().get_camera_3d())
 
 # The lid slaps on its lock and the plate buzzes, on every note of the bass.
 func _rattle(l: Dictionary, much: float) -> void:
@@ -443,8 +459,7 @@ func _rattle(l: Dictionary, much: float) -> void:
 		p.play(randf() * 3.0)
 
 func _still(l: Dictionary) -> void:
-	for q: Array in l.parts:
-		if is_instance_valid(q[0]):
-			(q[0] as Node3D).transform = q[1]
-	l.parts = []
+	if l.shake:
+		l.shake.still()
+	l.shake = null
 	l.lid = null

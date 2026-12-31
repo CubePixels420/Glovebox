@@ -59,9 +59,8 @@ func _process(dt: float) -> void:
 	var h := held()
 	var s := ""
 	if h and not Core.ui_hidden:
-		if h.get("kind") == "spk":
-			if free_box():
-				s = Controls.hint("{pick_up}  ") + tr("Put it in the box")
+		if h.get("kind") == "spk" and free_box():
+			s = Controls.hint("{pick_up}  ") + tr("Put it in the box")
 		else:
 			var t := _trunk()
 			if not t.is_empty():
@@ -105,8 +104,6 @@ func _trunk() -> Dictionary:
 	return a.call("_trunk") if a and a.has_method("_trunk") and a.has_method("spot") and is_instance_valid(a.get("player")) else {}
 
 func _put_in(h: RigidBody3D) -> bool:
-	if h.get("kind") != "spk_box":
-		return false
 	var t := _trunk()
 	if t.is_empty() or not t.open:
 		return false
