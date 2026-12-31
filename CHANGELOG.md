@@ -79,6 +79,7 @@
 - Helicopter 1.10: helicopters are loud. You hear the blades chop from far away now, over your own car's engine too. In the cabin it's as loud as before.
 - Tow rope 1.2, helicopter 1.11: a helicopter lifts a car with people in it now. Before, a car with a driver hung on it as if it was as heavy as the helicopter itself. It carries up to three tons on a rope. When it's shot down or nobody flies it, it tips nose down and rolls over while it spins, and doesn't stay level any more.
 - Helicopter 1.12, fast parts 3.5: the engine and the exhaust are under a metal cover again. On the left there's a flap: hold it, pull it up, and take the engine out through there. The jet engine is made of the game's own old, rusty metal now, with an oil tank and an oil cap where they belong. Parachute 1.2: parachutes and their packs are made of real cloth.
+- Glovebox 1.8.40: another VIP has the tag in front of their name.
 
 ## 1.8, December 29, 2026
 
