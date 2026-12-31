@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.39
+core	1.8.40
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
@@ -9,14 +9,14 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	d1bb4d166e02d84beeab1aaec26120c205db0400392282c5d4f1e88230cf8dfd	5989
-corefile	core	glovebox/loader.gd	2f1ac9dc34f76c76d9ca84de4626b54734551eb55390368a381e325b5b2b40a7	8976
+corefile	core	glovebox/loader.gd	4d7d60b91efd709859e768a6e2c9850435f60e4692f2efd0b45ceeedf8cb11ad	8976
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
 corefile	core	glovebox/ru.txt	9133990bb89778cc8800258517ab01a4eb8a8cc84952e4180e58398c4cb7dfa7	107803
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
-corefile	core	glovebox/tags.txt	dc8e5b1b262bb2eb83ef6b9af74a0f23856e0b0665e3befda6f871d1f18c808c	301
+corefile	core	glovebox/tags.txt	aaae20f36cf9e181c9fa09ccc1973565eb7dc4892808cac264b54850066fd4d9	378
 mod	air-lift	1.7	Air lift	CubePixels420	Air bags that lift a car, and a remote for them. Put them on by hand, or on all wheels of the car you look at with one button. The remote lifts every wheel, the front, the back, one side or a single wheel by up to 50 cm, also while driving, or slams the car to the ground. Camber for the wheels too.
 part	air-lift
 file	air-lift	bag.gd	5c9a61779fa4bcd8b4ca1cbd15ee32577b4688ba04c6af8c78437d5cdb73c0fa	7812
@@ -590,6 +590,7 @@ change	1.9.1, December 30, 2026	Helicopter 1.9: a proper fuel filler. The red ca
 change	1.9.1, December 30, 2026	Helicopter 1.10: helicopters are loud. You hear the blades chop from far away now, over your own car's engine too. In the cabin it's as loud as before.
 change	1.9.1, December 30, 2026	Tow rope 1.2, helicopter 1.11: a helicopter lifts a car with people in it now. Before, a car with a driver hung on it as if it was as heavy as the helicopter itself. It carries up to three tons on a rope. When it's shot down or nobody flies it, it tips nose down and rolls over while it spins, and doesn't stay level any more.
 change	1.9.1, December 30, 2026	Helicopter 1.12, fast parts 3.5: the engine and the exhaust are under a metal cover again. On the left there's a flap: hold it, pull it up, and take the engine out through there. The jet engine is made of the game's own old, rusty metal now, with an oil tank and an oil cap where they belong. Parachute 1.2: parachutes and their packs are made of real cloth.
+change	1.9.1, December 30, 2026	Glovebox 1.8.40: another VIP has the tag in front of their name.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
