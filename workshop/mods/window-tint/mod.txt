@@ -1,0 +1,5 @@
+name=Window tint
+version=1.0
+author=CubePixels420
+about=Tint the windows of any car as dark as you want, in any color. From inside you see out better than others see in. Everybody sees it, and it's saved with the car.
+part=yes

@@ -1,5 +1,5 @@
 name=Subwoofer and music
-version=1.5
+version=1.6
 author=CubePixels420
 about=A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part=yes

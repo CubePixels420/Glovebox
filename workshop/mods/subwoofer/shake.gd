@@ -5,6 +5,7 @@ extends RefCounted
 const BODY := 0.0055         # metres, at 1
 const LID := 0.013
 const DOOR := 0.0045
+const VISOR := 0.0004         # right in front of your eyes, so hardly at all
 const MOST := 300            # pieces of one car
 
 var car: Node3D
@@ -29,7 +30,7 @@ func _find(n: Node, own: Node3D) -> void:
 			if (c as Node3D).visible:
 				var far := 0.0
 				if mine:
-					far = LID if is_same(mine, lid) else DOOR
+					far = LID if is_same(mine, lid) else VISOR if mine.has_meta(&"visor") or str(mine.name).to_lower().contains("visor") else DOOR
 				_parts.append([c, (c as Node3D).transform, (c as Node3D).transform, mine, far, randf() * TAU if mine == null else float(mine.get_instance_id() % 628) * 0.01])
 		else:
 			_find(c, mine)
@@ -87,7 +88,7 @@ func now(t: float, much: float, cam: Camera3D) -> void:
 			if o != null and float(p[4]) > 0.0:
 				var f := float(p[4]) * much
 				var c := sin(t * 27.0 * TAU + float(p[5]))
-				moved = moved * Transform3D(Basis(Vector3.RIGHT, c * f * 0.9) * Basis(Vector3.BACK, a * f * 0.5), Vector3(0, c * f * 0.55 + randf_range(-0.12, 0.12) * f, 0))
+				moved = moved * Transform3D(Basis(Vector3.RIGHT, c * f * 0.9) * Basis(Vector3.BACK, a * f * 0.5), Vector3(0, c * f * 0.55 + randf_range(-0.12, 0.12) * f, 0) / maxf(x.basis.get_scale().y, 0.0001))
 			known[up] = moved
 		n.transform = moved * (p[1] as Transform3D)
 		p[2] = n.transform

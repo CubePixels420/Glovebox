@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.29
+core	1.8.30
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
@@ -9,10 +9,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	fb422bdfadd7c1d02ff8de0d01eeabd9e70fb953b1c96af5dee784a2024492fe	8976
+corefile	core	glovebox/loader.gd	44b8f3dbee2cdf011ddb9a6bdc3b601496ef6b7a0d696319c55ac9bf97cc54bb	8976
 corefile	core	glovebox/menu.gd	e36c36f27ddbfab92366cef52bfd115c2251632e5a9f64f6b27506a5c53bdf59	25257
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	761fdea28efc280840999f118e78a31cb59b79edf34e428bfc556b39fffc19c9	94019
+corefile	core	glovebox/ru.txt	5e0e56584f47ad33a607f31260f831d13e3903bd904ce7b708de06ca056d98c5	95541
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -220,15 +220,15 @@ file	hornet-spray	mod.txt	bb11d01b98abb4500dfdde6bbb1701e03830ca8acb7286c1ab6c8c
 mod	hose-mod	1.17	Hose Mod	CubePixels420 with Codex	Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
 file	hose-mod	mod.gd	ea32949248e62e86459138bc0a403a43246abfe01c840b491b3b932c48a24885	17717
 file	hose-mod	mod.txt	e1ce83aa043f3537fc4e105c71ed4d8f561dbbbba7cc465f256f35f93156e41b	197
-mod	interiors	2.2	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	2.3	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
 file	interiors	lamp.gd	a68e77eb160f2ca2ee3fc6ef2f5956636d4aeed97a5677f2e78e89bfd3f01da6	5066
 file	interiors	loads.gd	a2136ed0a6476d6f8fead9d2edae583b567d7ca5c610c1b65fbe7cca4b863727	1696
 file	interiors	mod.gd	888b47682d07c0c07a35f86bd5a93bb079048fa0e7f17cac72b3efdf9b4a6e82	2874
-file	interiors	mod.txt	9e0520f99a4dfa687e9ee6ac5508a6230e1ec61bbaf116b7afe9f5c91397e595	162
+file	interiors	mod.txt	75e429b430095f2f54b71cfb1bfc9d45d952563b64d33bb231896b52385a06e9	162
 file	interiors	parts.gd	28b7a44951d76dd89e194e4fe495948b67d38bc36aebb8b3b958c8d6115a99c6	17094
-file	interiors	sill.gd	10caa10e1512665c2a20f960ff05f1f72f7612db5dfa0ed4c1cbf7bdd19474a9	1971
+file	interiors	sill.gd	5e8da8c9bf372304ac179ec43bc1e5497f7295bcfc404a39cad7f3ae6ae70526	2355
 file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec652442533ec55d	1646
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
@@ -368,7 +368,7 @@ file	spoilers	mod.gd	6928a34937bcd11381c0a1776fb81402676e223ccc232ee60281f4be253
 file	spoilers	mod.txt	506aefa2e6076ca573f6d3f3db51bf246088f6c6233aa4d8f1a2713ffb984d17	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.5	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.6	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
@@ -377,11 +377,11 @@ file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e67
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
 file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
-file	subwoofer	mod.txt	d93c66475857a79825668c2077bb6db1b59e60b10d6383786f7de336bb75b3fa	363
+file	subwoofer	mod.txt	15aea55f73ac8549ca56c15a568feaf1a69530736a2ad1583b1dce8d330d53be	363
 file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
 file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
-file	subwoofer	shake.gd	c1110b2a52a3483dd21f80bde6ac189ff6c9e4b2c77bc59d83c6a00d842009df	3941
+file	subwoofer	shake.gd	0acff0124c11edafb6e72d2d9ed2eb7eefe915b46542414994e4c585e0abe183	4142
 file	subwoofer	sound.gd	98c0f84985e79eb5b00b7cc15f6a24f37387e272bb059149c9c096c9e88c94fe	17539
 file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d6588366	243240
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
@@ -443,6 +443,13 @@ file	window-hammer	hammer.glb	09ce16cb8eb47eb6c7a6e6c0d3aeb929680b8747f2ded0447e
 file	window-hammer	hammer.png	8b3a8089e95689de569d0d3cfb7921fafbf9274a3762ec919bf4012d5ed06373	32251
 file	window-hammer	mod.gd	de765b1164434a56b399d2ad8aa5ae5c684c0149bed212bd64ed277f44388929	5173
 file	window-hammer	mod.txt	7ee437d044937d264b94468f6fb5d2bf9aef94597eab889bd9eb7300fae8cb7d	255
+mod	window-tint	1.0	Window tint	CubePixels420	Tint the windows of any car as dark as you want, in any color. From inside you see out better than others see in. Everybody sees it, and it's saved with the car.
+part	window-tint
+file	window-tint	item.gd	d9e0c96f14cf62834a662f8fbb145417ec9fc438ab0690785d511a399e72bad0	3007
+file	window-tint	mod.gd	639554bf71346f68ce93a9d92da49e5a38fd5e0c9df1be1329d7ddb5065af12e	6125
+file	window-tint	mod.txt	7b0f659ff9c4f2f53dfe33398d155f064feaf686c808d49a64bfc5c0bf588146	227
+file	window-tint	tint.gd	78cec0c2d1e33b043483ec2e5a4ffd09e8e2037b03b86e560e9a1d625f01a417	9486
+file	window-tint	tint.png	3eab0039358f6c06edf166c566a762831e4191040d7f4e8c1358a4891cabaa98	2950
 mod	world	1.2	World	CubePixels420	Choose how often buildings, towers and shacks turn up along the road, and find the modded cars and items out in the world. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
 part	world
 file	world	mod.gd	f6ec14f776b7e25d9e74594593e9ff5152aac190aae7dbd1a2896e171aa81c65	4415
@@ -492,6 +499,7 @@ change	1.9.1, December 30, 2026	Loose guns 1.11: fixed: bullets through a car wi
 change	1.9.1, December 30, 2026	People who fly while their game says they walk get put back too. People without Glovebox get the link after 15 seconds instead of 30.
 change	1.9.1, December 30, 2026	The Peel P50 has a window crank on its door. Hold it and move the mouse, or scroll, and the window winds down into the door.
 change	1.9.1, December 30, 2026	New: handcuffs. Cuff farmers, workers and police officers, take them along, and put them in any car seat or the back of a police car. Officers drop a pair when they die.
+change	1.9.1, December 30, 2026	New: window tint. Hold the roll, look at a car's window and press E. How dark, the color and the windshield are in its settings. Sun visors hardly shake with the bass anymore.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
