@@ -19,7 +19,7 @@ func _process(dt: float) -> void:
 		return
 	if _gun == null:
 		return
-	var walks: bool = man.visible and not (man.get("mode") == CharacterController.Mode.SEATED) and not (man.has_method("is_dead") and man.call("is_dead"))
+	var walks: bool = man.visible and not man.has_meta(&"glovebox_cuffs") and not (man.get("mode") == CharacterController.Mode.SEATED) and not (man.has_method("is_dead") and man.call("is_dead"))
 	_gun.visible = walks
 	if not walks:
 		if not _hands.is_empty():

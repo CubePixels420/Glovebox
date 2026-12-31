@@ -1,0 +1,5 @@
+name=Handcuffs
+version=1.0
+author=CubePixels420
+about=Handcuff farmers, workers and police officers. Hold the handcuffs, look at him from close by and click. Then he stops fighting, and you can take him along, put him into any free seat of a car, also the back of a police car, and take him out again.
+part=yes

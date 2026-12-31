@@ -36,6 +36,8 @@ func _prey_v() -> Vector3:
 	return mod.get("_farmers").call("_moving", quarry) if is_instance_valid(quarry) else Vector3.ZERO
 
 func _think(dt: float) -> void:
+	if _cuffed(dt):
+		return
 	_talk_t -= dt
 	_fire_t -= dt
 	_see_t -= dt
@@ -249,3 +251,6 @@ func _die(v: Vector3, decap := false, car_speed := 0.0) -> void:
 			var f: Node = mod.call("guns")
 			if f and f.has_method("_send_state"):
 				f.call("_send_state", g, true)
+	var cuffs := get_node_or_null(^"/root/Glovebox/handcuffs")
+	if cuffs and not has_meta(&"glovebox_cuffs"):       # those he wears himself fall off him anyway
+		cuffs.call("drop", at.translated(Vector3.UP * 0.12))
