@@ -5,16 +5,31 @@ const DIR := "res://glovebox/mods/parachute/"
 const GORES := 14
 const WIDE := 3.3
 const ROPES := 5.4           # metres from the shoulders to the edge
+# The game's own cloth: dirty linen, and the threads you feel in it.
+const LINEN := "res://assets/items/cars/targonca/targonca_videoblocks-dirty-linen-fabric-closeup-background_s6k2c181_thumbnail-full01.jpg"
+const THREADS := "res://assets/shared/textures/fabric_jute_matting2_512_normal.png"
 static var _mats := {}
 static var _pack: ArrayMesh
 static var _top := {}            # whole, with a hole, in rags
 static var _sounds := {}
 
-static func mat(n: String, c: Color, two := false) -> StandardMaterial3D:
+# `cloth`: how often the threads repeat in a metre, 0 for what isn't woven.
+static func mat(n: String, c: Color, two := false, cloth := 0.0) -> StandardMaterial3D:
 	if not _mats.has(n):
 		var m := StandardMaterial3D.new()
 		m.albedo_color = c
 		m.roughness = 0.92
+		if cloth > 0.0:
+			m.uv1_scale = Vector3.ONE * cloth
+			if ResourceLoader.exists(LINEN):
+				m.albedo_texture = load(LINEN)
+				m.albedo_color = Color(minf(c.r * 1.35, 1.0), minf(c.g * 1.35, 1.0), minf(c.b * 1.35, 1.0))      # the picture is a bit dark
+			if ResourceLoader.exists(THREADS):
+				m.normal_enabled = true
+				m.normal_texture = load(THREADS)
+				m.normal_scale = 0.9
+			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			m.roughness = 1.0
 		if two:
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED
 			m.backlight_enabled = true
@@ -49,7 +64,7 @@ static func _face(st: SurfaceTool, p: Array) -> void:
 	for i in range(1, p.size() - 1):
 		for v: Vector3 in [p[0], p[i + 1], p[i]]:
 			st.set_normal(n)
-			st.set_uv(Vector2(v.x + v.y, v.z + v.y))
+			st.set_uv(Vector2(v.x, v.z) if absf(n.y) >= maxf(absf(n.x), absf(n.z)) else Vector2(v.z, v.y) if absf(n.x) > absf(n.z) else Vector2(v.x, v.y))
 			st.add_vertex(v)
 
 static func _make(parts: Array) -> ArrayMesh:
@@ -58,6 +73,7 @@ static func _make(parts: Array) -> ArrayMesh:
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		(q[1] as Callable).call(st)
+		st.generate_tangents()
 		st.commit(out)
 		out.surface_set_material(out.get_surface_count() - 1, q[0])
 	return out
@@ -66,10 +82,10 @@ static func _make(parts: Array) -> ArrayMesh:
 static func pack(_under: bool) -> Node3D:
 	if _pack == null:
 		_pack = _make([
-			[mat("olive", Color(0.24, 0.26, 0.15)), func(st: SurfaceTool) -> void:
+			[mat("olive", Color(0.24, 0.26, 0.15), false, 5.0), func(st: SurfaceTool) -> void:
 				_box(st, Vector3(0, 0, 0), Vector3(0.34, 0.100, 0.30), 0.022)
 				_box(st, Vector3(0, 0.052, 0.02), Vector3(0.24, 0.018, 0.20), 0.008)],
-			[mat("strap", Color(0.09, 0.09, 0.085)), func(st: SurfaceTool) -> void:
+			[mat("strap", Color(0.09, 0.09, 0.085), false, 9.0), func(st: SurfaceTool) -> void:
 				for x: float in [-0.10, 0.10]:
 					_box(st, Vector3(x, 0.0, 0.0), Vector3(0.034, 0.108, 0.308), 0.004)],
 			[mat("steel", Color(0.55, 0.55, 0.53)), func(st: SurfaceTool) -> void:
@@ -123,7 +139,7 @@ static func _cloth(how: int) -> ArrayMesh:
 				var other := (top - low).cross(side).normalized() * 0.008
 				_face(st, [low - side, low + side, top + side, top - side])
 				_face(st, [low - other, low + other, top + other, top - other])
-		_top[how] = _make([[mat("cream", Color(0.80, 0.76, 0.64), true), gores.bind(0)], [mat("orange", Color(0.72, 0.27, 0.07), true), gores.bind(1)], [mat("rope", Color(0.62, 0.60, 0.52), true), ropes]])
+		_top[how] = _make([[mat("cream", Color(0.80, 0.76, 0.64), true, 1.1), gores.bind(0)], [mat("orange", Color(0.72, 0.27, 0.07), true, 1.1), gores.bind(1)], [mat("rope", Color(0.62, 0.60, 0.52), true), ropes]])
 	return _top[how]
 
 static func canopy() -> Node3D:

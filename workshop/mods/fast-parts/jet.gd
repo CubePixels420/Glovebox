@@ -9,11 +9,13 @@ const ENGINES := "res://addons/tld_items/tld_engines.gd"
 const FAST := "car07_full:car07engine1"
 const V8 := "car07engine1"
 const MARK := "|make_engine:jet"
-const LONG := 0.92           # metres in a car. In the helicopter it has more room
+const LONG := 0.92           # metres
 const PULL := 5.0            # what the wheels get, m/s2. The rest it pushes itself, so they don't dig in
 const PUSH := 9.0            # m/s2 out of the pipe at full gas
 const TOP := 120.0           # m/s
 const NEAR := 60.0
+const CAPS := Vector3(0.10, 0.02, -0.12)
+const MADE_OF := { "g_case": "metal2_3_old", "g_steel": "metal2_1_used", "g_rust": "metal4_rusty", "g_burnt": "metal2_3_old", "g_dark": "darkmetal3_old", "g_hose": "darkrubber" }
 const SOUNDS := "res://glovebox/mods/heli/"
 
 static var _model: Node3D
@@ -49,7 +51,22 @@ static func model() -> Node3D:
 		var st := GLTFState.new()
 		if doc.append_from_buffer(FileAccess.get_file_as_bytes(SELF.get_base_dir().path_join("jet.glb")), "", st) == OK:
 			_model = doc.generate_scene(st) as Node3D
+			for m: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+				var own := ArrayMesh.new()
+				for i in m.mesh.get_surface_count():
+					var tool := SurfaceTool.new()
+					tool.create_from(m.mesh, i)
+					tool.generate_tangents()             # for the bumps in the rust
+					tool.commit(own)
+					var was := m.mesh.surface_get_material(i)
+					own.surface_set_material(i, _metal(was))
+				m.mesh = own
 	return _model
+
+# The same old metal the game's own engines and cars are made of.
+static func _metal(was: Material) -> Material:
+	var p := "res://assets/shared/materials/%s.tres" % MADE_OF.get(was.resource_name if was else "", "-")
+	return load(p) as Material if ResourceLoader.exists(p) else was
 
 static func make(into: Node3D) -> void:
 	var m := model()
@@ -60,8 +77,20 @@ static func make(into: Node3D) -> void:
 	into.add_child(c)
 	for x: Node in c.find_children("*", "MeshInstance3D", true, false):
 		x.set_meta(&"tld_no_wear", true)
-	c.position = ((load(ENGINES) as GDScript).call("spec", V8).box as AABB).get_center()
+	var sp: Dictionary = (load(ENGINES) as GDScript).call("spec", V8)
+	c.position = (sp.box as AABB).get_center()
 	c.scale = Vector3.ONE * LONG
+	# The game looks for one of the V8's own pieces to know where its oil caps go. It gets one you can't see, in the place where the
+	# caps end up on our oil tank and under the gearbox.
+	for e: Dictionary in sp.meshes:
+		if str(e.name) == "carburettors":
+			var g := MeshInstance3D.new()
+			g.name = "CapsGoHere"
+			g.mesh = e.mesh
+			g.transform = Transform3D(Basis(), CAPS) * (e.rest as Transform3D)
+			g.visible = false
+			g.set_meta(&"tld_no_wear", true)
+			into.add_child(g)
 
 func _ready() -> void:
 	car = get_parent()
@@ -78,8 +107,6 @@ func _find() -> void:
 			_mount = m
 			_look = (m as Node).find_child("JetEngine", true, false) as Node3D
 			break
-	if _look and _heli():
-		_look.scale = Vector3.ONE * 1.22
 	if _theirs == null:
 		for c in car.get_children():
 			if c.get("_idle") is AudioStreamPlayer3D and c.get("_rev") is AudioStreamPlayer3D:
@@ -151,7 +178,7 @@ func _burn(far: bool) -> void:
 	_glow.visible = fire > 0.12 and not far
 	if not _jet.visible:
 		return
-	var at := _look.global_transform * Vector3(0, 0, 0.42)
+	var at := _look.global_transform * (Vector3(0, 0.01, 0.98) if _heli() else Vector3(0, 0, 0.42))       # there it comes out of the long pipe
 	var b := _look.global_basis.orthonormalized()
 	var k := _look.global_basis.get_scale().x
 	var wave := 1.0 + 0.13 * sin(Time.get_ticks_msec() * 0.071) + 0.08 * sin(Time.get_ticks_msec() * 0.043)

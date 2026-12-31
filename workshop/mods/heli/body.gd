@@ -7,7 +7,7 @@ const HIPS := [Vector3(-0.42, 1.02, -1.62), Vector3(0.42, 1.02, -1.62), Vector3(
 const APART := ["Rotor", "TailRotor"]        # those turn, heli.gd takes them
 
 const V8 := "res://assets/items/cars/full/car07_full/car07_full.tscn"
-const ENGINE := Vector3(0, 2.395, 1.06)      # the middle of it
+const ENGINE := Vector3(0, 2.345, 0.95)      # the middle of it
 const COOLER := Vector3(-0.10, 2.22, -0.71)
 const RADIO := Vector3(0.145, 1.17, -2.36)   # in the dash, where nobody has made a place for it
 
@@ -45,10 +45,11 @@ func _make() -> void:
 		if n in APART or n == "FuelCap":
 			continue
 		var p := Model.piece(n)
-		if n == "Door_Trunk":
-			# The game's lids turn around their own Y. This one is on the left side, with its hinge at the top.
+		if n == "Door_Trunk" or n == "Door_Hood":
+			# The game's lids turn around their own Y. These are on the left side, with their hinges at the top.
+			var what := n.trim_prefix("Door_")
 			var turn := Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3.ZERO)
-			var lid := _mk("Slots/TrunkSlot/Trunk", p.transform * turn)
+			var lid := _mk("Slots/%sSlot/%s" % [what, what], p.transform * turn)
 			for c in p.get_children():
 				p.remove_child(c)
 				lid.add_child(c)
