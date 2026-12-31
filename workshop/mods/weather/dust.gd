@@ -14,6 +14,7 @@ const GRAINS := 8000
 const CLOUDS := 190
 const LOW := 90              # sheets of sand along the ground
 const PUSH := 1.5            # how hard a gust leans on a car, for each kilogram
+const TALL := 100.0          # metres. Over that the air is clear
 const ROOM := 9.0            # metres of clear air in a building
 const CURVE := 0.55          # the haze starts close by
 
@@ -45,6 +46,7 @@ var _going := Vector3.ZERO
 var _gust := 0.0
 var _under := 0.0            # 1 deep in a tunnel: no storm in there
 var _under_t := 0.0
+var _over := 0.0             # 1 high over the storm
 var _under_to := 0.0
 var indoors := 0.0           # 1 in a building: the air in there is clear, and outside the window it still blows
 var _indoors_to := 0.0
@@ -166,6 +168,8 @@ func _process(dt: float) -> void:
 	# Mostly it rages. Now and then a wall of sand comes through on top of that, or it lets up for a moment.
 	_gust = clampf(0.55 + 0.26 * sin(t * 0.41) + 0.18 * sin(t * 1.07 + 1.3) + 0.35 * pow(maxf(sin(t * 0.13 + 0.7), 0.0), 6.0), 0.0, 1.2)
 	_tunnel(dt)
+	var cam := get_viewport().get_camera_3d()
+	_over = move_toward(_over, _above(cam.global_position) if cam else 0.0, dt * 0.7)
 	_house(dt)
 	_blow(dt)
 	_haze(dt)
@@ -194,8 +198,19 @@ func _tunnel(dt: float) -> void:
 					_under_to = maxf(_under_to, clampf((minf(s - float(t[0]), float(t[1]) - s) + 3.0) / 28.0, 0.0, 1.0))
 	_under = move_toward(_under, _under_to, dt * 0.9)
 
+# The storm is a hundred metres high. In a helicopter you can climb out of it: 1 over it, 0 down in it.
+func _above(at: Vector3) -> float:
+	var land := get_tree().get_first_node_in_group(&"alapok_terrain")
+	if land == null or not land.has_method("height_at"):
+		return 0.0
+	var y := float(land.call("height_at", at))
+	return smoothstep(TALL * 0.78, TALL, at.y - y) if not is_nan(y) else 0.0
+
+func _out() -> float:
+	return maxf(_under, _over)
+
 func inside() -> float:
-	return maxf(_under, indoors)
+	return maxf(_out(), indoors)
 
 func _house(dt: float) -> void:
 	_indoors_t -= dt
@@ -237,7 +252,7 @@ func _blow(dt: float) -> void:
 	if dt > 0.0 and _seen != Vector3.INF and c.distance_to(_seen) < 20.0:
 		_going = _going.lerp((c - _seen) / dt * Vector3(1, 0, 1), 1.0 - exp(-4.0 * dt))
 	_seen = c
-	var k := smoothstep(0.25, 1.0, level) * (1.0 - _under) * (1.0 - indoors)
+	var k := smoothstep(0.25, 1.0, level) * (1.0 - _out()) * (1.0 - indoors)
 	var ahead := _going.limit_length(45.0)
 	_grains.global_position = c - wind * 14.0 + ahead * 0.8
 	_clouds.global_position = c - wind * 22.0 + ahead * 1.6
@@ -285,7 +300,7 @@ func _physics_process(_dt: float) -> void:
 		var side := b.global_basis.x
 		var across := wind.dot(side)
 		var g := maxf(_gust - 0.25, 0.0)
-		b.apply_force(side * across * b.mass * PUSH * g * k, b.global_basis.y * 0.35)
+		b.apply_force(side * across * b.mass * PUSH * g * k * (1.0 - _above(b.global_position)), b.global_basis.y * 0.35)
 
 func _some(count: int, life: float, room: Vector3, fast: Vector2, size: Vector2, scale: Vector2, thin: bool) -> GPUParticles3D:
 	var p := GPUParticles3D.new()
@@ -379,7 +394,7 @@ func _haze(dt: float) -> void:
 	if follows:
 		var vd := float(terrain.get("view_distance"))
 		_fog_was = Vector2(vd * 0.5, vd)
-	var k := smoothstep(0.0, 1.0, level) * (1.0 - _under)
+	var k := smoothstep(0.0, 1.0, level) * (1.0 - _out())
 	# Distances shrink evenly to the eye when they shrink by the same factor, not by the same metres.
 	var sees := lerpf(SEES.x * 1.5, SEES.y, clampf(strong, 0.0, 1.0)) * (1.45 - 0.62 * _gust)
 	var far := _fog_was.y * pow(sees / maxf(_fog_was.y, sees), k)
@@ -417,7 +432,7 @@ func _hear(dt: float) -> void:
 			a.bus = bus
 		if a.stream and not a.playing:
 			a.play()
-	var k := smoothstep(0.0, 1.0, level) * (1.0 - 0.88 * _under)
+	var k := smoothstep(0.0, 1.0, level) * (1.0 - 0.88 * maxf(_under, _over * 1.13))
 	var in_car: float = mod.within
 	# Shut the door and it's a different world: the wind drops away, and there's only sand ticking on the metal.
 	_howl.volume_db = linear_to_db(maxf(k, 0.0001)) + lerpf(-1.0, 6.0, clampf(_gust, 0.0, 1.0)) * k - 10.0 * maxf(in_car, indoors)

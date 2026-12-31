@@ -1,0 +1,5 @@
+name=Infinite pee
+version=1.0
+author=CubePixels420
+about=You never run out of pee. Off until you turn it on in the settings.
+part=yes
