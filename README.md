@@ -4,6 +4,10 @@ Mods for The Long Drive, and an app that installs them.
 
 **Clips and news on TikTok: [@glovebox.tld](https://www.tiktok.com/@glovebox.tld)**
 
+![Flying the helicopter with a friend in multiplayer](art/helicopter.webp)
+
+*The helicopter mod, in multiplayer*
+
 ![Glovebox](art/play.png)
 
 ## Play with mods
