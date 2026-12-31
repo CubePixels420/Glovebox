@@ -28,10 +28,10 @@ file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d744123520
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
 file	air-lift	remote.png	52aa61156b22891b2f3e3526bad59a4d8bd1fed7174bcfc56b14abee2823d2f8	46314
 file	air-lift	turn.gd	94419a019db132822e4db93e90f76bfd33f9a321cc36c484555d4e4ba2b99d70	1510
-mod	camping	1.0	Camping	CubePixels420	Outdoor carpets as big as the RV's awning that roll out where you look, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
+mod	camping	1.1	Camping	CubePixels420	Outdoor carpets as big as the RV's awning that roll out where you look, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
 part	camping
 file	camping	camp.glb	450c1810e3c144fc708472b71fa4f50dd82c2c98aa639135a00798db083df6f9	221444
-file	camping	carpet.gd	9a8705f423da8a0e323f79f96f6d74a8324d1e0151759082e2b1d5ecbda4fcbd	17454
+file	camping	carpet.gd	9c583aa63540906cc4f9a3555dc65731caaa9fef080de41a76707ade0dfb0847	17655
 file	camping	carpet_black.png	0d6fb7c271bf3ddfc4bff5f258c5bb545ad45633221cd7926651dde3a7d1e2c7	48933
 file	camping	carpet_blue.png	d9ea27b51a3015a2107cb316d6a0d360a5be69ce3114d3880a1343d28e959779	51133
 file	camping	carpet_desert.png	1047afcf998d946dca1f6f7663f1150ded515e509f3039cbac3413862d33b46c	45193
@@ -44,13 +44,14 @@ file	camping	chair_blue.png	bc9005027a0489665a2b802ef7955d2ff7625aa20db44bbd327b
 file	camping	chair_green.png	a7284fba9f4140ccc2fc9b9d5384f61c9b62a25e9d7d42f86345d4abfa90748e	67042
 file	camping	chair_orange.png	671f80dfe9eaaeece17c3e34a8682ac7ed0dec05dd0b9d44c8af4e076b91610d	67775
 file	camping	chair_wood.png	3bc55a4c61cc04b7f380350dc809ea4d645be7bdb3dc71c41371999ef440ddd9	47461
+file	camping	far.gd	939d3bee170c8e3fc86b50f5635a3807f427b79ffe6d65fcd594283da9bb8a2e	1195
 file	camping	fold.ogg	e546fb29046c02a5273d88cad358b1181261ffff7d20499dfd35d4c321a8e993	7862
-file	camping	furniture.gd	2cd64e792f8402efc4a48dc951a34123284af43f7ebc1de5e08fd352690ff241	14546
+file	camping	furniture.gd	b312de6dacb9ad1b7394db75904c6a92cf7b63cb8bb084da231a5791f7edb152	14546
 file	camping	hand.gd	70a08012b35e1dec616a15b9b33552b27c952675701ca43a8d3fc1fc7097417b	4295
 file	camping	lawn.glb	4413823397ace801e6f81f41898550860a423ebd5cc75f8cf76901d03478385c	285736
 file	camping	look.gd	92ba69a0956329616405fd9bbbf93ed009e92edfc9521c95324a9efb08ed07b2	7592
 file	camping	mod.gd	5cf7526a55011832bf6781154954b7a56e2c84c88a3b88f7e3ab27118309334b	6246
-file	camping	mod.txt	1a1a1f2bf819bc47c8f902cac93b9cb32a6fff056922e91fcad6588e2e7c3f40	206
+file	camping	mod.txt	969aaa84e64f38f11527b671df46f5c1f4ce4ce80f7cc0f92df7e4d2aaeddde8	206
 file	camping	roll.ogg	b3a78d9f57067a7ded5f6d0327f4609da47e69e70b7e4cc55ec72dbad78038df	17183
 file	camping	rug_black.png	58b67c84c5ef481f15bc4eeaddd3f123fca3c69810a94777c9f3202a5732545f	28314
 file	camping	rug_blue.png	0e13c8ff07174d03de3457a8fe2225f3e95ad7c01b702f353b556e513fbbbda3	3266
@@ -464,6 +465,7 @@ change	1.9.1, December 30, 2026	Weather 1.5: new Weather page on the Glovebox to
 change	1.9.1, December 30, 2026	Sandy cars 1.1: anything wet washes the sand off: pee, a bucket, a water can.
 change	1.9.1, December 30, 2026	New, camping 1.0: outdoor carpets as big as the RV's awning that roll out where you look, in 8 styles, plus lawn chairs and a wooden chair you can sit on, and two folding tables. Some RVs in the world have a camp next to them (suggested by maxyman629).
 change	1.9.1, December 30, 2026	Spawning: an autoclicker can't flood the game anymore. Everybody can spawn about four things a second and a car every few seconds. The host's game enforces it for everyone, also for players without Glovebox.
+change	1.9.1, December 30, 2026	Camping 1.1: a carpet can be rolled up from anywhere you see it, not only right at your feet, and it's no longer invisible in your hands afterwards. You sit on the lawn chairs now and not in them.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
