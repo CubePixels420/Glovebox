@@ -822,3 +822,6 @@ There's no room to roll it out here.	Здесь нет места, чтобы р
 {interact} or a click rolls the carpet out where you look.	{interact} или клик: раскатать ковёр туда, куда смотрите.
 Slow down, that's too many at once.	Помедленнее, это слишком много сразу.
 %s is spawning too fast. The rest is ignored.	%s создаёт вещи слишком быстро. Остальное пропускается.
+Extra gear	Дополнительная передача
+One more gear on top for every car, bus and motorbike: calmer revs when you cruise and about 15 % more top speed. The automatic uses it by itself.	Ещё одна высшая передача для каждой машины, автобуса и мотоцикла: спокойнее обороты на трассе и примерно на 15 % выше максимальная скорость. Автомат включает её сам.
+The starter car keeps its four gears.	У стартовой машины остаются четыре передачи.
