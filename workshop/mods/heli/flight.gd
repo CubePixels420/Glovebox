@@ -202,7 +202,7 @@ func _fly(dt: float) -> void:
 	_steep = 0.0
 	if runs or r > 0.93:
 		if lift > 0.05:
-			vy = lift * CLIMB * (1.0 - 0.45 * hurt) * (1.0 - smoothstep(TOP * 0.8, TOP, h))
+			vy = lift * _climb() * (1.0 - 0.45 * hurt) * (1.0 - smoothstep(TOP * 0.8, TOP, h))
 			_hold = NAN
 		elif lift < -0.05:
 			vy = lift * minf(SINK, 1.3 + maxf(h, 0.0) * 0.55)
@@ -232,6 +232,10 @@ func _fly(dt: float) -> void:
 	heli.sleeping = false
 	heli.apply_central_force((up * thrust + drag) * heli.mass)
 
+# How fast it climbs with the engine that's in it.
+func _climb() -> float:
+	return CLIMB * maxf(float(heli.call("strength")), 0.15)
+
 # Going somewhere without holding up or down, it goes over a hill and not into it: how fast it has to climb for that.
 func _hill(v: Vector3) -> float:
 	var fast := Vector2(v.x, v.z).length()
@@ -243,8 +247,9 @@ func _hill(v: Vector3) -> float:
 		var y := float(land.call("height_at", heli.global_position + Vector3(v.x, 0, v.z) * (t + 6.0 / fast)))      # its blades are out there in front
 		if not is_nan(y):
 			out = maxf(out, (y + 4.0 + minf(fast * 0.1, 5.0) - heli.global_position.y) / t)
-	_steep = clampf((out - CLIMB) / CLIMB, 0.0, 1.0)
-	return minf(out, CLIMB) if out > 0.0 else -INF
+	var most := _climb()
+	_steep = clampf((out - most) / most, 0.0, 1.0)
+	return minf(out, most) if out > 0.0 else -INF
 
 # The gyro is off: the stick says how fast it turns and not how far, so it stays how it is when you let go. The rotor pulls to where
 # its roof points, as hard as Space and Ctrl say, and with neither just enough to carry it when it's upright.
@@ -255,7 +260,7 @@ func _free(dt: float, v: Vector3, r: float) -> void:
 	var b := heli.global_basis.orthonormalized()
 	var spin := b * Vector3(stick.y * 1.9, -stick.x * 1.5, -float(heli.get("bank")) * 2.6)
 	heli.angular_velocity = heli.angular_velocity.lerp(spin, (1.0 - exp(-dt * 8.0)) * hold)
-	var pull := G * (1.0 + (0.95 * lift if lift > 0.0 else 0.9 * lift)) * smoothstep(0.1, 0.75, r) * (1.0 - 0.45 * float(heli.get("hurt")))
+	var pull := G * (1.0 + (0.95 * lift * float(heli.call("strength")) if lift > 0.0 else 0.9 * lift)) * smoothstep(0.1, 0.75, r) * (1.0 - 0.45 * float(heli.get("hurt")))
 	var k := G * tan(NOSE) / (FAST * FAST)
 	heli.sleeping = false
 	heli.apply_central_force((b.y * pull - v * v.length() * k - v * 0.04) * heli.mass)

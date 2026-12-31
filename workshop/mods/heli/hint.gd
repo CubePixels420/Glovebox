@@ -70,7 +70,11 @@ func _process(dt: float) -> void:
 		say = tr("It's shot down!")
 	else:
 		_mend = 0.0
-		if float(heli.get("fuel")) < 0.03:
+		if not heli.call("has_engine"):
+			say = tr("There's no engine in it.")
+		elif heli.get("_too_hot") == true:
+			say = tr("The engine got too hot. Fill the radiator with water and let it cool down.")
+		elif float(heli.get("fuel")) < 0.03:
 			say = tr("The tank is empty.")
 		elif heli.get("brake") == true and (heli.get("asks") == true or not landed):
 			say = tr("The rotor brake is on! Click the red lever over your head to let it go.")

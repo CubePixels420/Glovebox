@@ -7,6 +7,8 @@ const HIPS := [Vector3(-0.42, 1.02, -1.62), Vector3(0.42, 1.02, -1.62), Vector3(
 const APART := ["Rotor", "TailRotor"]        # those turn, heli.gd takes them
 
 const V8 := "res://assets/items/cars/full/car07_full/car07_full.tscn"
+const ENGINE := Vector3(0, 2.395, 1.06)      # the middle of it
+const COOLER := Vector3(-0.10, 2.22, -0.71)
 const RADIO := Vector3(0.145, 1.17, -2.36)   # in the dash, where nobody has made a place for it
 
 static var donor: PackedScene
@@ -65,6 +67,7 @@ func _make() -> void:
 	_mk("centerofmass", Transform3D(Basis(), Vector3(0, 1.25, -0.25)))
 	_mk("Colliders/Seat/SitPos", Transform3D(Basis(), HIPS[0]))
 	_radio()
+	_places()
 	_cap()
 
 # One of the game's own places for a radio, in the middle of the dash. Every radio that fits a car fits in here.
@@ -85,6 +88,29 @@ func _radio() -> void:
 		n.owner = null
 		get_node(^"Slots").add_child(n)
 		n.transform = _over(n).affine_inverse() * at.translated_local(Vector3(0, 0, -0.035))
+	d.free()
+
+# The place for the engine behind the mast and the one for the radiator on the roof in front of it. They're the big V8's own, so the
+# game knows how to take them out, fill them up and keep them. What's in there at first, heli.gd says.
+func _places() -> void:
+	var from := load(V8) as PackedScene
+	if from == null:
+		return
+	var d := from.instantiate() as Node3D
+	var room: AABB = (load("res://addons/tld_items/tld_engines.gd") as GDScript).call("spec", "car07engine1").box
+	for q: Array in [["EngineSlot", ENGINE - room.get_center()], ["CoolantSlot", COOLER]]:
+		var n := d.get_node_or_null(NodePath("Slots/" + str(q[0]))) as Node3D
+		if n == null:
+			continue
+		var m := n.get_node_or_null(^"Muffler")
+		if m:
+			n.remove_child(m)
+			m.free()
+		_mk("Slots")
+		n.get_parent().remove_child(n)
+		n.owner = null
+		get_node(^"Slots").add_child(n)
+		n.transform = _over(n).affine_inverse() * Transform3D(Basis(), q[1])
 	d.free()
 
 # The fuel cap, on the right side behind the doors, wherever the skin is there.

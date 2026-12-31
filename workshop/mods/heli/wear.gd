@@ -212,16 +212,9 @@ func _smoke(level: int) -> void:
 		body.add_child(m)
 	_soot.set_shader_parameter("much", [0.25, 0.7, 1.1, 1.5, 1.9][clampi(level, 0, 4)])
 
-# The end of the exhaust: the rearmost bit of the metal up there.
+# The end of the jet engine's pipe.
 func _pipe() -> Vector3:
-	var m := heli.get_node_or_null(^"Body/BodyMetal") as MeshInstance3D
-	var lo := Vector3(INF, INF, INF)
-	var hi := -lo
-	for v: Vector3 in m.mesh.get_faces() if m and m.mesh else PackedVector3Array():
-		if v.z > 1.0 and v.z < 2.25 and v.y > 2.12:
-			lo = lo.min(v)
-			hi = hi.max(v)
-	return Vector3((lo.x + hi.x) * 0.5, (lo.y + hi.y) * 0.5, hi.z) if hi.z > 0.0 else Vector3(0, 2.27, 1.95)
+	return Vector3(0, 2.38, 1.60)
 
 static func _behind(from: Array) -> ArrayMesh:
 	var st := SurfaceTool.new()

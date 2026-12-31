@@ -21,6 +21,7 @@ func _ready() -> void:
 	add_child(f)
 	glovebox.add_panel(_spacers, "Wheel spacers")
 	_add("Fast engine", Parts.engine_data, "Fits any car, like any other engine. Very fast. Runs on petrol, diesel or a mix.", "", 0.0)
+	_add("Jet engine", Parts.Jet.data, "The one from the helicopter. It fits any car and pulls harder than anything else, but it needs a moment to spin up. Runs on petrol, diesel or a mix.", "", 0.0)
 	for k: String in ["sc", "tb"]:
 		_add(["Supercharger", "Turbocharger"][int(k == "tb")], func() -> Dictionary: return Boost.data(k), ["Much quicker off the line, and you hear it. ", "A higher top speed in every gear once it spins, with a blow-off valve when you let go of the gas, and fire from the exhaust on the rev limiter. An engine takes two. "][int(k == "tb")] + "Take an engine out of a car, hold this, look at the engine and press F. Then put the engine back in. To take it off again, look at it and press F.", "", 1.0, "", false)
 	for v: Array in [["red", "The classic one: a long pssshh."], ["blue", "Short and sharp."], ["gold", "Long and open, through a trumpet."], ["black", "Two heads: pss-pshhh."]]:
@@ -44,12 +45,16 @@ func _add(label: String, data: Callable, about: String, settings: String, found:
 	glovebox.items[-1]["found"] = { chance = found, with = [label, label, label] if fours else [] }
 
 func car_added(car: Node) -> void:
-	var x: Node = Parts.new()
-	x.name = "GloveboxFastParts"
-	car.add_child(x)
-	var b: Node = Boost.new()
-	b.name = "GloveboxBoost"
-	car.add_child(b)
+	if not "collective" in car:             # the helicopter has no use for what these do to wheels
+		var x: Node = Parts.new()
+		x.name = "GloveboxFastParts"
+		car.add_child(x)
+		var b: Node = Boost.new()
+		b.name = "GloveboxBoost"
+		car.add_child(b)
+	var j: Node = Parts.Jet.new()
+	j.name = "GloveboxJet"
+	car.add_child(j)
 
 # ---------- your own wheels and spacers ----------
 

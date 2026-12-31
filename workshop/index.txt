@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.38
+core	1.8.39
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
@@ -9,10 +9,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	d1bb4d166e02d84beeab1aaec26120c205db0400392282c5d4f1e88230cf8dfd	5989
-corefile	core	glovebox/loader.gd	643d4253cb02ed173e9aafb37e855567f37a9c044ba0777016dea8d0ab1ccd07	8976
+corefile	core	glovebox/loader.gd	2f1ac9dc34f76c76d9ca84de4626b54734551eb55390368a381e325b5b2b40a7	8976
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	0caa50a1efc3b15ad50dfff9c756c4257c68352972d825797c0d5245a2cd48d7	107077
+corefile	core	glovebox/ru.txt	9133990bb89778cc8800258517ab01a4eb8a8cc84952e4180e58398c4cb7dfa7	107803
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -146,10 +146,10 @@ file	farmers	mod.gd	c3e4bced442aff6827d293a4a3464c40a73fb400a677a880670d6fbe078f
 file	farmers	mod.txt	c7c93fa6d09216764c8cf5667b05955f69360553d6d777fc0cb461df09122772	393
 file	farmers	slump.gd	b0c17f1e30a047df0584551e16c2e730427b7ef3c8aa6046d34bfd4627249b07	7235
 file	farmers	wheel.gd	be3a05f7080437b1783fb9ef595ad6a5e90c8e56252d803d353c93dfd006c21a	2748
-mod	fast-parts	3.3	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	3.4	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, the jet engine from the helicopter, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
-file	fast-parts	boost.gd	5c200a6956cd7588c4395a6aa93d41dd302591bcba7985f5947022c489c3ac03	33981
-file	fast-parts	fitting.gd	c49fd70db907ec98a4ed760168bee911b8e6d027ebd64b2b85c5cc8e31ef1079	11921
+file	fast-parts	boost.gd	124ea8af7e895c209ca4753f28e7df23d75548c832c2efc64ec8eed4573fdeed	34016
+file	fast-parts	fitting.gd	06de8f09a5a0aa8dafdf39e097a5cb086c30053c886f6eed9a5860615da2fa3f	11997
 file	fast-parts	flames.gd	c297ad84b7f71aaed79a9276a2621f38993a60ec74e91deec5c641ded86754e1	5787
 file	fast-parts	flutter_long1.ogg	9ded20a08670c215932d32f7b26e9f564107fd4b532b9495f669198fd3b3fa58	21496
 file	fast-parts	flutter_long2.ogg	e949d4848a9e9b2b5930a75e4f0d0a69bcc8b0e8fd01a70d74f72a76ce3abcca	23238
@@ -157,9 +157,11 @@ file	fast-parts	flutter_mid1.ogg	52f2ede37cf74390d3d1d9ec28ca6826714fb887fc5ed10
 file	fast-parts	flutter_mid2.ogg	69359675c7630514f4405310a1e21cd47cbae6fff2657c72872197f06d9b6117	15741
 file	fast-parts	flutter_short1.ogg	7df5313a87c75e308c707fca6b1efc228496e2ca19418eb703c44964e32b4904	10819
 file	fast-parts	flutter_short2.ogg	098a28ef9c77371f57a26a67bcf5429890aebda71e596abc67ee9dad807dc2db	11535
-file	fast-parts	mod.gd	bfba99ef9f8667f606985f00256e209efb8ad08df0bde39b50fe3a2c537e7891	9471
-file	fast-parts	mod.txt	38c4669b4e004153375cfd35c1dff327ab37745c40a99e94211271fe4f51a902	607
-file	fast-parts	parts.gd	f8ac90620c42d54e1c80fab8dbef24084bdfd2b1923330d8eced2779b7cfa751	23932
+file	fast-parts	jet.gd	c715ed77f91e4dfacdd162d0e67bb47564eadee2ef56a37ad84e73546b43564f	8664
+file	fast-parts	jet.glb	1c39a795a19117f569ab2bbe4e20b65a9b5cd775ce4d8d80607e88f7b655a67a	501220
+file	fast-parts	mod.gd	253e16c829165a4e7962cb184ab9f90a4de5a58ff70aee88aaae48a51257fb16	9844
+file	fast-parts	mod.txt	75a6909bb08573916e51cb2b3aafc25f291cb1eb83da0e61e2ea7be56ba44f4e	643
+file	fast-parts	parts.gd	aced1bdf94d6e3bf768cd3fe59b5520aae82d3ce50be93eb57c9a3f0dd1c856d	24130
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
 file	fast-parts	valve1_1.ogg	e4303ee12e8c956a3cb57ad9a1dcca87c63d19b850e696dbb567da62f01fa347	29429
@@ -184,6 +186,7 @@ file	fast-parts	pictures/blow-off-valve-gold.png	5bbc6fa272c9e9f7768bffc254eec7e
 file	fast-parts	pictures/blow-off-valve-red.png	43e097358fb93c7e9e2753bfa4a25faf69379cb181912c4ac7332c1ba3ec8105	32735
 file	fast-parts	pictures/fast-engine.png	52b0e24695e90c7b5777043ba7ba8f3e4ea8bd8492ceb083ffc996fac908ceb0	72129
 file	fast-parts	pictures/high-grip-wheel.png	dacec2590a76523083184f6acfe60a8f7b8da87ef2b81a160091e2450fb89cba	42393
+file	fast-parts	pictures/jet-engine.png	91480544fa4bac2906a8701af01132434b6ae5f63d7d4b0fcf51f39214720679	44005
 file	fast-parts	pictures/nt03-wheel-semi-slick.png	4d68830a8606c52c453238c4058b04b1577bbcca24221679dc4163ab98fbe91c	106230
 file	fast-parts	pictures/supercharger.png	def1ed95799a0d7e54360c80868f6a255973ec5221b34239ae2427e8e891972c	49839
 file	fast-parts	pictures/turbocharger.png	f3556b7ca8898b3992dd07dc0b89dea3ceec4b1f9cb2a69379404034286a004f	35272
@@ -222,39 +225,39 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.7	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.8	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
-file	heli	body.gd	d86dc0c37e768ca7fe7a4c5a1c8d2fdbc1c40d49bd040a05e42d92e3fab2698d	4633
+file	heli	body.gd	e7a955133997fea1d80ef301ea33adf3edf33d761e4e320d385b882a0d7ff34c	5678
 file	heli	burn.gd	a5d39cd6c2168a40deeb0a267408ad41639731e51ab13dc972fddac6f3d33969	9498
 file	heli	cabin.glb	693d2690a9378f52f9e4dce28731f9a4d962267638c8970b1a874dd93f706fe8	701496
 file	heli	cabin.ogg	4376a580dc79af470a7f214c5c903676836708c8719221c0f8b6a0b50a0b1740	62269
 file	heli	chutes.gd	d7785a28bbd2e4d0d7877bed52d02cae2ae2471a636aa348540babf0bf74488f	3057
-file	heli	flight.gd	88758cce366185f0f61a5a0359a745cf41fc804f369f42c0cbd237fc35db378a	14702
+file	heli	flight.gd	5e62f7b08574f473921e62c3d5d9a50bd3ad011e7ed1e26cb2e64f114bde3088	14888
 file	heli	fuel.gd	697e4ee01dc7a69877aa27b53105aa08a10dfd794646d5b313d7c4294fa6dc73	2215
 file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5cf764	139522
-file	heli	harm.gd	60428b4da153802d23b782b3b5b58749b50b065c6cd02f7c2c1131fd360dacbd	3070
-file	heli	heli.gd	280182670d9a84a0827e47e2f6222573ffc968a2b98db1cf7d78f31ac994b875	25029
-file	heli	heli.glb	c649ac9d131f166a8a0278490486016c2c4d72f00068783569a870e097b6a993	915544
+file	heli	harm.gd	d5066b06b6c6bc23b4cfe7522dc4a212a560e0fba3d0c70bf146755c9999faf7	3111
+file	heli	heli.gd	578eb72a031d920b0f24a5e9344dc5c732e90e98a671d49f0dbfac9216a8c760	28341
+file	heli	heli.glb	8e7fcb723b5be85206e89701c517653eaee25416f2492514a7d1d9f55d6653c4	935276
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
-file	heli	hint.gd	ec07d7429f650b56d390ff33bdd34c51c3d42dc3f8bc7240b360e81ac93ec357	3346
+file	heli	hint.gd	f23faa4a88cdc46697c59e2492eba6c4f1bee5fb597b0091b7bd202cabde189e	3549
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	1ae42428c3964e9c153b5266fed8a5b50a90f6412a9686fcfb2193e6cbff034d	227
+file	heli	mod.txt	6daa7827d84b0e8a883feb16859989ca5addc89cb56b211f381b3e920ae11244	227
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
 file	heli	slap.ogg	52951e19bbaf395eb9c1b4fe50d9ea2b5acba248bb0fc337bfd225dc71fef4b9	69757
 file	heli	slice.gd	8597e7e9bbeaeb43c39097fe67638d7e876922cf03450c8cb63d7c49633c9d99	15355
-file	heli	sound.gd	b5868cf68ab366ab0be29af658d2eba6c00fc854450a455ab706e868a83eb120	10031
+file	heli	sound.gd	bfa600897482da8b1c8889f234f3f8cf8016f3fc3531fd4af320f204874d594c	10031
 file	heli	swish.ogg	af457a7239fdc0380c4eefdbb25e97fc89f0cdc6a9db57d922a7762d1f8d3672	78546
 file	heli	tail.ogg	a0d4bdcc6e8d6110f97e12bee2c18ede20119c366085c935ef15d67cdc9c28ba	77668
 file	heli	thump.ogg	1e415060ba5a522b6a39ef0757ad01d8ef6c3f33297a7bd9b4b8a3eeaf1b7a64	18219
 file	heli	tick.ogg	3c02ce6048aeaa8cfabbe11cd306cc518dc18239bee7ec54d2e3f1e07eefcac2	9939
 file	heli	wash.gd	1e6327239b5cfdf7cc7c6e9fc619794e5247439665bcd3e1ca4294920ac7c5e5	9804
-file	heli	wear.gd	e04e64d3694f124960f73d60c7c6f9c77f1a06affc019ddb76c7316faa982962	10035
+file	heli	wear.gd	03ced2dc29f39e5187be4bd3c004195a4616960bfe72f5b657a682973262ac25	9649
 file	heli	whine.ogg	12c6bc69db727e332415494ef0a608756438d8c52ead7847bbfbca6c7d82d167	103292
 mod	hornet-spray	1.0	Hornet spray	CubePixels420	Any spray kills hornets. Point the spray paint or the Jizz-o-nit at one and spray.
 part	hornet-spray
@@ -581,6 +584,7 @@ change	1.9.1, December 30, 2026	**New: parachutes.** There's one under every sea
 change	1.9.1, December 30, 2026	Helicopter: rockets and grenades damage it now. A direct hit blows it up.
 change	1.9.1, December 30, 2026	Helicopter: it goes up in a much bigger explosion, with a ball of fire and several blasts in a row.
 change	1.9.1, December 30, 2026	Parachute: it can be shot. The first hit makes a hole and you come down faster, the second tears it to rags, and you spin down with what's left of it.
+change	1.9.1, December 30, 2026	Helicopter 1.8: it has a real jet engine on the roof now, and a radiator in front of the rotor. Take the engine out from the ground (look at it and press F) and put it in any car, or put a car's engine in the helicopter: it climbs a lot worse with one. Without water in the radiator it overheats after about two minutes and quits. A shot engine can be swapped for another one. Fast parts 3.4: the jet engine is in the menu too. In a car it pushes by itself, with fire out of the back, so it doesn't matter what the wheels stand on. It just needs a moment to spin up.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
