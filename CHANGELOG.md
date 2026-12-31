@@ -94,6 +94,9 @@
 - Old plane: things don't sink into it anymore. What you bump into now follows the real shape of the body, the roof corners, the belly, the windshield and the tail too.
 - Helicopter and old plane: open a door while you're moving or high up and the wind roars in. The faster you go and the further it's open, the louder it gets, and the engine gets louder too.
 - Dev tab, Places: Jump to airfield takes you to the nearest one. It replaces the tool that only told you how far it was.
+- VR: your hands are really there. Grab the steering wheel, the gear stick, the helicopter's stick, doors and things, aim guns by hand and point at the menus. Right trigger is gas, left is brake, the top button interacts. The others see your head and arms move.
+- VR works together with a real steering wheel.
+- Try VR without a headset, on the Tools tab: move your head and hands with the mouse and see yourself from outside.
 
 ## 1.8, December 29, 2026
 

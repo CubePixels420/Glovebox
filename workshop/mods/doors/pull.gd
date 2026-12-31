@@ -20,6 +20,7 @@ func begin() -> void:
 	_acc = Vector2.ZERO
 	_against = 0.0
 	_back = 0.0
+	_off = Vector3.INF
 
 # look: mouse move in radians, right and down. at: where the grabbed spot is in the world for an amount. turn: how far it swings
 # in radians, 0 for something that slides. low: -1 for doors that open both ways. Gives back the new amount.
@@ -72,3 +73,20 @@ func _start(id: int, t: float, at: Callable, view: Basis, eye: Vector3, turn: fl
 	_from = view.z
 	var swing := turn if turn > 0.0 else (at.call(1.0) as Vector3).distance_to(at.call(0.0)) / maxf(eye.distance_to(p0), 0.35)
 	gain = 1.0 / clampf(absf(swing), 0.35, 1.4)
+
+# In VR: the spot you took hold of stays in your hand, as far as the hinges let it.
+var _off := Vector3.INF
+
+func follow(t: float, at: Callable, palm: Vector3, low := 0.0) -> float:
+	if _off == Vector3.INF:
+		_off = ((at.call(t) as Vector3) - palm).limit_length(0.35)
+	var to := palm + _off
+	var best := t
+	var least := (at.call(t) as Vector3).distance_to(to) - 0.002
+	for k in range(-12, 13):
+		var a := clampf(t + k * 0.02, low, 1.0)
+		var d := (at.call(a) as Vector3).distance_to(to)
+		if d < least:
+			least = d
+			best = a
+	return best
