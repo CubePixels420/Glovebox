@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "1.8.63"
+const VERSION := "1.8.64"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -25,7 +25,7 @@ var _loading := ""                  # heading for the mod that's being loaded
 func _ready() -> void:
 	name = &"Glovebox"
 	home = (get_script() as Script).resource_path.get_base_dir()
-	packed = FileAccess.file_exists(home.path_join("packed.txt"))
+	packed = ProjectSettings.get_setting("glovebox/packed", false) == true
 	if packed:
 		DirAccess.make_dir_recursive_absolute(OWN)
 	var f := FileAccess.open(place().path_join("log.txt"), FileAccess.WRITE)
@@ -69,7 +69,7 @@ func _mods() -> void:
 		for n in FileAccess.get_file_as_string(home.path_join("packed.txt")).get_slice("mods=", 1).strip_edges().split(","):
 			names[n] = true
 	for d: String in [] if packed else [ProjectSettings.globalize_path(home), OS.get_executable_path().get_base_dir().path_join("glovebox"), home]:
-		if not DirAccess.dir_exists_absolute(d.path_join("mods")):
+		if not DirAccess.dir_exists_absolute(d.path_join("mods")) or d == home and not names.is_empty():
 			continue
 		for n in DirAccess.get_directories_at(d.path_join("mods")):
 			names[n] = true

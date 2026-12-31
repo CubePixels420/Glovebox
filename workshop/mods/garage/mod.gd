@@ -96,7 +96,7 @@ static func take(car: Node3D) -> Dictionary:
 # The game lets mods write files under res:// but not make folders there, so this is the folder's real place on the disk.
 # Updates only replace the mod's own files, so the cars stay.
 static func home() -> String:
-	if FileAccess.file_exists("res://glovebox/packed.txt"):      # inside another mod loader it can't write next to itself
+	if ProjectSettings.get_setting("glovebox/packed", false):      # inside another mod loader it can't write next to itself
 		return ProjectSettings.globalize_path("user://glovebox/cars") + "/"
 	var d := OS.get_executable_path().get_base_dir().path_join("glovebox/mods/garage")
 	if not DirAccess.dir_exists_absolute(d):

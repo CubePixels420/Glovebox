@@ -7,6 +7,7 @@ const REPO := "CubePixels420/Glovebox"
 const SETTING := "get_mods"
 const KINDS := ["gd", "txt", "cfg", "md", "glb", "png", "jpg", "ogg", "wav", "json"]
 const MOST := 60 * 1024 * 1024
+const LEFT_OUT := ["hose-mod"]     # not in the packed one, because the TLD Workshop doesn't take it
 const PATIENCE := 15.0       # seconds in the world before somebody counts as not having Glovebox
 const TAG := "[G] "          # in front of the name of everybody who has it, for everyone to see
 
@@ -161,6 +162,8 @@ func _list(theirs: Dictionary) -> void:
 		if not id is String or need.size() >= 40 or not _fine(id) or not theirs[id] is Array or (theirs[id] as Array).size() < 2:
 			continue
 		var extra: bool = (theirs[id] as Array).size() < 3 or theirs[id][2] == true
+		if glovebox.packed and not have.has(id) and id in LEFT_OUT:
+			continue
 		if not have.has(id) and extra:
 			need.append(id)
 		elif not have.has(id) or _less(have[id][1], str(theirs[id][1])):

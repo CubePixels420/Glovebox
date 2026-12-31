@@ -128,6 +128,7 @@
 - Tow rope: no more errors while you hold it on the updated game
 - The Glovebox menu says which version it is and who made it
 - Inside the TLD mod loader, an older Glovebox folder in the game no longer gets in the way
+- With the TLD mod loader installed too, only one Glovebox runs: the one from the app if you have it
 
 ## 1.8, December 29, 2026
 

@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.63
+core	1.8.64
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,11 +10,11 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	b7921cdff891c0345c0a143e0df14f3bb4ad567cf50dc77b9f4fb6c2bfdf9148	9711
+corefile	core	glovebox/loader.gd	478214f9f6d404b76ca1d05792eda57eb75d9e779e63e9fbebfd223377ab6972	9758
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
 corefile	core	glovebox/ru.txt	7b94d6d95e05eb832a26a5e6c78c131c86b3422182705fe0137308362db729dc	134278
-corefile	core	glovebox/share.gd	3e0eeb2539ad89b0865e4e54c84ec287999a44ae6c2b3a8fbcb37e0fd2fdc812	13730
+corefile	core	glovebox/share.gd	b6aea02965022640c6d4d91587dfc9e29c0ae8b71431fbb77e603a608c3889bf	13905
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
 corefile	core	glovebox/tags.txt	aaae20f36cf9e181c9fa09ccc1973565eb7dc4892808cac264b54850066fd4d9	378
@@ -207,7 +207,7 @@ file	fps-boost	mod.txt	2e7e5d1e0289f389bb8fea90e3af7282184e17779be7eee6e3784c029
 file	fps-boost	rest.gd	240c2612d1cfb3739d4a7bf9489a2f249cdd72da4b5acaacb7596923f5f199a3	5189
 mod	garage	1.5	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
 part	garage
-file	garage	mod.gd	58c29666e4ff998f13dce268716d37afd5d7e8a04f42c088668e90ea512b409b	16224
+file	garage	mod.gd	7c336e6e138adb4f68e99342ff5c5246d83e40ad361e06e4d500adae0135cd8a	16226
 file	garage	mod.txt	0d54ccb85d79d69427d6f30cf9229ad3a61bbda0f231c963fdb91eef2ffabe63	355
 file	garage	shot.gd	c31d24b1b027cc835811b75e4272f985c04aa199067748e694dd33e075d67390	3989
 file	garage	undo.gd	d8dd6c4556d348e97315f4770e77d5435f98a4c2a1885693d14d29400a57c5aa	15985
@@ -517,7 +517,7 @@ file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e60
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
 file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
 file	subwoofer	mod.txt	7d2270d4c59138015c1a7370071607ea937e243b0358fa1eef6d6193878db6b4	364
-file	subwoofer	music.gd	9ccc9c1bb71178dafd9888b8478d294bd74ad9fff7f7c1fdc0f5b0883fa4fc1d	13423
+file	subwoofer	music.gd	40bdd8d07b015f4f195dbf8db3a84bc9996d08eb9b1e0fa1f7bab25935ab8424	13425
 file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
 file	subwoofer	shake.gd	0acff0124c11edafb6e72d2d9ed2eb7eefe915b46542414994e4c585e0abe183	4142
@@ -782,6 +782,7 @@ change	1.9.2, December 31, 2026	Glovebox can also run as one mod inside the TLD 
 change	1.9.2, December 31, 2026	Tow rope: no more errors while you hold it on the updated game
 change	1.9.2, December 31, 2026	The Glovebox menu says which version it is and who made it
 change	1.9.2, December 31, 2026	Inside the TLD mod loader, an older Glovebox folder in the game no longer gets in the way
+change	1.9.2, December 31, 2026	With the TLD mod loader installed too, only one Glovebox runs: the one from the app if you have it
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
