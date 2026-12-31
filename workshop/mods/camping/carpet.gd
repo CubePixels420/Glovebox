@@ -425,6 +425,7 @@ func _physics_process(dt: float) -> void:
 		if _t == 1.0:
 			_set_under(true)
 			_soft()
+			_draw()              # or the last bit of the roll stays there
 		elif _t == 0.0:
 			_be_a_roll()
 	if _press >= 0.0:
@@ -531,9 +532,12 @@ func _fit() -> void:
 			for i in fx + 1:
 				var near := row[i]
 				var p := Vector3((float(i) / fx - 0.5) * wide, near, long * (0.5 - float(k) / fz))
-				var hit := Hand.ray(self, xf * (p + Vector3.UP * up), xf * (p + Vector3.DOWN * down), mask)
-				if not hit.is_empty():
-					near = (inv * (hit.position as Vector3)).y
+				if c0:
+					near = Hand.floor_in(self, xf, inv, p, y0, near, mask)
+				else:
+					var hit := Hand.ray(self, xf * (p + Vector3.UP * up), xf * (p + Vector3.DOWN * down), mask)
+					if not hit.is_empty():
+						near = (inv * (hit.position as Vector3)).y
 				row[i] = near
 				g[k * (fx + 1) + i] = near
 			k += half

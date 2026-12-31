@@ -6,12 +6,21 @@ const Hand := preload("hand.gd")
 const REACH := 3.6
 var carpet: Node3D
 var vehicle: Node:          # what you get
-	get: return carpet.get("_under")
+	get: return _other if is_instance_valid(_other) else carpet.get("_under")
+var _other: Node            # something lying on it, where you look
 
 func _enter_tree() -> void:
 	add_to_group(&"aim_mesh")
 
 func aim_t(from: Vector3, dir: Vector3, _most: float) -> float:
+	_other = null
+	var t := _feel(from, dir)
+	if t < INF:
+		var p := Hand.me(self)
+		_other = Hand.on_it(carpet, from, dir, from + dir.normalized() * t, [(p as CollisionObject3D).get_rid()] as Array[RID])
+	return t
+
+func _feel(from: Vector3, dir: Vector3) -> float:
 	if carpet.get("laid") != true or carpet.global_position.distance_squared_to(from) > 40.0 or not is_instance_valid(carpet.get("_under")) or not bool(carpet.call("can_use", null)):
 		return INF
 	var p := Hand.me(self)
@@ -28,10 +37,10 @@ func aim_t(from: Vector3, dir: Vector3, _most: float) -> float:
 		# The car around it isn't in the way, only what you can see of it is.
 		var to := from + dir.normalized() * REACH
 		var hit := Hand.ray(carpet, from, to, mask, skip)
-		if hit.is_empty() or hit.collider != vehicle:
+		if hit.is_empty() or hit.collider != carpet.get("_under"):
 			return INF
 		var far := from.distance_to(hit.position)
 		var in_way := Hand.ray(carpet, from, to, Layers.VEHICLE_CARGO, skip)
 		return far if in_way.is_empty() or from.distance_to(in_way.position) > far - 0.15 else INF
 	var hit := Hand.ray(carpet, from, from + dir.normalized() * REACH, mask | Layers.VEHICLES, skip)
-	return from.distance_to(hit.position) if not hit.is_empty() and (hit.collider == vehicle or bool(carpet.call("has_on", hit.position)) and hit.collider is StaticBody3D) else INF
+	return from.distance_to(hit.position) if not hit.is_empty() and (hit.collider == carpet.get("_under") or bool(carpet.call("has_on", hit.position)) and hit.collider is StaticBody3D) else INF

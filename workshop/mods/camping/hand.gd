@@ -26,6 +26,64 @@ static func ray(from: Node3D, a: Vector3, b: Vector3, mask: int, skip: Array[RID
 	var q := PhysicsRayQueryParameters3D.create(a, b, mask, skip)
 	return from.get_world_3d().direct_space_state.intersect_ray(q)
 
+# Something you could take that lies on the carpet close to where you look. You nearly never hit a cup or a can exactly, and then the
+# carpet under it isn't what you meant.
+const CLOSE := 0.24
+static func on_it(from: Node3D, a: Vector3, dir: Vector3, hit: Vector3, skip: Array[RID]) -> Node:
+	var it := hands(from)
+	if it == null:
+		return null
+	var q := PhysicsShapeQueryParameters3D.new()
+	var s := CapsuleShape3D.new()
+	var long := minf(a.distance_to(hit), 0.9)
+	s.radius = CLOSE
+	s.height = maxf(long, CLOSE * 2.0 + 0.01)
+	q.shape = s
+	var up := -dir.normalized()
+	var x := up.cross(Vector3.UP if absf(up.y) < 0.9 else Vector3.RIGHT).normalized()
+	q.transform = Transform3D(Basis(x, up, x.cross(up)), hit + up * (long * 0.5 - CLOSE * 0.5))
+	q.collision_mask = Layers.PROPS | Layers.INTERACT
+	q.exclude = skip
+	var best: Node = null
+	var near := INF
+	for r: Dictionary in from.get_world_3d().direct_space_state.intersect_shape(q, 24):
+		var b := r.collider as Node
+		if b == null or b is Handle or b.is_in_group(&"glovebox_carpet") or b.is_in_group(&"vehicle") or not b is RigidBody3D or carried(b):
+			continue
+		var u: Node = it.call("_usable_from", b)
+		if u == null:
+			continue
+		# How far its shape is from where you look, not its middle: a long thing counts all along.
+		var c := (b as Node3D).global_position
+		var along := maxf((c - a).dot(dir.normalized()), 0.0)
+		var d := (c - a - dir.normalized() * along).length()
+		if d < near:
+			near = d
+			best = u
+	return best
+
+# How high a car's floor is at a point of the carpet. Measured from the middle of the carpet and not from the point next to it: over a
+# gap in the floor that one would drop through and never come up again. Where something stands on the floor, like a wheel arch or
+# a seat, the carpet goes on level and disappears in it.
+const RISE := 0.12
+const DIP := 0.10
+static func floor_in(from: Node3D, xf: Transform3D, inv: Transform3D, p: Vector3, mid: float, near: float, mask: int) -> float:
+	# A ray right on the seam between two pieces of the floor finds nothing, so it's tried beside it too.
+	for o: Vector2 in [Vector2.ZERO, Vector2(0.013, 0.007), Vector2(-0.011, -0.009)]:
+		var hit := ray(from, xf * Vector3(p.x + o.x, mid + 0.45, p.z + o.y), xf * Vector3(p.x + o.x, mid - DIP, p.z + o.y), mask)
+		if hit.is_empty():
+			continue
+		var y := (inv * (hit.position as Vector3)).y
+		if y <= mid + RISE:
+			# The slanting foot of a wheel arch isn't floor either.
+			if y > mid + 0.03 and (hit.normal as Vector3).dot(xf.basis.y.normalized()) < 0.85:
+				break
+			return y
+		hit = ray(from, xf * Vector3(p.x + o.x, mid + RISE, p.z + o.y), xf * Vector3(p.x + o.x, mid - DIP, p.z + o.y), mask)      # under a seat
+		if not hit.is_empty() and (hit.normal as Vector3).dot(xf.basis.y) > 0.5:
+			return (inv * (hit.position as Vector3)).y
+	return near if absf(near - mid) < 0.04 else mid
+
 # What a carpet can lie on: the ground and buildings, or the inside of a car.
 static func floors(car: Node3D) -> int:
 	return Layers.VEHICLE_CARGO if car else Layers.WORLD

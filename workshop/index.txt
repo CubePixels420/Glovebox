@@ -30,11 +30,11 @@ file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d744123520
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
 file	air-lift	remote.png	52aa61156b22891b2f3e3526bad59a4d8bd1fed7174bcfc56b14abee2823d2f8	46314
 file	air-lift	turn.gd	94419a019db132822e4db93e90f76bfd33f9a321cc36c484555d4e4ba2b99d70	1510
-mod	camping	1.3	Camping	CubePixels420	Outdoor carpets you drag as big as you want, outside, in buildings and in cars, or as the whole floor of any car, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
+mod	camping	1.4	Camping	CubePixels420	Outdoor carpets you drag as big as you want, outside, in buildings and in cars, or as the whole floor of any car, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
 part	camping
-file	camping	board.gd	1db8a7e42765f26f0d3f702c34ae8b854ab616dcedb4aebcb9b5785c8039a063	8528
+file	camping	board.gd	cf8df781f4e0469db6ed4eb9aa192465b6ab445902897c651f92c1123cd2bf93	8760
 file	camping	camp.glb	450c1810e3c144fc708472b71fa4f50dd82c2c98aa639135a00798db083df6f9	221444
-file	camping	carpet.gd	dc13ee3ea56c486277c4307bb228f110058da4b7d7e3fa0d6b03ce1694089869	22855
+file	camping	carpet.gd	8cc1507056ad50aa2fcd4958bf46c5770d4c766dbaad0e51ccf401dd9e528474	23005
 file	camping	carpet_black.png	0d6fb7c271bf3ddfc4bff5f258c5bb545ad45633221cd7926651dde3a7d1e2c7	48933
 file	camping	carpet_blue.png	d9ea27b51a3015a2107cb316d6a0d360a5be69ce3114d3880a1343d28e959779	51133
 file	camping	carpet_desert.png	1047afcf998d946dca1f6f7663f1150ded515e509f3039cbac3413862d33b46c	45193
@@ -48,15 +48,15 @@ file	camping	chair_green.png	a7284fba9f4140ccc2fc9b9d5384f61c9b62a25e9d7d42f8634
 file	camping	chair_orange.png	671f80dfe9eaaeece17c3e34a8682ac7ed0dec05dd0b9d44c8af4e076b91610d	67775
 file	camping	chair_wood.png	3bc55a4c61cc04b7f380350dc809ea4d645be7bdb3dc71c41371999ef440ddd9	47461
 file	camping	cut.gd	6be2368295e927e0f5aff5716e39644bd822420691880063699d8c43f84b5093	15882
-file	camping	far.gd	03f747b4aa5e460943de00a2f5c952f7656d52e74fbf29bdbb9b6c1d1c7cfd28	1781
+file	camping	far.gd	a18c2aeddeaab6493c2b25f92f13d82f29ca2b5ece4aa1bff1138fca0e00f47d	2179
 file	camping	floor.gd	8e042ddb14d7858b9c1a95c73af18d4aa68146609fa7bd46aee38f26720d4fa1	6176
 file	camping	fold.ogg	e546fb29046c02a5273d88cad358b1181261ffff7d20499dfd35d4c321a8e993	7862
 file	camping	furniture.gd	b312de6dacb9ad1b7394db75904c6a92cf7b63cb8bb084da231a5791f7edb152	14546
-file	camping	hand.gd	5ae2184ab2594d06b2e51e0f00856a4e123958430d7ea56d7266b7eaf64934bd	4907
+file	camping	hand.gd	6ad930e48b109d9ee653abc0460ecb40bb3e4115bbcb6c930fc620df12751cc9	7768
 file	camping	lawn.glb	4413823397ace801e6f81f41898550860a423ebd5cc75f8cf76901d03478385c	285736
 file	camping	look.gd	343c9f9d5af0efe6c1010d8721fb9348f3d8194abf374b35ebc958d16fba0c2a	9468
 file	camping	mod.gd	175fd275b7c65cd7e9c017e4156aa81a8af7036c726486e265bf16d9d9fb6f24	6738
-file	camping	mod.txt	f95d123fb88a16a9b51bc9737c9987b47b10b40ec8a604696562380379ab684c	248
+file	camping	mod.txt	59834c33bc5d1b0649e0cb8f2572aa7313796d4e5dc1f3ad47d21e7075ff3d44	248
 file	camping	place.gd	b3e573c88ed64e1a22020365421032e7910acbe4c3f051f542020900586cd528	8672
 file	camping	roll.ogg	b3a78d9f57067a7ded5f6d0327f4609da47e69e70b7e4cc55ec72dbad78038df	17183
 file	camping	rug_black.png	58b67c84c5ef481f15bc4eeaddd3f123fca3c69810a94777c9f3202a5732545f	28314
@@ -507,6 +507,7 @@ change	1.9.1, December 30, 2026	New: window tint. Hold the roll, look at a car's
 change	1.9.1, December 30, 2026	Carpets: click one corner, see how big it gets, click the opposite corner. They also go on floors in buildings, cars, buses and the RV. Subs and speakers are as loud in third person as from the seat.
 change	1.9.1, December 30, 2026	Driving on the road throws the sand off the wheels: the tyres first, then the rims and wheel arches. Faster is quicker.
 change	1.9.1, December 30, 2026	Hold a carpet, look at a car's floor and press F: the whole floor becomes that carpet. F with empty hands takes it out, F with another carpet swaps them. Also in the trunk and on truck beds.
+change	1.9.1, December 30, 2026	Picking something up from a carpet takes that thing and not the carpet. Carpets in cars no longer sink through the floor or climb the wheel arches, and the end of the roll disappears when it's laid.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
