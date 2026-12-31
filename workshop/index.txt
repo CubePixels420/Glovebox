@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.60
+core	1.8.61
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	5d42420034594b0752c7e3708d65ddc04b5e2aca953045b2e4dbe0bfe88d2313	9015
+corefile	core	glovebox/loader.gd	d75134e995fd3c9317a86c3470d04626913d0794f6162caecfb066a2e8c3cd13	9015
 corefile	core	glovebox/menu.gd	e1620f456d2f3e7a3e75108c990a746060526ea97ccbce1e55ccfee17b88ccf9	34996
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
-corefile	core	glovebox/ru.txt	153d4756bfc6415c45284943322f1c69f91916fe5591bdfca398c81c2936bdb3	133502
+corefile	core	glovebox/ru.txt	b05bd4a660b63c0821815de5016a51ffad73aad10d5a611acf04e48bcbdac1e8	133928
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -147,9 +147,9 @@ file	farmers	mod.gd	c3e4bced442aff6827d293a4a3464c40a73fb400a677a880670d6fbe078f
 file	farmers	mod.txt	c5e6b104054cbabdc7b00273a4e4df7de463e06fbf0dd3461fa3c4308087b29d	393
 file	farmers	slump.gd	b0c17f1e30a047df0584551e16c2e730427b7ef3c8aa6046d34bfd4627249b07	7235
 file	farmers	wheel.gd	0d48c155eccb06ba5999415522f651b9499fc716f2fb4a6adec89e7915f987eb	2787
-mod	fast-parts	3.7	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, the jet engine from the helicopter, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	3.8	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, the jet engine from the helicopter, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
-file	fast-parts	boost.gd	adf9732bc46c17281130f071ad97cdc42e5060220df7ef74d542472768e62155	34016
+file	fast-parts	boost.gd	c6f8269b281eb80558454e671409de1328049fe32183a39a52d8d3bedd5f724a	34237
 file	fast-parts	fitting.gd	06de8f09a5a0aa8dafdf39e097a5cb086c30053c886f6eed9a5860615da2fa3f	11997
 file	fast-parts	flames.gd	c297ad84b7f71aaed79a9276a2621f38993a60ec74e91deec5c641ded86754e1	5787
 file	fast-parts	flutter_long1.ogg	9ded20a08670c215932d32f7b26e9f564107fd4b532b9495f669198fd3b3fa58	21496
@@ -161,7 +161,7 @@ file	fast-parts	flutter_short2.ogg	098a28ef9c77371f57a26a67bcf5429890aebda71e596
 file	fast-parts	jet.gd	0ced39f595f4cd9284bda2c2261a06d866820f65994b96cb6dfd62b151067073	10188
 file	fast-parts	jet.glb	bcb34754c5726450e36335ad29b81b3094616986a8ee648b2e361a565e4699c5	1468376
 file	fast-parts	mod.gd	253e16c829165a4e7962cb184ab9f90a4de5a58ff70aee88aaae48a51257fb16	9844
-file	fast-parts	mod.txt	d13e2ff892755c8ba1a306f51ae0fc16fcce93760edf794becfe2837a88c767a	643
+file	fast-parts	mod.txt	60c3d76525f9f3b56aa43d717e95cf67ad66c2c1f178352cd5db68ced7a9e77b	643
 file	fast-parts	parts.gd	aced1bdf94d6e3bf768cd3fe59b5520aae82d3ce50be93eb57c9a3f0dd1c856d	24130
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
@@ -199,12 +199,12 @@ file	flat-tires	mod.gd	6aceb92a63ec7fd5d948093d7df3aa7421edd08214c8eb9bb6b55091f
 file	flat-tires	mod.txt	8cd29c8ffd37a3f391307b4bc3f2e1e7fb788e1169f98cb24eced25ca252eca8	259
 file	flat-tires	pop.wav	85f001fad1290f759c1900c0eb1e7348ab5075a1d7a7691af14edbbe1718edb6	132344
 file	flat-tires	slap.wav	f64288da71fbdaa4a13772651acc9f277923d7bff17963006e6049574cddd2d9	14156
-mod	fps-boost	1.4	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
+mod	fps-boost	1.5	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
 part	fps-boost
 file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f69a2ebde	6661
-file	fps-boost	mod.gd	dab05f0e9ad9185fe6975ded1f50f53337dbf68d2680edc1951c4f8cb4e1b0e1	13181
-file	fps-boost	mod.txt	3dbf331378467408a3d7220af7ef71f87f2eaa101b199a7c7b3ffde8a159df33	237
-file	fps-boost	rest.gd	649191a4b7b2488af7e4cecdc2b2c24e566dd62e6c8acc037213bc4741cc2ed9	3311
+file	fps-boost	mod.gd	a7ed37d5b44cbab5e00a0f9e51da1051f787e1ff7e69e36fac5ab4b4198308cd	15914
+file	fps-boost	mod.txt	2e7e5d1e0289f389bb8fea90e3af7282184e17779be7eee6e3784c029dc86f3e	237
+file	fps-boost	rest.gd	240c2612d1cfb3739d4a7bf9489a2f249cdd72da4b5acaacb7596923f5f199a3	5189
 mod	garage	1.4	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
 part	garage
 file	garage	mod.gd	406fb9c197cdafe855d669818520421097596d3756549d23f6720674aae8c015	16034
@@ -773,6 +773,7 @@ change	1.9.2, December 31, 2026	**Everything works with The Long Drive's Decembe
 change	1.9.2, December 31, 2026	The game's engines work differently now, so the SUV and the RV got stronger ones and the supercharger was tuned again: more pull off the line than a turbo.
 change	1.9.2, December 31, 2026	Fixed people on the road who sat in their cars and didn't drive off.
 change	1.9.2, December 31, 2026	**Dev tools, the host decides who gets them:** Glovebox > Players has a row for your Steam friends now, one for everyone else and one for each player, and a button that takes everything away from everybody. It works together with the game's own new developer switch, so somebody you allowed something isn't taken away by its ghosts. (suggested by Dreizehh)
+change	1.9.2, December 31, 2026	**More FPS:** smoke, sparks, stains and small lamps aren't drawn any more when they're too far away to see, and what Glovebox adds to a car (locks, boost, air lift, spacers) stops working on parked cars far from you. The slider for it is Skip tiny far parts. (suggested by Dreizehh)
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

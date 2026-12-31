@@ -2,13 +2,20 @@ extends Node
 # Things you left far behind can stay awake for no reason: a pile that never quite settles, a car that rocks on a slope. The game then
 # works out their physics all the time, wherever you are. Far away from everybody they're put to sleep. Come back or touch them and
 # they wake up. It also counts what's awake, for log.txt.
+# And what Glovebox itself hangs on every car (locks, boost, air lift, spacers) stops working on cars that stand still somewhere far off.
 
 const FAR := 250.0           # metres from the nearest player
 const STILL := 0.7           # slower than this it may sleep right away
 const PATIENCE := 20.0       # seconds before something faster is stopped too, if nobody drives it
 const EVERY := 2.0
 
+const NEAR := 60.0            # metres: closer than this everything on a car keeps going
+const HANDS_OFF := ["mods/air-lift/bag.gd", "mods/air-lift/lift.gd", "mods/fast-parts/boost.gd", "mods/fast-parts/spacer.gd", "mods/fast-parts/jet.gd",
+		"mods/fast-parts/parts.gd", "mods/locks/locks.gd", "mods/flat-tires/flats.gd", "mods/interiors/loads.gd", "mods/police/siren.gd"]
+
 var on := true
+var _quiet := {}             # car: [[node, its process, its physics], ...]
+var _q := 0.0
 var _all := {}               # id -> how long it has been moving about out there
 var _t := 5.0
 var rested := 0
@@ -41,7 +48,42 @@ static func _mine(b: Node) -> bool:
 	var e := b.get_node_or_null(^"NetEntity")
 	return e == null or not e.has_method("is_local_owner") or bool(e.call("is_local_owner"))
 
+func _still(car: Node3D, who: Array[Vector3]) -> bool:
+	return on and _gap(car, who) > NEAR and (car as RigidBody3D).sleeping and car.call("driver") == null and car.get("engine_on") != true and not car.has_meta(&"keep_physics")
+
+func _ours_off() -> void:
+	var who := _players()
+	for id: int in _quiet.keys():
+		if not is_instance_id_valid(id):
+			_quiet.erase(id)
+	for car in get_tree().get_nodes_in_group(&"vehicle"):
+		if not car is RigidBody3D or not car.is_inside_tree() or not car.has_method("driver"):
+			continue
+		var id := car.get_instance_id()
+		var rests := not who.is_empty() and _still(car, who)
+		if rests == _quiet.has(id):
+			continue
+		if not rests:
+			for e: Array in _quiet[id]:
+				if is_instance_valid(e[0]):
+					(e[0] as Node).set_process(e[1])
+					(e[0] as Node).set_physics_process(e[2])
+			_quiet.erase(id)
+			continue
+		var list := []
+		for n in car.find_children("*", "", true, false):
+			var s := n.get_script() as Script
+			if s and HANDS_OFF.has(s.resource_path.trim_prefix("res://glovebox/")) and (n.is_processing() or n.is_physics_processing()):
+				list.append([n, n.is_processing(), n.is_physics_processing()])
+				n.set_process(false)
+				n.set_physics_process(false)
+		_quiet[id] = list
+
 func _physics_process(dt: float) -> void:
+	_q -= dt
+	if _q <= 0.0:
+		_q = 0.4
+		_ours_off()
 	_t -= dt
 	if _t > 0.0:
 		return

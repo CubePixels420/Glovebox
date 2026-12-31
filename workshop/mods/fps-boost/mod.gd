@@ -32,6 +32,8 @@ var plain: Environment             # the world's look without the costly effects
 var copied: PackedStringArray = []
 var glass: Array = []
 var waiting: Array = []            # new meshes, looked at a few at a time
+var glows: Array = []              # new smoke, sparks, lamps and stains, looked at once they've been set up
+var dimmed := {}                   # their id -> true: we decided how far you see them
 var trimmed := {}                  # mesh instance id -> the range we gave it
 var shaded := {}                   # mesh instance id -> how it cast its shadow before
 var unseen := {}                   # mesh instance id -> its layers; shapes that are only there to cast a shadow
@@ -46,7 +48,7 @@ func _ready() -> void:
 	_slider("shadow_far", "Shadow distance", "In metres. Nothing casts a shadow beyond this. All the way up is the game's own distance.", 20.0, SHADOW_FULL, 5.0)
 	glovebox.add_choice("fps/fx", "Effects", "Reflections, sun shafts and shading in corners. Cheaper works them out more roughly. Off turns reflections and sun shafts off.", ["Full", "Cheaper", "Off"], 1, func(v: int) -> void: _pick("fx", v), PAGE)
 	glovebox.add_switch("fps/mirrors", "Cheaper mirrors", "Mirrors skip reflections, fog and shading effects. You can't tell at that size.", true, func(v: bool) -> void: _pick("mirrors", v), PAGE)
-	_slider("tiny", "Skip tiny far parts", "In pixels. Bolts, handles and other small parts aren't drawn once they look smaller than this. 0 draws them all.", 0.0, 12.0, 0.5)
+	_slider("tiny", "Skip tiny far parts", "In pixels. Bolts, handles and other small parts aren't drawn once they look smaller than this, and smoke, sparks, stains and lamps go out far away. 0 draws them all.", 0.0, 12.0, 0.5)
 	_slider("detail", "Simpler far models", "Higher uses simpler shapes for things far away. 1 is the game's own.", 1.0, 8.0, 0.2)
 	_filling = false
 	_level(level)
@@ -117,6 +119,8 @@ func later() -> void:
 func _added(n: Node) -> void:
 	if n is MeshInstance3D:
 		waiting.append(n)
+	elif n is GPUParticles3D or n is CPUParticles3D or n is OmniLight3D or n is SpotLight3D or n is Decal:
+		glows.append(n)
 	elif n.has_method("_apply_all") and "env" in n and "sun" in n:
 		looks = n
 		n.ready.connect(later, CONNECT_ONE_SHOT)
@@ -166,6 +170,10 @@ func _process(dt: float) -> void:
 	_t -= dt
 	if _t <= 0.0:
 		_t = 0.5
+		var list := glows
+		glows = []
+		for n: Variant in list:
+			_dim(n)
 		_mirrors(0.5)
 		_far_cars()
 
@@ -211,6 +219,60 @@ func _trim(m: Variant) -> void:
 	mi.visibility_range_end = far
 	mi.visibility_range_end_margin = far * 0.08
 	trimmed[mi.get_instance_id()] = far
+
+# ---------- effects far away ----------
+
+# Smoke, sparks, stains and small lamps go on working at any distance, even when they're less than a pixel. The game sets a distance
+# for some of them itself, and those are left alone. What's big or bright is seen from further off.
+func _dim(n: Variant) -> void:
+	if not is_instance_valid(n) or not n.is_inside_tree() or not doing("small") or n.get_viewport() != get_viewport():
+		return
+	var k := 1.0 if float(set_to.tiny) < 5.0 else 0.6
+	if n is Light3D:
+		var l := n as Light3D
+		if l.distance_fade_enabled:
+			return
+		var reach: float = (l as OmniLight3D).omni_range if l is OmniLight3D else (l as SpotLight3D).spot_range
+		l.distance_fade_begin = clampf(reach * 9.0, 70.0, 450.0) * k
+		l.distance_fade_length = l.distance_fade_begin * 0.25
+		l.distance_fade_shadow = l.distance_fade_begin * 0.4
+		l.distance_fade_enabled = true
+	elif n is Decal:
+		var d := n as Decal
+		if d.distance_fade_enabled:
+			return
+		d.distance_fade_begin = clampf(d.size.length() * 45.0, 25.0, 160.0) * k
+		d.distance_fade_length = d.distance_fade_begin * 0.2
+		d.distance_fade_enabled = true
+	else:
+		var g := n as GeometryInstance3D
+		if g.visibility_range_end > 0.0 or _on_the_camera(g):
+			return
+		var size := maxf(g.get_aabb().size.length(), (g as GPUParticles3D).visibility_aabb.size.length() if g is GPUParticles3D else 0.0)
+		if size > 30.0:
+			return                   # rain, sandstorms, a column of smoke
+		g.visibility_range_end = clampf(size * 40.0, 90.0, 400.0) * k
+		g.visibility_range_end_margin = g.visibility_range_end * 0.1
+	dimmed[(n as Node).get_instance_id()] = true
+
+static func _on_the_camera(n: Node) -> bool:
+	for i in 6:
+		n = n.get_parent()
+		if n == null:
+			return false
+		if n is Camera3D or n.is_in_group(&"player"):
+			return true
+	return false
+
+func _undim() -> void:
+	for id: int in dimmed:
+		var n := instance_from_id(id)
+		if n is Light3D or n is Decal:
+			n.set("distance_fade_enabled", false)
+		elif n is GeometryInstance3D:
+			n.set("visibility_range_end", 0.0)
+			n.set("visibility_range_end_margin", 0.0)
+	dimmed.clear()
 
 # ---------- car shadows ----------
 
@@ -291,6 +353,10 @@ func _retrim() -> void:
 			mi.visibility_range_end = 0.0
 			mi.visibility_range_end_margin = 0.0
 	trimmed.clear()
+	_undim()
+	glows = []
 	if level > 0 and get_tree().current_scene:
+		for c: String in ["GPUParticles3D", "CPUParticles3D", "OmniLight3D", "SpotLight3D", "Decal"]:
+			glows.append_array(get_tree().current_scene.find_children("*", c, true, false))
 		waiting = []
 		waiting.append_array(get_tree().current_scene.find_children("*", "MeshInstance3D", true, false))

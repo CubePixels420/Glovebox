@@ -473,6 +473,7 @@ func _reach() -> void:
 	if _gears > 0 and car.get("gear") is int and int(car.get("gear")) > _gears:
 		car.set("gear", _gears)      # it came from a player whose car has one more
 
+var _lazy := 0.0
 var _counted: Variant = null
 var _gears := 0
 var _when := []              # what the next number was worked out for
@@ -603,7 +604,12 @@ func _swap(works: Object, what: String, change: Array) -> void:
 	_own[what] = [d, change, had, made]
 	_counted = null
 
-func _physics_process(_dt: float) -> void:
+func _physics_process(dt: float) -> void:
+	# Standing around with nobody at the wheel: twice a second is enough.
+	_lazy = _lazy - dt if car.get("engine_on") != true and (car as RigidBody3D).sleeping else 0.0
+	if _lazy > 0.0:
+		return
+	_lazy = 0.5
 	_reach()
 	if car.get("_remote") == true:
 		return
