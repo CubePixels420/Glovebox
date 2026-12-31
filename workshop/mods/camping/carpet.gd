@@ -4,6 +4,7 @@ extends RigidBody3D
 
 const Look := preload("look.gd")
 const Hand := preload("hand.gd")
+const Far := preload("far.gd")
 const Share := preload("share.gd")
 const OPEN_TIME := 0.28      # the fold comes apart, then it rolls
 const ROLL_TIME := 1.5
@@ -101,6 +102,10 @@ func _ready() -> void:
 	_handle.add_child(cs)
 	add_child(_handle)
 	add_child(Hand.Held.new())
+	var f := Far.new()
+	f.name = "Far"
+	f.carpet = self
+	add_child(f)
 	_draw()
 
 func net_spawned(_d: Dictionary) -> void:
@@ -273,6 +278,8 @@ func _be_a_roll() -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	sleeping = false
+	_t = 0.0
+	_draw()                  # or the roll stays drawn at the far end, where it stopped rolling
 	if _to_hands:
 		_to_hands = false
 		if is_instance_valid(_for) and (_for as Node3D).global_position.distance_to(global_position) < 6.0:
