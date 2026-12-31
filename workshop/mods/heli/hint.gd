@@ -72,8 +72,8 @@ func _process(dt: float) -> void:
 		_mend = 0.0
 		if float(heli.get("fuel")) < 0.03:
 			say = tr("The tank is empty.")
-		elif heli.get("brake") == true and heli.get("asks") == true:
-			say = tr("The brake is on. Click the red lever over your head to let it go.")
+		elif heli.get("brake") == true and (heli.get("asks") == true or not landed):
+			say = tr("The rotor brake is on! Click the red lever over your head to let it go.")
 		elif heli.get("starting") == true and float(heli.get("collective")) > 0.1:
 			say = tr("The rotor is getting up to speed") + "  %d%%" % roundi(float(heli.get("rotor")) * 100.0)
 	if _t > 0.0:
