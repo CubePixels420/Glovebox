@@ -91,6 +91,7 @@
 - New: steering wheels with pedals, made for the Logitech G920. The car's wheel follows yours exactly, the pedals count by how far they're down, and the clutch pedal is the clutch. Plug it in, press Set up a steering wheel on the Tools tab once, and drive. How far you have to turn it is in the settings. Steering wheel 1.0, Glovebox 1.8.45.
 - Steering wheels push back when the game is started from Glovebox 1.9.2 or newer: the wheel pulls straight, more the faster you go, gets light when the front slides, shakes on sand and gravel, knocks on bumps and crashes, and stops at the end. How hard is in the settings. Steering wheel 1.1, Glovebox 1.8.46.
 - Old plane: the scoop under the nose is gone, the radiator sits behind the two openings in the nose. It rolls and turns about half as fast and the controls take a moment, and there's a slider in the settings for that. Holding Ctrl on the ground shuts the throttle at once and brakes, about 100 meters from 100 km/h, without tipping onto its nose. Old plane 1.1, Glovebox 1.8.47.
+- Old plane: things don't sink into it anymore. What you bump into now follows the real shape of the body, the roof corners, the belly, the windshield and the tail too.
 
 ## 1.8, December 29, 2026
 

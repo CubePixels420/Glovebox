@@ -347,19 +347,20 @@ part	people
 file	people	fall.gd	d949ed0ae3c8226e2970af293a00d0e4619fa72feb0c39b72dd4ee62c5296999	4458
 file	people	mod.gd	d92179f91805bca9e3f211642bb30d76c132400988b9aba37a885d16f03736b7	467
 file	people	mod.txt	316a6afd6b87b05b559aeb66d398d928eec7af4a2b9cb4be9ced15ec125d1610	215
-mod	plane	1.1	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
+mod	plane	1.2	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
 part	plane
 file	plane	body.gd	d398d3ed6ceb6a63ee767276dc552d45b5f352f39fdfdbb8284eec143eae6862	5296
 file	plane	cabin.gd	087dbdc083044b900d877d25037762057d2bc11631b8fbae2be1aa57310347a1	6428
 file	plane	flight.gd	7781cd14f47e0e7730a92215474f08a6603fce69491b5ff76f78ed0d8956c115	13246
 file	plane	gauges.png	14d5289446df7ac2833ed4e965a7f5b3cf461c41b29e146e6304228b509c687b	132220
 file	plane	hint.gd	66bb59a55da96f9d2e9e92fa6179e7cd0eb43b4aa60ea9d06f39b8eb6129fe2d	3843
+file	plane	hull.gd	0efa34fefe165a1ac22cd47534a6ced413a9b5fba9ab38f4ecabfd7d5f468d7a	3432
 file	plane	idle.ogg	5c9194952aad1e3cca8cc6416657edb3cd90e5d51c8d4dabf87d961148c736bf	44091
 file	plane	lights.gd	ab27fa796f75b4ea5215a7b212a5b495d92aea219946c6b67be24e454f8f30ba	992
 file	plane	mod.gd	849dea28db6e91141fda4ec396995c9198c40d435c912a1b7dc3e72467eec75a	1317
-file	plane	mod.txt	08cafca350cbff7944ef7b25c047084d8d5fbd0ac308a948a2bc6678f611deba	259
+file	plane	mod.txt	2c987503fc9568371f60366a7c952755d5af692714cfbe55adc0a2ee4fd07d7e	259
 file	plane	model.gd	2206049ca58e8bd3ecffd2a69e0ce837ac67376e84c54375778af6d23709babe	5972
-file	plane	plane.gd	49934dfcfb4f1934f865d9778a6f24a97975e19d922cd95283f63475ba5e73d0	26958
+file	plane	plane.gd	f6a67bb016a5fa1a855edf49585902431a0fe5045eb2922bd4028125f72bbf25	26745
 file	plane	plane.glb	a8dc5cfb68f5e67751d0b56c5a0413afa6ad247d2609d50245817154deee538e	1324296
 file	plane	plane.png	4b272c44394cef9e76075a26175a2b40511df34f14651a6ae65455349511cf23	23596
 file	plane	prop.gd	6502eb3927a7cab366d55562f09c13072d8ac560051c58c3b14b3fc49a15e742	3590
@@ -642,6 +643,7 @@ change	1.9.2, December 31, 2026	New: the old plane, a worn-out two-seater with a
 change	1.9.2, December 31, 2026	New: steering wheels with pedals, made for the Logitech G920. The car's wheel follows yours exactly, the pedals count by how far they're down, and the clutch pedal is the clutch. Plug it in, press Set up a steering wheel on the Tools tab once, and drive. How far you have to turn it is in the settings. Steering wheel 1.0, Glovebox 1.8.45.
 change	1.9.2, December 31, 2026	Steering wheels push back when the game is started from Glovebox 1.9.2 or newer: the wheel pulls straight, more the faster you go, gets light when the front slides, shakes on sand and gravel, knocks on bumps and crashes, and stops at the end. How hard is in the settings. Steering wheel 1.1, Glovebox 1.8.46.
 change	1.9.2, December 31, 2026	Old plane: the scoop under the nose is gone, the radiator sits behind the two openings in the nose. It rolls and turns about half as fast and the controls take a moment, and there's a slider in the settings for that. Holding Ctrl on the ground shuts the throttle at once and brakes, about 100 meters from 100 km/h, without tipping onto its nose. Old plane 1.1, Glovebox 1.8.47.
+change	1.9.2, December 31, 2026	Old plane: things don't sink into it anymore. What you bump into now follows the real shape of the body, the roof corners, the belly, the windshield and the tail too.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
