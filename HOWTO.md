@@ -45,7 +45,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 - Over your head are switches for the cabin light, the searchlight and the **gyro**. With the gyro off it stays tilted the way you leave it, and the left and right arrow keys roll it. You can do flips like that, and you can crash like that.
 - The **red lever** over your head stops the rotor. In the air that means you fall. Click it again to let go.
 - There's a **parachute** under every seat.
-- The **engine** is on the roof behind the rotor. Stand beside the helicopter, look at it and press **F** to take it out. It fits any car. A car's engine fits in the helicopter too, but it climbs a lot worse.
+- The **engine** is under the metal cover behind the rotor. Stand on the left side, hold the flap with the left mouse button and pull it up. Then look at the engine and press **F** to take it out. It fits any car. A car's engine fits in the helicopter too, but it climbs a lot worse. The oil cap is on the engine.
 - The **radiator** is on the roof in front of the rotor. Keep water in it, or the engine quits after about two minutes.
 - The fuel cap is the red one on the right side behind the doors. Look at it and press **E**. It burns petrol, diesel or a mix.
 - If the rotor breaks or it falls over, land, sit down as the pilot and hold **Space** to mend it.
@@ -223,7 +223,7 @@ Click a thing, then click where it goes. Hold the **middle mouse button** and mo
 
 <img src="workshop/mods/tow-rope/rope.png" width="72" align="right" alt="">
 
-Hold it, look at the front of a car and click, then at the hitch of the other car and click. Drive. Look at a hook and press **F** to take it off.
+Hold it, look at the front of a car and click, then at the hitch of the other car and click. Drive. A helicopter can lift a car with it, up to about three tons. Look at a hook and press **F** to take it off.
 
 ### Window hammer
 
