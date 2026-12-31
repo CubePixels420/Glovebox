@@ -1,5 +1,5 @@
 name=Underglow
-version=1.1
+version=1.2
 author=CubePixels420
 about=Neon tubes under the car and rock lights in the wheel arches, with a remote for the color. 24 colors and white, and they can stay on, breathe, flash or run through the rainbow. Fits everything with wheels.
 part=yes

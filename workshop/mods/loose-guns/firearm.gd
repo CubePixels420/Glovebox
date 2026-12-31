@@ -259,6 +259,8 @@ func _shielded(mine: Node3D, b: RigidBody3D, seen_from: Vector3, seen_dir: Vecto
 			at = from + dir * float(s.t)
 			t = s.t
 			w.solid = true
+			if car.has_method("shot_at"):
+				car.call("shot_at", at, dir)
 			var locks := get_node_or_null(^"/root/Glovebox/locks")
 			if locks and locks.has_method("shot"):
 				locks.call("shot", car, from, dir, at)
@@ -311,6 +313,8 @@ func _at_cars(mine: Node3D, b: RigidBody3D, seen_from: Vector3, seen_dir: Vector
 		var tire: Variant = s.wheel
 		var glass := get_tree().current_scene.get_node_or_null(^"Glass")
 		# The locks mod wants to know: a bullet close by a lock breaks it.
+		if man == null and tire == null and s.t < INF and car.has_method("shot_at"):
+			car.call("shot_at", from + dir * float(s.t), dir)
 		if man == null and tire == null and (s.t < INF or not s.panes.is_empty()):
 			var locks := get_node_or_null(^"/root/Glovebox/locks")
 			if locks and locks.has_method("shot"):

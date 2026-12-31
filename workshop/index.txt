@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.34
+core	1.8.35
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
@@ -9,10 +9,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	d1bb4d166e02d84beeab1aaec26120c205db0400392282c5d4f1e88230cf8dfd	5989
-corefile	core	glovebox/loader.gd	2c7ad25ea1cfc477edcd9927efb2edde26607e9d2fccb334a9485c89267213bd	8976
+corefile	core	glovebox/loader.gd	adce878dc3b13ed7cd6fce869fee43490ea77b4e126c85a443407c4d7c67383c	8976
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	702b8b930d5de9779df804a2650e532f8195077c05ac5f59c937ee9f1af663f8	105070
+corefile	core	glovebox/ru.txt	7019f47dd3a870144fd76bc33c5b72f52a0ae6ef6b38107e2a7c359ee0bfbbcb	105730
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -92,16 +92,16 @@ part	doors
 file	doors	mod.gd	6cb5626e4b0d3182f04bbdd58e046616f213acaeaeade0820a00571b8e719dee	5171
 file	doors	mod.txt	3bb35e52dbd441a5f227e09e4442bd484009bfacc85380566538be338a5ba0bd	212
 file	doors	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
-mod	driver-bot	1.8	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, keeps clear of other cars and overtakes the slow ones, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed, a button to turn around and a small green one that says whether he stops at buildings. On a motorbike the panel is on the tail. He flies a helicopter too: always flat out along the road, and then the dial is how high he flies.
+mod	driver-bot	1.9	Driver bot	CubePixels420	A robot that drives for you. Spawn it, put it in an empty driver seat and get in. He finds his way out of the yard and down the dirt track, follows the road, keeps clear of other cars and overtakes the slow ones, stops at every building for a minute, and only drives while someone is in the vehicle. The panel on his right shoulder has a red button to stop him, a dial for his speed, a button to turn around and a small green one that says whether he stops at buildings. On a motorbike the panel is on the tail. He flies a helicopter too: always flat out along the road, and then the dial is how high he flies.
 file	driver-bot	bot.glb	3baf7410ae479dc1764a00d6f27022ea9ffb229140ecab44f0f0592e78b5eae2	274712
 file	driver-bot	bot.png	451fb1dcc7bfa2855ca786e0879fdbf3073507df40011a92c118e6ef75ea9887	38946
-file	driver-bot	box.gd	2fd1a955f55832988dfa276a8b454fc8b70f40cc702405f3ec481c25df7d5fa2	7695
+file	driver-bot	box.gd	6143d43b1e10a643e65ae2e5e34d12a83d00c1e18237a16c49a95a72c0e83948	7651
 file	driver-bot	mod.gd	af14ad629871c859493aa38750f976dc9ade9b8a93496fc9c8ef9160b28717ee	1518
-file	driver-bot	mod.txt	06999790a07079164060f77a73cb5f5ff1220a50c0b3557f29b05177e6039e60	666
-file	driver-bot	pilot.gd	1a6c4cdcb6c5b769c9736d395911c5cc5650a24437f3a6da39bb0fcc705d6fed	33876
+file	driver-bot	mod.txt	480f4313ba5931efbd313d565bbb558d41185ba004e92241cf49914ee721987c	666
+file	driver-bot	pilot.gd	1527c413006c95338ce9de55e1a7a832e4dfcf511cdecf8eb6faef49538bb46d	35283
 file	driver-bot	rig.gd	ecad7086421e7b6c672dc7a60d0fe910dfb4290b70d67a72b501249820117c72	12915
 file	driver-bot	seat.gd	9540e5ba4b50f76e15bfd0ed9ce40b983c8d3ea0744ed82b565f05f9530ccabd	2820
-file	driver-bot	wings.gd	013b9d0f4ab5d10f8bb99c9ed5b282301724a5225a1b3bc5c24fa4adadc9bb8e	15888
+file	driver-bot	wings.gd	0db77ce8d77b8c33cedc006a57404aa00284a997136a4af504bd5e6d973b5a2b	17020
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
 mod	explosives	1.8	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part	explosives
@@ -222,30 +222,31 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.2	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.3	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
 file	heli	body.gd	d86dc0c37e768ca7fe7a4c5a1c8d2fdbc1c40d49bd040a05e42d92e3fab2698d	4633
 file	heli	burn.gd	df9fff057046620bdc1d76697f1daed7a8aa2a26621bd3054d7bbe545bca5259	7072
-file	heli	cabin.glb	3e7f1d1c08b4cbe7b6ca502110e4eea87a52cc2e5821925e09cb80eec4ec07d1	582688
+file	heli	cabin.glb	fec3e3b949855d8a6a1ad6cca416c847ca992079239fca5f8cf713fb3d80b0c8	695400
 file	heli	cabin.ogg	4376a580dc79af470a7f214c5c903676836708c8719221c0f8b6a0b50a0b1740	62269
-file	heli	flight.gd	8361f1010673e78fb8b69f7d478e5265a84a7ef3212e9e04675aaea76c214d55	12798
+file	heli	flight.gd	4dda08408830a80988c2b027b8fa9747194e38fcde6f789dafa6a6f12d4445a0	13302
 file	heli	fuel.gd	697e4ee01dc7a69877aa27b53105aa08a10dfd794646d5b313d7c4294fa6dc73	2215
 file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5cf764	139522
-file	heli	heli.gd	a70f239e413f7641f8d9fd2ad2cff35a98aa316881aa3ab1ef2a12af7613dee1	20857
-file	heli	heli.glb	f6ebce26aa9c869ceface28ad8acd30b2aa315bb99dd63bfcb8ba82c7eeabf9d	806376
+file	heli	harm.gd	dc3c8aab6241f2c7aec102f1dbb2217dc07356347be73f5fc0bb750d134f7568	2999
+file	heli	heli.gd	3ccf5f134a8a93a43e2081998f042c1825323bd42d8a197969137be2e6d0d8c8	22917
+file	heli	heli.glb	c649ac9d131f166a8a0278490486016c2c4d72f00068783569a870e097b6a993	915544
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
-file	heli	hint.gd	fff4185b953fc03891d014ca57e6d12f6a78b5db238d8b9ace084f59a88b44d3	3003
+file	heli	hint.gd	0e352531910f3e64596e4cc0f084983f04460e5517a34d23bc7abb7518164d21	3324
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
-file	heli	lights.gd	fafbea897dbbbe59d97b5b093bd581ff9356f99db17c85d5df3802ad14c13f49	13033
+file	heli	lights.gd	24d0e68276e6a4e44535f562ec0c06cf41ae9b3ed45622c55eaf01aec65a14f3	14016
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	b6848019a836c79a98b8724cbe9d53cfd1947820f5bb1743a41b54c7a4d6b805	227
-file	heli	model.gd	7f27adccc5068e7ba0aef67b638a704c61b4a807dca0a1c64d2f45587250572f	9635
+file	heli	mod.txt	f022158a9f68f313613b8543f1b0cc221dd4f6b7073338d111bc8a20b58444a6	227
+file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
 file	heli	slap.ogg	52951e19bbaf395eb9c1b4fe50d9ea2b5acba248bb0fc337bfd225dc71fef4b9	69757
-file	heli	slice.gd	f115db83aa86c07a77484baa51053497726c7cee5155f0cad21909bc7f05141f	15175
+file	heli	slice.gd	8597e7e9bbeaeb43c39097fe67638d7e876922cf03450c8cb63d7c49633c9d99	15355
 file	heli	sound.gd	b5868cf68ab366ab0be29af658d2eba6c00fc854450a455ab706e868a83eb120	10031
 file	heli	swish.ogg	af457a7239fdc0380c4eefdbb25e97fc89f0cdc6a9db57d922a7762d1f8d3672	78546
 file	heli	tail.ogg	a0d4bdcc6e8d6110f97e12bee2c18ede20119c366085c935ef15d67cdc9c28ba	77668
@@ -285,15 +286,15 @@ file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a893
 file	locks	locks.gd	bcd665e678fc92d3fdd57d0de6f7eef9c963bf8afe1831ed3a1e551afc542562	17492
 file	locks	mod.gd	d88605a5489183c6a5e173b9fcb3ec0a63909ae1d8e3829acf12f87d98c59c79	1119
 file	locks	mod.txt	f17c8f1b2a179eb7baaaaacc7ac9380c54c7eaefcff73fdb50cbffb010e8c519	357
-mod	loose-guns	1.11	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
+mod	loose-guns	1.12	Loose guns	CubePixels420	Shoot and reload a gun while you just carry it, without pressing Tab first, like in the old versions. It shoots where the gun points, and it kicks. Bullets go through car windows, both ways, and they find the tires.
 part	loose-guns
 file	loose-guns	airgun.gd	d4e9762b1fceff789e3ecc1a5be8d967a2df1035f7877c94f93356a7d8b976fe	1732
 file	loose-guns	ammo_box.jpg	48c1a8efe805c4498df58323c494209d0f49d0c642b3740c8901502d8e03bcbf	96466
 file	loose-guns	bow.gd	55800f9d31e9a8b9c028fdb89c22a8d100510c5803aefbf4e72cf2fcbc3e9525	384
-file	loose-guns	firearm.gd	dbca73f7dd9b0057731011e1f3da6e7968e5bf38ccee2466532bb297cd818b93	23154
+file	loose-guns	firearm.gd	63b4bb729cb3b839c18b8beda1cc89d9b6a7f41a79864ecd714a85861427c876	23352
 file	loose-guns	hold.gd	e47b7246d04575f1a517bcec0fc5d4cba6b48f077af375b900010f42944cddbd	1000
 file	loose-guns	mod.gd	698a97b546234e843686871d91f105f178b52475c1e2a52ee11f62a0f1db3451	4020
-file	loose-guns	mod.txt	03100c8fdaccdd8d92b845fde4474f1ca5e2d1ac25e3625e7e648d308f7172a6	281
+file	loose-guns	mod.txt	54152f2f54e3e1905b593a4e36233786899e4a3492a7516d3bc3c336ac218147	281
 file	loose-guns	shield.gd	545b5f60cb803a618dd0e4919562ddd237e653733afbf95be16bbb6ac8dd0ade	1154
 mod	low-gravity	1.0	Low gravity	CubePixels420	A setting that makes cars and loose things fall slowly. Off until you turn it on. Also a small example for modders.
 file	low-gravity	mod.gd	a727073fef5b60fa300ff30e557d9795b6f3c03e60b24f20afc3357a5b862d6d	655
@@ -387,12 +388,12 @@ mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
 file	scorpion-snack	mod.txt	0ff5e4674dfbca58473f638fb5ff6a6c5b20371d926ccebc2f5de2c4fa7b40bb	141
-mod	speakers	1.1	Car speakers	CubePixels420	Speakers and flat speaker boxes. Put them in a car and its radio plays louder and clearer. They don't need an amplifier. The low bass is still the subwoofer's job.
+mod	speakers	1.2	Car speakers	CubePixels420	Speakers and flat speaker boxes. Put them in a car and its radio plays louder and clearer. They don't need an amplifier. The low bass is still the subwoofer's job.
 part	speakers
 file	speakers	look.gd	7ba32b4e9023ffddea60a04970e12d39e4c9b8484e32c12af048ab0bc66c38c5	906
 file	speakers	mod.gd	e1c4e15ffe7308e06ade79fd05fe1c861ce619539b615990982838239b99b5c6	7155
-file	speakers	mod.txt	5a2549ef74cc4a0bc321f66921144f2224c86611471abdc0f274a325d4b3d164	230
-file	speakers	put.gd	47128f670f24119c9e69f0db35691a73a4baf897fe536a99419a7a9a24dfa840	4455
+file	speakers	mod.txt	4fd020062584a5480e9da6ab82a25741ad234ed8f6b8792b6cc6afef92ac3b78	230
+file	speakers	put.gd	b9744032a41c332ce70701f324114bbc59aa7af7f919a217399b14aab11fec5c	4797
 file	speakers	speaker-box-empty.png	d811fcd177edc4dfc7cd16a3cdce1048878448f99e49f59cae3367cbd004251b	48808
 file	speakers	speaker-box.png	e6e628d9dd49644546c88f47aff2a165fa1a0c208577fcd1d67e28a8ee489b24	53919
 file	speakers	speaker.png	a8c64e87e5ae33c6c1ba7159c013108cc97fa3be383184183a3b6fa84578f5d6	67561
@@ -409,21 +410,21 @@ file	spoilers	mod.gd	6928a34937bcd11381c0a1776fb81402676e223ccc232ee60281f4be253
 file	spoilers	mod.txt	506aefa2e6076ca573f6d3f3db51bf246088f6c6233aa4d8f1a2713ffb984d17	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.8	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.9	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
-file	subwoofer	attach.gd	a44cb32ed5cb58269f9535a7ba77e92a16b68d34f216f9989663a9e2e1a5e3d9	10350
+file	subwoofer	attach.gd	6b171557b5904b04b0f9a8798b04e9e02b2091097a624353c87fef7f1926beaa	13345
 file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e673d3173a	71068
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
 file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
-file	subwoofer	mod.txt	39cc901fa31f04311d7bff20acdf615ec60f78075ce936a05db9784d3a67e4a0	363
+file	subwoofer	mod.txt	057d0fc8f4739b77990f5b563560cac309d039dd8b6e5ab5cfae20b1232956cb	363
 file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
 file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
 file	subwoofer	shake.gd	0acff0124c11edafb6e72d2d9ed2eb7eefe915b46542414994e4c585e0abe183	4142
-file	subwoofer	sound.gd	ef83ca672a3a113ea27d3f5432fd288b1c8a2a7c0fcf58213b0bbd8ce788e098	18782
+file	subwoofer	sound.gd	4b7078a8b863620bd829552fc7dc7206af4fe657b2bbeacf69d280b909954cbe	19230
 file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d6588366	243240
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
@@ -435,13 +436,13 @@ file	tow-rope	mod.txt	00d9e56a8210a2e8ce0c8518b295d85427fdc669957e19ef97215bde59
 file	tow-rope	rope.gd	1e6ef39eb0ecbdde012f44f20f825ca78a59a4753b1597ab4f91862b07da5076	9731
 file	tow-rope	rope.glb	0a332c3d516e2d139d9aa91ab855060b4df1c3b70665e1c436d2bfe4133a335d	310080
 file	tow-rope	rope.png	3c5787b510adee47a17924c9eb86b1666ca750072d91aecae9a81d2950c1daaa	58616
-mod	underglow	1.1	Underglow	CubePixels420	Neon tubes under the car and rock lights in the wheel arches, with a remote for the color. 24 colors and white, and they can stay on, breathe, flash or run through the rainbow. Fits everything with wheels.
+mod	underglow	1.2	Underglow	CubePixels420	Neon tubes under the car and rock lights in the wheel arches, with a remote for the color. 24 colors and white, and they can stay on, breathe, flash or run through the rainbow. Fits everything with wheels.
 part	underglow
 file	underglow	glow.glb	2b098eb793593ab7b341bce8b4793e9961c8c1882575ac89a3510bb54ffa70d7	190172
 file	underglow	glow.png	964d122fc80012df30b2fb8f33b1890123b21efe3d460fa759f2d03e63df19bc	36608
-file	underglow	kit.gd	c11de32af13ccbfa86420baf7e2e372636fe2b0541274a727f95de2f72cc52e7	9887
+file	underglow	kit.gd	de4c367c0d9c22a0800815a33093ab1576754bb1f5dcaad416bdf4ba1bdb75ea	10337
 file	underglow	mod.gd	9ac8466ae3814865039db01de1ea003cb60e3e26255cffea0a60a3f3d7c6280f	2424
-file	underglow	mod.txt	96659336f8589ad035d250ac41bd7e1a7501eb044e8c534f64f4afdc030b2d23	269
+file	underglow	mod.txt	1880631d81a07d51731c2faae7e72bb7f75b03f29b23357d3410601b34182638	269
 file	underglow	remote.gd	2e7e3c4539b2fcc92562ce4c61e81b222270366154ddde156b31e11b6ef7ab88	6862
 mod	van	1.2	Van with a solid partition	CubePixels420	A second version of the minivan: no windows behind the front seats, and a solid wall between them and the back. It comes off and goes on like the ordinary one.
 part	van
@@ -554,6 +555,12 @@ change	1.9.1, December 30, 2026	Helicopter: the rotor blows up a lot of dust, an
 change	1.9.1, December 30, 2026	Driver bot: he flies the helicopter too, always flat out along the road. His dial is then how high he flies. He also comes back after loading a save, and players who join later see him.
 change	1.9.1, December 30, 2026	Explosives: dying in a helicopter crash no longer says it was a rocket.
 change	1.9.1, December 30, 2026	Helicopter: when you respawn on someone who's sitting in a helicopter, you get a free seat in it instead of landing on the rotor. If it's full, you wake up on the ground next to it.
+change	1.9.1, December 30, 2026	Helicopter: the gaps round the doors are closed, and there's a proper switch panel under the roof.
+change	1.9.1, December 30, 2026	Helicopter: the red lever over your head is a brake now. In the air it stops dead and hovers until you let go of it, on the ground it stops the engine and the rotor.
+change	1.9.1, December 30, 2026	Helicopter: subs, amps and speakers stay wherever you let go of them in it, instead of jumping into the luggage room.
+change	1.9.1, December 30, 2026	Helicopter: its engine and tail can be shot. It smokes first, then it spins and falls. It also spins and falls when the pilot jumps out in the air.
+change	1.9.1, December 30, 2026	Helicopter: people sitting inside no longer lose their heads to the rotor, its music carries about four times as far, and the underglow sits on the skids.
+change	1.9.1, December 30, 2026	Driver bot: in the helicopter he lands at buildings, waits and takes off again. The green button works there too.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

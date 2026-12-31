@@ -103,6 +103,8 @@ func _through(feet: Vector3, tall: float, more := 0.0) -> float:
 	if feet.distance_squared_to(heli.global_position) > 120.0:
 		return -1.0
 	var to := heli.global_transform.orthonormalized().affine_inverse()
+	if heli.call("holds_at", to * (feet + Vector3.UP * 0.35)) or heli.call("holds_at", to * (feet + Vector3.UP * 0.8)):
+		return -1.0                   # in the cabin, under the roof
 	var n := maxi(int(tall / 0.12), 1)
 	var best := -1.0
 	for i in n + 1:

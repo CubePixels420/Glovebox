@@ -152,6 +152,16 @@ func _build() -> void:
 	_tube.emission_enabled = true
 	_tube.roughness = 0.25
 	_puck = _tube.duplicate()
+	# Something without wheels says itself where they go.
+	if car.has_method("glow_places"):
+		var g: Dictionary = car.call("glow_places")
+		for q: AABB in g.bars:
+			var up := Vector3(0, q.size.y * 0.25, 0)
+			_bar(q.get_center() + up, Vector3(q.size.x, q.size.y * 0.5, q.size.z), _case)
+			_bar(q.get_center() - up, Vector3(q.size.x * 0.6, q.size.y * 0.5, q.size.z - 0.03), _tube)
+		for q: Vector3 in g.lamps:
+			_under.append(_lamp(q, 1.6))
+		return
 	var box: AABB = car.get("_body_box")
 	var wheels := []
 	for w: Node in car.get("mounts"):

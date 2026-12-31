@@ -25,6 +25,9 @@ var _can: Node3D
 var _small: Array = []       # [light, dot, glass, colour, does it blink]
 var _switches: Array = []    # [node, how it was, "cabin" or "search"]
 var _glows := {}
+var _lever: Node3D
+var _lever_was := Transform3D()
+var _pull := 0.0
 var _blink := 0.0
 var _far := 0.0
 var _t := 0.0
@@ -44,6 +47,8 @@ class Press extends Node3D:
 	func can_interact(_by: Node) -> bool:
 		return true
 	func get_interact_text() -> String:
+		if what == "brake":
+			return tr("Let the brake go") if lights.heli.get("brake") == true else tr("Brake: stops it completely")
 		return tr("Cabin light") if what == "cabin" else tr("Searchlight")
 	func use_press(_by: Node) -> void:
 		lights.call("press", what)
@@ -61,6 +66,9 @@ func _ready() -> void:
 	_switch("Lamp_Dome", "cabin", up)
 	_switch("Switch_Cabin", "cabin", Vector3.INF)
 	_switch("Switch_Search", "search", Vector3.INF)
+	_switch("Lever_Brake", "brake", Vector3.INF)
+	_lever = _piece("Lever_Brake")
+	_lever_was = _lever.transform if _lever else Transform3D()
 	# The one on top doesn't reach far: without shadows it would shine through the roof.
 	for q: Array in [["Lamp_Left", Color(1.0, 0.06, 0.03), 0.9, 2.2, false], ["Lamp_Right", Color(0.08, 1.0, 0.28), 0.9, 2.2, false], ["Lamp_Tail", Color(1.0, 0.97, 0.88), 0.8, 2.2, false], ["Lamp_Beacon", Color(1.0, 0.10, 0.05), 2.2, 1.6, true]]:
 		var at := _middle(q[0], Vector3.INF)
@@ -200,6 +208,9 @@ func press(what: String) -> void:
 	if what == "cabin":
 		_claim()
 		cabin = not cabin
+	elif what == "brake":
+		_claim()
+		heli.set("brake", heli.get("brake") != true)
 	else:
 		next()
 	_click()
@@ -279,6 +290,13 @@ func _process(dt: float) -> void:
 		for s: Array in _switches:
 			var on := cabin if s[2] == "cabin" else search != OFF
 			(s[0] as Node3D).transform = (s[1] as Transform3D) * Transform3D(Basis(Vector3.RIGHT, 0.45 if on else -0.45), Vector3.ZERO)
+	var pull := move_toward(_pull, 1.0 if heli.get("brake") == true else 0.0, dt * 5.0)
+	if _lever and pull != _pull:
+		_pull = pull
+		_lever.transform = _lever_was * Transform3D(Basis(Vector3.RIGHT, 0.85 * smoothstep(0.0, 1.0, _pull)), Vector3.ZERO)
+		var p := get_node_or_null(^"PressLever_Brake") as Node3D
+		if p:
+			p.position = _middle("Lever_Brake", p.position)
 	_blink = fmod(_blink + dt, 1.2)
 	for q: Array in _small:
 		var on: bool = awake and (_blink < 0.14 or _blink > 0.28 and _blink < 0.36) if q[4] else awake or lamps
@@ -351,19 +369,22 @@ func _follow() -> void:
 # ---------- for the save and for the others ----------
 
 func save_data() -> Dictionary:
-	return { cabin = cabin, search = FIXED if search != OFF else OFF, dir = dir } if cabin or search != OFF else {}
+	var on: bool = heli.get("brake") == true
+	return { cabin = cabin, search = FIXED if search != OFF else OFF, dir = dir, brake = on } if cabin or search != OFF or on else {}
 
 func load_data(d: Dictionary) -> void:
-	_take(d.get("cabin", false), d.get("search", OFF), 0, d.get("dir", dir))
+	_take(d.get("cabin", false), d.get("search", OFF), 0, d.get("dir", dir), d.get("brake", false))
 
 func get_net_state() -> Array:
-	return [cabin, search, who, dir.snapped(Vector2.ONE * 0.005)]
+	return [cabin, search, who, dir.snapped(Vector2.ONE * 0.005), heli.get("brake") == true]
 
 func apply_net_state(state: Array, _age := 0.0) -> void:
-	if state.size() == 4 and Time.get_ticks_msec() >= _until:
-		_take(state[0], state[1], state[2], state[3])
+	if state.size() >= 4 and Time.get_ticks_msec() >= _until:
+		_take(state[0], state[1], state[2], state[3], state[4] if state.size() > 4 else false)
 
-func _take(c: Variant, s: Variant, w: Variant, d: Variant) -> void:
+func _take(c: Variant, s: Variant, w: Variant, d: Variant, b: Variant) -> void:
+	if b is bool:
+		heli.set("brake", b)
 	if c is bool and s is int and w is int and d is Vector2 and (d as Vector2).is_finite():
 		cabin = c
 		search = clampi(s, OFF, FIXED)
