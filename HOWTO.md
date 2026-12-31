@@ -44,6 +44,7 @@ Places to go to with your car: press **Glovebox > Maps**, pick one and press **G
 - **Back to where I was** takes you back with your car.
 - **Slippery roads on the maps** gives you less grip on the asphalt, so any car drifts. Everybody sets that for himself.
 - **Drift track:** 1.2 kilometers with curbs and tire walls, pits, stands and a round pad in the middle. At night the floodlights are on.
+- **City:** 25 blocks with shops, offices and a palm boulevard. The road over the middle street starts at both ends of it. The parking garage with the yellow sign has a ramp inside: keep going around and up. On the roof one piece of the wall is missing, with a yellow ramp in front of it.
 
 ### Helicopter
 
