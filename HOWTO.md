@@ -289,6 +289,8 @@ Hold it, look at the front of a car and click, then at the hitch of the other ca
 
 Hold it, look at a broken window and click. The first tap puts the glass back, the second takes the cracks away. It fixes shot door locks too.
 
+It also knocks out **dents**: look at the bent metal and click a few times until it is straight.
+
 ### Parachute
 
 Look under a seat of the helicopter and press **E** to put it on, or use the button on the Tools tab. When you fall, press **Space**. You go where you look, **W** is faster, **S** is slower. A bullet through it is bad news.
@@ -412,3 +414,5 @@ Pick **Balanced** or **Most FPS** in the settings. **Check my FPS** on the Tools
 Each is a switch or slider on the Glovebox page of the settings.
 
 Something missing or wrong here? Write it in the suggestions box in the settings of the app, or open an issue.
+
+**Dents:** metal bends where you hit something, harder hits bend it deeper, and explosions do it too. Everybody sees them and they are saved with the car. Turn it off with **Dents in a crash** in the settings.
