@@ -209,11 +209,23 @@ func open_panel(body: Control, title: String, from: String) -> void:
 	l.text = title
 	top.add_child(l)
 	body.add_child(top)
+	# A long one, like the saved cars, runs off the page without this.
+	var scroll := ScrollContainer.new()
+	scroll.name = "PanelScroll"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	body.add_child(scroll)
+	var all := VBoxContainer.new()
+	all.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	all.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(all)
 	for p: Dictionary in glovebox.panels:
 		if p.tab == title:
 			var extra: Variant = (p.make as Callable).call()
 			if extra is Control:
-				body.add_child(extra)
+				(extra as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				all.add_child(extra)
 
 func _buttons(to: Control, name_: String, list: Array) -> void:
 	var row := HFlowContainer.new()

@@ -1,0 +1,5 @@
+name=Creatures
+version=1.0
+author=CubePixels420
+about=Turn off the wheelborgs, rabbits, scorpions, ratbugs, wasps, crows and tumbleweeds, each on its own, whenever you like. In a game with others the host's choice counts.
+part=yes
