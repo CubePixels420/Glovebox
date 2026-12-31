@@ -27,7 +27,7 @@ func _ready() -> void:
 		p.take_over_path(DIR + k + ".tscn")
 		_scenes.append(p)
 	for i: Array in [["Speaker box, flat", "spk_box_full", "speaker-box", "Two speakers in a flat box. It makes the car's radio louder and clearer, without an amplifier. Press F at an open trunk and it goes in by itself, or put it anywhere in a car with G: behind the seats, on the rear shelf, against a door.", 0.4],
-			["Car speaker", "spk", "speaker", "Just one speaker. Hold it, look at a flat speaker box with room in it and press F. You can also put it straight onto a door with G.", 0.3],
+			["Car speaker", "spk", "speaker", "Just one speaker. It plays anywhere in a car, stuck on with G or just lying there. Press F at an open trunk to put it in, or look at a flat speaker box with room in it and press F.", 0.3],
 			["Flat speaker box, empty", "spk_box", "speaker-box-empty", "Has room for two car speakers.", 0.15]]:
 		glovebox.add_item(i[0], DIR + i[1] + ".tscn", i[3], "Vehicle parts")
 		glovebox.items[-1]["picture"] = DIR + i[2] + ".png"
@@ -84,7 +84,7 @@ func car_of(b: Node3D) -> Node3D:
 		var v := c as Node3D
 		if v == null or v.global_position.distance_squared_to(b.global_position) > 150.0 or not c.get("_body_box") is AABB:
 			continue
-		if (c.get("_body_box") as AABB).grow(0.1).has_point(v.global_transform.affine_inverse() * b.to_global(Vector3(0, 0.05, 0))):
+		if (c.get("_body_box") as AABB).grow(0.15).has_point(v.global_transform.affine_inverse() * b.to_global(Vector3(0, 0.05, 0))):
 			return v
 	return null
 
@@ -93,8 +93,8 @@ func _count() -> void:
 	_live.clear()
 	for t: Node in get_tree().get_nodes_in_group(GROUP):
 		var box: bool = t.get("kind") == "spk_box"
-		# A loose one only plays when it's screwed on somewhere.
-		if box and int(t.get("loaded")) == 0 or not box and not t.has_meta(&"attached_to") or t.is_queued_for_deletion() or not (t as Node3D).is_visible_in_tree():
+		# Like the subwoofers: wherever it is in the car, stuck on or just lying there.
+		if box and int(t.get("loaded")) == 0 or t.is_queued_for_deletion() or not (t as Node3D).is_visible_in_tree():
 			continue
 		var c := car_of(t as Node3D)
 		if c == null or c.has_method("has_power") and not bool(c.call("has_power")):

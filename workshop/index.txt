@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.20
+core	1.8.21
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
@@ -7,10 +7,10 @@ corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb891118
 corefile	core	glovebox/hold.gd	df4c87c1e2af0e9102e4a7d75d9b822a265696df3ec37bfd45599997b197f4c6	3993
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	57d8c85780926a33669ddc05dc7274e64b97c1f7f5dfd3e2b21f6cfbdcab6737	8913
+corefile	core	glovebox/loader.gd	253ba2e750279e8514b959442e4f29adb29b5018c95de2562ffb83c720c27b17	8913
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	748d6c9d43e4f6fdc3ec3d5ec7ba82add90efb76966a0dc35ed519d6129ef188	84980
+corefile	core	glovebox/ru.txt	d408c0db8a32fc40d05026f44ef9e67421f9c9fc4dd2ccdb90a5f373fe648c47	85515
 corefile	core	glovebox/share.gd	62250df6e377188d2acf60bf4419a4324cba7f1ad8f7d6ea1cb667bbb9d9e355	13303
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -165,18 +165,18 @@ file	hornet-spray	mod.txt	bb11d01b98abb4500dfdde6bbb1701e03830ca8acb7286c1ab6c8c
 mod	hose-mod	1.17	Hose Mod	CubePixels420 with Codex	Tap the pee key to deploy the hose and drain once. Tap again to put it away. Both players need v1.16 or newer to see an empty hose.
 file	hose-mod	mod.gd	ea32949248e62e86459138bc0a403a43246abfe01c840b491b3b932c48a24885	17717
 file	hose-mod	mod.txt	e1ce83aa043f3537fc4e105c71ed4d8f561dbbbba7cc465f256f35f93156e41b	197
-mod	interiors	2.0	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
+mod	interiors	2.1	Interiors	CubePixels420	Gloveboxes open and hold your things, windows roll to any height, and minivan rear seats come out.
 part	interiors
 file	interiors	car.gd	dcddab92eead0f755e8ebbdd7d430d2302b35ae98ccb1f8f6f389ec0144afb4d	1384
 file	interiors	lamp.gd	a68e77eb160f2ca2ee3fc6ef2f5956636d4aeed97a5677f2e78e89bfd3f01da6	5066
 file	interiors	loads.gd	a2136ed0a6476d6f8fead9d2edae583b567d7ca5c610c1b65fbe7cca4b863727	1696
 file	interiors	mod.gd	888b47682d07c0c07a35f86bd5a93bb079048fa0e7f17cac72b3efdf9b4a6e82	2874
-file	interiors	mod.txt	2a46fb11873e35bb06cfa7c4c8cdbd8d11c060e655ff719d5e165e578c96ce51	162
+file	interiors	mod.txt	612cfd26735f15108d13db2ccf5c9f8f9fd6513b456a2403280629e47840f6b4	162
 file	interiors	parts.gd	023277985dccf84279ccce0e46c692c086f0c65862eb88db1810211ae1e282b8	16803
 file	interiors	siphon.gd	28aab195d734beeb963fba2c40c647828659912f5daa4dacec652442533ec55d	1646
 file	interiors	steps.gd	d184e0425514ee7e2acc7114b0fb820f4167bec7c84786c4346e05f51a74bb7e	1452
 file	interiors	store.gd	68263ac3f20a68837ae49478a6838da311f79692a8b5e08b7b71cdd9a46f144d	7433
-file	interiors	truck_radio.gd	c5797f1f47c37d8f28bac23603adc5f290794dade629cd42ad8bf6bbe3fc4e66	1074
+file	interiors	truck_radio.gd	f6d36cfdfd9f5ee4b1c1d6a7aa0222c4e7abf801db0eed09fc8565cb45e30bf8	1415
 file	interiors	winder.gd	05974ba515b84a28a8f4e9a716df2b8fb27784b0ac3b02d2588a650a0f071fc2	3704
 mod	iron-sights	1.3	Iron sights	CubePixels420	Hold the right mouse button with a gun to look down its sights. At the wheel your left hand keeps steering while the right one holds the gun. Each has its own switch.
 part	iron-sights
@@ -282,12 +282,12 @@ mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
 file	scorpion-snack	mod.txt	0ff5e4674dfbca58473f638fb5ff6a6c5b20371d926ccebc2f5de2c4fa7b40bb	141
-mod	speakers	1.0	Car speakers	CubePixels420	Speakers and flat speaker boxes. Put them in a car and its radio plays louder and clearer. They don't need an amplifier. The low bass is still the subwoofer's job.
+mod	speakers	1.1	Car speakers	CubePixels420	Speakers and flat speaker boxes. Put them in a car and its radio plays louder and clearer. They don't need an amplifier. The low bass is still the subwoofer's job.
 part	speakers
 file	speakers	look.gd	7ba32b4e9023ffddea60a04970e12d39e4c9b8484e32c12af048ab0bc66c38c5	906
-file	speakers	mod.gd	71b1501b1014bfa6ff7a60178f84dc509d2f467df07b7f5397f8680d13555d84	7128
-file	speakers	mod.txt	38ae888547f466bae6c599d5cf9f596f817d1bb4432786a9a3addb4dd63095d0	230
-file	speakers	put.gd	ea507ef1f494f2c542ca18363a787595c74aa1e273e718d50ad963ed019a567b	4506
+file	speakers	mod.gd	e1c4e15ffe7308e06ade79fd05fe1c861ce619539b615990982838239b99b5c6	7155
+file	speakers	mod.txt	5a2549ef74cc4a0bc321f66921144f2224c86611471abdc0f274a325d4b3d164	230
+file	speakers	put.gd	47128f670f24119c9e69f0db35691a73a4baf897fe536a99419a7a9a24dfa840	4455
 file	speakers	speaker-box-empty.png	d811fcd177edc4dfc7cd16a3cdce1048878448f99e49f59cae3367cbd004251b	48808
 file	speakers	speaker-box.png	e6e628d9dd49644546c88f47aff2a165fa1a0c208577fcd1d67e28a8ee489b24	53919
 file	speakers	speaker.png	a8c64e87e5ae33c6c1ba7159c013108cc97fa3be383184183a3b6fa84578f5d6	67561
@@ -304,7 +304,7 @@ file	spoilers	mod.gd	6928a34937bcd11381c0a1776fb81402676e223ccc232ee60281f4be253
 file	spoilers	mod.txt	506aefa2e6076ca573f6d3f3db51bf246088f6c6233aa4d8f1a2713ffb984d17	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.3	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.4	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
@@ -312,16 +312,18 @@ file	subwoofer	attach.gd	a44cb32ed5cb58269f9535a7ba77e92a16b68d34f216f9989663a9e
 file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e673d3173a	71068
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
-file	subwoofer	mod.gd	f11445c544807de006b7636c5197e2f40eaf8134d1ca58f4c05891e78a4a9a2c	5688
-file	subwoofer	mod.txt	a887c56f3ff0a5645cd4dcb42ca00d8109537ae1125924c63d8594d20feda690	363
+file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
+file	subwoofer	mod.txt	33e6709ab68dcf0a7e00adab7c4fdefec2bad3e784c367e21da87e5433d17096	363
 file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
-file	subwoofer	radio.gd	e1d16024c4efe95891b17fd35ac82d0ab3d052248f5775caba9f99b8f614ce12	6554
+file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	rattle.ogg	eaede59cef6f4258ada8f153c84bbaab64df9a8a1023f9c98f94e8e24d466469	62694
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
-file	subwoofer	sound.gd	cad236b560b466729f93139e6f46cd5b540573ed31af50fb5e298d2e6cd6e500	17656
+file	subwoofer	shake.gd	c1110b2a52a3483dd21f80bde6ac189ff6c9e4b2c77bc59d83c6a00d842009df	3941
+file	subwoofer	sound.gd	392c50a1df036da5025b41930b2ae7948478ddaf56ab7e6d7bc1003b31ab7372	18216
 file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d6588366	243240
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
+file	subwoofer	view.gd	f7c124138ad2d386ed0275703491537ab3bb730bfed2617ef8ebaec07db1e370	4462
 mod	tow-rope	1.1	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
 file	tow-rope	line.gd	735fd22d3d677a1937e4e1c0cffa88b50562e5cdfeefbf0fe93b68da422505a3	12648
 file	tow-rope	mod.gd	7be580c328c5aa7c9cd0bde3f8bc0ec09e63285f656ba3bd5a0885d8123c3e09	861
@@ -402,6 +404,11 @@ change	1.9.1, December 30, 2026	New: car speakers and flat speaker boxes. Put th
 change	1.9.1, December 30, 2026	Punching 1.2: other players' hands (and yours) no longer stay clenched and twisted after a punch or after holding a gun.
 change	1.9.1, December 30, 2026	Police 1.6: the back is a real police car's now: a steel partition with a net behind the front seats, bars on the rear windows, and a bolt on the outside of the rear doors. Whoever is in the back can't get out until somebody opens it from outside; if nobody is near, hold E for 5 seconds (suggested by maxyman629).
 change	1.9.1, December 30, 2026	Loose guns 1.10, Van 1.2, Explosives 1.6: nothing you or the police shoot gets through a partition, in police cars and in vans.
+change	1.9.1, December 30, 2026	Subwoofer 1.4: turned up, the whole car shakes with the beat now, not just the trunk lid. With three or more subs on full, and right next to any sub, the screen shakes with the beat too (switch it off in the settings).
+change	1.9.1, December 30, 2026	Subwoofer 1.4: less distortion with one sub on full. It still grows with every sub you add.
+change	1.9.1, December 30, 2026	Radio knobs work in the Peel P50 and the Targonca now. Before, you could only take the radio out.
+change	1.9.1, December 30, 2026	Interiors 2.1: a radio you put in the Targonca isn't invisible anymore.
+change	1.9.1, December 30, 2026	Car speakers 1.1: single speakers play anywhere in a car now, also when they just lie there, and F puts one in the trunk.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

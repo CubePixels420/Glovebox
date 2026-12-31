@@ -18,6 +18,50 @@ func _enter_tree() -> void:
 	super()
 	add_to_group(&"glovebox_radio")
 
+func _make_controls() -> void:
+	super()
+	var h := Knobs.new()
+	h.name = "Knobs"
+	h.radio = self
+	add_child(h)
+
+# On some cars the radio's own box covers its knobs, and then all you could do was take it out. When you aim at the radio and look at
+# a knob, it's the knob.
+class Knobs extends Node3D:
+	const WIDE := 0.024
+	var radio: Node
+	var vehicle: Node = null         # what you get
+	func _enter_tree() -> void:
+		add_to_group(&"aim_mesh")
+	func aim_t(from: Vector3, dir: Vector3, _most: float) -> float:
+		vehicle = null
+		var car := radio.get_parent()
+		if car == null or not car.has_method("aim_of") or global_position.distance_squared_to(from) > 16.0 and (car as Node3D).global_position.distance_squared_to(from) > 36.0:
+			return INF
+		var best := WIDE
+		var t := INF
+		for k: Node in radio.get_children():
+			if not k is Node3D or not "what" in k:
+				continue
+			var to := (k as Node3D).global_position - from
+			var along := to.dot(dir)
+			var off := (to - dir * along).length()
+			if along > 0.05 and along < 2.4 and off < best:
+				best = off
+				t = along
+				vehicle = k
+		if vehicle == null:
+			return INF
+		for p: Node in get_tree().get_nodes_in_group(&"player"):
+			if p.get("remote") == true or not p is Node3D:
+				continue
+			var a: Dictionary = car.call("aim_of", p)
+			var all: Variant = car.get("mounts")
+			if a.get("kind", "") == "part" and all is Array and int(a.index) < all.size() and is_same(all[int(a.index)], radio.get("mount")):
+				return t
+		vehicle = null
+		return INF
+
 func _music() -> Node:
 	return get_node_or_null(^"/root/Glovebox/subwoofer/Music")
 

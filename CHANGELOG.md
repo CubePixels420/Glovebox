@@ -21,6 +21,11 @@
 - Punching 1.2: other players' hands (and yours) no longer stay clenched and twisted after a punch or after holding a gun.
 - Police 1.6: the back is a real police car's now: a steel partition with a net behind the front seats, bars on the rear windows, and a bolt on the outside of the rear doors. Whoever is in the back can't get out until somebody opens it from outside; if nobody is near, hold E for 5 seconds (suggested by maxyman629).
 - Loose guns 1.10, Van 1.2, Explosives 1.6: nothing you or the police shoot gets through a partition, in police cars and in vans.
+- Subwoofer 1.4: turned up, the whole car shakes with the beat now, not just the trunk lid. With three or more subs on full, and right next to any sub, the screen shakes with the beat too (switch it off in the settings).
+- Subwoofer 1.4: less distortion with one sub on full. It still grows with every sub you add.
+- Radio knobs work in the Peel P50 and the Targonca now. Before, you could only take the radio out.
+- Interiors 2.1: a radio you put in the Targonca isn't invisible anymore.
+- Car speakers 1.1: single speakers play anywhere in a car now, also when they just lie there, and F puts one in the trunk.
 
 ## 1.8, December 29, 2026
 

@@ -756,7 +756,7 @@ Speakers and flat speaker boxes. Put them in a car and its radio plays louder an
 Speaker box, flat	Плоский короб с динамиками
 Two speakers in a flat box. It makes the car's radio louder and clearer, without an amplifier. Press F at an open trunk and it goes in by itself, or put it anywhere in a car with G: behind the seats, on the rear shelf, against a door.	Два динамика в плоском коробе. Магнитола играет громче и чище, усилитель не нужен. Нажмите F у открытого багажника, и он встанет сам, или поставьте куда угодно в машине клавишей G: за сиденья, на заднюю полку, к двери.
 Car speaker	Автомобильный динамик
-Just one speaker. Hold it, look at a flat speaker box with room in it and press F. You can also put it straight onto a door with G.	Один динамик. Держите его, посмотрите на плоский короб со свободным местом и нажмите F. Можно и сразу на дверь клавишей G.
+Just one speaker. It plays anywhere in a car, stuck on with G or just lying there. Press F at an open trunk to put it in, or look at a flat speaker box with room in it and press F.	Один динамик. Играет в любом месте машины: и закреплённый клавишей G, и просто лежащий. Нажмите F у открытого багажника, чтобы положить его туда, или посмотрите на плоский короб со свободным местом и нажмите F.
 Flat speaker box, empty	Плоский короб, пустой
 Has room for two car speakers.	В него помещаются два динамика.
 Pick up: car speaker	Взять: динамик
@@ -769,3 +769,5 @@ Locked. The back windows don't go down	Заперто. Задние окна н�
 Lock the rear doors for the inside	Запереть задние двери изнутри
 Unlock the rear doors for the inside	Отпереть задние двери изнутри
 Nobody is here to let you out. Hold {interact} for 5 seconds to get out.	Здесь некому вас выпустить. Удерживайте {interact} 5 секунд, чтобы выйти.
+Bass shakes the screen	Басы трясут экран
+With three or more subwoofers on full, and right next to one. Off: only the car shakes.	С тремя и более сабвуферами на полной громкости и рядом с любым из них. Выкл: трясётся только машина.
