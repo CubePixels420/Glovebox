@@ -163,6 +163,8 @@ A minivan with no windows behind the front seats and a wall in between. Look at 
 
 ### VR
 
+**The game has hands of its own in VR since December 31, 2026, so with a headset you play with those.** Glovebox's hands stay out of the way, or every button would do two things. What's below about buttons and hands is how Glovebox's own ones work: in *Try VR without a headset*, and on versions of the game that don't have hands yet.
+
 1. Start your headset's software (SteamVR, or the Meta app with the headset linked to the PC).
 2. Press **Turn VR on or off** on the Tools tab, then start the game again. It's the same as the game's own setting **Video > XR > VR headset**.
 3. Sit or stand the way you want to play and press **Home** on the keyboard, or **Center the view** on the board (below).
