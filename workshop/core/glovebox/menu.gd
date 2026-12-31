@@ -357,6 +357,8 @@ func spawn(it: Dictionary) -> Node3D:
 func make(what: Variant) -> Node3D:
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
 	var path: String = what.resource_path if what is PackedScene else str(what.scene.resource_path if what.scene is PackedScene else what.scene) if what is Dictionary else ""
+	if not bool(rights.call("room_for", multiplayer.get_unique_id(), path, true)):
+		return null
 	if _host() or path == "":
 		return tools.call("spawn_thing", what)
 	var data: Dictionary = (what.get("data", {}) as Dictionary).duplicate(true) if what is Dictionary else {}
@@ -378,7 +380,7 @@ func make(what: Variant) -> Node3D:
 @rpc("any_peer", "call_remote", "reliable")
 func _ask(path: String, at: Vector3, origin: Vector3i, turn: Quaternion, data: Dictionary) -> void:
 	var peer := multiplayer.get_remote_sender_id()
-	if not _online() or not _host() or not bool(rights.call("lets", peer, "spawn")) or not path.begins_with("res://") or not ResourceLoader.exists(path) or not load(path) is PackedScene or not at.is_finite() or not turn.is_normalized():
+	if not _online() or not _host() or not bool(rights.call("lets", peer, "spawn")) or not path.begins_with("res://") or not ResourceLoader.exists(path) or not load(path) is PackedScene or not at.is_finite() or not turn.is_normalized() or not bool(rights.call("room_for", peer, path, true)):
 		return
 	var net := _net()
 	var hosts: Variant = net.get("_host_owned")

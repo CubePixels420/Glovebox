@@ -820,3 +820,5 @@ Look at the ground to roll it out.	Посмотрите на землю, что�
 There's no room to roll it out here.	Здесь нет места, чтобы раскатать.
 {interact} or a click sets it up where you look.	{interact} или клик: разложить там, куда смотрите.
 {interact} or a click rolls the carpet out where you look.	{interact} или клик: раскатать ковёр туда, куда смотрите.
+Slow down, that's too many at once.	Помедленнее, это слишком много сразу.
+%s is spawning too fast. The rest is ignored.	%s создаёт вещи слишком быстро. Остальное пропускается.
