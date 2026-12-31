@@ -952,3 +952,16 @@ The propeller is broken! Glide down.	Винт сломан! Планируйте
 Too slow! Nose down and more throttle.	Слишком медленно! Нос вниз и прибавьте газ.
 Throttle	Газ
 {vehicle_handbrake} more throttle   {crouch} less, and brakes   {vehicle_throttle} nose down   {vehicle_brake} nose up   {vehicle_steer_left} {vehicle_steer_right} roll   {heli_roll_left} {heli_roll_right} rudder	{vehicle_handbrake} больше газа   {crouch} меньше и тормоз   {vehicle_throttle} нос вниз   {vehicle_brake} нос вверх   {vehicle_steer_left} {vehicle_steer_right} крен   {heli_roll_left} {heli_roll_right} руль направления
+Steering wheel	Руль
+For a Logitech G920 and other steering wheels with pedals. Plug it in before you start the game. If something is mixed up, use Set up a steering wheel on the Tools tab.	Для Logitech G920 и других рулей с педалями. Подключите руль до запуска игры. Если что-то перепутано, нажмите «Настроить руль» на вкладке инструментов.
+Steering wheel: how far to turn it	Руль: насколько его поворачивать
+In degrees, from all the way left to all the way right. A lower number turns the car more with less turning.	В градусах, от крайнего левого положения до крайнего правого. Чем меньше число, тем сильнее поворачивает машина.
+Set up a steering wheel	Настроить руль
+Takes a minute: turn the wheel left and right and press each pedal once, and it knows which is which.	Займёт минуту: поверните руль влево и вправо и нажмите каждую педаль по разу.
+Turn the wheel all the way to the left and hold it there.	Поверните руль до упора влево и держите.
+Now all the way to the right and hold it there.	Теперь до упора вправо и держите.
+Press the gas pedal all the way down, then let it go.	Нажмите педаль газа до упора и отпустите.
+Press the brake pedal all the way down, then let it go.	Нажмите педаль тормоза до упора и отпустите.
+Press the clutch all the way down, then let it go. No clutch? Press Space.	Нажмите сцепление до упора и отпустите. Нет сцепления? Нажмите пробел.
+Esc: stop	Esc: прервать
+Done. Your steering wheel is set up.	Готово. Руль настроен.
