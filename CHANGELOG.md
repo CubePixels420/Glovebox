@@ -114,6 +114,7 @@
 - Maps: fixed cars that could stay stuck in the air after traveling to a map.
 - **Fixed the crash when you open Glovebox** after The Long Drive's update of December 31. If the game's spawn list changes again, Glovebox shows its own list instead of crashing. (reported by Dreizehh)
 - The spawn list has the game's new things too: Recent, and color and condition for its own cars and parts.
+- The pictures in the spawn list come back by themselves after a crash.
 
 ## 1.8, December 29, 2026
 

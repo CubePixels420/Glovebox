@@ -74,16 +74,19 @@ func _players_changed() -> void:
 # ---------- the page ----------
 
 # If the game goes down while this page opens, the next start opens it without pictures. A file says that it's opening, and it's gone
-# once the page has been up for a while.
+# once the page has been up for a while. Then the pictures come back too. A file from an older Glovebox doesn't count.
 static var _fell := -1
 var _marks := 0
 
 func _opening() -> String:
 	return str(glovebox.home).path_join("opening.txt")
 
+func _version() -> String:
+	return str((glovebox.get_script() as GDScript).get_script_constant_map().get("VERSION", ""))
+
 func plain() -> bool:
 	if _fell < 0:
-		_fell = 1 if FileAccess.file_exists(_opening()) else 0
+		_fell = 1 if FileAccess.file_exists(_opening()) and FileAccess.get_file_as_string(_opening()).ends_with(" " + _version()) else 0
 		if _fell == 1:
 			glovebox.say("The game stopped while this menu was opening last time: %s. So it opens without pictures now." % FileAccess.get_file_as_string(_opening()).strip_edges())
 	return _fell == 1
@@ -94,13 +97,17 @@ func _mark(what: String) -> void:
 	var f := FileAccess.open(_opening(), FileAccess.WRITE)
 	if f == null:
 		return
-	f.store_string(what)
+	f.store_string(what + " " + _version())
 	f.close()
 	_marks += 1
 	var n := _marks
 	await get_tree().create_timer(4.0, true, false, true).timeout
 	if n == _marks:
 		DirAccess.remove_absolute(_opening())
+		if _fell == 1:
+			_fell = 0
+			_ahead()
+			_redraw()
 
 func page() -> Control:
 	plain()
