@@ -25,7 +25,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 
 **Tools and things:** [Welding torch](#welding-torch), [Tow rope](#tow-rope), [Window hammer](#window-hammer), [Parachute](#parachute), [Carpets, chairs and tables](#carpets-chairs-and-tables), [Gas bladder](#gas-bladder), [Distance traveled](#distance-traveled), [Infinite pee](#infinite-pee), [Hose Mod](#hose-mod), [Hornet spray and scorpion snack](#hornet-spray-and-scorpion-snack)
 
-**Weapons and people:** [Guns](#guns), [Hand grenade](#hand-grenade), [Rocket launcher](#rocket-launcher), [Handcuffs](#handcuffs), [Police](#police), [Farmers on the road](#farmers-on-the-road)
+**Weapons and people:** [Guns](#guns), [Hand grenade](#hand-grenade), [Rocket launcher](#rocket-launcher), [Handcuffs](#handcuffs), [Police](#police), [Police lights, siren and paint](#police-lights-siren-and-paint), [Farmers on the road](#farmers-on-the-road)
 
 **Doors and the inside of cars:** [Hand doors](#hand-doors), [Door locks](#door-locks), [Interiors, mirrors and visors](#interiors-mirrors-and-visors)
 
@@ -347,7 +347,25 @@ Hold them, stand close to somebody and click. **E** takes him along and lets him
 
 <img src="workshop/mods/police/car.png" width="72" align="right" alt="">
 
-They leave you alone until you shoot somebody. Then they chase you for five minutes. In a police car, **H** is the lights and siren. How many there are and how long they chase you is in the settings.
+They leave you alone until you shoot somebody. Then they chase you for five minutes. How many there are and how long they chase you is in the settings.
+
+### Police lights, siren and paint
+
+<img src="workshop/mods/police/bar-classic.png" width="72" align="right" alt="">
+
+Three kinds: an old light bar with turning mirrors, a flat one with LEDs, and a small lamp with a magnet. They fit the roof of any car, bus or truck.
+
+1. Choose the colors with the settings icon in the spawn menu.
+2. Hold it, look at the roof and press **F**. Press **F** again to take it off.
+
+| Key | |
+|---|---|
+| **H** | lights and siren on and off |
+| hold **H** | air horn |
+| **J** | only the lights |
+| **,** (comma) | the next siren: long, fast or two tones |
+
+**Police paint** on the Tools tab paints whatever you look at, also buses, the RV, the Peel, the helicopter and the plane: black and white, or white with a blue band.
 
 ### Farmers on the road
 
