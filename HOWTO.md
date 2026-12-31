@@ -15,7 +15,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 ## Contents
 
 
-**Cars and other vehicles:** [Helicopter](#helicopter), [RV](#rv), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
+**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
 
 **Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
 
@@ -50,6 +50,23 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 - The fuel cap is the red one on the right side behind the doors. Look at it and press **E**. It burns petrol, diesel or a mix.
 - If the rotor breaks or it falls over, land, sit down as the pilot and hold **Space** to mend it.
 - Stay away from the blades.
+
+### Old plane
+
+<img src="workshop/mods/plane/plane.png" width="72" align="right" alt="">
+
+1. Sit on the left. Hold **Space**: the engine starts, and holding it on gives more throttle. The throttle stays where you leave it. **Ctrl** takes it back.
+2. Roll straight ahead, **A** and **D** steer on the ground. At about 100 km/h pull **S** a little and it takes off. It needs about 100 meters.
+3. In the air **W** is nose down, **S** is nose up, **A** and **D** roll it. The left and right arrow keys are the rudder.
+4. To land, take the throttle back, come down slowly, and pull **S** a little just before the ground so it lands on all three wheels. On the ground **Ctrl** brakes.
+
+- Nothing limits you: you can fly loops and rolls. When it gets too slow, the wings let go and it falls. Push **W** and give it throttle.
+- The big switch on the red plate in the dash is the **gyro**. With it on, **A** and **D** turn the plane, it levels out when you let go, it can't roll over, and it comes down softly near the ground. Good for learning.
+- The switch beside it is the cabin light. **L** is the landing light.
+- The **engine**, a car's V8, is under the cover on the left side of the nose. Hold the cover and pull it up. Any car engine fits, and so does the jet, which makes it a lot faster. A moped's engine won't get it off the ground.
+- The **radiator** is in the scoop under the nose, the **battery** on the floor between the seats, and the red **fuel cap** behind the left door.
+- If the propeller breaks or it ends up on its roof, sit in it and hold **Space** to mend it. Stay out of the propeller.
+- You find old planes at the [airfields](#airfields), or in the spawn menu.
 
 ### RV
 
@@ -313,7 +330,7 @@ Gloveboxes open: hold a thing, look into the open glovebox and put it in. Hold t
 
 ### Airfields
 
-Very rarely there's an old airfield beside the road: a rusty hangar, a dirt strip and a helicopter pad. Sometimes a helicopter stands there, mostly with something missing, and once in a while it's complete. **Where's the nearest airfield?** on the Tools tab tells you how far it is. How often they turn up is in the settings.
+Very rarely there's an old airfield beside the road: a rusty hangar, a dirt strip and a helicopter pad. Sometimes a helicopter or an [old plane](#old-plane) stands there, mostly with something missing, and once in a while one is complete. **Where's the nearest airfield?** on the Tools tab tells you how far it is. How often they turn up is in the settings.
 
 ### World
 
