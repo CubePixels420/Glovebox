@@ -7,6 +7,8 @@ const REPO := "CubePixels420/Glovebox"
 const SETTING := "get_mods"
 const KINDS := ["gd", "txt", "cfg", "md", "glb", "png", "jpg", "ogg", "wav", "json"]
 const MOST := 60 * 1024 * 1024
+const PACK := "CubePixels420-Glovebox"
+const TLD := "tld:"
 const LEFT_OUT := ["hose-mod"]     # not in the packed one, because the TLD Workshop doesn't take it
 const PATIENCE := 15.0       # seconds in the world before somebody counts as not having Glovebox
 const TAG := "[G] "          # in front of the name of everybody who has it, for everyone to see
@@ -22,6 +24,7 @@ var _busy := false
 var has := {}                # players who have Glovebox
 var without := {}            # and players who turned out not to
 var _policy := 0
+var _name_others := true
 var _ask: CanvasLayer
 var _note: Label
 
@@ -30,6 +33,10 @@ func _ready() -> void:
 	glovebox.add_choice("without", "People without Glovebox", "They can play along, but they don't see the mods. Tell them: they get a chat message with the link. Keep them out: they get a pop-up with the link instead. Hold them at the start: they sit in a parked car until they come back with Glovebox.", ["Tell them", "Say nothing", "Keep them out", "Hold them at the start"], 0, func(i: int) -> void:
 		_policy = i
 		_hold_them.call_deferred())
+	glovebox.add_switch("name_others", "Say which mods I'm missing", "When you join a game, Glovebox names the mods from TLD Workshop that the host has and you don't. It doesn't download them.", true, func(on: bool) -> void: _name_others = on)
+	glovebox.add_tool("Copy the list of my mods", func() -> void:
+		DisplayServer.clipboard_set(as_text())
+		_toast("Copied. Paste it in a chat for everybody who wants to join."), "What somebody needs to play with you: Glovebox and your mods from TLD Workshop, with their versions.")
 	var net := _net()
 	if net == null:
 		return
@@ -65,6 +72,38 @@ func mine() -> Dictionary:
 			out[str(m.name)] = [str(t.get("name", m.name)), str(t.get("version", "")), t.get("part", "") != "yes"]
 	return out
 
+# The other mods the TLD mod loader has started here, by other people: { "tld:Author-Mod": [name, version, "tld"] }. An older Glovebox skips
+# them, because of the name. A mod that's only here because another one needs it is left out: TLD Workshop gets it along with that one.
+func others() -> Dictionary:
+	var out := {}
+	var st := get_node_or_null(^"/root/ModLoaderStore")
+	if st == null or not st.get("mod_data") is Dictionary:
+		return out
+	var helpers := {}
+	for id: Variant in st.get("mod_data"):
+		var d: Object = st.get("mod_data")[id] as Object
+		var m: Object = d.get("manifest") as Object if d else null
+		if m == null or d.get("is_active") == false or d.get("is_loadable") == false or str(id) == PACK:
+			continue
+		out[TLD + str(id)] = [str(m.get("name")).left(40), str(m.get("version_number")).left(16), "tld"]
+		var needs: Variant = m.get("dependencies")
+		if needs is Array or needs is PackedStringArray:
+			for n: Variant in needs:
+				helpers[TLD + str(n)] = true
+	for id: String in helpers:
+		out.erase(id)
+	return out
+
+# All of it as text, to paste in a chat for the people who want to join.
+func as_text() -> String:
+	var ours: Array[String] = []
+	var out := "Glovebox %s (free): github.com/%s" % [glovebox.VERSION, REPO]
+	for id: String in others():
+		ours.append("%s %s" % [others()[id][0], others()[id][1]])
+	if not ours.is_empty():
+		out += "\nFrom TLD Workshop: " + ", ".join(ours)
+	return out
+
 # ---------- the host ----------
 
 func _players() -> void:
@@ -84,7 +123,7 @@ func _players() -> void:
 		if not _told.has(p) and ready.has(p):
 			_told[p] = Time.get_ticks_msec()
 		# Again and again until he answers, because he may still be loading the world.
-		_list.rpc_id(p, mine())
+		_list.rpc_id(p, mine().merged(others()))
 		if _told.has(p) and Time.get_ticks_msec() - int(_told[p]) > PATIENCE * (2000.0 if _policy == 2 else 1000.0):
 			without[p] = true
 			_tell(p)
@@ -171,6 +210,7 @@ func _list(theirs: Dictionary) -> void:
 			if not older.has(n):
 				older.append(n)
 	_answer.rpc_id(1, need.is_empty())
+	_look_at_others(theirs, need.is_empty())
 	if not older.is_empty() and not _said.has("old"):
 		_said["old"] = true
 		_toast(("Your %s is older than the host's. Close the game and update Glovebox in the Workshop." if glovebox.packed else "Your %s is older than the host's. Close the game and open Glovebox to update.") % " and ".join(older))
@@ -186,6 +226,58 @@ func _list(theirs: Dictionary) -> void:
 		_bring(need)
 	else:
 		_question(need, need.map(func(id: String) -> String: return str(theirs[id][0]).left(40)))
+
+# The host's other mods. Nothing is downloaded: they aren't ours, so TLD Workshop has to do that.
+func _look_at_others(theirs: Dictionary, free: bool) -> void:
+	if not _name_others or _said.has("others") or not free or _busy or _ask:
+		return
+	_said["others"] = true
+	var here := others()
+	var gone: Array[String] = []
+	var odd: Array[String] = []
+	var more: Array[String] = []
+	for id: Variant in theirs:
+		if not id is String or not (id as String).begins_with(TLD) or not theirs[id] is Array or (theirs[id] as Array).size() < 2 or gone.size() + odd.size() >= 40:
+			continue
+		var n := "%s %s" % [_plain(theirs[id][0], 40), _plain(theirs[id][1], 16)]
+		if not here.has(id):
+			gone.append(n)
+		elif str(here[id][1]) != str(theirs[id][1]):
+			odd.append("%s (%s)" % [n, tr("you have %s") % here[id][1]])
+	for id: String in here:
+		if not theirs.has(id):
+			more.append(str(here[id][0]))
+	if gone.is_empty() and odd.is_empty():
+		if not more.is_empty():
+			_toast(tr("The host doesn't have these mods of yours: %s. If something looks wrong here, play without them.") % ", ".join(more))
+		return
+	var t := ""
+	if not gone.is_empty():
+		t = tr("The host has mods from TLD Workshop that you don't have:") + "\n" + "\n".join(gone)
+	if not odd.is_empty():
+		t += ("\n\n" if t != "" else "") + tr("You have another version of:") + "\n" + "\n".join(odd)
+	if not more.is_empty():
+		t += "\n\n" + tr("Only you have: %s") % ", ".join(more)
+	_missing(t + "\n\n" + tr("Without them, some things can be missing or in another place for you. Get them in TLD Workshop, then join again."))
+
+static func _plain(v: Variant, most: int) -> String:
+	return str(v).left(most).replace("\n", " ").replace("[", "(").replace("]", ")").strip_edges()
+
+func _missing(text: String) -> void:
+	var v := _box(text)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 12)
+	v.add_child(row)
+	for b: Array in [["Play without them", _close], ["Leave the game", func() -> void:
+			_close()
+			_net().call("leave")]]:
+		var x := Button.new()
+		x.text = b[0]
+		x.pressed.connect(b[1])
+		row.add_child(x)
+	get_node(^"/root/Core").call("request_free_mouse", self)
+	(row.get_child(0) as Button).grab_focus.call_deferred()
 
 static func _fine(id: String) -> bool:
 	return id.length() <= 40 and RegEx.create_from_string("^[a-z0-9]+(-[a-z0-9]+)*$").search(id) != null

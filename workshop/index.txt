@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.64
+core	1.8.65
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,11 +10,11 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	478214f9f6d404b76ca1d05792eda57eb75d9e779e63e9fbebfd223377ab6972	9758
+corefile	core	glovebox/loader.gd	11baadd8715f59e02b04e42665199eefb97f051ef51c62749d8a3f33a83030f0	9758
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
-corefile	core	glovebox/ru.txt	7b94d6d95e05eb832a26a5e6c78c131c86b3422182705fe0137308362db729dc	134278
-corefile	core	glovebox/share.gd	b6aea02965022640c6d4d91587dfc9e29c0ae8b71431fbb77e603a608c3889bf	13905
+corefile	core	glovebox/ru.txt	c531d07e6bb0bde86e89f30c65b3dffc39607ba17e50affd798b07346fd2196c	136035
+corefile	core	glovebox/share.gd	14e34bfa46ac4426f5b6298a9789dc5e9e1c7b44d1ca49a96b54d9afbc2a829c	18243
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
 corefile	core	glovebox/tags.txt	aaae20f36cf9e181c9fa09ccc1973565eb7dc4892808cac264b54850066fd4d9	378
@@ -783,6 +783,7 @@ change	1.9.2, December 31, 2026	Tow rope: no more errors while you hold it on th
 change	1.9.2, December 31, 2026	The Glovebox menu says which version it is and who made it
 change	1.9.2, December 31, 2026	Inside the TLD mod loader, an older Glovebox folder in the game no longer gets in the way
 change	1.9.2, December 31, 2026	With the TLD mod loader installed too, only one Glovebox runs: the one from the app if you have it
+change	1.9.2, December 31, 2026	Multiplayer: when you join a game, Glovebox names the mods from TLD Workshop that the host has and you don't, and the ones where you have another version. Under Tools, **Copy the list of my mods** copies what your friends need. You can turn the message off in My settings.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

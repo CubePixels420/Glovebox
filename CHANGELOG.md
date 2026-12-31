@@ -129,6 +129,7 @@
 - The Glovebox menu says which version it is and who made it
 - Inside the TLD mod loader, an older Glovebox folder in the game no longer gets in the way
 - With the TLD mod loader installed too, only one Glovebox runs: the one from the app if you have it
+- Multiplayer: when you join a game, Glovebox names the mods from TLD Workshop that the host has and you don't, and the ones where you have another version. Under Tools, **Copy the list of my mods** copies what your friends need. You can turn the message off in My settings.
 
 ## 1.8, December 29, 2026
 

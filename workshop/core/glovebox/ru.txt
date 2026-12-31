@@ -1123,3 +1123,15 @@ Somebody who uses the developer mode without your permission gets taken away by 
 In pixels. Bolts, handles and other small parts aren't drawn once they look smaller than this, and smoke, sparks, stains and lamps go out far away. 0 draws them all.	В пикселях. Болты, ручки и другие мелочи не рисуются, когда выглядят меньше этого, а дым, искры, пятна и лампы вдали отключаются. 0: рисовать всё.
 Your %s is older than the host's. Close the game and update Glovebox in the Workshop.	Ваш %s старее, чем у хоста. Закройте игру и обновите Glovebox в Мастерской.
 The host has mods that your Glovebox doesn't have: %s.	У хоста есть моды, которых нет в вашем Glovebox: %s.
+Say which mods I'm missing	Сообщать, каких модов мне не хватает
+When you join a game, Glovebox names the mods from TLD Workshop that the host has and you don't. It doesn't download them.	Когда вы заходите в игру, Glovebox называет моды из TLD Workshop, которые есть у хоста, но нет у вас. Сам он их не скачивает.
+Copy the list of my mods	Скопировать список моих модов
+What somebody needs to play with you: Glovebox and your mods from TLD Workshop, with their versions.	Что нужно для игры с вами: Glovebox и ваши моды из TLD Workshop с версиями.
+Copied. Paste it in a chat for everybody who wants to join.	Скопировано. Вставьте в чат для всех, кто хочет зайти.
+you have %s	у вас %s
+The host doesn't have these mods of yours: %s. If something looks wrong here, play without them.	У хоста нет этих ваших модов: %s. Если здесь что-то выглядит не так, играйте без них.
+The host has mods from TLD Workshop that you don't have:	У хоста есть моды из TLD Workshop, которых нет у вас:
+You have another version of:	У вас другая версия:
+Only you have: %s	Есть только у вас: %s
+Without them, some things can be missing or in another place for you. Get them in TLD Workshop, then join again.	Без них некоторых вещей может не быть, или они будут в другом месте. Установите их в TLD Workshop и зайдите снова.
+Leave the game	Выйти из игры
