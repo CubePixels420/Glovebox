@@ -29,7 +29,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 
 **Doors and the inside of cars:** [Hand doors](#hand-doors), [Door locks](#door-locks), [Interiors, mirrors and visors](#interiors-mirrors-and-visors)
 
-**World and settings:** [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
+**World and settings:** [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
 
 ## Cars and other vehicles
 
@@ -306,6 +306,10 @@ From inside, look at the knob under the window and press **E**. The driver's one
 Gloveboxes open: hold a thing, look into the open glovebox and put it in. Hold the window handle and move the mouse to roll the window. Hold a sun visor or the mirror and move it.
 
 ## World and settings
+
+### Airfields
+
+Very rarely there's an old airfield beside the road: a rusty hangar, a dirt strip and a helicopter pad. Sometimes a helicopter stands there, mostly with something missing, and once in a while it's complete. **Where's the nearest airfield?** on the Tools tab tells you how far it is. How often they turn up is in the settings.
 
 ### World
 
