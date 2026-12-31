@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.51
+core	1.8.52
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	078940454dc137ec12e4749776423cabf046c826e68664da1b95e14e66122298	9015
+corefile	core	glovebox/loader.gd	8e0e32457dfb7ac6d14dec8574ad4d3408d1aa659e7cd587b9ace504e1034a7d	9015
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	b2fe17e5008bdc3712305104acd2b6a65d55cd39b936b414fd16f37753f9aaaf	123893
+corefile	core	glovebox/ru.txt	ade89252e103dff1e7acbf7b467a3e822862742407caeeaf464b890d95b51fff	124744
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -292,6 +292,18 @@ mod	iron-sights	1.3	Iron sights	CubePixels420	Hold the right mouse button with a
 part	iron-sights
 file	iron-sights	mod.gd	942212f6440590e4cfebdc225a297e54ce10b68f6251febf87dee880fab8f490	10175
 file	iron-sights	mod.txt	9bbc8ca3ab98bac69957e2f526b9f9e98a85d26aab0ca605e796afa0ac715c1e	232
+mod	limo	1.0	Limousine	CubePixels420	A six meter limousine with a sofa, a bar and lights in the back.
+part	limo
+file	limo	body.gd	091a0729308104d1be3cbff8ad80bcb0d90c13e5a8e09e6d923c46cf89b370df	10830
+file	limo	button.gd	26f8eb488ed4b9d9ae6817a4fb827ae17262af28d34c8a138a3197bca76b2768	720
+file	limo	car.gd	f981dc72d1da17f1dc4bbf82d0273d1e4f0064f0cb99dc46052962027bb1b7ec	2774
+file	limo	limo.glb	ef9d8b85a1543099f609591b4d14460c6a80ad2c9817efd337adbfe3c7e417df	1200320
+file	limo	limo.png	9f2c6be8377be0046be372f9a43fab82b32c196000b700f4cd5014e9e72a2916	19835
+file	limo	lounge.gd	137aa3ae2d04f6ee8439af9648021688d7c7c09e9eb97c6bd4a70c247c2cbae6	5694
+file	limo	mod.gd	10aed8651d49256c0b548a96c90a85b2bb7f119e9ccc398244b32af1ca81d0e9	879
+file	limo	mod.txt	01e42b77beecd389ffee5df681adf9afb8c5a84e1777d0b9e75c88ce792daa3d	128
+file	limo	model.gd	590152e47adb4c578ecda08516e91bf8a92ba081539c972d1eab2893025c9d2b	2780
+file	limo	wood.jpg	d96795aa89fa6f252aea571be065b0176f691189669534f0202056045a16a72d	44067
 mod	locks	1.3	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. It only locks and unlocks from inside, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
 part	locks
 file	locks	climb.gd	753923219a5735f41f9bad35b65a346c914a848d6eac691365be59b3a8937440	6717
@@ -685,6 +697,7 @@ change	1.9.2, December 31, 2026	New sirens: long, fast and two tones, and an air
 change	1.9.2, December 31, 2026	Police paint for every vehicle, also buses, the RV, the helicopter and the plane: black and white, or white with a blue band. It's on the Tools tab.
 change	1.9.2, December 31, 2026	Dents: metal gives way where you hit something, wobbles and stays bent. The harder the hit, the deeper. Explosions do it too. Everybody sees the same dents and they're saved with the car.
 change	1.9.2, December 31, 2026	The window hammer knocks dents out: look at one and click a few times.
+change	1.9.2, December 31, 2026	Limousine: the boxy four-door, two meters longer. Eight seats, a sofa, a bar with a lit fridge, a starry ceiling, lights in six colors, a window to the driver and a television that shows the speed.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
