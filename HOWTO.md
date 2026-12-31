@@ -15,7 +15,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 ## Contents
 
 
-**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
+**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Limousine](#limousine), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
 
 **Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
 
@@ -74,6 +74,17 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 <img src="workshop/mods/rv/rv.png" width="72" align="right" alt="">
 
 Drive it like a car, or live in it. Doors, windows, drawers and cupboards open when you hold them and pull. You can sleep in the beds, and the toilet works. A fire extinguisher hangs by the door: hold the left mouse button to spray.
+
+### Limousine
+
+<img src="workshop/mods/limo/limo.png" width="72" align="right" alt="">
+
+Two in front, six in the back: three on the sofa and three on the bench. Get in through the back doors. From one seat you can move to a free one by looking at it and pressing **E**.
+
+- The **knob on the bar** changes the lights: off, warm, purple, blue, pink, green and party.
+- The **switch next to it** lowers the window to the driver. The driver can do it too, by looking at that window and pressing **E**.
+- The television shows how fast you go and who drives.
+- It turns in about 13 meters, so leave yourself some room.
 
 ### Peel P50
 
