@@ -840,3 +840,14 @@ Put him in here	Посадить его сюда
 Take the handcuffs off	Снять наручники
 {interact}: take him along or let go of him. {pick_up}: take the handcuffs off. With him behind you, {interact} on a car door or a seat puts him in.	{interact}: вести за собой или отпустить. {pick_up}: снять наручники. Когда он идёт за тобой, {interact} на двери или сиденье машины сажает его туда.
 You handcuffed a police officer. The police are looking for you.	Ты надел наручники на полицейского. Полиция тебя ищет.
+Window tint	Тонировка стёкол
+Tint the windows of any car as dark as you want, in any color. From inside you see out better than others see in. Everybody sees it, and it's saved with the car.	Затонируй стёкла любой машины: насколько темно и каким цветом, решаешь ты. Изнутри видно лучше, чем снаружи. Это видят все, и это сохраняется вместе с машиной.
+A roll of film. Hold it, look at a car's window and press E, F or click: all its windows get darker. Do it again to take it off. The settings icon has how dark, the color and the windshield.	Рулон плёнки. Держи его, посмотри на окно машины и нажми E, F или щёлкни: все её стёкла потемнеют. Сделай это ещё раз, чтобы снять плёнку. В настройках: насколько темно, цвет и лобовое стекло.
+How dark	Насколько темно
+The windshield too	И лобовое стекло
+Tint the car I'm looking at	Затонировать машину, на которую я смотрю
+Take its tint off	Снять с неё тонировку
+This one has no windows.	У этой машины нет стёкол.
+Tint the windows	Затонировать стёкла
+Take the tint off	Снять тонировку
+Pick up: window tint	Взять: плёнка для тонировки

@@ -46,6 +46,7 @@
 - People who fly while their game says they walk get put back too. People without Glovebox get the link after 15 seconds instead of 30.
 - The Peel P50 has a window crank on its door. Hold it and move the mouse, or scroll, and the window winds down into the door.
 - New: handcuffs. Cuff farmers, workers and police officers, take them along, and put them in any car seat or the back of a police car. Officers drop a pair when they die.
+- New: window tint. Hold the roll, look at a car's window and press E. How dark, the color and the windshield are in its settings. Sun visors hardly shake with the bass anymore.
 
 ## 1.8, December 29, 2026
 

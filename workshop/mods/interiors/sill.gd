@@ -33,7 +33,10 @@ static func cut(door: Transform3D, high: float, glass: Array) -> Callable:
 			var m := g[0] as MeshInstance3D if is_instance_valid(g[0]) else null
 			if m == null:
 				continue
+			var film: Array = m.get_children().filter(func(c: Node) -> bool: return str(c.name).begins_with("GloveboxTintFilm"))
 			if t <= 0.0:
+				for f: MeshInstance3D in film:
+					(f.material_override as ShaderMaterial).set_shader_parameter("edge", Vector4(0, 0, 0, -1))
 				if mats.has(m) and m.get_surface_override_material(0) == mats[m][0]:
 					m.set_surface_override_material(0, mats[m][1])
 				continue
@@ -50,5 +53,8 @@ static func cut(door: Transform3D, high: float, glass: Array) -> Callable:
 				s.set_shader_parameter("metal", was.metallic)
 				mats[m] = [s, m.get_surface_override_material(0)]
 			var x := door * m.transform
-			mats[m][0].set_shader_parameter("edge", Vector4(x.basis.x.y, x.basis.y.y, x.basis.z.y, high - x.origin.y))
+			var edge := Vector4(x.basis.x.y, x.basis.y.y, x.basis.z.y, high - x.origin.y)
+			mats[m][0].set_shader_parameter("edge", edge)
+			for f: MeshInstance3D in film:
+				(f.material_override as ShaderMaterial).set_shader_parameter("edge", edge)
 			m.set_surface_override_material(0, mats[m][0])
