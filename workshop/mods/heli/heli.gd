@@ -66,10 +66,18 @@ func _build() -> void:
 		_shell = PackedScene.new()
 		_shell.pack(n)
 		n.free()
+	# The game may be reading that truck in the background just now, for a building further on. Then it would hand the truck to us, and
+	# there'd be a helicopter with wheels. So what it has ordered is taken first, and ordered again afterwards.
+	var orders := 0
+	while orders < 8 and ResourceLoader.load_threaded_get_status(DONOR) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		ResourceLoader.load_threaded_get(DONOR)
+		orders += 1
 	# The game builds a car from this file, so for a moment the file is the helicopter.
 	_shell.take_over_path(DONOR)
 	super()
 	Body.donor.take_over_path(DONOR)
+	for i in orders:
+		ResourceLoader.load_threaded_request(DONOR)
 	_after()
 
 func _ready() -> void:

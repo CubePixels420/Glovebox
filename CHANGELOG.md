@@ -82,6 +82,7 @@
 - Glovebox 1.8.40: another VIP has the tag in front of their name.
 - New: infinite pee. A switch in the settings, off until you turn it on: the pee bar doesn't go down any more. Weather 1.6: dust storms are 100 meters high. In a helicopter you can climb out of one, and the air up there is clear and calm. Glovebox 1.8.41.
 - Driver bot 2.0: he doesn't crash the RV any more with the big engines in it. He slows down before a bend and not in the middle of it, feels when the tires slip and steers against it, and takes bends slower once he has slid wide. When you press stop, he keeps steering along the road until it stands. He also goes round cars that stand in the middle of the road now, he used to wait behind them forever.
+- Helicopter 1.13, RV, Peel P50: now and then one of these came out with the wheels and insides of another car when the game was loading that car somewhere down the road. The helicopter then stood 40 cm over the ground and tipped over. That can't happen any more.
 
 ## 1.8, December 29, 2026
 

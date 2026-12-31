@@ -1,4 +1,4 @@
 name=RV
-version=1.10
+version=1.11
 author=CubePixels420
 about=A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
