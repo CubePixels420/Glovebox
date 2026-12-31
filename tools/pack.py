@@ -10,6 +10,7 @@ import hashlib, json, os, re, struct, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOP = os.path.join(ROOT, "workshop")
 OUT = os.path.join(ROOT, "out")
+LEFT_OUT = ["hose-mod"]     # the TLD Workshop's rules don't allow it. share.gd has the same list
 ID = "CubePixels420-Glovebox"
 HOME = "https://github.com/CubePixels420/Glovebox"
 MADE = "Glovebox for The Long Drive, made by CubePixels420. " + HOME
@@ -17,18 +18,24 @@ MADE = "Glovebox for The Long Drive, made by CubePixels420. " + HOME
 OTHERS = {"fast-parts/wheels.glb": " The NT03 rim is from Enkei Nt03+m Wheels by flathat3d, sketchfab.com/flathat3d, CC BY 4.0."}
 
 MAIN = '''extends Node
-# Starts Glovebox. If it's already here by itself, from its own app, that one stays and this one does nothing.
+# Starts Glovebox. If Glovebox's own app has put it in the game too, that one stays and this one does nothing.
 
-# With an older Glovebox folder still in the game's folder, those files would win over the ones in this zip. Mounted once more like this,
-# the zip's own files win. It only holds Glovebox's files, so nothing of the game or of other mods is touched.
+var _own := false
+
 func _init() -> void:
+	_own = not ProjectSettings.has_setting("autoload/Glovebox")
+	if not _own:
+		return
+	ProjectSettings.set_setting("glovebox/packed", true)
+	# With an older Glovebox folder still in the game's folder, those files would win over the ones in this zip. Mounted once more
+	# like this, the zip's own files win. It only holds Glovebox's files, so nothing of the game or of other mods is touched.
 	var m: Variant = ModLoaderStore.mod_data.get("CubePixels420-Glovebox")
 	if m and str(m.zip_path) != "":
 		ProjectSettings.load_resource_pack(str(m.zip_path), true)
 
 func _ready() -> void:
-	if get_tree().root.has_node(^"Glovebox"):
-		print("[Glovebox] It already runs on its own, so the one from the mod loader stays off.")
+	if not _own or get_tree().root.has_node(^"Glovebox"):
+		print("[Glovebox] The Glovebox app has already put it in the game, so the one from the mod loader stays off.")
 		return
 	var g: Node = (load("res://glovebox/loader.gd") as GDScript).new()
 	g.name = "Glovebox"
@@ -64,7 +71,7 @@ def files():
             yield "glovebox/" + f, os.path.join(core, f), f
     mods = os.path.join(SHOP, "mods")
     for d, ds, fs in os.walk(mods):
-        ds.sort()
+        ds[:] = sorted(x for x in ds if d != mods or x not in LEFT_OUT)
         for f in sorted(fs):
             p = os.path.join(d, f)
             r = os.path.relpath(p, mods).replace(os.sep, "/")
@@ -76,7 +83,7 @@ def main():
     v = version()
     got = {
         "glovebox/packed.txt": ("Glovebox runs inside another mod loader, from this file. It keeps its log, music and saved cars in user://glovebox.\nmods=%s\n"
-                                % ",".join(sorted(os.listdir(os.path.join(SHOP, "mods"))))).encode(),
+                                % ",".join(sorted(set(os.listdir(os.path.join(SHOP, "mods"))) - set(LEFT_OUT)))).encode(),
         "mods-unpacked/%s/mod_main.gd" % ID: ("# " + MADE + "\n" + MAIN).encode(),
         "mods-unpacked/%s/manifest.json" % ID: json.dumps({
             "name": "Glovebox", "namespace": "CubePixels420", "version_number": v,
