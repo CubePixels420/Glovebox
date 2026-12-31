@@ -28,6 +28,8 @@
 - Car speakers 1.1: single speakers play anywhere in a car now, also when they just lie there, and F puts one in the trunk.
 - Police 1.7: holding E for 5 seconds in the back of a police car doesn't let you out anymore, also when nobody is near. Somebody has to open it from outside.
 - New, sandy cars 1.0: cars get sandy when you drive in the sand, first round the wheels and in the wheel wells, then along the sides and up the back. Dust storms leave a film on everything. Wash it off with a sponge or let the rain do it (suggested by Dreizeh).
+- Police 1.8: you can't get from the back of a police car to its front seats anymore.
+- Holding players without Glovebox at the start: they wait in a car next to the starter house now. Before, they waited wherever the host was when they joined.
 
 ## 1.8, December 29, 2026
 

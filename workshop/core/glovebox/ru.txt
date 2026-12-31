@@ -778,3 +778,4 @@ Slow	Медленно
 Normal	Обычно
 Fast	Быстро
 Hold {tld_hand} + mouse  Wash the sand off	Удерживайте {tld_hand} + мышь  Смыть песок
+You can't get through the partition.	Через перегородку не пролезть.
