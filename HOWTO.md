@@ -15,7 +15,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 ## Contents
 
 
-**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Limousine](#limousine), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
+**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Limousine](#limousine), [Trailers](#trailers), [Camper trailer](#camper-trailer), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
 
 **Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
 
@@ -85,6 +85,32 @@ Two in front, six in the back: three on the sofa and three on the bench. Get in 
 - The **switch next to it** lowers the window to the driver. The driver can do it too, by looking at that window and pressing **E**.
 - The television shows how fast you go and who drives.
 - It turns in about 13 meters, so leave yourself some room.
+
+### Trailers
+
+<img src="workshop/mods/trailers/long.png" width="72" align="right" alt="">
+
+A **small trailer** and a **car trailer**, both made to be changed.
+
+1. Pull the front of the trailer onto the ball at the back of your car, like the game's own trailer. Every trailer has a ball too, so you can hang one behind the other.
+2. Press **E** on the ramp to let it down.
+3. Drive on, stop and let go of the gas. After a moment the car is held in place. To get off, just drive.
+
+What you can put on them, from the spawn menu:
+
+| Around the bed | On the drawbar |
+|---|---|
+| boards, rack, box, canvas top | tool box, spare wheel, can rack |
+
+Hold a part, look at the trailer and press **F**. Press **F** on it to take it off again. The box has a roller door and the tool box a lid, both open with **E**. The settings icon in the spawn menu chooses what a new trailer comes with.
+
+Wide cars don't fit between the boards. Take them off first.
+
+### Camper trailer
+
+<img src="workshop/mods/trailers/camper.png" width="72" align="right" alt="">
+
+A small camper in the style of the RV, with two beds, a table for four and a kitchen. Open the door and walk in, also while somebody else drives. The light switch is behind the door. It can be cleaned and painted like the RV.
 
 ### Peel P50
 
