@@ -41,6 +41,8 @@
 - Fixed: things from mods that lay in the world or were stuck to a car were gone after saving and loading: subs, amps, speakers, NOS bottles, grenades, launchers, tow ropes, hammers and more. They all come back now, where they were and with their settings.
 - New, extra gear 1.0: every car, bus and motorbike has one more gear on top. Calmer revs when you cruise, and about 15 % more top speed for most of them. Works with the automatic and with shifting by hand. You can switch it off in the settings.
 - Fast parts 3.3: superchargers, turbos, NOS and other engines work with the extra gear.
+- Police 1.9: a police car's windows take five shots. The first one cracks them, and no bullet gets through until the fifth breaks them.
+- Loose guns 1.11: fixed: bullets through a car window went past players in that car. They hit now.
 
 ## 1.8, December 29, 2026
 

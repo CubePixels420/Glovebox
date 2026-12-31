@@ -135,7 +135,25 @@ func stops_shot(from: Vector3, to: Vector3) -> float:
 	if badge.get("on") != true:
 		return INF
 	var inv := car.global_transform.affine_inverse()
-	return _cross(inv * from, inv * to)
+	return minf(_cross(inv * from, inv * to), _pane(from, to))
+
+# The first of this car's windows in the way that isn't broken yet (tough.gd).
+func _pane(from: Vector3, to: Vector3) -> float:
+	var sc := get_tree().current_scene
+	var glass := sc.get_node_or_null(^"Glass") if sc else null
+	if glass == null or not "_hits" in glass or Geometry3D.get_closest_point_to_segment(car.global_position, from, to).distance_to(car.global_position) > 3.5:
+		return INF
+	var most := from.distance_to(to)
+	var dir := (to - from) / maxf(most, 0.001)
+	var at := from
+	for i in 4:
+		var p: Dictionary = glass.call("_find", at, to)
+		if p.is_empty():
+			return INF
+		if car.is_ancestor_of(p.mi):
+			return from.distance_to(p.at) / maxf(most, 0.001)
+		at = (p.at as Vector3) + dir * 0.03
+	return INF
 
 func is_net(at: Vector3) -> bool:
 	return (car.global_transform.affine_inverse() * at).y > RAIL
