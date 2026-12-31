@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.24
+core	1.8.25
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
@@ -7,10 +7,10 @@ corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb891118
 corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d0608131f03bd1b0116	5338
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	1af7bcfefb527f7c6e7f8b310d651d0b91aa796c88999ee58c649e6c3a0d3f34	8913
+corefile	core	glovebox/loader.gd	99ee4375f571ace65e2c9b9aa7a1df48abc3b3557169bf2afb659333f4f7b8a9	8913
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	655b4c9bc289b43f5e593e5bbaf0bc9260a0ee4d596679db26918ad02345b23f	86870
+corefile	core	glovebox/ru.txt	bf0eaa6e26e93dcf7d418186b5271c3f6158d6fea917f0318422cfd3942be12d	90011
 corefile	core	glovebox/share.gd	62250df6e377188d2acf60bf4419a4324cba7f1ad8f7d6ea1cb667bbb9d9e355	13303
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -28,6 +28,44 @@ file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d744123520
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
 file	air-lift	remote.png	52aa61156b22891b2f3e3526bad59a4d8bd1fed7174bcfc56b14abee2823d2f8	46314
 file	air-lift	turn.gd	94419a019db132822e4db93e90f76bfd33f9a321cc36c484555d4e4ba2b99d70	1510
+mod	camping	1.0	Camping	CubePixels420	Outdoor carpets as big as the RV's awning that roll out where you look, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
+part	camping
+file	camping	camp.glb	450c1810e3c144fc708472b71fa4f50dd82c2c98aa639135a00798db083df6f9	221444
+file	camping	carpet.gd	9a8705f423da8a0e323f79f96f6d74a8324d1e0151759082e2b1d5ecbda4fcbd	17454
+file	camping	carpet_black.png	0d6fb7c271bf3ddfc4bff5f258c5bb545ad45633221cd7926651dde3a7d1e2c7	48933
+file	camping	carpet_blue.png	d9ea27b51a3015a2107cb316d6a0d360a5be69ce3114d3880a1343d28e959779	51133
+file	camping	carpet_desert.png	1047afcf998d946dca1f6f7663f1150ded515e509f3039cbac3413862d33b46c	45193
+file	camping	carpet_green.png	a0df439b066edcc0ede37bfcab801c6800c0c98b7c8b663a879623581c5e75ec	52564
+file	camping	carpet_grey.png	272adba51affe1531f1bc9f502ff4837be79c8867d6b2e034f607acff5a09008	55665
+file	camping	carpet_sand.png	d9ccf9637f2fb5e4141de6e404d200f44fdae282b03aed6d18a86e173f2eb591	25236
+file	camping	carpet_sunset.png	9120d3cad25bc2b7d99658088debdfacbedb2dce649bd1b73a288a6ff71eaa11	32953
+file	camping	carpet_terracotta.png	cfe207f53c901e4b3f7239792f8f626ac3d526022d0f20b68e718ce79295bede	41315
+file	camping	chair_blue.png	bc9005027a0489665a2b802ef7955d2ff7625aa20db44bbd327b4856d0513fd3	67371
+file	camping	chair_green.png	a7284fba9f4140ccc2fc9b9d5384f61c9b62a25e9d7d42f86345d4abfa90748e	67042
+file	camping	chair_orange.png	671f80dfe9eaaeece17c3e34a8682ac7ed0dec05dd0b9d44c8af4e076b91610d	67775
+file	camping	chair_wood.png	3bc55a4c61cc04b7f380350dc809ea4d645be7bdb3dc71c41371999ef440ddd9	47461
+file	camping	fold.ogg	e546fb29046c02a5273d88cad358b1181261ffff7d20499dfd35d4c321a8e993	7862
+file	camping	furniture.gd	2cd64e792f8402efc4a48dc951a34123284af43f7ebc1de5e08fd352690ff241	14546
+file	camping	hand.gd	70a08012b35e1dec616a15b9b33552b27c952675701ca43a8d3fc1fc7097417b	4295
+file	camping	lawn.glb	4413823397ace801e6f81f41898550860a423ebd5cc75f8cf76901d03478385c	285736
+file	camping	look.gd	92ba69a0956329616405fd9bbbf93ed009e92edfc9521c95324a9efb08ed07b2	7592
+file	camping	mod.gd	5cf7526a55011832bf6781154954b7a56e2c84c88a3b88f7e3ab27118309334b	6246
+file	camping	mod.txt	1a1a1f2bf819bc47c8f902cac93b9cb32a6fff056922e91fcad6588e2e7c3f40	206
+file	camping	roll.ogg	b3a78d9f57067a7ded5f6d0327f4609da47e69e70b7e4cc55ec72dbad78038df	17183
+file	camping	rug_black.png	58b67c84c5ef481f15bc4eeaddd3f123fca3c69810a94777c9f3202a5732545f	28314
+file	camping	rug_blue.png	0e13c8ff07174d03de3457a8fe2225f3e95ad7c01b702f353b556e513fbbbda3	3266
+file	camping	rug_desert.png	e50e7bf94a10613a5751dfcd490a295376815dc79cb06139bc2bc7a69a5d2700	37728
+file	camping	rug_green.png	d80d4695f3213d69e056e008c2470bfcd036b9ec2845a2362fc2323e204d5df0	5465
+file	camping	rug_grey.png	c59859f078cd2ab222fbba66f586d697aa89ab4f67324486eafa73eb3eea65df	47001
+file	camping	rug_sand.png	a10a1837c5f29e8c0abed7b5aa6cf4ab70e0ab7ff848e85a4be76cfaf366ea88	4654
+file	camping	rug_sunset.png	d62a5418b1c2a1c9e961a6cfbdb53c57b41eda2876c7c07378f317dd2476a609	12077
+file	camping	rug_terracotta.png	3be1673987fecfddc8d6c5402cc348586fc66732393adcd4320f55d7e0766d12	48330
+file	camping	seat.gd	c222bffb6c8f8c9f3a81c7b8180087841c0f5b7fe1ce9361bb1da9f40f77a4fa	3429
+file	camping	share.gd	3ea1ea9ba4151948467fd78dcf426b57c9a35d23db4cccdde5fd5aa921105e45	1503
+file	camping	slat.glb	6eb2b513f8b2d88b46f203ba1474eb9f81ce02711e6c14c44adcd2ad258cdb01	187876
+file	camping	table_camp.png	0f15f295f96f8765df40a98909f97be7787e8948e4f2faeb0c65a7f22b375ac5	34680
+file	camping	table_wood.png	6d61f7cda78a9d5248b9ab84ce7a2c3211a8ff252ca200f199720c4fcb444b83	49715
+file	camping	wood.glb	ecd8800ff0601945fa3481f14950d59d7cfacdae9bc622e7b99970acf43b8c51	192284
 mod	car-paint	1.2	Car paint	CubePixels420	Pick the color and finish of cars you spawn, or repaint any car. Use the settings icon on a car in the spawn list.
 part	car-paint
 file	car-paint	coat.gd	e8bf88616b506f4a5a2732839e55c433f33d37f3d53ea5aa0658b318c60d96bf	7097
@@ -424,6 +462,7 @@ change	1.9.1, December 30, 2026	Explosives 1.7: a blast sets off everything expl
 change	1.9.1, December 30, 2026	Weather 1.5: dust storms stay out of buildings now. Inside the air is clear and the wind is quieter, and outside the window it still blows.
 change	1.9.1, December 30, 2026	Weather 1.5: new Weather page on the Glovebox tools: clear up, light rain, rain storm, dust storm, and the time of day.
 change	1.9.1, December 30, 2026	Sandy cars 1.1: anything wet washes the sand off: pee, a bucket, a water can.
+change	1.9.1, December 30, 2026	New, camping 1.0: outdoor carpets as big as the RV's awning that roll out where you look, in 8 styles, plus lawn chairs and a wooden chair you can sit on, and two folding tables. Some RVs in the world have a camp next to them (suggested by maxyman629).
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

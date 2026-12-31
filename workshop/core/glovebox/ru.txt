@@ -790,3 +790,33 @@ Night	Ночь
 Clear up stops the rain and the dust storm.	«Прояснить» прекращает дождь и пыльную бурю.
 Time of day	Время суток
 Stops rain and dust storms that are going on.	Прекращает идущий дождь и пыльную бурю.
+Outdoor carpet, desert	Уличный ковёр, пустыня
+Outdoor carpet, terracotta	Уличный ковёр, терракота
+Outdoor carpet, blue stripes	Уличный ковёр, синие полосы
+Outdoor carpet, green checks	Уличный ковёр, зелёная клетка
+Outdoor carpet, grey diamonds	Уличный ковёр, серые ромбы
+Outdoor carpet, black and white	Уличный ковёр, чёрно-белый
+Outdoor carpet, sand	Уличный ковёр, песочный
+Outdoor carpet, sunset	Уличный ковёр, закат
+Lawn chair, green	Садовый стул, зелёный
+Lawn chair, blue	Садовый стул, синий
+Lawn chair, orange	Садовый стул, оранжевый
+Wooden folding chair	Деревянный складной стул
+Wooden folding table	Деревянный складной стол
+Camping table	Походный стол
+As big as the RV's awning. Hold it, look at the ground and press E or click: it rolls out that way. Hold E on it to roll it up, F takes it along.	Размером с навес автодома. Возьмите, посмотрите на землю и нажмите E или кликните: он раскатится в ту сторону. Удерживайте E на нём, чтобы скатать, F заберёт его с собой.
+Folds up. Hold it, look at the ground and press E or click to set it up. Sit down with E, and fold it at its back or legs.	Складывается. Возьмите, посмотрите на землю и нажмите E или кликните, чтобы разложить. Садитесь клавишей E, а складывайте за спинку или ножки.
+Folds up. Hold it, look at the ground and press E or click to set it up. Put things on it. E folds it.	Складывается. Возьмите, посмотрите на землю и нажмите E или кликните, чтобы разложить. На него можно ставить вещи. E складывает его.
+Fold it up	Сложить
+Set it up	Разложить
+Roll it out	Раскатать
+Hold to roll it up	Удерживайте, чтобы скатать
+Roll it up and take it	Скатать и взять
+Pick up: carpet	Взять: ковёр
+Pick it up to set it up here.	Возьмите в руки, чтобы разложить здесь.
+Look at the ground to set it up.	Посмотрите на землю, чтобы разложить.
+There's no room to set it up here.	Здесь нет места, чтобы разложить.
+Look at the ground to roll it out.	Посмотрите на землю, чтобы раскатать.
+There's no room to roll it out here.	Здесь нет места, чтобы раскатать.
+{interact} or a click sets it up where you look.	{interact} или клик: разложить там, куда смотрите.
+{interact} or a click rolls the carpet out where you look.	{interact} или клик: раскатать ковёр туда, куда смотрите.
