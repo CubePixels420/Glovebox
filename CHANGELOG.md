@@ -31,6 +31,9 @@
 - Police 1.8: you can't get from the back of a police car to its front seats anymore.
 - Holding players without Glovebox at the start: they wait in a car next to the starter house now. Before, they waited wherever the host was when they joined.
 - Explosives 1.7: a blast sets off everything explosive near it: grenades with the pin still in, thrown ones that are still counting, rockets, loaded launchers and rockets that fly past. A wall in between protects them.
+- Weather 1.5: dust storms stay out of buildings now. Inside the air is clear and the wind is quieter, and outside the window it still blows.
+- Weather 1.5: new Weather page on the Glovebox tools: clear up, light rain, rain storm, dust storm, and the time of day.
+- Sandy cars 1.1: anything wet washes the sand off: pee, a bucket, a water can.
 
 ## 1.8, December 29, 2026
 
