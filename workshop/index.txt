@@ -1,18 +1,19 @@
 glovebox-workshop	1
-core	1.8.27
+core	1.8.28
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
+corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
 corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb8911187a03db0a4df22f3	777
 corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d0608131f03bd1b0116	5338
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	c9ae81199ed9bf224adc5164aab5c400d08b53b98b033ca1abd8f6119e7c453b	8943
+corefile	core	glovebox/loader.gd	a0b979aa34abf7601d8382b73b1bbe3c18a6b89c66a79648595beed8d00f459b	8976
 corefile	core	glovebox/menu.gd	e36c36f27ddbfab92366cef52bfd115c2251632e5a9f64f6b27506a5c53bdf59	25257
-corefile	core	glovebox/rights.gd	852ea6233eccfc08505aba116c016cf31dda99cf118a78701cebc359eed7902a	25402
-corefile	core	glovebox/ru.txt	f4c3da77f751b4717835b78ff8757106cf8202b624f3e58b2445dc19b9b024e7	90887
-corefile	core	glovebox/share.gd	62250df6e377188d2acf60bf4419a4324cba7f1ad8f7d6ea1cb667bbb9d9e355	13303
+corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
+corefile	core	glovebox/ru.txt	a0eaf2a77edec633124e9d543607f8c9c5ed280c0f6a4283a1abad2c67eb4aaa	91625
+corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
 corefile	core	glovebox/tags.txt	dc8e5b1b262bb2eb83ef6b9af74a0f23856e0b0665e3befda6f871d1f18c808c	301
@@ -478,6 +479,7 @@ change	1.9.1, December 30, 2026	New, extra gear 1.0: every car, bus and motorbik
 change	1.9.1, December 30, 2026	Fast parts 3.3: superchargers, turbos, NOS and other engines work with the extra gear.
 change	1.9.1, December 30, 2026	Police 1.9: a police car's windows take five shots. The first one cracks them, and no bullet gets through until the fifth breaks them.
 change	1.9.1, December 30, 2026	Loose guns 1.11: fixed: bullets through a car window went past players in that car. They hit now.
+change	1.9.1, December 30, 2026	People who fly while their game says they walk get put back too. People without Glovebox get the link after 15 seconds instead of 30.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

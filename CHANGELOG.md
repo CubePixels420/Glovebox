@@ -43,6 +43,7 @@
 - Fast parts 3.3: superchargers, turbos, NOS and other engines work with the extra gear.
 - Police 1.9: a police car's windows take five shots. The first one cracks them, and no bullet gets through until the fifth breaks them.
 - Loose guns 1.11: fixed: bullets through a car window went past players in that car. They hit now.
+- People who fly while their game says they walk get put back too. People without Glovebox get the link after 15 seconds instead of 30.
 
 ## 1.8, December 29, 2026
 

@@ -7,7 +7,7 @@ const REPO := "CubePixels420/Glovebox"
 const SETTING := "get_mods"
 const KINDS := ["gd", "txt", "cfg", "md", "glb", "png", "jpg", "ogg", "wav", "json"]
 const MOST := 60 * 1024 * 1024
-const PATIENCE := 30.0       # seconds in the world before somebody counts as not having Glovebox
+const PATIENCE := 15.0       # seconds in the world before somebody counts as not having Glovebox
 const TAG := "[G] "          # in front of the name of everybody who has it, for everyone to see
 
 var glovebox: Node
@@ -84,7 +84,7 @@ func _players() -> void:
 			_told[p] = Time.get_ticks_msec()
 		# Again and again until he answers, because he may still be loading the world.
 		_list.rpc_id(p, mine())
-		if _told.has(p) and Time.get_ticks_msec() - int(_told[p]) > PATIENCE * 1000.0:
+		if _told.has(p) and Time.get_ticks_msec() - int(_told[p]) > PATIENCE * (2000.0 if _policy == 2 else 1000.0):
 			without[p] = true
 			_tell(p)
 	_tags()
