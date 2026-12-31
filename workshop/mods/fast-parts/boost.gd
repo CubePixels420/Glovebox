@@ -45,7 +45,7 @@ static func base_of(src: String, kind: String) -> String:
 	if src.contains(MARK):
 		return src.get_slice(";", 1)
 	if src.contains("|make_engine:"):
-		return "fast"
+		return "jet" if src.contains(":jet") else "fast"
 	if src.contains("tld_engines.gd|make:"):
 		return src.get_slice("|make:", 1)
 	return str((load(ENGINES) as GDScript).call("key_of", kind))

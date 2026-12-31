@@ -88,6 +88,7 @@ func _ready() -> void:
 	hint.name = "Keys"
 	hint.set("heli", self)
 	add_child(hint)
+	_fit_out()
 
 func _after() -> void:
 	_ground = 0.0
@@ -174,7 +175,8 @@ func _engine() -> void:
 const SHAPES := [
 	[-1.12, -0.98, -1.58, 1.40, 0.0, 0.09], [0.98, 1.12, -1.58, 1.40, 0.0, 0.09],
 	[-0.78, 0.78, -2.75, -0.15, 0.50, 0.65], [-0.62, 0.62, -3.15, -2.70, 0.55, 1.05],
-	[-0.78, 0.78, -2.05, 1.60, 2.03, 2.14], [-0.80, 0.80, -0.14, -0.06, 0.55, 2.10], [-0.66, 0.66, -0.06, 1.70, 0.55, 2.10], [-0.35, 0.35, -0.61, 1.36, 2.12, 2.62], [-0.30, 0.30, 1.36, 1.95, 2.00, 2.30],
+	[-0.64, 0.64, -2.05, 0.43, 2.03, 2.13], [-0.78, 0.78, -2.05, 0.43, 2.00, 2.06], [-0.80, 0.80, -0.14, -0.06, 0.55, 2.10], [-0.66, 0.66, -0.06, 0.43, 0.55, 2.10], [-0.66, 0.66, 0.43, 1.70, 0.55, 1.97],
+	[-0.35, 0.35, -0.61, 0.43, 2.12, 2.62], [-0.40, 0.40, 0.43, 1.95, 1.95, 2.12],
 	[-0.86, -0.78, -0.27, -0.10, 0.60, 2.10], [0.78, 0.86, -0.27, -0.10, 0.60, 2.10],
 	[-0.87, -0.80, -1.29, -1.21, 0.60, 2.10], [0.80, 0.87, -1.29, -1.21, 0.60, 2.10],
 	[-0.74, 0.74, -2.80, -2.72, 1.05, 1.50, "s"], [-0.70, 0.70, -2.50, -2.42, 1.50, 1.90, "s"],
@@ -202,6 +204,20 @@ func _take_shapes(body: Node3D, _doors: Array = []) -> void:
 	for x: float in [-1.05, 1.05]:
 		_box_shape(i, Vector3(0.12, 0.07, 0.50), Transform3D(Basis(Vector3.RIGHT, 0.45), Vector3(x, 0.14, -1.79)), false)
 		i += 1
+
+	# The engine and the radiator, only while they're in: you look at them through these.
+	for q: Array in [["engine_mount", AABB(Vector3(-0.24, 2.15, 0.50), Vector3(0.48, 0.48, 1.10))], ["coolant_mount", AABB(Vector3(-0.27, 2.12, -0.76), Vector3(0.53, 0.37, 0.10))]]:
+		_box_shape(i, (q[1] as AABB).size, Transform3D(Basis(), (q[1] as AABB).get_center()), true)
+		_part_shapes[q[0]] = get_child(-1)
+		i += 1
+
+var _part_shapes := {}
+
+func _apply_mounts(states: Array, now := false) -> void:
+	super(states, now)
+	for k: String in _part_shapes:
+		var m := _place(k)
+		(_part_shapes[k] as CollisionShape3D).disabled = m == null or m.get("mounted") != true
 
 # The room for luggage behind the left rear door, from the piece that lines it.
 func _find_bay(body: Node3D) -> AABB:
@@ -447,9 +463,64 @@ static func _keys(action: StringName) -> float:
 
 # ---------- the engine ----------
 
+const JET_SRC := "maker:res://glovebox/mods/fast-parts/parts.gd|make_engine:jet"
+const FAST_KIND := "car07_full:car07engine1"
+const HOT := 128.0           # here it quits, and it wants to cool down before it runs again
+const COOL := 100.0
+
+var _too_hot := false
+var _had := true
+
+func _place(n: String) -> Node:
+	return works.get(n) if works else null
+
+func has_engine() -> bool:
+	var m := _place("engine_mount")
+	return m == null or m.get("mounted") == true
+
+func engine_src() -> String:
+	var m := _place("engine_mount")
+	return str(m.get("look_src")) if m else JET_SRC
+
+# How well it lifts: the jet is made for it, the engine of a car gets it off the ground and not much more.
+func strength() -> float:
+	if not has_engine():
+		return 0.0
+	var s := engine_src()
+	var own := 1.0 if s.contains("make_engine:jet") else 0.75 if s.contains("make_engine:") else 0.45
+	return own * (1.0 - 0.6 * oil_weak())
+
+# How much of the heat the radiator takes away, 0 to 1.
+func cooling() -> float:
+	var m := _place("coolant_mount")
+	if m == null:
+		return 1.0
+	if m.get("mounted") != true:
+		return 0.0
+	return clampf(coolant / maxf(coolant_cap * 0.2, 0.1), 0.0, 1.0)
+
+# A new one has the jet in it, and water and oil. The others get to know from whoever plays the world.
+func _fit_out() -> void:
+	var net := get_node_or_null(^"/root/Net")
+	if net and net.call("is_online") and not net.call("is_server") or not FileAccess.file_exists("res://glovebox/mods/fast-parts/jet.gd"):
+		return
+	var m := _place("engine_mount")
+	var i := mounts.find(m)
+	if m == null or i < 0:
+		return
+	coolant = coolant_cap * 0.85
+	oil = oil_cap * 0.9
+	var states: Array = mount_states()
+	states[i][2] = JET_SRC
+	states[i][3] = FAST_KIND
+	_mount_version += 1
+	_apply_mounts(states)
+	coolant = coolant_cap * 0.85
+	oil = oil_cap * 0.9
+
 # It runs on anything that burns.
 func _can_run() -> bool:
-	return not has_meta(&"engine_drowned") and not broken and not shot_dead() and fuel > 0.02 and tank_water < (fuel + tank_water) * 0.2
+	return has_engine() and not _too_hot and not has_meta(&"engine_drowned") and not broken and not shot_dead() and fuel > 0.02 and tank_water < (fuel + tank_water) * 0.2
 
 func _engine_sim(dt: float) -> void:
 	if driver() == null and not engine_on and not starter:
@@ -487,7 +558,21 @@ func _engine_sim(dt: float) -> void:
 		fuel_diesel = maxf(fuel_diesel - used * _diesel_share(), 0.0)
 		fuel = maxf(fuel - used, 0.0)
 		fuel_rate = used / maxf(dt, 0.0001)
-	engine_temp = lerpf(engine_temp, 82.0 + 14.0 * maxf(collective, 0.0) + 40.0 * hurt if engine_on else AIR_TEMP, 1.0 - exp(-dt / (14.0 if engine_on else 90.0)))
+	var took := cooling()
+	var to := 82.0 + 14.0 * maxf(collective, 0.0) + 28.0 * hurt + 62.0 * (1.0 - took) if engine_on else AIR_TEMP
+	engine_temp = lerpf(engine_temp, to, 1.0 - exp(-dt / (90.0 if not engine_on else lerpf(60.0, 14.0, took) if to > engine_temp else 14.0)))
+	boiling = 0.0
+	if engine_temp > 110.0 and coolant > 0.0 and _place("coolant_mount") and took > 0.0:
+		boiling = clampf((engine_temp - 110.0) / 25.0, 0.0, 1.0)
+		coolant = maxf(coolant - 0.01 * boiling * dt, 0.0)
+	if engine_temp > HOT:
+		_too_hot = true
+	elif engine_temp < COOL:
+		_too_hot = false
+	var there := has_engine()
+	if there and not _had and harm:
+		harm.call("mend")            # another engine, so the holes in the old one are gone
+	_had = there
 	rpm = rotor * 6000.0
 
 func gauge(n: String) -> float:
@@ -693,6 +778,10 @@ func save_data() -> Dictionary:
 
 func load_data(data: Dictionary) -> void:
 	super(data)
+	if not "Part_CoolantSlot" in data.get("part_names", []):      # saved before it had a radiator
+		coolant = coolant_cap * 0.85
+		oil = oil_cap * 0.9
+	_had = has_engine()
 	fuel_cap = TANK
 	var h: Variant = data.get("heli")
 	if h is Dictionary:

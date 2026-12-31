@@ -281,6 +281,8 @@ func _do(a: String, what: String, b: String) -> void:
 		if k == "":
 			return
 	var base := Boost.base_of(str(p.data.get("source", "")), str(p.data.get("engine_kind", "")))
+	if base == "jet":
+		return                   # that one is a turbo already
 	var now := was
 	if k.begins_with("v"):
 		give = "v%d" % was if was > 0 else ""

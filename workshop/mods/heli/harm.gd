@@ -30,7 +30,7 @@ func shot(at: Vector3, dir: Vector3) -> void:
 	var to := heli.global_transform.orthonormalized().affine_inverse()
 	var a := to * at
 	var b := a + to.basis * dir.normalized() * (3.5 if a.y > 2.78 else 0.7)       # between the blades it goes on
-	var e := ENGINE.intersects_segment(a - (b - a) * 0.1, b) != null or ENGINE.has_point(a)
+	var e: bool = bool(heli.call("has_engine")) and (ENGINE.intersects_segment(a - (b - a) * 0.1, b) != null or ENGINE.has_point(a))
 	var t := TAIL.intersects_segment(a - (b - a) * 0.1, b) != null or TAIL.has_point(a)
 	if not e and not t:
 		return

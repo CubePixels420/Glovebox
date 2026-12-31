@@ -4,6 +4,7 @@ extends Node
 
 const Spacer := preload("spacer.gd")
 const Boost := preload("boost.gd")
+const Jet := preload("jet.gd")
 const SELF := "res://glovebox/mods/fast-parts/parts.gd"
 const FOUND := "res://addons/tld_items/tld_found_parts.gd"
 const ENGINES := "res://addons/tld_items/tld_engines.gd"
@@ -87,6 +88,9 @@ static func home_frame(_what: String) -> Transform3D:
 	return Transform3D()
 
 static func make_engine(into: Node3D, what: String) -> void:
+	if what.begins_with("jet"):
+		Jet.make(into)
+		return
 	var E: GDScript = load(ENGINES)
 	var room: AABB = E.call("spec", V8).box
 	var m := _own_model()
@@ -307,10 +311,11 @@ func engine_changed() -> void:
 	var weight := float(car.get("base_mass"))
 	if weight <= 0.0:
 		weight = float(car.get("mass"))
-	_full = maxf(float(car.get("engine_force")), weight * PULL)
+	var jet := Jet.is_jet(str(m.get("look_src")))
+	_full = maxf(float(car.get("engine_force")), weight * (Jet.PULL if jet else PULL))
 	car.set("engine_force", _full)
-	car.set("max_speed", TOP)
-	car.set("top_speed", TOP * 3.5)
+	car.set("max_speed", Jet.TOP if jet else TOP)
+	car.set("top_speed", (Jet.TOP if jet else TOP) * 3.5)
 	if "_base_force" in car:
 		car.set("_base_force", car.get("engine_force"))
 		car.set("_base_power", weight * POWER)

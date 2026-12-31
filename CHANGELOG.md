@@ -73,6 +73,7 @@
 - Helicopter: rockets and grenades damage it now. A direct hit blows it up.
 - Helicopter: it goes up in a much bigger explosion, with a ball of fire and several blasts in a row.
 - Parachute: it can be shot. The first hit makes a hole and you come down faster, the second tears it to rags, and you spin down with what's left of it.
+- Helicopter 1.8: it has a real jet engine on the roof now, and a radiator in front of the rotor. Take the engine out from the ground (look at it and press F) and put it in any car, or put a car's engine in the helicopter: it climbs a lot worse with one. Without water in the radiator it overheats after about two minutes and quits. A shot engine can be swapped for another one. Fast parts 3.4: the jet engine is in the menu too. In a car it pushes by itself, with fire out of the back, so it doesn't matter what the wheels stand on. It just needs a moment to spin up.
 
 ## 1.8, December 29, 2026
 
