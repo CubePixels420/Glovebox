@@ -1,5 +1,5 @@
 name=World
-version=1.2
+version=1.3
 author=CubePixels420
-about=Choose how often buildings, towers and shacks turn up along the road, and find the modded cars and items out in the world. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
+about=Old airfields, very far apart, with a hangar, a dirt strip and sometimes a helicopter. Choose how often those, buildings, towers and shacks turn up along the road, and find the modded cars and items out in the world. Set it before you start a new world. Everyone who joins gets the host's world, and needs this mod too.
 part=yes
