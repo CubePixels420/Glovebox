@@ -50,6 +50,7 @@
 - Carpets: click one corner, see how big it gets, click the opposite corner. They also go on floors in buildings, cars, buses and the RV. Subs and speakers are as loud in third person as from the seat.
 - Driving on the road throws the sand off the wheels: the tyres first, then the rims and wheel arches. Faster is quicker.
 - Hold a carpet, look at a car's floor and press F: the whole floor becomes that carpet. F with empty hands takes it out, F with another carpet swaps them. Also in the trunk and on truck beds.
+- Picking something up from a carpet takes that thing and not the carpet. Carpets in cars no longer sink through the floor or climb the wheel arches, and the end of the roll disappears when it's laid.
 
 ## 1.8, December 29, 2026
 

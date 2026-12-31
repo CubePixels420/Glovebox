@@ -18,12 +18,13 @@ var _car: Node3D             # whose floor you look at
 var _at := Vector3.ZERO      # where, in the car
 var _roll: Node3D            # the carpet in your hands
 var _swap := false
+var _other: Node             # something lying on the carpet, where you look
 
 # What the hand gets when you look at a floor. E does what it would have done without this.
 class Spot extends Node3D:
 	var mod: Node
 	var vehicle: Node:
-		get: return self
+		get: return mod.get("_other") if is_instance_valid(mod.get("_other")) else self
 	func _enter_tree() -> void:
 		add_to_group(&"aim_mesh")
 	func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
@@ -93,6 +94,7 @@ static func _style(n: Variant) -> String:
 func look(from: Vector3, dir: Vector3, _most: float) -> float:
 	_car = null
 	_roll = null
+	_other = null
 	var me := Hand.me(self)
 	var it := me.get_node_or_null(^"Interactor") if me else null
 	if it == null:
@@ -131,6 +133,8 @@ func look(from: Vector3, dir: Vector3, _most: float) -> float:
 		return INF
 	if style != "" and i >= 0 and f.get("list")[i][1] == style:
 		return INF
+	if style == "":
+		_other = Hand.on_it(_spot, from, dir, hit.position, skip)
 	_car = car
 	_at = spot
 	_roll = h as Node3D if style != "" else null
