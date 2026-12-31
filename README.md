@@ -9,6 +9,7 @@ Mods for The Long Drive, and an app that installs them.
 1. In Steam, right-click The Long Drive, choose **Properties**, then **Game Versions & Betas**, and pick **new-test**.
 2. Download `Glovebox.exe` from the [latest release](https://github.com/CubePixels420/Glovebox/releases/latest) and open it. It isn't signed, so Windows may warn you: choose **More info**, then **Run anyway**.
 3. Press **Install mods**, then **Play**.
+4. Not sure how something works? **[How to use the mods](HOWTO.md)**
 
 Everyone you play with should have the same mods. Mods update by themselves each time you open Glovebox, and it tells you when a new Glovebox is out.
 
@@ -22,7 +23,7 @@ Download [Glovebox-new-test.zip](https://github.com/CubePixels420/Glovebox/raw/m
 
 ![The Mods page](art/mods.png)
 
-**[See them all](workshop/)** or **[make your own](AGENTS.md)**, by hand or with Codex. [What's new](CHANGELOG.md)
+**[How to use them](HOWTO.md)**: every mod, step by step. **[See them all](workshop/)** or **[make your own](AGENTS.md)**, by hand or with Codex. [What's new](CHANGELOG.md)
 
 In the game, there's a **Glovebox** page in the settings. Open **Glovebox** in the pause menu to change **My settings** on any server. Guests can browse installed mod items in **Catalog**. The host can grant **Spawn** and **Tools** access under **Players**.
 
