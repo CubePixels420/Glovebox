@@ -1052,3 +1052,42 @@ Window to the back	Стекло в салон
 Driver: %s	Водитель: %s
 nobody	никого
 you	вы
+Small trailer	Маленький прицеп
+Car trailer	Прицеп-автовоз
+Camper trailer	Жилой прицеп
+Trailers	Прицепы
+With a ramp at the back. Good for motorbikes, the Peel and whatever you find. The settings icon says what's on it.	С трапом сзади. Подходит для мотоциклов, Peel и всего, что найдёте. Что на нём стоит, выбирается в настройках.
+Four wheels and a long ramp: drive a car onto it, turn off the engine and it stays there. The settings icon says what's on it.	Четыре колеса и длинный трап: заезжайте на машине, глушите двигатель, и она останется на месте. Что на нём стоит, выбирается в настройках.
+A small camper to pull behind your car, with two beds, a table and a kitchen.	Небольшой жилой прицеп с двумя кроватями, столом и кухней.
+Trailer boards	Борта для прицепа
+Trailer rack	Решётка для прицепа
+Trailer box	Фургон для прицепа
+Trailer canvas top	Тент для прицепа
+Trailer tool box	Ящик для инструментов на прицеп
+Trailer spare wheel	Запасное колесо на прицеп
+Trailer can rack	Канистры на прицеп
+Sides	Борта
+Boards	Борта
+Rack	Решётка
+Box	Фургон
+Canvas top	Тент
+Tool box	Ящик для инструментов
+Spare wheel	Запасное колесо
+Can rack	Канистры
+Ramp	Трап
+Front of the trailer	Перёд прицепа
+Sides of the trailer	Борта прицепа
+Open the box	Открыть фургон
+Close the box	Закрыть фургон
+Open the tool box	Открыть ящик
+Close the tool box	Закрыть ящик
+Turn on the light	Включить свет
+Turn off the light	Выключить свет
+Bed	Кровать
+Low wooden sides. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Низкие деревянные борта. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
+High wooden sides with gaps. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Высокие деревянные борта с просветами. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
+Closed all round, with a roller door at the back. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Закрыт со всех сторон, сзади рольставни. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
+A canvas over hoops, open at the back. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Тент на дугах, сзади открыт. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
+Opens, and what you put in stays in. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Открывается, и всё положенное остаётся внутри. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
+A wheel on a post. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Колесо на стойке. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
+Three cans in a rack. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Три канистры в раме. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
