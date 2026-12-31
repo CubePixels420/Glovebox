@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.44
+core	1.8.45
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
@@ -9,10 +9,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	1431973f6b990db0e8e5aa1e84cfb8e510eceeaa9ca9c33e26984bbdc80d5fc8	8976
+corefile	core	glovebox/loader.gd	ea4700123c8d55e403d201b78f32eb4227be086efd99343508b94189ae8bd343	8976
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	f48f288526a62377c1f6d636336e6bb7ed87a14aee774031f518ab236bfadab1	112221
+corefile	core	glovebox/ru.txt	917c77c374dc2a941b6d3790d39e64ef52717597c49816a5d440792ec7112da2	114208
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -515,6 +515,11 @@ file	weld-torch	torch.gd	8e5ac48145dc03e4e561b658dbf131bd7b01a617c9e9069d7d22f11
 file	weld-torch	torch.glb	9b07acf5dd70f63b446f15097d69394ac50d0d80297b187cbc8b72b01df7e842	118404
 file	weld-torch	torch.png	43ad0a4161e9bd723500494b6e8b47d51c954b7e2395c09470b04a26199c4f39	42005
 file	weld-torch	weld.gd	eac0cea434f31e9622ecce983fc608ebfefc27e137653762d04d82fdd5291768	1989
+mod	wheel	1.0	Steering wheel	CubePixels420	Steering wheels with pedals, made for the Logitech G920. The car's wheel follows yours exactly and the pedals count by how far they're down.
+part	wheel
+file	wheel	mod.gd	c7b5cf9c40b8a1da06e4f43c787c09628ee7043b27c23972e85671c74e81a79c	6897
+file	wheel	mod.txt	e7a6dc67f389a994b772d572242d7b5fe63032031a458fb96b6fe44ad50f1203	209
+file	wheel	setup.gd	9a3044cf19945f12d7b036a2507d80db8c8f9a7ff6084cf53c44836400ec32fe	3805
 mod	window-banner	1.3	Windshield banner	CubePixels420	The banner race cars have across the top of the windshield. It says Glovebox, and from inside you look right through it. Fits every car, bus and van, and it's saved with the car.
 part	window-banner
 file	window-banner	CREDITS.txt	3b876750ef83cf8983cf17414223800659a0a8d6a0ea744fd4c1b7c005d41d22	4529
@@ -631,6 +636,7 @@ change	1.9.1, December 30, 2026	New: old airfields, very rare. A rusty hangar wi
 change	1.9.1, December 30, 2026	Fixed: a helicopter that burnt out looked green. It's black with soot and rust now. Helicopter 1.14.
 change	1.9.1, December 30, 2026	New switch in the settings, off at first: Show how far you've traveled. It's in the top right corner of the screen. Walking, driving, riding along and flying all count, and it's saved with the world. Distance traveled 1.0, Glovebox 1.8.43.
 change	1.9.1, December 30, 2026	New: the old plane, a worn-out two-seater with a tail wheel and a car's V8 in the nose. Space is more throttle, Ctrl less. W and S nose down and up, A and D roll, the arrows are the rudder, and nothing limits you: loops, rolls and stalls all work. A gyro switch in the dash makes A and D turn it instead, and then it can't roll over. Doors, engine, radiator, wheels, battery and radio come out like on a car, the jet engine fits too, and there's a parachute under both seats. It stands at airfields now and then, and it's in the spawn menu. Old plane 1.0, World 1.4, Helicopter 1.15, Fast parts 3.6, Driver bot 2.1, NOS 1.2, Spoilers 1.4, Glovebox 1.8.44.
+change	1.9.1, December 30, 2026	New: steering wheels with pedals, made for the Logitech G920. The car's wheel follows yours exactly, the pedals count by how far they're down, and the clutch pedal is the clutch. Plug it in, press Set up a steering wheel on the Tools tab once, and drive. How far you have to turn it is in the settings. Steering wheel 1.0, Glovebox 1.8.45.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

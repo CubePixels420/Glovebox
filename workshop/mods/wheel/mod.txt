@@ -1,0 +1,5 @@
+name=Steering wheel
+version=1.0
+author=CubePixels420
+about=Steering wheels with pedals, made for the Logitech G920. The car's wheel follows yours exactly and the pedals count by how far they're down.
+part=yes
