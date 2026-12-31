@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.53
+core	1.8.54
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	eb6883d2e48593b40d3d9d70f48818f26bb68d49d17a5af002b63f8cf5dab25f	9015
+corefile	core	glovebox/loader.gd	6f3de85682e9d89c5dacac7ae0ed36935a3513cd7b068e469f4426fc70a9bace	9015
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	48b72cf0d237f1f611627f1957c1499b03bec71722c2a41ed69c69504b047328	129106
+corefile	core	glovebox/ru.txt	9c3553960d0f228f55336c51765d20cf691eee2a37a923248a87e8fa184de10d	129492
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -501,6 +501,16 @@ file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
 file	subwoofer	view.gd	f7c124138ad2d386ed0275703491537ab3bb730bfed2617ef8ebaec07db1e370	4462
+mod	suv	1.0	SUV	CubePixels420	A big square SUV from the nineties with a V8, four driven wheels and seven seats.
+part	suv
+file	suv	body.gd	11eef270d1f18573dc1951c0730ee37fef90a77598e0704bcde13a3997fa4f89	8979
+file	suv	car.gd	bb4dfe742ab9c3ed397ec33a3342cc846c27e382aa523e8ed75acd1d83c6de67	6534
+file	suv	gauges.gd	f2ca9632221d8e27183dacc1b8629e532537158f1f85c81942a901463b7512ba	2505
+file	suv	mod.gd	8e75f4249e2b836c51a13dd9c011c6903dded7ba6a85ed7f9ddc180841237e5e	799
+file	suv	mod.txt	c9d973f6469175100b1bd4277467381e4e229dd7cbd7e76006be051c5b30fc3b	139
+file	suv	model.gd	5eb082a26110189122f55257237c9e4ad52cb0bd1e20488d485a6fc462770c17	3238
+file	suv	suv.glb	54c6004b0b0a9eff7b85168f38b2ccb96738d4521596d495d8663a6d322043d6	1095556
+file	suv	suv.png	abbd2469d4a868ade1d0e73b6250e76a81f514fa9d7d218dbcb4f912fdb775d9	46610
 mod	tow-rope	1.2	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
 file	tow-rope	line.gd	85946ee27668926816fc7235340de9197ce520a6ecc6656cadf450e291760ad4	12902
 file	tow-rope	mod.gd	7be580c328c5aa7c9cd0bde3f8bc0ec09e63285f656ba3bd5a0885d8123c3e09	861
@@ -724,6 +734,7 @@ change	1.9.2, December 31, 2026	The window hammer knocks dents out: look at one 
 change	1.9.2, December 31, 2026	Limousine: the boxy four-door, two meters longer. Eight seats, a sofa, a bar with a lit fridge, a starry ceiling, lights in six colors, a window to the driver and a television that shows the speed.
 change	1.9.2, December 31, 2026	Trailers you can change: a small one and a car trailer with a ramp you drive cars onto. Put boards, a rack, a closed box or a canvas top on them, and a tool box, a spare wheel or cans on the front. They can be hung one behind the other.
 change	1.9.2, December 31, 2026	Camper trailer: a small camper in the style of the RV, with two beds, a table for four, a kitchen and lights. You can walk around in it while somebody drives.
+change	1.9.2, December 31, 2026	New: an SUV, a big square one from the nineties. V8, four driven wheels, seven seats, a tailgate that opens upwards and a ball for a trailer. Light bars and police paint fit it too.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

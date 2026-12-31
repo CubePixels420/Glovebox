@@ -1091,3 +1091,6 @@ A canvas over hoops, open at the back. Fits the small trailer and the car traile
 Opens, and what you put in stays in. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Открывается, и всё положенное остаётся внутри. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
 A wheel on a post. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Колесо на стойке. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
 Three cans in a rack. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Три канистры в раме. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
+SUV	Внедорожник
+A big square one from the nineties with a V8 and four driven wheels. Seven seats, a tailgate and a ball for a trailer.	Большой квадратный внедорожник девяностых с V8 и полным приводом. Семь мест, задняя дверь вверх и шар для прицепа.
+Tailgate	Задняя дверь
