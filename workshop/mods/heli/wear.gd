@@ -212,9 +212,9 @@ func _smoke(level: int) -> void:
 		body.add_child(m)
 	_soot.set_shader_parameter("much", [0.25, 0.7, 1.1, 1.5, 1.9][clampi(level, 0, 4)])
 
-# The end of the jet engine's pipe.
+# The end of the exhaust.
 func _pipe() -> Vector3:
-	return Vector3(0, 2.38, 1.60)
+	return Vector3(0, 2.35, 1.93)
 
 static func _behind(from: Array) -> ArrayMesh:
 	var st := SurfaceTool.new()

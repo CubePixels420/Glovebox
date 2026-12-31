@@ -146,7 +146,7 @@ file	farmers	mod.gd	c3e4bced442aff6827d293a4a3464c40a73fb400a677a880670d6fbe078f
 file	farmers	mod.txt	c7c93fa6d09216764c8cf5667b05955f69360553d6d777fc0cb461df09122772	393
 file	farmers	slump.gd	b0c17f1e30a047df0584551e16c2e730427b7ef3c8aa6046d34bfd4627249b07	7235
 file	farmers	wheel.gd	be3a05f7080437b1783fb9ef595ad6a5e90c8e56252d803d353c93dfd006c21a	2748
-mod	fast-parts	3.4	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, the jet engine from the helicopter, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	3.5	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, the jet engine from the helicopter, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
 file	fast-parts	boost.gd	124ea8af7e895c209ca4753f28e7df23d75548c832c2efc64ec8eed4573fdeed	34016
 file	fast-parts	fitting.gd	06de8f09a5a0aa8dafdf39e097a5cb086c30053c886f6eed9a5860615da2fa3f	11997
@@ -157,10 +157,10 @@ file	fast-parts	flutter_mid1.ogg	52f2ede37cf74390d3d1d9ec28ca6826714fb887fc5ed10
 file	fast-parts	flutter_mid2.ogg	69359675c7630514f4405310a1e21cd47cbae6fff2657c72872197f06d9b6117	15741
 file	fast-parts	flutter_short1.ogg	7df5313a87c75e308c707fca6b1efc228496e2ca19418eb703c44964e32b4904	10819
 file	fast-parts	flutter_short2.ogg	098a28ef9c77371f57a26a67bcf5429890aebda71e596abc67ee9dad807dc2db	11535
-file	fast-parts	jet.gd	c715ed77f91e4dfacdd162d0e67bb47564eadee2ef56a37ad84e73546b43564f	8664
-file	fast-parts	jet.glb	1c39a795a19117f569ab2bbe4e20b65a9b5cd775ce4d8d80607e88f7b655a67a	501220
+file	fast-parts	jet.gd	a49c1d445effb82f21262684f9b1db16b2dd13b6904227c72f2ee3843c79f57e	10079
+file	fast-parts	jet.glb	bcb34754c5726450e36335ad29b81b3094616986a8ee648b2e361a565e4699c5	1468376
 file	fast-parts	mod.gd	253e16c829165a4e7962cb184ab9f90a4de5a58ff70aee88aaae48a51257fb16	9844
-file	fast-parts	mod.txt	75a6909bb08573916e51cb2b3aafc25f291cb1eb83da0e61e2ea7be56ba44f4e	643
+file	fast-parts	mod.txt	6ea5a1ec6e2a00416f0b55f8a97168c1d8ce924a03a4c6c4749f47a0419da9a1	643
 file	fast-parts	parts.gd	aced1bdf94d6e3bf768cd3fe59b5520aae82d3ce50be93eb57c9a3f0dd1c856d	24130
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
@@ -225,39 +225,39 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.11	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.12	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
-file	heli	body.gd	f5c25c6f05c343556cd86e07f2b5e5cebe5bca3c36c331bae5ead70d815f215c	4741
+file	heli	body.gd	a769b78c7cce5eefc4f80165665055884aac3862c25ca40ed3d99fba382c4aa7	4809
 file	heli	burn.gd	a5d39cd6c2168a40deeb0a267408ad41639731e51ab13dc972fddac6f3d33969	9498
 file	heli	cabin.glb	693d2690a9378f52f9e4dce28731f9a4d962267638c8970b1a874dd93f706fe8	701496
 file	heli	cabin.ogg	4376a580dc79af470a7f214c5c903676836708c8719221c0f8b6a0b50a0b1740	62269
 file	heli	chutes.gd	d7785a28bbd2e4d0d7877bed52d02cae2ae2471a636aa348540babf0bf74488f	3057
-file	heli	flight.gd	8f264ef0286f5b8264a329091f0a86f7d86e027010b77511e07c61c4a7f676dd	15851
+file	heli	flight.gd	b3ca6dec715d0858d7d5380c3f8015bdc9b54915e9419aff076ed7b8051ac4e9	15886
 file	heli	fuel.gd	697e4ee01dc7a69877aa27b53105aa08a10dfd794646d5b313d7c4294fa6dc73	2215
 file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5cf764	139522
 file	heli	harm.gd	d5066b06b6c6bc23b4cfe7522dc4a212a560e0fba3d0c70bf146755c9999faf7	3111
-file	heli	heli.gd	578eb72a031d920b0f24a5e9344dc5c732e90e98a671d49f0dbfac9216a8c760	28341
-file	heli	heli.glb	ecc818652422ab8392712e42bcd71614e90d6369533c4316314644171e2df746	986104
+file	heli	heli.gd	fdc6db428806ec2a0f6b6f358b41fdfaffad6058fb941e7077e1d888db15d5e2	28507
+file	heli	heli.glb	ce89a5cad00228560c903e48c3c99e4b7033cbdbbeedd9888cc3d56cbf40f598	1025244
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
 file	heli	hint.gd	f23faa4a88cdc46697c59e2492eba6c4f1bee5fb597b0091b7bd202cabde189e	3549
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	dcd69a815c520bd468850c0c3bd8666ae2e4306cfe4926206ed263a85ad78ca1	228
+file	heli	mod.txt	38e2f8e6053a82ed8324ceba59a9c678be23ca3d4b92af9d6c373f52a39d7768	228
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
 file	heli	slap.ogg	52951e19bbaf395eb9c1b4fe50d9ea2b5acba248bb0fc337bfd225dc71fef4b9	69757
 file	heli	slice.gd	8597e7e9bbeaeb43c39097fe67638d7e876922cf03450c8cb63d7c49633c9d99	15355
-file	heli	sound.gd	8b13845ffa0bb8cbf9b797de25e4f5c6130d3fa226521ada77f3bde4ad8f8f4a	10905
+file	heli	sound.gd	c7b58ef50142366f5f898b2362caac37b8bc462ae2356a77d08a0c7e4eb4b208	10905
 file	heli	swish.ogg	af457a7239fdc0380c4eefdbb25e97fc89f0cdc6a9db57d922a7762d1f8d3672	78546
 file	heli	tail.ogg	a0d4bdcc6e8d6110f97e12bee2c18ede20119c366085c935ef15d67cdc9c28ba	77668
 file	heli	thump.ogg	1e415060ba5a522b6a39ef0757ad01d8ef6c3f33297a7bd9b4b8a3eeaf1b7a64	18219
 file	heli	tick.ogg	3c02ce6048aeaa8cfabbe11cd306cc518dc18239bee7ec54d2e3f1e07eefcac2	9939
 file	heli	wash.gd	1e6327239b5cfdf7cc7c6e9fc619794e5247439665bcd3e1ca4294920ac7c5e5	9804
-file	heli	wear.gd	03ced2dc29f39e5187be4bd3c004195a4616960bfe72f5b657a682973262ac25	9649
+file	heli	wear.gd	2874a20e69096c3ecbdb81930c410a98320e6e018bb1e88ee9064618e34f9ff5	9639
 file	heli	whine.ogg	12c6bc69db727e332415494ef0a608756438d8c52ead7847bbfbca6c7d82d167	103292
 mod	hornet-spray	1.0	Hornet spray	CubePixels420	Any spray kills hornets. Point the spray paint or the Jizz-o-nit at one and spray.
 part	hornet-spray
@@ -321,12 +321,12 @@ file	nos	rig.gd	88ca2e35f461ca87f564c6e68466b914bbe7d280cf194761759860d70508b142
 file	nos	tank.gd	7e6a5bb61e1d4aabd3692d239232911574d23498203300f72f7e4924d27378ce	5376
 file	nos	tank.glb	b5d325dca606c007e5019fd4b5d1f23ce5904f080e57c1169312603a067cf37b	106556
 file	nos	tank.png	3596351230151412fc2e5f22d4f13a0474834e1b6225580e246c14025220a7df	44249
-mod	parachute	1.1	Parachute	CubePixels420	There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float down to where you look, W is faster, S is slower. There's also a button for one on the Tools tab.
+mod	parachute	1.2	Parachute	CubePixels420	There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float down to where you look, W is faster, S is slower. There's also a button for one on the Tools tab.
 part	parachute
 file	parachute	close.ogg	0059223a20d7eae5cd9c7fbf7747b40f4448691bb87f845bb0c1b7a7ef27b268	12003
-file	parachute	look.gd	98d70b3eef5a26391be08a093cd7c3887d8197d6be98e054b46b07a06fcee2aa	5936
+file	parachute	look.gd	57257d6f7a50558067eb45fab452c51be2659f8651f825824867e5449f80bda9	6967
 file	parachute	mod.gd	3acbcec717e3fa56f9024781d87fb69db7694528d53c4841d9c16dbd44415268	9919
-file	parachute	mod.txt	97eadabea86e9715ce8f0fa22101275940166d3cf3b6e7bb0eecf2f31d271608	293
+file	parachute	mod.txt	b1b405c7faa36cc2b3bb91f31b18aa6abbe33022a6e6c3dbeb88872d05b03c7c	293
 file	parachute	open.ogg	f61d47362baef609bd80dcad1fa12caa852f92e7fbc2fa906d5b734879d28d91	21095
 mod	peel	1.7	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
 file	peel	body.gd	98732dec78b1f9d94e3208ae03e060d47c83ce6e831fe2698e91e34ae693c355	7902
@@ -589,6 +589,7 @@ change	1.9.1, December 30, 2026	New: [how to use the mods](HOWTO.md), a page wit
 change	1.9.1, December 30, 2026	Helicopter 1.9: a proper fuel filler. The red cap sits in a round recess with a metal ring, and it hangs beside the hole while it's off.
 change	1.9.1, December 30, 2026	Helicopter 1.10: helicopters are loud. You hear the blades chop from far away now, over your own car's engine too. In the cabin it's as loud as before.
 change	1.9.1, December 30, 2026	Tow rope 1.2, helicopter 1.11: a helicopter lifts a car with people in it now. Before, a car with a driver hung on it as if it was as heavy as the helicopter itself. It carries up to three tons on a rope. When it's shot down or nobody flies it, it tips nose down and rolls over while it spins, and doesn't stay level any more.
+change	1.9.1, December 30, 2026	Helicopter 1.12, fast parts 3.5: the engine and the exhaust are under a metal cover again. On the left there's a flap: hold it, pull it up, and take the engine out through there. The jet engine is made of the game's own old, rusty metal now, with an oil tank and an oil cap where they belong. Parachute 1.2: parachutes and their packs are made of real cloth.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

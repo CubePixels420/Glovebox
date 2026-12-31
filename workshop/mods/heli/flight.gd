@@ -240,7 +240,7 @@ func _climb() -> float:
 
 # What hangs on it by a tow rope: the rotor carries that on top, up to three tons with the jet.
 func _carry(dt: float, r: float) -> Vector3:
-	var p: Variant = heli.get_meta(&"rope_pull", null)
+	var p: Variant = heli.get_meta(&"rope_pull") if heli.has_meta(&"rope_pull") else null
 	var want := 0.0
 	if p is Array and Engine.get_physics_frames() - int(p[0]) < 4 and heli.get("engine_on") == true:
 		want = clampf(-(p[1] as Vector3).y, 0.0, MOST * G * float(heli.call("strength"))) * smoothstep(0.75, 0.95, r)

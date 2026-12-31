@@ -99,7 +99,7 @@ func _after() -> void:
 		fuel = FIRST
 	for o: VehicleOpening in openings_():
 		o.removable = false
-		o.open_angle = deg_to_rad(95.0 if str(o.name) == "Trunk" else 72.0) * signf(o.open_angle)
+		o.open_angle = deg_to_rad(95.0 if str(o.name) in ["Trunk", "Hood"] else 72.0) * signf(o.open_angle)
 	for n: String in Body.APART:
 		var p := Model.piece(n)
 		if p:
@@ -176,7 +176,8 @@ const SHAPES := [
 	[-1.12, -0.98, -1.58, 1.40, 0.0, 0.09], [0.98, 1.12, -1.58, 1.40, 0.0, 0.09],
 	[-0.78, 0.78, -2.75, -0.15, 0.50, 0.65], [-0.62, 0.62, -3.15, -2.70, 0.55, 1.05],
 	[-0.64, 0.64, -2.05, 0.43, 2.03, 2.13], [-0.78, 0.78, -2.05, 0.43, 2.00, 2.06], [-0.80, 0.80, -0.14, -0.06, 0.55, 2.10], [-0.66, 0.66, -0.06, 0.43, 0.55, 2.10], [-0.66, 0.66, 0.43, 1.70, 0.55, 1.97],
-	[-0.35, 0.35, -0.61, 0.43, 2.12, 2.62], [-0.40, 0.40, 0.43, 1.95, 1.95, 2.12],
+	[-0.35, 0.35, -0.61, 0.43, 2.12, 2.62], [-0.40, 0.40, 0.43, 1.95, 1.95, 2.09],
+	[-0.33, 0.35, 0.43, 1.36, 2.58, 2.62], [0.31, 0.37, 0.43, 1.36, 2.09, 2.60], [-0.30, 0.30, 1.36, 1.80, 2.00, 2.20], [-0.16, 0.16, 1.36, 1.93, 2.20, 2.53],
 	[-0.86, -0.78, -0.27, -0.10, 0.60, 2.10], [0.78, 0.86, -0.27, -0.10, 0.60, 2.10],
 	[-0.87, -0.80, -1.29, -1.21, 0.60, 2.10], [0.80, 0.87, -1.29, -1.21, 0.60, 2.10],
 	[-0.74, 0.74, -2.80, -2.72, 1.05, 1.50, "s"], [-0.70, 0.70, -2.50, -2.42, 1.50, 1.90, "s"],
@@ -206,7 +207,7 @@ func _take_shapes(body: Node3D, _doors: Array = []) -> void:
 		i += 1
 
 	# The engine and the radiator, only while they're in: you look at them through these.
-	for q: Array in [["engine_mount", AABB(Vector3(-0.24, 2.15, 0.50), Vector3(0.48, 0.48, 1.10))], ["coolant_mount", AABB(Vector3(-0.27, 2.12, -0.76), Vector3(0.53, 0.37, 0.10))]]:
+	for q: Array in [["engine_mount", AABB(Vector3(-0.22, 2.11, 0.50), Vector3(0.44, 0.44, 0.84))], ["coolant_mount", AABB(Vector3(-0.27, 2.12, -0.76), Vector3(0.53, 0.37, 0.10))]]:
 		_box_shape(i, (q[1] as AABB).size, Transform3D(Basis(), (q[1] as AABB).get_center()), true)
 		_part_shapes[q[0]] = get_child(-1)
 		i += 1
