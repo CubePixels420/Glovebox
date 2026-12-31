@@ -15,7 +15,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 ## Contents
 
 
-**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
+**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
 
 **Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
 
@@ -85,6 +85,17 @@ One seat, one door, three wheels. Get in and drive. The engine is next to you.
 <img src="workshop/mods/van/van.png" width="72" align="right" alt="">
 
 A minivan with no windows behind the front seats and a wall in between. Look at the wall and press **F** to take it out.
+
+### Steering wheel (Logitech G920)
+
+1. Plug the wheel in before you start the game.
+2. Press **Set up a steering wheel** on the Tools tab, turn the wheel left and right, and press each pedal once when it says so. You only do this once.
+3. Drive. The car's wheel follows yours, and the pedals count by how far they're down. The clutch pedal is the clutch when you drive with manual gears.
+
+- How far you have to turn it is a slider in the settings under Glovebox.
+- The buttons and paddles can be chosen in the game's own **Controls** page, for **Gear up**, **Gear down**, the horn and so on.
+- The wheel doesn't push back: the game's engine can't do force feedback for steering wheels.
+- It's for cars. Fly the helicopter and the plane with the keys.
 
 ### Driver bot
 
