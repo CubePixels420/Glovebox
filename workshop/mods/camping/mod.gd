@@ -17,7 +17,7 @@ func _ready() -> void:
 	var kinds: Dictionary = things.get_script_constant_map().KINDS
 	for k: String in Look.RUGS:
 		_scene("carpet_" + k, "carpet.gd")
-		glovebox.add_item(Look.RUGS[k][0], DIR + "carpet_%s.tscn" % k, "As big as the RV's awning. Hold it, look at the ground and press E or click: it rolls out that way. Hold E on it to roll it up, F takes it along.")
+		glovebox.add_item(Look.RUGS[k][0], DIR + "carpet_%s.tscn" % k, "Up to 5 x 4 m. Hold it and click where one corner goes, then click where the opposite corner goes: that's how big it gets. Also on floors, in buildings and in cars. Hold E on it to roll it up, F takes it along.")
 		glovebox.items[-1]["picture"] = DIR + "carpet_%s.png" % k
 		glovebox.items[-1]["found"] = { chance = 0.09, big = true, with = ["Lawn chair, green"] if k in ["desert", "green"] else ["Wooden folding table"] if k == "grey" else [] }
 	var found := { chair_green = [0.14, ["Lawn chair, blue"]], chair_blue = [0.14, []], chair_orange = [0.14, ["Camping table"]],

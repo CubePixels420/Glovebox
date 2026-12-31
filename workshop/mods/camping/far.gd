@@ -16,8 +16,22 @@ func aim_t(from: Vector3, dir: Vector3, _most: float) -> float:
 		return INF
 	var p := Hand.me(self)
 	var it := p.get_node_or_null(^"Interactor") if p else null
-	if it == null or it.get("held") != null or p.get("seat") != null:
+	if it == null or it.get("held") != null:
+		return INF
+	var car: Node3D = carpet.call("car")
+	var seat := p.get("seat") as Node
+	if seat and (car == null or not car.is_ancestor_of(seat)):
 		return INF
 	var skip: Array[RID] = [(p as CollisionObject3D).get_rid()]
-	var hit := Hand.ray(carpet, from, from + dir.normalized() * REACH, Layers.WORLD | Layers.PROPS | Layers.INTERACT | Layers.VEHICLES, skip)
+	var mask := Layers.WORLD | Layers.PROPS | Layers.INTERACT
+	if car:
+		# The car around it isn't in the way, only what you can see of it is.
+		var to := from + dir.normalized() * REACH
+		var hit := Hand.ray(carpet, from, to, mask, skip)
+		if hit.is_empty() or hit.collider != vehicle:
+			return INF
+		var far := from.distance_to(hit.position)
+		var in_way := Hand.ray(carpet, from, to, Layers.VEHICLE_CARGO, skip)
+		return far if in_way.is_empty() or from.distance_to(in_way.position) > far - 0.15 else INF
+	var hit := Hand.ray(carpet, from, from + dir.normalized() * REACH, mask | Layers.VEHICLES, skip)
 	return from.distance_to(hit.position) if not hit.is_empty() and (hit.collider == vehicle or bool(carpet.call("has_on", hit.position)) and hit.collider is StaticBody3D) else INF

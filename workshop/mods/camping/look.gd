@@ -53,6 +53,20 @@ static func add(to: Node3D, n: String, tint := Color.WHITE) -> MeshInstance3D:
 
 # ---------- carpet ----------
 
+# Where on the picture a spot on the carpet is. The border stays as wide as it is on the big one, and what's inside it gives. On a
+# small mat the border gets narrower with it.
+const PICK := """
+const vec2 FULL = vec2(3.4, 2.35);
+vec2 pick(vec2 m) {
+	float b = 0.34 * clamp(min(size.x / FULL.x, size.y / FULL.y) * 1.25, 0.12, 1.0);
+	vec2 in_ = clamp((m - b) / max(size - 2.0 * b, vec2(0.001)), 0.0, 1.0) * (FULL - 0.68) + 0.34;
+	vec2 lo = m * 0.34 / b;
+	vec2 hi = FULL - (size - m) * 0.34 / b;
+	vec2 at_ = mix(mix(in_, lo, step(m, vec2(b))), hi, step(size - m, vec2(b)));
+	return clamp(at_ / FULL, 0.0, 1.0);
+}
+"""
+
 # One shader for the part that lies on the ground and for the roll. The pattern on the roll is worked out from how much is still
 # rolled up, so it turns by itself and the pattern stays where it is on the cloth.
 const CODE := """
@@ -64,8 +78,8 @@ uniform bool roll = false;
 uniform float edge = 99.0;      // how far it is laid out, in metres
 uniform float radius = 0.078;
 uniform float folded = 0.0;     // 1: folded once, so the roll shows half of it
-const float LONG = 3.4;
-const float WIDE = 2.35;
+uniform vec2 size = vec2(3.4, 2.35);      // of this one, in metres
+%s
 varying vec3 at;                // laid: metres along, metres across, which kind. roll: turn, along the roll, which kind
 
 void vertex() {
@@ -97,9 +111,9 @@ void fragment() {
 		} else {
 			float s = edge + at.x * 6.2832 * radius;
 			float v = mix(at.y, 0.5 + 0.5 * at.y, folded);
-			c = texture(pic, vec2(clamp(s / LONG, 0.0, 1.0), v)).rgb;
+			c = texture(pic, pick(vec2(clamp(s, 0.0, size.x), v * size.y))).rgb;
 			c = mix(c, vec3(dot(c, vec3(0.34))), 0.25) * 0.62;      // the back: the same pattern, paler
-			c *= weave(vec2(s, v * WIDE), seen);
+			c *= weave(vec2(s, v * size.y), seen);
 		}
 	} else {
 		if (at.x > edge) discard;
@@ -110,7 +124,7 @@ void fragment() {
 			if (w < 0.5 && d > 0.30) discard;
 			c = fringe.rgb * (0.75 + 0.25 * cos(d * 6.0)) * (0.9 + 0.1 * sin(floor(k) * 7.3));
 		} else {
-			c = texture(pic, vec2(at.x / LONG, at.y / WIDE)).rgb * weave(at.xy, seen);
+			c = texture(pic, pick(at.xy)).rgb * weave(at.xy, seen);
 			if (at.z > 1.5) c *= 0.45;           // the edge down to the ground
 			if (!FRONT_FACING) c *= 0.55;
 		}
@@ -124,7 +138,7 @@ static var _pics := {}
 static func cloth(style: String, roll: bool) -> ShaderMaterial:
 	if _shader == null:
 		_shader = Shader.new()
-		_shader.code = CODE
+		_shader.code = CODE % PICK
 	if not _pics.has(style):
 		var im := Image.new()
 		if im.load_png_from_buffer(FileAccess.get_file_as_bytes(DIR + "rug_%s.png" % style)) == OK:
@@ -135,6 +149,35 @@ static func cloth(style: String, roll: bool) -> ShaderMaterial:
 	m.set_shader_parameter("pic", _pics.get(style))
 	m.set_shader_parameter("fringe", RUGS[style][1])
 	m.set_shader_parameter("roll", roll)
+	return m
+
+# What you see before it lies there: the carpet itself, see-through, also where the ground is in the way.
+const GHOST := """
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_test_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+uniform sampler2D pic : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec2 size = vec2(1.0);
+uniform bool fine = true;
+%s
+void fragment() {
+	vec2 m = UV * size;
+	vec2 rim = min(m, size - m);
+	float line = 1.0 - step(0.02, min(rim.x, rim.y));
+	vec3 c = texture(pic, pick(m)).rgb;
+	vec3 edge = fine ? vec3(1.0) : vec3(1.0, 0.25, 0.15);
+	ALBEDO = mix(fine ? c : mix(c, vec3(0.9, 0.1, 0.05), 0.5), edge, line);
+	ALPHA = mix(0.62, 0.95, line);
+}
+"""
+static var _ghost: Shader
+static func ghost(style: String) -> ShaderMaterial:
+	if _ghost == null:
+		_ghost = Shader.new()
+		_ghost.code = GHOST % PICK
+	var m := ShaderMaterial.new()
+	m.shader = _ghost
+	m.render_priority = 20
+	m.set_shader_parameter("pic", cloth(style, false).get_shader_parameter("pic"))
 	return m
 
 # How thick the roll still is with this many metres on it.

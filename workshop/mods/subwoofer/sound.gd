@@ -161,13 +161,23 @@ func _mix(dt: float) -> void:
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(BUS), 4, _growl.drive > 0.01)
 	_stop.ceiling_db = lerpf(-6.0, -0.3, clampf(hard / 0.65, 0.0, 1.0))
 	if _duck:
-		var inside := 1.0 - smoothstep(2.0, 7.0, near)
-		_duck.volume_db = lerpf(_duck.volume_db, -(9.0 * loud + 5.0 * full) * inside, k)
+		var sat := best != null and sits_in(best.get_parent())
+		var inside := 1.0 if sat else 1.0 - smoothstep(2.0, 7.0, near)
+		# Looking at your own car from behind, the game makes its engine about 19 dB louder than from the seat.
+		var behind := smoothstep(2.0, 4.5, near) if sat else 0.0
+		_duck.volume_db = lerpf(_duck.volume_db, -(9.0 * loud + 5.0 * full + (4.0 + 5.0 * loud) * behind * float(best.get("volume")) / 10.0) * inside if best else 0.0, k)
 
 static func power(gain: float, many: int) -> float:
 	return clampf(gain + 0.18 * log(maxf(many, 1)) / log(2.0) * smoothstep(0.0, 0.3, gain), 0.0, 1.5) if gain > 0.0 else 0.0
 
 # ---------- how far you hear it ----------
+
+static func sits_in(car: Node) -> bool:
+	return car != null and car.has_method("_local_occupant") and car.call("_local_occupant") != null
+
+# Sitting in it you hear it as if from the seat, also with the camera behind the car.
+static func size_for(at: Node3D, cam: Camera3D, near: float, usual: float) -> float:
+	return maxf(near, near * at.global_position.distance_to(cam.global_position) / usual) if cam else near
 
 static func inside_of(car: Node, cam: Camera3D) -> bool:
 	if cam == null or not car is Node3D or not car.get("_body_box") is AABB:
@@ -214,10 +224,12 @@ func _carry(dt: float) -> void:
 		for n: String in ["_ch", "_ch2", "_static"]:
 			var p := r.get(n) as AudioStreamPlayer3D
 			if p:
+				if sits_in(car):
+					far = size_for(p, cam, 6.0, 1.4)
 				p.unit_size = lerpf(p.unit_size, far, 1.0 - exp(-dt * 6.0))
 				p.max_distance = lerpf(55.0, 160.0, open)
 				p.max_db = 6.0
-				p.attenuation_filter_cutoff_hz = 12000.0
+				p.attenuation_filter_cutoff_hz = 20500.0 if sits_in(car) else 12000.0
 
 # The car something is in: stuck to it, lying in its trunk, or just inside its shape.
 func car_of(b: Node3D) -> Node3D:
@@ -364,6 +376,7 @@ func _play(l: Dictionary, peak: float) -> void:
 	# As loud everywhere in and around the car, and quieter from there on.
 	p.volume_db = clampf(ch.volume_db + lerpf(-13.0, LOUDER, gain), -60.0, 6.0)
 	p.max_db = clampf(p.volume_db, -24.0, 6.0)
+	p.unit_size = size_for(p, get_viewport().get_camera_3d(), 9.0, 2.2) if sits_in(l.car) else 9.0
 	var at := ch.get_playback_position() + AudioServer.get_time_since_last_mix()
 	l.sync -= get_process_delta_time()
 	if not is_same(p.stream, ch.stream) or not p.playing:
