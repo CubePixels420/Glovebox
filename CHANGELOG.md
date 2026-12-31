@@ -110,6 +110,8 @@
 - If the game stops while the Glovebox menu is opening, the menu opens without pictures the next time, and the log says where it happened.
 - New: maps, on a tab of their own in the Glovebox menu. Press Go and you're there, with your car, its trailer and everyone in it. They're part of the same world, so everybody in the game sees them. The first one is a drift track with curbs, tire walls, pits, stands and floodlights. There's a switch for slippery roads there.
 - The menu's pictures load bit by bit now instead of all at once when you open it. That may be what crashed the game right after starting or joining (reported by Dreizeh).
+- **Maps: City.** 25 blocks with shops, offices, a palm boulevard, a road over the middle and a parking garage you can drive up to the roof. Everybody on the server sees it and can come along.
+- Maps: fixed cars that could stay stuck in the air after traveling to a map.
 
 ## 1.8, December 29, 2026
 

@@ -103,6 +103,7 @@ func build() -> Node3D:
 		_solid(_body(top, bodies, str(b[8])), Transform3D(Basis(Vector3.UP, b[6]) * Basis(Vector3.RIGHT, b[7]), Vector3(b[0], b[1], b[2])), Vector3(b[3], b[4], b[5]))
 	for n: String in info.props:
 		_put(top, bodies, n, info.props[n])
+	_facades(top)
 	for l: Array in info.lights:
 		var s := SpotLight3D.new()
 		s.position = Vector3(l[0], l[1], l[2])
@@ -121,6 +122,28 @@ func build() -> Node3D:
 		s.add_to_group(&"glovebox_map_light")
 		top.add_child(s)
 	return top
+
+# Windows and shop fronts, row by row: [what, x, y, z, turned, how many, how far apart, floors, floor height, number, r, g, b]. The number
+# decides which ones have a blind down or the light on, so it's the same for everybody.
+func _facades(top: Node3D) -> void:
+	var frames := {}
+	var panes := {}
+	for f: Array in info.get("facades", []):
+		var turn := Basis(Vector3.UP, f[4])
+		var at := Vector3(f[1], f[2], f[3])
+		var tone := Color(f[10], f[11], f[12])
+		for i in int(f[5]):
+			for j in int(f[7]):
+				var p := at + turn * Vector3((i - (int(f[5]) - 1) * 0.5) * float(f[6]), j * float(f[8]), 0.0)
+				var h := absi(hash([int(f[9]), i, j]))
+				var all: Dictionary = frames.get_or_add(f[0], {})
+				var k := Vector2i(floori(p.x / CELL), floori(p.z / CELL))
+				(all.get_or_add(k, []) as Array).append([Transform3D(turn, p), tone])
+				var glass: Dictionary = panes.get_or_add(f[0], {})
+				(glass.get_or_add(k, []) as Array).append([Transform3D(turn, p), Color((h % 97) / 97.0, 1.0, 1.0, (h / 97 % 89) / 89.0)])
+	for n: String in frames:
+		_many(top, n, frames[n])
+		_many(top, n + "_glass", panes[n])
 
 static func _body(top: Node3D, all: Dictionary, surface: String) -> StaticBody3D:
 	if not all.has(surface):
@@ -156,6 +179,10 @@ func _put(top: Node3D, bodies: Dictionary, n: String, list: Array) -> void:
 		cells[k].append([at, Color(e[5], e[6], e[7]) if e.size() > 5 else Color.WHITE])
 		for b: Array in about.get("boxes", []):
 			_solid(_body(top, bodies, str(b[6])), at * Transform3D(Basis(), Vector3(b[0], b[1], b[2])), Vector3(b[3], b[4], b[5]) * float(e[4]))
+	_many(top, n, cells)
+
+func _many(top: Node3D, n: String, cells: Dictionary) -> void:
+	var about: Dictionary = _about.get(n, {})
 	for k: Vector2i in cells:
 		var mid := Vector3.ZERO
 		for c: Array in cells[k]:
@@ -177,4 +204,6 @@ func _put(top: Node3D, bodies: Dictionary, n: String, list: Array) -> void:
 			m.position = mid
 			m.material_override = Look.of(p[1])
 			m.visibility_range_end = float(about.get("far", 300.0)) + CELL * 0.7
+			if about.get("flat", false):
+				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			top.add_child(m)

@@ -23,6 +23,8 @@ var _thread: Thread
 var _doing := ""
 var _t := 0.0
 var _busy := false
+var _quiet: Array[Node] = []
+var _calm_until := 0
 var _back := []               # where you came from
 var _day: Node
 
@@ -152,6 +154,22 @@ func _process(dt: float) -> void:
 			s.node = null
 			s.place.meshes = []
 	_lights(who)
+	_quiet_down(who)
+
+# The houses along the road count as "still loading" for as long as the nearest ones aren't built. For somebody on a map they never are,
+# they're too far off, and cars would be held in the air for good. The ground here answers for itself, in ground_ready.
+func _quiet_down(who: Array[Vector3]) -> void:
+	var on := who.any(func(w: Vector3) -> bool: return on_a_map(w) != "") or Time.get_ticks_msec() < _calm_until
+	if on:
+		for n in get_tree().get_nodes_in_group(&"load_busy"):
+			if n.has_method("planned_at"):
+				n.remove_from_group(&"load_busy")
+				_quiet.append(n)
+	elif not _quiet.is_empty():
+		for n in _quiet:
+			if is_instance_valid(n):
+				n.add_to_group(&"load_busy")
+		_quiet = []
 
 static func _make(p: RefCounted) -> Node3D:
 	p.read()
@@ -302,6 +320,7 @@ func _free_spot(s: Dictionary) -> Array:
 
 # You, or the car you drive with its trailer and what lies in them.
 func _move(me: Node3D, to: Vector3, yaw: float) -> void:
+	_calm_until = Time.get_ticks_msec() + 15000
 	var car := car_of(me)
 	if car and (car.call("driver") != me or car.get("_remote") == true or not car is RigidBody3D):
 		car.call("request_seat", me, -1)

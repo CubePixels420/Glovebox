@@ -1,5 +1,5 @@
 name=Maps
-version=1.0
+version=1.1
 author=CubePixels420
 about=Places to go to from the menu, with your car and your friends: a drift track, and more to come.
 part=yes

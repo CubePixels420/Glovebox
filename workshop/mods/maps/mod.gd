@@ -6,6 +6,7 @@ const World := preload("world.gd")
 # The place on the grid never changes, or saved cars would stand in the desert.
 const LIST := [
 	{ id = "drift", title = "Drift track", about = "A bendy track with curbs, tire walls and stands, and a round pad in the middle. It has pits and floodlights.", slot = [0, 0] },
+	{ id = "city", title = "City", about = "Twenty-five blocks with shops, offices and a palm boulevard. A road runs over the middle, and there's a parking garage you can drive up. The roof has a gap in the wall and a ramp.", slot = [0, 1] },
 ]
 
 var glovebox: Node
