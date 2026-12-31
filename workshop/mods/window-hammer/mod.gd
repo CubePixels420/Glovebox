@@ -1,6 +1,7 @@
 extends Node
 # Knows how the game keeps its broken windows, and puts them back. Shot door locks too.
 
+const GAPS := "res://addons/tld_items/tld_glass_gaps.gd"
 const DIR := "res://glovebox/mods/window-hammer/"
 const SCENE := DIR + "hammer.tscn"
 const TINK := "res://assets/shared/sounds/collide08.ogg"
@@ -106,22 +107,43 @@ func _mend(key: String, at: Vector3) -> void:
 	var states: Dictionary = g.get("_state")
 	var was: Array = states.get(key, [0])
 	var panes: Array = [[r[0], r[1], key]] + (g.call("_twins", r[0], r[1]) as Array)
+	# Only one side shows the cracks.
+	var drawn: Array = g.call("_drawn_of", panes) if g.has_method("_drawn_of") else []
+	var broken := false
 	for e: Array in panes:
 		var mi := e[0] as MeshInstance3D
 		var i := int(e[1])
 		var st: Array = states.get(e[2], [0])
 		if int(st[0]) >= 2:
+			broken = true
 			_back(g, mi, i)
-			states[e[2]] = [1, st[1], st[2], st[3]]
-			g.call("_crack", mi, i, Vector3(st[1], st[2], st[3]))
+			var look := int(st[4]) if st.size() > 4 else 0
+			states[e[2]] = [1, st[1], st[2], st[3], look, []]
+			if drawn.has(e):
+				g.call("_crack", mi, i, Vector3(st[1], st[2], st[3]), drawn[0], look, 0)
 		elif int(st[0]) == 1:
 			states.erase(e[2])
-			var crack := mi.get_node_or_null(NodePath("GlassCrack_%d" % i))
-			if crack:
+			for crack: Node in (g.call("_cracks_of", mi, i) as Array) if g.has_method("_cracks_of") else []:
 				crack.queue_free()
+	if broken:
+		_fill_gaps(g, r[0])
 	if at == Vector3.INF:
 		at = (r[0] as Node3D).global_position
 	_sound(at, int(was[0]) == 1)
+
+# Where a window of a car is out, you can reach and climb through. So the hole goes too, and the ones that are still there are cut again.
+func _fill_gaps(g: Node, mi: MeshInstance3D) -> void:
+	var car: Variant = g.call("_top_of", mi)
+	if not ResourceLoader.exists(GAPS) or not is_instance_valid(car) or not car is Node3D or not car.is_in_group(&"vehicle") or not g.has_method("_car_gap"):
+		return
+	(load(GAPS) as GDScript).call("whole", car)
+	var states: Dictionary = g.get("_state")
+	for k: String in states:
+		if int((states[k] as Array)[0]) < 2:
+			continue
+		var r: Array = g.call("_resolve", k)
+		if not r.is_empty() and is_same(g.call("_top_of", r[0]), car):
+			g.call("_car_gap", [[r[0], r[1], k]])
 
 func _back(g: Node, mi: MeshInstance3D, i: int) -> void:
 	var gone: Dictionary = mi.get_meta(&"glass_gone", {})
