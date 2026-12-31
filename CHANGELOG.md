@@ -76,6 +76,7 @@
 - Helicopter 1.8: it has a real jet engine on the roof now, and a radiator in front of the rotor. Take the engine out from the ground (look at it and press F) and put it in any car, or put a car's engine in the helicopter: it climbs a lot worse with one. Without water in the radiator it overheats after about two minutes and quits. A shot engine can be swapped for another one. Fast parts 3.4: the jet engine is in the menu too. In a car it pushes by itself, with fire out of the back, so it doesn't matter what the wheels stand on. It just needs a moment to spin up.
 - New: [how to use the mods](HOWTO.md), a page with short steps for every one of them.
 - Helicopter 1.9: a proper fuel filler. The red cap sits in a round recess with a metal ring, and it hangs beside the hole while it's off.
+- Helicopter 1.10: helicopters are loud. You hear the blades chop from far away now, over your own car's engine too. In the cabin it's as loud as before.
 
 ## 1.8, December 29, 2026
 
