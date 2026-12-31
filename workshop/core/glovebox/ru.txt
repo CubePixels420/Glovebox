@@ -939,3 +939,5 @@ Tells you how far it is along the road, and which way.	Говорит, скол�
 There are no airfields in this world.	В этом мире нет аэродромов.
 The nearest airfield is about %d km ahead of you.	Ближайший аэродром примерно в %d км впереди вас.
 The nearest airfield is about %d km behind you.	Ближайший аэродром примерно в %d км позади вас.
+Show how far you've traveled	Показывать пройденное расстояние
+In the top right corner of the screen. Walking, driving, riding along and flying all count, and it's saved with the world.	В правом верхнем углу экрана. Считается всё: пешком, за рулём, пассажиром и в полёте. Сохраняется вместе с миром.
