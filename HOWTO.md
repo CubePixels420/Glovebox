@@ -31,7 +31,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 
 **Doors and the inside of cars:** [Hand doors](#hand-doors), [Door locks](#door-locks), [Interiors, mirrors and visors](#interiors-mirrors-and-visors)
 
-**World and settings:** [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
+**World and settings:** [Who may do what](#who-may-do-what), [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
 
 ## Cars and other vehicles
 
@@ -450,6 +450,19 @@ From inside, look at the knob under the window and press **E**. The driver's one
 Gloveboxes open: hold a thing, look into the open glovebox and put it in. Hold the window handle and move the mouse to roll the window. Hold a sun visor or the mirror and move it.
 
 ## World and settings
+
+### Who may do what
+
+You decide who gets the dev tools in your games: spawning, deleting, god mode, flying, teleporting, game speed, weather and the rest.
+
+1. Press **Esc**, open **Glovebox** and press **Players**.
+2. Tick what each one may do. **Everyone else** is for people you haven't picked anything for, **Your Steam friends** is for your friends, and below that is everybody who's in your game right now.
+3. It's remembered, so a friend has the same rights next time. **Same as the others** forgets what you picked for him.
+
+- **Take everything away from everybody** is the emergency brake. Press it twice.
+- From the start nobody but you may do anything. Who tries it anyway gets taken away by ghosts. That's the game's own idea, and you can turn it off with **Ghosts for cheaters** in **My settings**.
+- The game has a switch of its own, **Clients can use developer mode**, and that one is for everybody at once. As soon as you take something away on the Players page, it goes off.
+- It works for players without Glovebox too, but their game only knows all or nothing: if you give one of them only spawning, he could also try to fly. He's put back when he does.
 
 ### Airfields
 
