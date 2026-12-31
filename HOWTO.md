@@ -15,7 +15,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 ## Contents
 
 
-**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Limousine](#limousine), [Trailers](#trailers), [Camper trailer](#camper-trailer), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
+**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Limousine](#limousine), [SUV](#suv), [Trailers](#trailers), [Camper trailer](#camper-trailer), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
 
 **Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
 
@@ -85,6 +85,17 @@ Two in front, six in the back: three on the sofa and three on the bench. Get in 
 - The **switch next to it** lowers the window to the driver. The driver can do it too, by looking at that window and pressing **E**.
 - The television shows how fast you go and who drives.
 - It turns in about 13 meters, so leave yourself some room.
+
+### SUV
+
+<img src="workshop/mods/suv/suv.png" width="72" align="right" alt="">
+
+A big V8 with four driven wheels, for sand and hills. In the menu it's under **Vehicles**.
+
+- Seven seats: two in front, three behind them and two at the very back. Look at a seat and press **E**. The back ones are easiest to reach through the back doors.
+- The tailgate opens upwards. Things you put behind the seats ride along.
+- There's a ball at the back for any trailer.
+- To make it a police car, put a light bar on the roof and pick a police paint job, the same way as on other cars.
 
 ### Trailers
 
