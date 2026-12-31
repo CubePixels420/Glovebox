@@ -303,9 +303,26 @@ func _buttons(to: Control, name_: String, list: Array) -> void:
 		b.pressed.connect(t.run if t.has("run") else spawn.bind(t))
 		row.add_child(b)
 
+# The versions of the game's spawn list that this has been tried with. It gets our things through Tap, so it has to ask for nothing that
+# Tap doesn't have: in the finished game that isn't an error, it takes the whole game down. With any other version we show a list of our own.
+const KNOWN := ["03d3e603026ca8ac9f8b93567119dbf4", "305863fc4b28c36d1354632dcffaf8af"]
+static var _known := -1
+func _knows_the_list() -> bool:
+	if _known < 0:
+		var file := PANEL + "c"
+		_known = 1 if not FileAccess.file_exists(file) or KNOWN.has(FileAccess.get_md5(file)) else 0
+		if _known == 0:
+			glovebox.say("The game's spawn list is new (%s), so Glovebox shows its own until it's been updated." % FileAccess.get_md5(file))
+	return _known == 1
+
 func _spawn_list(v: Control) -> void:
 	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
-	if tools and ResourceLoader.exists(PANEL):
+	if tools == null:
+		return
+	if not _knows_the_list():
+		v.add_child(SimpleList.new(self, state))
+		return
+	if ResourceLoader.exists(PANEL):
 		var tap := Tap.new()
 		tap.tools = tools
 		tap.glovebox = glovebox
@@ -486,23 +503,65 @@ class Tap extends Node:
 		var all: Array = (tools.call("all_spawnables") as Array).duplicate()
 		var mine := []
 		for it: Dictionary in glovebox.items:
-			var cat := "Modded " + str(PLACES.get(it.group, "")) if it.group != "" else "Modded"
+			var cat := _kind(it)
 			mine.append({ label = it.label, what = { glovebox = it.label }, category = cat, words = it.about + " " + _said(it.label), own = it })
 			ours["%s (%s)" % [it.label, cat]] = it
 		all = mine + all
 		return all if only == "" else all.filter(func(s: Dictionary) -> bool: return str(s.category).to_lower().contains(only))
+
+	static func _kind(it: Dictionary) -> String:
+		return "Modded " + str(PLACES.get(it.group, "")) if it.group != "" else "Modded"
 
 	# So the search finds it by its name in the other language too.
 	func _said(label: String) -> String:
 		var l := glovebox.get_node_or_null(^"Lang")
 		return str(l.call("read", label)) if l else ""
 
-	func spawn_thing(what: Variant) -> Node3D:
+	# What the list wants to know and we don't: the game's own tools do.
+	func _get(p: StringName) -> Variant:
+		return tools.get(p) if is_instance_valid(tools) and p in tools else null
+
+	static func _ours(s: Dictionary) -> bool:
+		return s.has("own") or s.get("what") is Dictionary and (s.what as Dictionary).has("glovebox")
+
+	func key_of(s: Dictionary) -> String:
+		return "%s|%s" % [s.label, s.category]
+
+	func options_of(s: Dictionary, picked := {}) -> Array:
+		return tools.call("options_of", s, picked) if not _ours(s) and tools.has_method("options_of") else []
+
+	func valid_picks(s: Dictionary, picked: Dictionary) -> Dictionary:
+		return tools.call("valid_picks", s, picked) if not _ours(s) and tools.has_method("valid_picks") else {}
+
+	func values_of(o: Dictionary) -> Array:
+		return tools.call("values_of", o) if tools.has_method("values_of") else []
+
+	func with_picks(s: Dictionary, picked: Dictionary) -> Variant:
+		return tools.call("with_picks", s, picked) if not _ours(s) and tools.has_method("with_picks") else s.what
+
+	func aim(far := 200.0) -> Dictionary:
+		return tools.call("aim", far)
+
+	func recent_spawnables() -> Array:
+		var by := {}
+		for s: Dictionary in all_spawnables():
+			by[key_of(s)] = s
+		var keys: Variant = get_node(^"/root/Settings").call("get_value", "dev/recent_spawns", [])
+		return (keys as Array).filter(func(k: Variant) -> bool: return by.has(k)).map(func(k: Variant) -> Dictionary: return by[k]) if keys is Array else []
+
+	func spawn_thing(what: Variant, picked := {}) -> Node3D:
 		if what is Dictionary and what.has("glovebox"):
 			for it: Dictionary in glovebox.items:
 				if it.label == what.glovebox:
+					if tools.has_method("_remember_spawn"):
+						tools.call("_remember_spawn", { label = it.label, category = _kind(it) })
 					return glovebox.get_node("ModMenu").call("spawn", it)
 			return null
+		if tools.has_method("with_picks") and tools.has_method("_entry_of"):
+			var s: Dictionary = tools.call("_entry_of", what)
+			if not s.is_empty():
+				tools.call("_remember_spawn", s)
+				what = tools.call("with_picks", s, picked)
 		var made: Node3D = glovebox.get_node("ModMenu").call("make", what)
 		glovebox.spawned.emit(made)
 		return made
@@ -545,6 +604,110 @@ class Tap extends Node:
 
 	func remove_all() -> int:
 		return tools.call("remove_all")
+
+# A plain list of everything there is to spawn, for when the game's own has changed. It needs nothing from the game but the things themselves.
+class SimpleList extends VBoxContainer:
+	const KINDS := [["All", ""], ["NPC", "npc creature animal people human"], ["Vehicles", "vehicles"], ["Vehicle parts", "part"], ["Weapons", "weapon"], ["Modded", "modded"]]
+	var page: Node
+	var state: Dictionary
+	var tap: Tap
+	var _grid: GridContainer
+	var _search: LineEdit
+	var _todo: Array = []
+	var _by := {}
+
+	func _init(p: Node, st: Dictionary) -> void:
+		page = p
+		state = st
+		size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		size_flags_vertical = Control.SIZE_EXPAND_FILL
+
+	func _ready() -> void:
+		tap = Tap.new()
+		tap.tools = get_node(^"/root/Menu").get("dev_tools")
+		tap.glovebox = page.glovebox
+		tap.icons = Pictures.new()
+		tap.icons.none = page.plain()
+		tap.icons.icon_ready.connect(func(k: String, t: Texture2D) -> void:
+			if is_instance_valid(_by.get(k)):
+				_by[k].icon = t)
+		tap.add_child(tap.icons)
+		add_child(tap)
+		_search = LineEdit.new()
+		_search.placeholder_text = "Search"
+		_search.clear_button_enabled = true
+		_search.text = str(state.get("search", ""))
+		_search.text_changed.connect(func(_t: String) -> void: _fill())
+		add_child(_search)
+		var row := HFlowContainer.new()
+		add_child(row)
+		var group := ButtonGroup.new()
+		for k: Array in KINDS:
+			var b := Button.new()
+			b.text = k[0]
+			b.toggle_mode = true
+			b.button_group = group
+			b.button_pressed = k[0] == str(state.get("kind", "All"))
+			b.pressed.connect(func() -> void:
+				state["kind"] = k[0]
+				_fill())
+			row.add_child(b)
+		var sc := ScrollContainer.new()
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.follow_focus = true
+		sc.custom_minimum_size.y = 220
+		add_child(sc)
+		_grid = GridContainer.new()
+		_grid.columns = 4
+		_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(_grid)
+		_fill()
+
+	func remember() -> void:
+		state["search"] = _search.text
+
+	func _fill() -> void:
+		for c in _grid.get_children():
+			_grid.remove_child(c)
+			c.queue_free()
+		_by.clear()
+		var words := _search.text.to_lower().split(" ", false)
+		var want := ""
+		for k: Array in KINDS:
+			if k[0] == str(state.get("kind", "All")):
+				want = k[1]
+		_todo = tap.all_spawnables().filter(func(s: Dictionary) -> bool:
+			var cat := str(s.category).to_lower()
+			if want != "" and not Array(want.split(" ")).any(func(w: String) -> bool: return cat.contains(w)):
+				return false
+			var text := ("%s %s %s" % [s.label, s.category, s.get("words", "")]).to_lower()
+			return not Array(words).any(func(w: String) -> bool: return not text.contains(w)))
+
+	func _process(_dt: float) -> void:
+		for i in mini(_todo.size(), 12):
+			var s: Dictionary = _todo.pop_front()
+			var b := Button.new()
+			b.text = s.label
+			b.tooltip_text = str(s.own.about) if s.has("own") and str(s.own.about) != "" else str(s.label)
+			b.custom_minimum_size = Vector2(84, 100)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+			b.expand_icon = true
+			b.clip_text = true
+			b.add_theme_font_size_override(&"font_size", 12)
+			b.pressed.connect(func() -> void: tap.spawn_thing(s.what))
+			_grid.add_child(b)
+			if s.has("own"):         # the game's own pictures are the game's own affair
+				_by[tap.icons.key_of(s)] = b
+				b.icon = tap.icons.icon_for(s)
+				if str(s.own.get("settings", "")) != "":
+					tap.open = func(item: Dictionary) -> void:
+						if (item.first as Callable).is_valid():
+							(item.first as Callable).call()
+						page.open_panel(get_parent(), item.settings, "Spawn")
+					tap._gear(b, s.own)
 
 # A cog. Drawn, so it's sharp at any size.
 class Gear extends Button:

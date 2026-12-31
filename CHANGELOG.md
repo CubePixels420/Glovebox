@@ -112,6 +112,8 @@
 - The menu's pictures load bit by bit now instead of all at once when you open it. That may be what crashed the game right after starting or joining (reported by Dreizeh).
 - **Maps: City.** 25 blocks with shops, offices, a palm boulevard, a road over the middle and a parking garage you can drive up to the roof. Everybody on the server sees it and can come along.
 - Maps: fixed cars that could stay stuck in the air after traveling to a map.
+- **Fixed the crash when you open Glovebox** after The Long Drive's update of December 31. If the game's spawn list changes again, Glovebox shows its own list instead of crashing. (reported by Dreizehh)
+- The spawn list has the game's new things too: Recent, and color and condition for its own cars and parts.
 
 ## 1.8, December 29, 2026
 
