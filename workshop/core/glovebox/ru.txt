@@ -828,3 +828,15 @@ The starter car keeps its four gears.	У стартовой машины ост�
 Count me as a player	Считать меня игроком
 Glovebox counts how many people use it. Once a day it sends a scrambled code of your Steam account and nothing else. Off: it sends nothing.	Glovebox считает, сколько людей им пользуется. Раз в день он отправляет зашифрованный код твоего аккаунта Steam и больше ничего. Выключено: не отправляет ничего.
 Glovebox counts its players with a scrambled code. You can switch that off in its settings.	Glovebox считает своих игроков по зашифрованному коду. Это можно выключить в его настройках.
+Handcuffs	Наручники
+Hold them, look at a farmer, a worker or a police officer from close by and click. E takes him along and lets him go again. With him behind you, press E on a seat or a door of a car to put him in, and E on him to take him out. F takes the handcuffs off. Officers carry a pair.	Возьми их в руку, посмотри вблизи на фермера, рабочего или полицейского и щёлкни. E ведёт его за собой и снова отпускает. Когда он идёт за тобой, нажми E на сиденье или двери машины, чтобы посадить его, и E на нём, чтобы вытащить. F снимает наручники. У полицейских есть своя пара.
+Handcuff farmers, workers and police officers. Hold the handcuffs, look at him from close by and click. Then he stops fighting, and you can take him along, put him into any free seat of a car, also the back of a police car, and take him out again.	Надевай наручники на фермеров, рабочих и полицейских. Возьми наручники, посмотри на него вблизи и щёлкни. Он перестанет драться, и его можно вести за собой, посадить на любое свободное место в машине, в том числе сзади в полицейскую, и снова вытащить.
+Pick up: handcuffs	Взять: наручники
+Handcuff him	Надеть на него наручники
+Take him along	Вести за собой
+Let go of him	Отпустить его
+Take him out	Вытащить его
+Put him in here	Посадить его сюда
+Take the handcuffs off	Снять наручники
+{interact}: take him along or let go of him. {pick_up}: take the handcuffs off. With him behind you, {interact} on a car door or a seat puts him in.	{interact}: вести за собой или отпустить. {pick_up}: снять наручники. Когда он идёт за тобой, {interact} на двери или сиденье машины сажает его туда.
+You handcuffed a police officer. The police are looking for you.	Ты надел наручники на полицейского. Полиция тебя ищет.

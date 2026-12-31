@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.28
+core	1.8.29
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
@@ -9,10 +9,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	a0b979aa34abf7601d8382b73b1bbe3c18a6b89c66a79648595beed8d00f459b	8976
+corefile	core	glovebox/loader.gd	fb422bdfadd7c1d02ff8de0d01eeabd9e70fb953b1c96af5dee784a2024492fe	8976
 corefile	core	glovebox/menu.gd	e36c36f27ddbfab92366cef52bfd115c2251632e5a9f64f6b27506a5c53bdf59	25257
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	a0eaf2a77edec633124e9d543607f8c9c5ed280c0f6a4283a1abad2c67eb4aaa	91625
+corefile	core	glovebox/ru.txt	761fdea28efc280840999f118e78a31cb59b79edf34e428bfc556b39fffc19c9	94019
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -130,11 +130,11 @@ part	extra-slots
 file	extra-slots	hud.gd	0b682db45bf42d884c8ce743c6806f35b1e94ce56529b08d95704edfef01ed3d	11213
 file	extra-slots	mod.gd	3d95fa56a48f398790a9ba0d43a97f312ee1090ca95e57e104d505cf394a6aec	737
 file	extra-slots	mod.txt	95565b8e47f9f5d202063d84d77fb5dbba406644889a4a8e16b4a4429da7aa3f	187
-mod	farmers	1.4	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
+mod	farmers	1.5	Farmers on the road	CubePixels420	Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
 part	farmers
-file	farmers	man.gd	e969c5331ef598a4962e3d80ecd267e126e04c9e60680deece32fb24e8aef49a	14382
+file	farmers	man.gd	029676bbeda683833c81ce171605f1a5c01c1bfa33edc41e915557c9658a10a4	14660
 file	farmers	mod.gd	c3e4bced442aff6827d293a4a3464c40a73fb400a677a880670d6fbe078f6839	27649
-file	farmers	mod.txt	2ddcd25cbffe21bf3821831624031fc3fcb6a3617b90f02cbf6dc77e133d2aa2	393
+file	farmers	mod.txt	c7c93fa6d09216764c8cf5667b05955f69360553d6d777fc0cb461df09122772	393
 file	farmers	slump.gd	b0c17f1e30a047df0584551e16c2e730427b7ef3c8aa6046d34bfd4627249b07	7235
 file	farmers	wheel.gd	be3a05f7080437b1783fb9ef595ad6a5e90c8e56252d803d353c93dfd006c21a	2748
 mod	fast-parts	3.3	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
@@ -204,6 +204,15 @@ file	gas-bladder	fluids.gd	1393d8313e205cad294485b59675ce1cd29f85770d87a678deaf0
 file	gas-bladder	mod.gd	8bdfa78d90cf534bc39c7fafeff125ff3ed454365cef32094dbb71cac99ed53d	1253
 file	gas-bladder	mod.txt	8c842a9af7ec8083bd6ebd4271aeefedcd839e3f7e72e0287394b1196f8f5c70	225
 file	gas-bladder	needs.gd	11a3a5f9b68eba0c6e820dca41dd145b6e39b7d95f3630ab8c0fa68d5ed297bf	6154
+mod	handcuffs	1.0	Handcuffs	CubePixels420	Handcuff farmers, workers and police officers. Hold the handcuffs, look at him from close by and click. Then he stops fighting, and you can take him along, put him into any free seat of a car, also the back of a police car, and take him out again.
+part	handcuffs
+file	handcuffs	aim.gd	852f48fcf6f6f73845396dfbe73a47a26e5c5086bbb3bcdd1d59e83c41bf461c	4698
+file	handcuffs	cuffs.gd	1c6d183a4fdfa89dd1d92d4f51f92431573fa087c73962335268d7d57d9a02f6	2986
+file	handcuffs	handcuffs.png	10c7d317241592efb78e4da6c91ae625334ce783d63129bb0395eb63814df78c	21363
+file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623609538c	5042
+file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
+file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
+file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
 mod	hornet-spray	1.0	Hornet spray	CubePixels420	Any spray kills hornets. Point the spray paint or the Jizz-o-nit at one and spray.
 part	hornet-spray
 file	hornet-spray	mod.gd	3b77864bad0c5f3e8e5d8b884f0f717887613a9057a37ef56710633c67fd11e1	3789
@@ -275,17 +284,17 @@ file	peel	mod.txt	e75659e88f5bd485444f38b020d7abc8b4d8b68624190ab36a5332ac6ec43f
 file	peel	model.gd	aac27fcc9f1669e8e53730598a0ba71144ff7729608a8b3149a20e3eee9c630d	2286
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
-mod	police	1.9	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
+mod	police	1.10	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
 part	police
 file	police	cage.gd	9ef9b19d40284d0489d02cd11812513ecbd1bf5a62ebe4e626174712af1ad0ba	25556
 file	police	car.png	58d72263a7540a850406b9dcb44d4f68a60af01bcd8f721cbee18c721999d4ba	36052
 file	police	cruiser.gd	b57addbb9ccbffea70e20816a99aabd7c7671ac81b87822a3c1b332189e69aed	7982
-file	police	dress.gd	1f55635b1cc6ceceaeaaab093ff0434d28e895e1268a40058ede783c9bb1234b	4670
+file	police	dress.gd	3e6f806301e83905170bc289354994bc30a4c28ee18ac30104d3b0f8ae7bea1b	4710
 file	police	livery.gd	bc6e06da6d8777624777dff46c97dc0bf0530a2898d5e835eeb88b967da43b69	11718
 file	police	man.png	650465c9256a02dc243a04db2463c5d39d64bd056e5d5c0bdc7552d795d73abd	20139
 file	police	mod.gd	220074ea188a6effab82d167de9be3070509133e3431f664d372f802c879a28a	29808
-file	police	mod.txt	6c0438825f49caf9273804b61c536501752b7c462efccd7e1f9e48e074c0e2fb	369
-file	police	officer.gd	764cc193c31a4a211c3c835528832c4e72246bca2e2a7634ef863cde00b9dfb9	8561
+file	police	mod.txt	495ad938038ab80520beca050eee20170f0c70332afeb5ed064c12aa29b4915b	370
+file	police	officer.gd	8b663962261dff09bb6d3b7106e1cb13e04cc3d3d2b15a0e7b093cbb23237f9b	8800
 file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
 file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
 file	police	tough.gd	1ae33130bff7c8ab53d1098a44f7807d03645c33f108e19324f9d7ab48761d38	1331
@@ -482,6 +491,7 @@ change	1.9.1, December 30, 2026	Police 1.9: a police car's windows take five sho
 change	1.9.1, December 30, 2026	Loose guns 1.11: fixed: bullets through a car window went past players in that car. They hit now.
 change	1.9.1, December 30, 2026	People who fly while their game says they walk get put back too. People without Glovebox get the link after 15 seconds instead of 30.
 change	1.9.1, December 30, 2026	The Peel P50 has a window crank on its door. Hold it and move the mouse, or scroll, and the window winds down into the door.
+change	1.9.1, December 30, 2026	New: handcuffs. Cuff farmers, workers and police officers, take them along, and put them in any car seat or the back of a police car. Officers drop a pair when they die.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

@@ -28,7 +28,17 @@ var _pull := 0.0
 func at_wheel() -> bool:
 	return mode == Mode.SEATED and is_instance_valid(seat)
 
+# In handcuffs he does what the handcuffs mod says.
+func _cuffed(dt: float) -> bool:
+	var c: Variant = get_meta(&"glovebox_cuffs") if has_meta(&"glovebox_cuffs") else null
+	if not is_instance_valid(c):
+		return false
+	c.call("think", dt)
+	return true
+
 func _think(dt: float) -> void:
+	if _cuffed(dt):
+		return
 	if at_wheel():
 		if pilot and is_instance_valid(car):
 			_drive(dt)
