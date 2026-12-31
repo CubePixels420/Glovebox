@@ -874,3 +874,37 @@ Crows	Вороны
 Tumbleweeds	Перекати-поле
 Off: the ones around are gone and no new ones come.	Выключено: те, что рядом, исчезают, и новые не появляются.
 Off: the ones around are gone and no new ones come. What's left of dead ones stays.	Выключено: те, что рядом, исчезают, и новые не появляются. Останки мёртвых остаются.
+# helicopter
+Helicopter	Вертолёт
+Pilot	Пилот
+A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.	Небольшой старый вертолёт с турбиной и пятью местами. Пробел: вверх, Ctrl: вниз, W и S наклоняют, A и D поворачивают, в поворотах он кренится и выравнивается сам.
+Sit in front on the left. Space starts it and goes up, Ctrl goes down, W and S tilt it, A and D turn it. Let go of everything and it stays where it is.	Садитесь спереди слева. Пробел заводит и поднимает, Ctrl опускает, W и S наклоняют, A и D поворачивают. Отпустите всё, и он повиснет на месте.
+{vehicle_handbrake} up   {crouch} down   {vehicle_throttle} {vehicle_brake} tilt   {vehicle_steer_left} {vehicle_steer_right} turn   {vehicle_ignition} engine\n{vehicle_lights} landing light   {heli_search} searchlight	{vehicle_handbrake} вверх   {crouch} вниз   {vehicle_throttle} {vehicle_brake} наклон   {vehicle_steer_left} {vehicle_steer_right} поворот   {vehicle_ignition} двигатель\n{vehicle_lights} посадочная фара   {heli_search} прожектор
+The rotor is broken!	Винт сломан!
+The rotor is broken. Hold {vehicle_handbrake} to put new blades on.	Винт сломан. Держите {vehicle_handbrake}, чтобы поставить новые лопасти.
+It fell over. Hold {vehicle_handbrake} to set it up again.	Он упал. Держите {vehicle_handbrake}, чтобы поставить его на место.
+The rotor is getting up to speed	Винт раскручивается
+The tank is empty.	Бак пуст.
+It's burnt out. Nothing on it works any more.	Он сгорел. Здесь больше ничего не работает.
+Low fuel. It lasts for about %d minutes.	Мало топлива. Хватит примерно на %d мин.
+Very low fuel. It lasts for about %d minutes. Look for a place to land.	Топлива очень мало. Хватит примерно на %d мин. Ищите место для посадки.
+Land now! The tank is nearly empty.	Садитесь сейчас же! Бак почти пуст.
+Helicopters explode when they crash	Вертолёты взрываются при падении
+When one falls out of the sky or flies into a mountain, it blows up and burns out. In multiplayer it goes by the settings of whoever flies it.	Если вертолёт падает с высоты или врезается в гору, он взрывается и сгорает. В сетевой игре действует настройка того, кто им управляет.
+Cabin light	Свет в кабине
+Searchlight	Прожектор
+Searchlight (helicopter)	Прожектор (вертолёт)
+The searchlight goes where you look. {heli_search} again: it stays there. Once more: off.	Прожектор светит туда, куда вы смотрите. {heli_search} ещё раз: он замрёт на месте. Ещё раз: выключится.
+Height over the ground (scroll, or hold and move)	Высота над землёй (колёсико, или держите и двигайте)
+Land	Приземлиться
+Fly on	Лететь дальше
+Drive past the buildings	Проезжать мимо зданий
+Stop at buildings	Останавливаться у зданий
+Driver bot: Landing. The red button makes him fly on.	Бот-водитель: Сажусь. Красная кнопка, и летим дальше.
+Driver bot: Landing. It only flies with someone inside.	Бот-водитель: Сажусь. Он летает, только когда внутри кто-то есть.
+Driver bot: The tank is nearly empty, so I'm landing.	Бот-водитель: Бак почти пуст, сажусь.
+Driver bot: Not enough fuel to fly. Fill it up.	Бот-водитель: Топлива не хватит для полёта. Заправьте.
+Driver bot: There's something over the rotor. Move it out into the open.	Бот-водитель: Над винтом что-то есть. Переставьте вертолёт на открытое место.
+Driver bot: The road ends here.	Бот-водитель: Дорога здесь кончается.
+Driver bot: Oops. New blades are on.	Бот-водитель: Ой. Поставил новые лопасти.
+How fast he goes on a straight road, in km/h, unless you turn the dial on his panel. He slows down for bends by himself. Above 200 he drives as fast as the tyres hold. In a helicopter he always flies flat out, and the dial is the height.	С какой скоростью он едет по прямой, в км/ч, если не крутить ручку на его панели. Перед поворотами он тормозит сам. Выше 200 едет так быстро, как держат шины. На вертолёте он всегда летит на полной скорости, а ручка задаёт высоту.

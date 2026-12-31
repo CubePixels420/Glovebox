@@ -1,0 +1,5 @@
+name=Helicopter
+version=1.0
+author=CubePixels420
+about=A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+part=yes

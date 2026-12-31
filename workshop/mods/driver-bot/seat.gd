@@ -39,6 +39,10 @@ static func fit(car: Node, mod: Node) -> void:
 	p.mod = mod
 	m.set("pilot", p)
 	car.add_child(p)
+	# Somebody who joined later got the car's parts before this place was there, so he takes them once more.
+	var net := car.get_node_or_null(^"/root/Net")
+	if net and bool(net.call("is_online")) and not bool(net.call("is_server")) and "_mount_version" in car:
+		car.set("_mount_version", -1)
 
 # Only into an empty seat.
 func fits(type: String, _is_engine := false) -> bool:

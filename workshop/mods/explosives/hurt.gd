@@ -182,7 +182,7 @@ func _me(sc: Node) -> float:
 	var push := (_away(mid) + Vector3.UP * 0.35) * 9.0 * k * p
 	var had: Variant = needs.get("_fling")
 	needs.set("_fling", push)
-	needs.call("hurt", a, WHY[kind])
+	needs.call("hurt", a, "a helicopter crash" if _from_heli() else WHY[kind])
 	needs.set("_fling", had if had != null else Vector3.ZERO)
 	if not seated and "velocity" in who:
 		who.set("velocity", (who.get("velocity") as Vector3) + push * 0.6)
@@ -279,4 +279,10 @@ static func _in_car(n: Node) -> bool:
 		if n.is_in_group(&"vehicle"):
 			return true
 		n = n.get_parent()
+	return false
+
+func _from_heli() -> bool:
+	for v: Node in tree.get_nodes_in_group(&"vehicle"):
+		if v is Node3D and v.scene_file_path.ends_with("heli.tscn") and (v.get("burnt") == true or v.get("broken") == true) and (v as Node3D).global_position.distance_to(at) < 5.0:
+			return true
 	return false

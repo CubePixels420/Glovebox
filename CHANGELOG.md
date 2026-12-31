@@ -54,6 +54,11 @@
 - New: Creatures. Turn wheelborgs, rabbits, scorpions, ratbugs, wasps, crows and tumbleweeds off, each on its own. The saved cars page and the other tool pages scroll now, and pictures of saved cars with soft tops or sand on them come out right.
 - Cars with extra speakers are louder and a lot clearer from outside and further away, also with the doors shut.
 - Driver bot: a small green button next to his speed dial. Lit, he stops at buildings. Dark, he drives past them. Press it while he's waiting and he drives on.
+- **New: a helicopter.** Five seats, in the spawn list under Vehicles. Space starts it and goes up, Ctrl goes down, W and S tilt it, A and D turn it. It leans into turns and levels out by itself. It comes in different colours and conditions, with cabin lights, a landing light, a searchlight (K), a radio and room for subs and speakers.
+- Helicopter: it warns you when the fuel runs low, and if it falls out of the sky it explodes. There's a switch for that in the settings.
+- Helicopter: the rotor blows up a lot of dust, and whoever gets into it is cut in half.
+- Driver bot: he flies the helicopter too, always flat out along the road. His dial is then how high he flies. He also comes back after loading a save, and players who join later see him.
+- Explosives: dying in a helicopter crash no longer says it was a rocket.
 
 ## 1.8, December 29, 2026
 
