@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.30
+core	1.8.31
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba34df2a541a2865879	2311
@@ -9,10 +9,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	44b8f3dbee2cdf011ddb9a6bdc3b601496ef6b7a0d696319c55ac9bf97cc54bb	8976
+corefile	core	glovebox/loader.gd	6d1b9ac9ea43f7435a95746b042f4b2cd4704cb3cdf13d333cff8007d39c3760	8976
 corefile	core	glovebox/menu.gd	e36c36f27ddbfab92366cef52bfd115c2251632e5a9f64f6b27506a5c53bdf59	25257
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	5e0e56584f47ad33a607f31260f831d13e3903bd904ce7b708de06ca056d98c5	95541
+corefile	core	glovebox/ru.txt	ee9ec0fb4729962c78d2195fc5ce20ddb4612709ce5e4f677a6a444d35a751fd	97135
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -30,10 +30,10 @@ file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d744123520
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
 file	air-lift	remote.png	52aa61156b22891b2f3e3526bad59a4d8bd1fed7174bcfc56b14abee2823d2f8	46314
 file	air-lift	turn.gd	94419a019db132822e4db93e90f76bfd33f9a321cc36c484555d4e4ba2b99d70	1510
-mod	camping	1.1	Camping	CubePixels420	Outdoor carpets as big as the RV's awning that roll out where you look, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
+mod	camping	1.2	Camping	CubePixels420	Outdoor carpets you drag as big as you want, outside, in buildings and in cars, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
 part	camping
 file	camping	camp.glb	450c1810e3c144fc708472b71fa4f50dd82c2c98aa639135a00798db083df6f9	221444
-file	camping	carpet.gd	9c583aa63540906cc4f9a3555dc65731caaa9fef080de41a76707ade0dfb0847	17655
+file	camping	carpet.gd	dc13ee3ea56c486277c4307bb228f110058da4b7d7e3fa0d6b03ce1694089869	22855
 file	camping	carpet_black.png	0d6fb7c271bf3ddfc4bff5f258c5bb545ad45633221cd7926651dde3a7d1e2c7	48933
 file	camping	carpet_blue.png	d9ea27b51a3015a2107cb316d6a0d360a5be69ce3114d3880a1343d28e959779	51133
 file	camping	carpet_desert.png	1047afcf998d946dca1f6f7663f1150ded515e509f3039cbac3413862d33b46c	45193
@@ -46,14 +46,15 @@ file	camping	chair_blue.png	bc9005027a0489665a2b802ef7955d2ff7625aa20db44bbd327b
 file	camping	chair_green.png	a7284fba9f4140ccc2fc9b9d5384f61c9b62a25e9d7d42f86345d4abfa90748e	67042
 file	camping	chair_orange.png	671f80dfe9eaaeece17c3e34a8682ac7ed0dec05dd0b9d44c8af4e076b91610d	67775
 file	camping	chair_wood.png	3bc55a4c61cc04b7f380350dc809ea4d645be7bdb3dc71c41371999ef440ddd9	47461
-file	camping	far.gd	939d3bee170c8e3fc86b50f5635a3807f427b79ffe6d65fcd594283da9bb8a2e	1195
+file	camping	far.gd	03f747b4aa5e460943de00a2f5c952f7656d52e74fbf29bdbb9b6c1d1c7cfd28	1781
 file	camping	fold.ogg	e546fb29046c02a5273d88cad358b1181261ffff7d20499dfd35d4c321a8e993	7862
 file	camping	furniture.gd	b312de6dacb9ad1b7394db75904c6a92cf7b63cb8bb084da231a5791f7edb152	14546
-file	camping	hand.gd	70a08012b35e1dec616a15b9b33552b27c952675701ca43a8d3fc1fc7097417b	4295
+file	camping	hand.gd	5ae2184ab2594d06b2e51e0f00856a4e123958430d7ea56d7266b7eaf64934bd	4907
 file	camping	lawn.glb	4413823397ace801e6f81f41898550860a423ebd5cc75f8cf76901d03478385c	285736
-file	camping	look.gd	92ba69a0956329616405fd9bbbf93ed009e92edfc9521c95324a9efb08ed07b2	7592
-file	camping	mod.gd	5cf7526a55011832bf6781154954b7a56e2c84c88a3b88f7e3ab27118309334b	6246
-file	camping	mod.txt	969aaa84e64f38f11527b671df46f5c1f4ce4ce80f7cc0f92df7e4d2aaeddde8	206
+file	camping	look.gd	73b5a4f0dbe1e28f1767f8a0ddf6d25588fd41d778b66676f212d64baae1c94d	9272
+file	camping	mod.gd	636e1b79ec6b9a2435d136f74a48a2772e26993dfeb90b30caf8b19b4bf58ca2	6311
+file	camping	mod.txt	36cd84126dbf07528577614237005e9d8de15b8d6ff1e8abf9d3332b96d7a918	214
+file	camping	place.gd	b3e573c88ed64e1a22020365421032e7910acbe4c3f051f542020900586cd528	8672
 file	camping	roll.ogg	b3a78d9f57067a7ded5f6d0327f4609da47e69e70b7e4cc55ec72dbad78038df	17183
 file	camping	rug_black.png	58b67c84c5ef481f15bc4eeaddd3f123fca3c69810a94777c9f3202a5732545f	28314
 file	camping	rug_blue.png	0e13c8ff07174d03de3457a8fe2225f3e95ad7c01b702f353b556e513fbbbda3	3266
@@ -64,7 +65,7 @@ file	camping	rug_sand.png	a10a1837c5f29e8c0abed7b5aa6cf4ab70e0ab7ff848e85a4be76c
 file	camping	rug_sunset.png	d62a5418b1c2a1c9e961a6cfbdb53c57b41eda2876c7c07378f317dd2476a609	12077
 file	camping	rug_terracotta.png	3be1673987fecfddc8d6c5402cc348586fc66732393adcd4320f55d7e0766d12	48330
 file	camping	seat.gd	c222bffb6c8f8c9f3a81c7b8180087841c0f5b7fe1ce9361bb1da9f40f77a4fa	3429
-file	camping	share.gd	3ea1ea9ba4151948467fd78dcf426b57c9a35d23db4cccdde5fd5aa921105e45	1503
+file	camping	share.gd	c58a218f5d19493f876e0400bc4289b034f07ca7b743a05742a030285303eb01	1729
 file	camping	slat.glb	6eb2b513f8b2d88b46f203ba1474eb9f81ce02711e6c14c44adcd2ad258cdb01	187876
 file	camping	table_camp.png	0f15f295f96f8765df40a98909f97be7787e8948e4f2faeb0c65a7f22b375ac5	34680
 file	camping	table_wood.png	6d61f7cda78a9d5248b9ab84ce7a2c3211a8ff252ca200f199720c4fcb444b83	49715
@@ -368,7 +369,7 @@ file	spoilers	mod.gd	6928a34937bcd11381c0a1776fb81402676e223ccc232ee60281f4be253
 file	spoilers	mod.txt	506aefa2e6076ca573f6d3f3db51bf246088f6c6233aa4d8f1a2713ffb984d17	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.6	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.7	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
@@ -377,12 +378,12 @@ file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e67
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
 file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
-file	subwoofer	mod.txt	15aea55f73ac8549ca56c15a568feaf1a69530736a2ad1583b1dce8d330d53be	363
+file	subwoofer	mod.txt	0366f7710793c2eaf398f00f8a22ef2b39f9b1d9f3e3ccdd08da4a3cefb4a9d8	363
 file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
 file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
 file	subwoofer	shake.gd	0acff0124c11edafb6e72d2d9ed2eb7eefe915b46542414994e4c585e0abe183	4142
-file	subwoofer	sound.gd	98c0f84985e79eb5b00b7cc15f6a24f37387e272bb059149c9c096c9e88c94fe	17539
+file	subwoofer	sound.gd	68cd821fc9ba40d5160fab0d77be7af665b0cbbed8129c56320bd107da50ece1	18458
 file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d6588366	243240
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
@@ -500,6 +501,7 @@ change	1.9.1, December 30, 2026	People who fly while their game says they walk g
 change	1.9.1, December 30, 2026	The Peel P50 has a window crank on its door. Hold it and move the mouse, or scroll, and the window winds down into the door.
 change	1.9.1, December 30, 2026	New: handcuffs. Cuff farmers, workers and police officers, take them along, and put them in any car seat or the back of a police car. Officers drop a pair when they die.
 change	1.9.1, December 30, 2026	New: window tint. Hold the roll, look at a car's window and press E. How dark, the color and the windshield are in its settings. Sun visors hardly shake with the bass anymore.
+change	1.9.1, December 30, 2026	Carpets: click one corner, see how big it gets, click the opposite corner. They also go on floors in buildings, cars, buses and the RV. Subs and speakers are as loud in third person as from the seat.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

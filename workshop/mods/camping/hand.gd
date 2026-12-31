@@ -26,6 +26,18 @@ static func ray(from: Node3D, a: Vector3, b: Vector3, mask: int, skip: Array[RID
 	var q := PhysicsRayQueryParameters3D.create(a, b, mask, skip)
 	return from.get_world_3d().direct_space_state.intersect_ray(q)
 
+# What a carpet can lie on: the ground and buildings, or the inside of a car.
+static func floors(car: Node3D) -> int:
+	return Layers.VEHICLE_CARGO if car else Layers.WORLD
+
+# A driving car isn't quite where the physics has its floor. This takes a spot from the one to the other.
+static func moved(car: Node3D) -> Transform3D:
+	var c := car.get("cargo") as CollisionObject3D if car else null
+	if c == null or not c.is_inside_tree():
+		return Transform3D()
+	var at: Transform3D = PhysicsServer3D.body_get_state(c.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM)
+	return at * car.global_transform.affine_inverse()
+
 # [spot on the ground, the way the player looks], or nothing.
 static func aim(thing: RigidBody3D, mask: int, near := 1.1) -> Array:
 	var p := me(thing)

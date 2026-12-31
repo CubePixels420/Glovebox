@@ -851,3 +851,9 @@ This one has no windows.	У этой машины нет стёкол.
 Tint the windows	Затонировать стёкла
 Take the tint off	Снять тонировку
 Pick up: window tint	Взять: плёнка для тонировки
+{interact} or a click sets the first corner of the carpet.	{interact} или клик ставит первый угол ковра.
+Look where the other corner goes and click again. Scroll to turn it, right mouse button to start over.	Посмотрите, где будет другой угол, и кликните ещё раз. Колёсико поворачивает, правая кнопка мыши отменяет.
+Look at the ground or a floor to set the first corner.	Посмотрите на землю или пол, чтобы поставить первый угол.
+Drag it bigger.	Растяните побольше.
+Up to 5 x 4 m. Hold it and click where one corner goes, then click where the opposite corner goes: that's how big it gets. Also on floors, in buildings and in cars. Hold E on it to roll it up, F takes it along.	До 5 x 4 м. Возьмите в руки и кликните, где будет один угол, потом где противоположный: такого размера он и станет. Можно и на пол, в домах и машинах. Удерживайте E, чтобы свернуть, F забирает с собой.
+Outdoor carpets you drag as big as you want, outside, in buildings and in cars, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.	Уличные ковры любого размера: на улице, в домах и в машинах, садовые стулья, на которых можно сидеть, и складные столы. Идея: maxyman629.

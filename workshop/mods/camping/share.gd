@@ -25,9 +25,11 @@ func _now(s: Array) -> void:
 		_until = Time.get_ticks_msec() + 1000
 		get_parent().call("take", s, false)
 
-# [on, where in the world, which way]
+# [on, where in the world, which way], and a carpet also says [.., how wide, how long, on which car]
 static func _fine(s: Array) -> bool:
-	return s.size() == 3 and s[0] is bool and s[1] is Vector3 and (s[1] as Vector3).is_finite() and s[2] is float and is_finite(s[2])
+	if not (s.size() in [3, 6] and s[0] is bool and s[1] is Vector3 and (s[1] as Vector3).is_finite() and s[2] is float and is_finite(s[2])):
+		return false
+	return s.size() == 3 or s[3] is float and s[4] is float and s[3] >= 0.3 and s[4] >= 0.3 and s[3] <= 5.2 and s[4] <= 5.2 and s[5] is String
 
 func save_data() -> Dictionary:
 	return { state = get_parent().call("state") }

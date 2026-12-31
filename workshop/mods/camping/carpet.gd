@@ -6,6 +6,7 @@ const Look := preload("look.gd")
 const Hand := preload("hand.gd")
 const Far := preload("far.gd")
 const Share := preload("share.gd")
+const Place := preload("place.gd")
 const OPEN_TIME := 0.28      # the fold comes apart, then it rolls
 const ROLL_TIME := 1.5
 const HOLD := 0.45           # how long E has to be held to roll it up
@@ -16,6 +17,9 @@ const LIFT := 0.008          # above the ground, or the two flicker
 
 var style := "desert"
 var laid := false
+var long := Look.LONG        # as big as it was dragged
+var wide := Look.WIDE
+var on_car := ""             # the car whose floor it's on, from the world down. Then _at and _turn are in the car
 var share: Node
 var _t := 0.0                # 0: a roll, 1: all of it on the ground
 var _at := Vector3.ZERO      # the middle, in the world and not where the game has moved the world to
@@ -33,6 +37,11 @@ var _look := 0.0
 var _press := -1.0
 var _for: Node               # who wanted it in his hands
 var _to_hands := false
+var _place: Place
+var _car: Node3D
+var _felt := 0               # which floor it was shaped on
+var _rode := false           # it has been on that car
+var _gone := 0.0             # for how long there's been no such car
 
 func _enter_tree() -> void:
 	# A scene made in code only keeps the script, so what it is comes from its name.
@@ -106,6 +115,9 @@ func _ready() -> void:
 	f.name = "Far"
 	f.carpet = self
 	add_child(f)
+	_place = Place.new()
+	_place.carpet = self
+	add_child(_place)
 	_draw()
 
 func net_spawned(_d: Dictionary) -> void:
@@ -120,7 +132,7 @@ func can_use(_by: Node) -> bool:
 	return not _to_hands and (_t == 0.0 and not laid or _t == 1.0 and laid)
 
 func use_text() -> String:
-	return "Hold to roll it up" if laid else "Roll it out"
+	return "Hold to roll it up" if laid else "Pick up"
 
 func take_text() -> String:
 	return "Roll it up and take it" if laid else "Pick up"
@@ -129,11 +141,7 @@ func used(by: Node) -> void:
 	if laid:
 		_press = 0.0
 	else:
-		var way := (-(by as Node3D).global_basis.z if not by.has_method("aim_ray") else (by.call("aim_ray") as Array)[1] as Vector3) * Vector3(1, 0, 1)
-		var skip: Array[RID] = [get_rid()]
-		var hit := Hand.ray(self, global_position + Vector3.UP * 0.3, global_position + Vector3.DOWN * 0.8, Layers.WORLD, skip)
-		if not hit.is_empty() and way.length() > 0.05:
-			lay(hit.position, way.normalized())
+		Hand.pick_up(self, by)
 
 func let_go(_by: Node) -> void:
 	_press = -1.0
@@ -146,43 +154,61 @@ func taken(by: Node) -> void:
 	else:
 		Hand.pick_up(self, by)
 
-# With the roll in your hands: E or a click.
+# With the roll in your hands: E or a click, once for each corner.
 func use_held() -> bool:
 	if laid or not Hand.holds(self):
 		return false
-	var a := Hand.aim(self, Layers.WORLD, 0.9)
-	if a.is_empty():
-		Hand.toast("Look at the ground to roll it out.")
-		return true
-	lay(a[0], a[1])
+	_place.press()
 	return true
 
 func _input(event: InputEvent) -> void:
-	if laid or not event.is_action_pressed(&"throw", false) or not Core.mouse_should_be_captured() or not Hand.holds(self):
+	if laid or not Core.mouse_should_be_captured() or not Hand.holds(self):
+		return
+	if event.is_action_pressed(&"throw", false):
+		use_held()
+	elif not _place.going:
+		return
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
+		_place.cancel()
+	elif InputSetup.scroll(event) != 0:
+		_place.turn(InputSetup.scroll(event))
+	else:
 		return
 	get_viewport().set_input_as_handled()
-	use_held()
 
-# From this spot in this direction. False when something's in the way.
+# All of it, from this spot in this direction. False when something's in the way.
 func lay(from: Vector3, way: Vector3) -> bool:
-	if not _free(from, way):
+	return lay_on(from + way * Look.LONG * 0.5, way, Look.LONG, Look.WIDE, null)
+
+# With its middle here, on the ground or on a car's floor.
+func lay_on(mid: Vector3, way: Vector3, l: float, w: float, car: Node3D) -> bool:
+	var up := car.global_basis.y.normalized() if car else Vector3.UP
+	var most := 0.14 if car else 0.6
+	var fr := Hand.moved(car)
+	var hit := Hand.ray(self, fr * (mid + up * most), fr * (mid - up * most * 2.0), Hand.floors(car))
+	if not hit.is_empty():
+		mid += up * (fr.affine_inverse() * (hit.position as Vector3) - mid).dot(up)
+	if not free_at(mid, way, l, w, car):
 		Hand.toast("There's no room to roll it out here.")
 		return false
 	var it := Hand.hands(self)
 	if it and is_same(it.get("held"), self):
 		it.call("drop")
 	_loose()
-	var mid := from + way * Look.LONG * 0.5
-	var hit := Hand.ray(self, mid + Vector3.UP * 1.6, mid + Vector3.DOWN * 2.5, Layers.WORLD)
-	if not hit.is_empty():
-		mid.y = (hit.position as Vector3).y
-	take([true, FloatingOrigin.to_world_of(self, mid), atan2(-way.x, -way.z)], false)
+	if car:
+		var inv := car.global_transform.affine_inverse()
+		var d := car.global_basis.orthonormalized().inverse() * way
+		take([true, inv * mid, atan2(-d.x, -d.z), w, l, str(get_tree().current_scene.get_path_to(car))], false)
+	else:
+		take([true, FloatingOrigin.to_world_of(self, mid), atan2(-way.x, -way.z), w, l, ""], false)
 	share.call("tell")
 	return true
 
 func roll_up() -> void:
 	_press = -1.0
-	take([false, _at, _turn], false)
+	var s := state()
+	s[0] = false
+	take(s, false)
 	share.call("tell")
 
 func _loose() -> void:
@@ -190,24 +216,36 @@ func _loose() -> void:
 	if a and a.get("attached") == true and a.has_method("detach"):
 		a.call("detach")
 
-# Walks along where it would lie: no wall, no hole.
-func _free(from: Vector3, way: Vector3) -> bool:
-	var across := way.cross(Vector3.UP)
-	for side: float in [-0.9, 0.0, 0.9]:
-		var last := from + across * side
-		var hit := Hand.ray(self, last + Vector3.UP * 0.7, last + Vector3.DOWN * 1.5, Layers.WORLD)
-		if hit.is_empty() or not Hand.ray(self, from + Vector3.UP * 0.35, last + Vector3.UP * 0.35, Layers.WORLD).is_empty():
-			return false
-		last = hit.position
-		for i in range(1, 9):
-			var p := from + across * side + way * Look.LONG * i / 8.0
-			p.y = last.y
-			if not Hand.ray(self, last + Vector3.UP * 0.35, p + Vector3.UP * 0.35, Layers.WORLD).is_empty():
-				return false
-			hit = Hand.ray(self, p + Vector3.UP * 0.35, p + Vector3.DOWN * 0.5, Layers.WORLD)
-			if hit.is_empty():
-				return false
-			last = hit.position
+# Is there floor all the way, and no wall across it?
+func free_at(mid: Vector3, way: Vector3, l: float, w: float, car: Node3D) -> bool:
+	var up := car.global_basis.y.normalized() if car else Vector3.UP
+	var across := way.cross(up)
+	if car:
+		# Seats and boxes may stand on it, but it can't stick out of the car.
+		var fr := Hand.moved(car)
+		var sides := [0, 0, 0, 0]
+		var all := 0
+		for i in 5:
+			for k in 5:
+				var p := mid + across * (i / 4.0 - 0.5) * w * 0.96 + way * (k / 4.0 - 0.5) * l * 0.96
+				if not Hand.ray(self, fr * (p + up * 0.16), fr * (p - up * 0.3), Layers.VEHICLE_CARGO).is_empty():
+					all += 1
+					for q: Array in [[0, i == 0], [1, i == 4], [2, k == 0], [3, k == 4]]:
+						sides[q[0]] += int(q[1])
+		return all >= 15 and (sides.min() as int) >= 2
+	var n := clampi(ceili(l / 0.5), 2, 10)
+	for side: float in [-0.47, 0.0, 0.47]:
+		for dir: float in [-0.5, 0.5]:
+			var last := mid
+			for i in n + 1:
+				var p := mid + across * side * w + way * dir * l * 0.96 * i / n
+				p.y = last.y
+				if last.distance_to(p) > 0.01 and not Hand.ray(self, last + up * 0.35, p + up * 0.35, Layers.WORLD).is_empty():
+					return false
+				var hit := Hand.ray(self, p + up * 0.35, p - up * (0.9 if i == 0 else 0.5), Layers.WORLD)
+				if hit.is_empty():
+					return false
+				last = hit.position
 	return true
 
 func _soft() -> void:
@@ -217,11 +255,19 @@ func _soft() -> void:
 
 # ---------- the state everybody has ----------
 
+# [on, the middle, which way, wide, long, on which car]
 func state() -> Array:
-	return [laid, _at, _turn]
+	if laid and on_car != "":
+		var a := get_node_or_null(^"Attachable")       # it knows when the car has got another name
+		if a and a.get("attached") == true and str(a.get("target_path")) != "":
+			on_car = str(a.get("target_path"))
+	return [laid, _at, _turn, wide, long, on_car if laid else ""]
 
 func take(s: Array, at_once: bool) -> void:
-	var same: bool = s[0] == laid and (not laid or (_at.distance_to(s[1]) < 0.01 and absf(angle_difference(_turn, s[2])) < 0.002))
+	if s.size() < 6:                  # from before they had a size
+		s = [s[0], s[1], s[2], Look.WIDE, Look.LONG, ""]
+	var same: bool = s[0] == laid and (not laid or (_at.distance_to(s[1]) < 0.01 and absf(angle_difference(_turn, s[2])) < 0.002 \
+			and absf(wide - s[3]) < 0.01 and absf(long - s[4]) < 0.01 and on_car == s[5]))
 	if same and not at_once:
 		return
 	var was := laid
@@ -229,6 +275,17 @@ func take(s: Array, at_once: bool) -> void:
 	if laid:
 		_at = s[1]
 		_turn = s[2]
+		wide = s[3]
+		long = s[4]
+		if on_car != "" and on_car != s[5]:
+			_let_go_of_car()
+		on_car = s[5]
+		_car = null
+		_rode = false
+		_gone = 0.0
+		if _place:
+			_place.cancel()
+		_sizes()
 		_fits = false
 		_look = 0.0
 		_keep()
@@ -256,26 +313,81 @@ func _keep() -> void:
 		collision_mask = 0
 	if not _shape.disabled:
 		_shape.disabled = true
+	if _handle:
+		_handle.on(false)
+	if on_car != "":
+		_ride()
+		return
 	if not freeze or freeze_mode != FREEZE_MODE_STATIC:
 		freeze_mode = FREEZE_MODE_STATIC
 		freeze = true
-	if _handle:
-		_handle.on(false)
 	var xf := Transform3D(Basis(Vector3.UP, _turn), FloatingOrigin.to_local_of(self, _at) if is_inside_tree() else _at)
 	if not global_transform.is_equal_approx(xf):
 		global_transform = xf
 		reset_physics_interpolation()
 
+# The car it's on, or null while it isn't there.
+func car() -> Node3D:
+	if on_car == "" or not is_inside_tree():
+		return null
+	if not is_instance_valid(_car) or not _car.is_inside_tree():
+		_car = get_tree().current_scene.get_node_or_null(NodePath(on_car)) as Node3D if get_tree().current_scene else null
+	return _car
+
+# On a car's floor. The game already knows how to make one thing stay on another, for everybody.
+func _ride() -> void:
+	var a := get_node_or_null(^"Attachable")
+	if a == null or not is_inside_tree():
+		return
+	var on: bool = a.get("attached") == true
+	if on and str(a.get("target_path")) != on_car and car() == null:
+		on_car = str(a.get("target_path"))
+	if on:
+		a.set("hang_at", Vector3.ZERO)      # it may have come here while it was still a roll, and hang by that
+	if on and (car() or not _rode or bool(a.call("_target_away"))):
+		_gone = 0.0
+		_rode = _rode or car() != null
+	elif not on and car():
+		_gone = 0.0
+		a.call("_attach", on_car, _at, _car.global_basis.orthonormalized() * Basis(Vector3.UP, _turn))
+		collision_layer = 0
+		collision_mask = 0
+	else:
+		if not freeze:
+			freeze = true
+		# The car's gone for good. Somebody has to say so, and that's the host.
+		_gone += get_physics_process_delta_time()
+		var net := get_node_or_null(^"/root/Net")
+		if laid and _gone > (0.6 if _rode else 20.0) and (net == null or not bool(net.call("is_online")) or bool(net.call("is_hosting"))):
+			_gone = 0.0
+			roll_up()
+	if _under and car():
+		_under.set_meta(&"attached_to", _car)
+
+func _let_go_of_car() -> void:
+	var a := get_node_or_null(^"Attachable")
+	if a and a.get("attached") == true:
+		a.call("_detach")
+
+func _sizes() -> void:
+	for m: MeshInstance3D in [_roll, _rug]:
+		if m:
+			(m.material_override as ShaderMaterial).set_shader_parameter("size", Vector2(long, wide))
+
 func _be_a_roll() -> void:
 	_set_under(false)
-	var start := Vector3(0, _high(0.0) + Look.THICK + 0.01, Look.LONG * 0.5)
-	global_transform = Transform3D(Basis(Vector3.UP, _turn), to_global(start))
+	var c := car()
+	var start := to_global(Vector3(0, _high(0.0) + Look.THICK + 0.01, long * 0.5 - Look.THICK))
+	var b := global_basis.orthonormalized()
+	_let_go_of_car()
+	on_car = ""
+	global_transform = Transform3D(b, start)
 	reset_physics_interpolation()
 	_shape.disabled = false
 	collision_layer = Layers.PROPS | Layers.INTERACT
 	collision_mask = Layers.WORLD | Layers.PROPS | Layers.CHARACTERS | Layers.VEHICLES
 	freeze = false
-	linear_velocity = Vector3.ZERO
+	linear_velocity = (c as RigidBody3D).linear_velocity + (c as RigidBody3D).angular_velocity.cross(start - c.global_position) if c is RigidBody3D else Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	sleeping = false
 	_t = 0.0
@@ -299,14 +411,14 @@ func _physics_process(dt: float) -> void:
 			_look -= dt
 			if _look <= 0.0:
 				_look = 1.7
-				if _t == 1.0 and _seen() and _off():
+				if _t == 1.0 and _seen() and (_floor_id() != _felt if on_car != "" else _off()):
 					_fit()
 	else:
 		var c := Hand.carried(self) or not visible
 		if _handle:
 			_handle.on(not c)
 		if c and Hand.holds(self):
-			Hand.hint("carpet", "{interact} or a click rolls the carpet out where you look.")
+			Hand.hint("carpet", "{interact} or a click sets the first corner of the carpet.")
 	var want := 1.0 if laid else 0.0
 	if _t != want:
 		_t = move_toward(_t, want, dt / (OPEN_TIME + ROLL_TIME))
@@ -333,13 +445,13 @@ func _draw() -> void:
 	if _roll == null:
 		return
 	var open := smoothstep(0.0, 1.0, clampf(_t * (OPEN_TIME + ROLL_TIME) / OPEN_TIME, 0.0, 1.0))
-	var e := _part() * Look.LONG
-	var r := Look.thick(Look.LONG - e)
+	var e := _part() * long
+	var r := Look.thick(lerpf(Look.LONG, long, open) - e)
 	_roll.visible = _t < 1.0
 	_straps.visible = _t == 0.0
-	_roll.scale = Vector3(lerpf(Look.FOLDED, Look.WIDE, open), r, r)
+	_roll.scale = Vector3(lerpf(Look.FOLDED, wide, open), r, r)
 	if _t > 0.0:
-		var z := Look.LONG * 0.5 - e
+		var z := long * 0.5 - e
 		_roll.transform = Transform3D(Basis(Vector3.BACK, _leans(e)) * Basis.from_scale(_roll.scale), Vector3(0, _high(e) + LIFT + r, z))
 	else:
 		_roll.position = Vector3.ZERO
@@ -360,18 +472,29 @@ func _leans(e: float) -> float:
 func _between(a: PackedFloat32Array, e: float) -> float:
 	if a.size() < 2:
 		return 0.0
-	var k := clampf(e / Look.LONG, 0.0, 1.0) * (a.size() - 1)
+	var k := clampf(e / long, 0.0, 1.0) * (a.size() - 1)
 	var i := mini(int(k), a.size() - 2)
 	return lerpf(a[i], a[i + 1], k - i)
 
 # Has the ground moved under it?
 func _off() -> bool:
-	for e: float in [0.1, 0.9, 1.7, 2.5, 3.3]:
-		var p := to_global(Vector3(0, _high(e), Look.LONG * 0.5 - e))
+	for part: float in [0.03, 0.26, 0.5, 0.74, 0.97]:
+		var e := part * long
+		var p := to_global(Vector3(0, _high(e), long * 0.5 - e))
 		var hit := Hand.ray(self, p + Vector3.UP * 0.6, p + Vector3.DOWN * 0.9, Layers.WORLD)
 		if not hit.is_empty() and absf((hit.position as Vector3).y - p.y) > 0.02:
 			return true
 	return false
+
+# A car's floor is worked out on the side, so right after the car appears there's nothing to feel yet.
+# A door or a wall of it coming off makes it over again.
+func _floor_id() -> int:
+	var f := car().get("cargo") as Node if car() else null
+	return hash(f.get_children().map(func(n: Node) -> int: return n.get_instance_id())) if f and f.get_child_count() > 0 else _felt
+
+static func _floor_there(c: Node3D) -> bool:
+	var f := c.get("cargo") as Node
+	return f != null and f.get_child_count() > 0
 
 # Feels the ground and makes the carpet lie on it. Where the ground isn't there yet it tries again later.
 func _fit() -> void:
@@ -384,20 +507,33 @@ func _fit() -> void:
 	var xf := global_transform
 	var row := PackedFloat32Array()      # from where it felt the ground last, so it follows a slope
 	row.resize(fx + 1)
-	var mid := Hand.ray(self, xf.origin + Vector3.UP * 1.2, xf.origin + Vector3.DOWN * 1.2, Layers.WORLD)
-	if mid.is_empty():
+	var c0 := car()
+	if on_car != "" and c0 == null:
 		return
-	var y0 := (mid.position as Vector3).y - xf.origin.y
+	# A moving car's floor is felt where the physics has it, and only up to what a carpet would lie over.
+	var up := 0.12 if c0 else 0.3
+	var down := 0.3 if c0 else 0.7
+	var mask := Hand.floors(c0)
+	if c0:
+		xf = Hand.moved(c0) * xf
+		_felt = _floor_id()
+	var inv := xf.affine_inverse()
+	var mid := Hand.ray(self, xf * Vector3(0, up, 0), xf * Vector3(0, -down, 0), mask)
+	if mid.is_empty() and c0 == null:
+		mid = Hand.ray(self, xf * Vector3(0, 1.2, 0), xf * Vector3(0, -1.2, 0), mask)
+	if mid.is_empty() and (c0 == null or not _floor_there(c0)):
+		return
+	var y0 := (inv * (mid.position as Vector3)).y if not mid.is_empty() else 0.0
 	for half: int in [1, -1]:           # from the middle to both ends
 		row.fill(y0)
 		var k := fz / 2 if half == 1 else fz / 2 - 1
 		while k >= 0 and k <= fz:
 			for i in fx + 1:
 				var near := row[i]
-				var p := xf * Vector3((float(i) / fx - 0.5) * Look.WIDE, near, Look.LONG * (0.5 - float(k) / fz))
-				var hit := Hand.ray(self, p + Vector3.UP * 0.45, p + Vector3.DOWN * 0.7, Layers.WORLD)
+				var p := Vector3((float(i) / fx - 0.5) * wide, near, long * (0.5 - float(k) / fz))
+				var hit := Hand.ray(self, xf * (p + Vector3.UP * up), xf * (p + Vector3.DOWN * down), mask)
 				if not hit.is_empty():
-					near = (hit.position as Vector3).y - xf.origin.y
+					near = (inv * (hit.position as Vector3)).y
 				row[i] = near
 				g[k * (fx + 1) + i] = near
 			k += half
@@ -418,20 +554,20 @@ func _fit() -> void:
 				# the lower of both ways to split the square into two triangles
 				var a := h[c]; var b := h[c + 1]; var d := h[c + NX + 1]; var e := h[c + NX + 2]
 				var y := a + u * (b - a) + v * (e - b) if u > v else a + v * (d - a) + u * (e - d)
-				var up := g[k * (fx + 1) + i] - y
-				if up > 0.0005:
+				var over := g[k * (fx + 1) + i] - y
+				if over > 0.0005:
 					for q: Array in [[c, (1.0 - u) * (1.0 - v)], [c + 1, u * (1.0 - v)], [c + NX + 1, (1.0 - u) * v], [c + NX + 2, u * v]]:
 						if q[1] > 0.0:
-							h[q[0]] += up
+							h[q[0]] += over
 	_row.resize(NZ + 1)
 	_lean.resize(NZ + 1)
 	for k in NZ + 1:
 		var l := h[k * (NX + 1)]
 		var r := h[k * (NX + 1) + NX]
 		var most := (l + r) * 0.5
-		var lean := atan2(r - l, Look.WIDE)
+		var lean := atan2(r - l, wide)
 		for i in NX + 1:
-			most += maxf(0.0, h[k * (NX + 1) + i] - most - tan(lean) * (float(i) / NX - 0.5) * Look.WIDE)
+			most += maxf(0.0, h[k * (NX + 1) + i] - most - tan(lean) * (float(i) / NX - 0.5) * wide)
 		_row[k] = most
 		_lean[k] = lean
 	_weave(h)
@@ -447,14 +583,14 @@ func _weave(h: PackedFloat32Array) -> void:
 	var ix := PackedInt32Array()
 	var w := NX + 1
 	var spot := func(k: int, i: int) -> Vector3:
-		return Vector3((float(i) / NX - 0.5) * Look.WIDE, h[k * w + i] + LIFT, Look.LONG * (0.5 - float(k) / NZ))
+		return Vector3((float(i) / NX - 0.5) * wide, h[k * w + i] + LIFT, long * (0.5 - float(k) / NZ))
 	for k in NZ + 1:
 		for i in w:
 			v.append(spot.call(k, i))
 			var gx: Vector3 = (spot.call(k, mini(i + 1, NX)) as Vector3) - (spot.call(k, maxi(i - 1, 0)) as Vector3)
 			var gz: Vector3 = (spot.call(maxi(k - 1, 0), i) as Vector3) - (spot.call(mini(k + 1, NZ), i) as Vector3)
 			n.append(gz.cross(gx).normalized())
-			uv.append(Vector2(Look.LONG * k / NZ, Look.WIDE * i / NX))
+			uv.append(Vector2(long * k / NZ, wide * i / NX))
 			u2.append(Vector2.ZERO)
 	for k in NZ:
 		for i in NX:
@@ -512,6 +648,7 @@ func _weave(h: PackedFloat32Array) -> void:
 		_rug.visibility_range_end = 140.0
 		_rug.set_meta(&"tld_no_wear", true)
 		$Model.add_child(_rug)
+		_sizes()
 	_rug.mesh = m
 	# the same for the hand
 	var f := PackedVector3Array()
@@ -536,4 +673,4 @@ func _set_under(on: bool) -> void:
 # Where on the carpet something is: true when it's on it. mod.gd asks for the steps.
 func has_on(p: Vector3) -> bool:
 	var l := to_local(p)
-	return laid and _t == 1.0 and absf(l.x) < Look.WIDE * 0.5 and absf(l.z) < Look.LONG * 0.5 and absf(l.y - _high(Look.LONG * 0.5 - l.z)) < 0.4
+	return laid and _t == 1.0 and absf(l.x) < wide * 0.5 and absf(l.z) < long * 0.5 and absf(l.y - _high(long * 0.5 - l.z)) < 0.4
