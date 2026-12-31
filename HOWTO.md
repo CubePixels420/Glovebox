@@ -15,7 +15,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 ## Contents
 
 
-**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
+**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
 
 **Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
 
@@ -99,6 +99,33 @@ A minivan with no windows behind the front seats and a wall in between. Look at 
 - Without the app the wheel still steers, but it doesn't push back. Set it up once each way, because the pedals come in another order.
 - How hard it pushes is a slider. If it pulls you *into* a bend, turn on **Steering wheel: push the other way**.
 - It's for cars. Fly the helicopter and the plane with the keys.
+
+### VR
+
+1. Start your headset's software (SteamVR, or the Meta app with the headset linked to the PC).
+2. Press **Turn VR on or off** on the Tools tab, then start the game again. It's the same as the game's own setting **Video > XR > VR headset**.
+3. Sit or stand the way you want to play and press **Home** on the keyboard, or **Center the view** on the board (below).
+
+| | On foot | At the wheel | In the air |
+|---|---|---|---|
+| **Right trigger** | use or shoot what you hold | gas | up |
+| **Left trigger** | use or shoot, or the right mouse button | brake | down |
+| **Top button (B or Y)** | interact with what that hand points at | the same. Pointing at nothing and held: get out | the same |
+| **Grip** | grab | grab the wheel, the gear stick, the handbrake | grab the stick, the lever or the yoke |
+| **Left stick** | walk, press for running | steer and drive without hands | the rudder |
+| **Right stick** | turn. Down: crouch. Pressed: take a part off, or attach what you hold | turn. Pressed: ignition | turn |
+| **A** | jump, or reload with a gun in your hand | handbrake | searchlight |
+| **X** | short: menu. Held: a board with every other key, also those of the mods | the same | the same |
+
+- **Doors, hoods and lids** follow your hand while you squeeze or hold the top button. Window cranks and sun visors too.
+- **Guns** point where your hand points. Long ones can be held with the other hand too. To open one that folds, hold **A** and bend your wrist.
+- **Pockets:** let go of something behind your shoulder or at your belt and it goes into a free slot. Reach there with an empty hand to take it out again.
+- **Menus** float in front of you. Point at them and pull the trigger.
+- **A real steering wheel works at the same time.** Put the controllers down and your hands in the game go to the wheel by themselves. The triggers still work as pedals.
+- The others see your head and your arms move, also without this mod.
+- Settings for turning, a level horizon, dark edges, your height, left-handed and more are under **Glovebox > My settings > VR**. If it doesn't run smoothly, turn down the game's graphics, shadows and draw distance first.
+
+**Without a headset:** press **Try VR without a headset** on the Tools tab. Hold **Z** for the left hand or **X** for the right one and move the mouse. Left button: trigger. Right button: close or open the fist. Mouse wheel: nearer or further. **C** as well: turn the hand. **E** as well: top button. **Q** opens the board. In the corner you see yourself from outside.
 
 ### Driver bot
 
