@@ -70,6 +70,42 @@ func _borrow(from: Node, path: String, where: Vector3, turn := Basis()) -> Node3
 	n.transform = _over(n).affine_inverse() * Transform3D(turn, where)
 	return n
 
+# The handle that winds the window down, on the lining. The Interiors mod makes it turn.
+func _winder(door: Node3D) -> void:
+	var where := Vector3(-0.402, -0.14 + UP, -0.1)
+	_mk(str(get_path_to(door)) + "/Handle", where)
+	var of := {}
+	for k: String in ["DoorChrome", "Tyre_FL"]:
+		var like := Model.root().get_node_or_null(NodePath(k)) as MeshInstance3D if Model.root() else null
+		of["gumi" if k.begins_with("Tyre") else "metals"] = like.mesh.surface_get_material(0) if like else null
+	for q: Array in [["Plate", 0.021, 0.014, Vector3(-0.035, 0, 0), "metals"], ["Axle", 0.008, 0.045, Vector3(-0.02, 0, 0), "metals"],
+			["Hub", 0.014, 0.011, Vector3.ZERO, "metals"], ["Arm", 0.0, 0.084, Vector3(0, -0.0168, 0.0378), "metals"], ["Knob", 0.0125, 0.03, Vector3(0.018, -0.0325, 0.0735), "gumi"]]:
+		var m := MeshInstance3D.new()
+		m.name = "Winder" + str(q[0])
+		if q[0] == "Arm":
+			var b := BoxMesh.new()
+			b.size = Vector3(0.006, 0.015, float(q[2]))
+			m.mesh = b
+			m.basis = Basis(Vector3.RIGHT, atan2(0.0325, 0.0735))
+		else:
+			var c := CylinderMesh.new()
+			c.top_radius = q[1]
+			c.bottom_radius = q[1]
+			c.height = q[2]
+			c.radial_segments = 14
+			c.rings = 1
+			m.mesh = c
+			m.basis = Basis(Vector3.BACK, PI / 2.0)
+		# The game throws plain boxes and cylinders out of a car's body.
+		var solid := ArrayMesh.new()
+		solid.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, (m.mesh as PrimitiveMesh).get_mesh_arrays())
+		solid.surface_set_material(0, of[q[4]])
+		m.mesh = solid
+		m.position = where + (q[3] as Vector3)
+		m.set_meta(&"tld_cond", ["peel/Winder", q[4], false, []])
+		door.add_child(m)
+		m.transform = _over(m).affine_inverse() * m.transform
+
 func _make() -> void:
 	var d := donor.instantiate() as Node3D
 	_borrow(d, "Slots/EngineSlot", real(0.129, 0.084, -0.236))
@@ -104,6 +140,8 @@ func _make() -> void:
 	door.scene_file_path = PARTS + "peel/peel_fldoor.tscn"
 	for q: String in ["Door", "DoorLining", "DoorChrome", "DoorWindow"]:
 		put(q, door)
+	door.set_meta(&"glovebox_sill", 0.1 + UP)
+	_winder(door)
 	var ml := _mk("Slots/FLDoorSlot/FLDoor/Mirror", at(-0.548, 0.36, 0.184))
 	put("MirrorHeadL", ml, "left mirror")
 	put("MirrorGlassL", ml, "left mirror cam")

@@ -44,6 +44,7 @@
 - Police 1.9: a police car's windows take five shots. The first one cracks them, and no bullet gets through until the fifth breaks them.
 - Loose guns 1.11: fixed: bullets through a car window went past players in that car. They hit now.
 - People who fly while their game says they walk get put back too. People without Glovebox get the link after 15 seconds instead of 30.
+- The Peel P50 has a window crank on its door. Hold it and move the mouse, or scroll, and the window winds down into the door.
 
 ## 1.8, December 29, 2026
 
