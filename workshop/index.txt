@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.21
+core	1.8.22
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
@@ -7,10 +7,10 @@ corefile	core	glovebox/gate.gd	3c119cf662a42cf046a1f7c1ce5490a07b664723ccb891118
 corefile	core	glovebox/hold.gd	df4c87c1e2af0e9102e4a7d75d9b822a265696df3ec37bfd45599997b197f4c6	3993
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	9415d75585b2479aab4651ccdc8ad89028d6b78f245e54f2968741e90907ca38	5929
-corefile	core	glovebox/loader.gd	253ba2e750279e8514b959442e4f29adb29b5018c95de2562ffb83c720c27b17	8913
+corefile	core	glovebox/loader.gd	db031e3ba7f24241daf0d5dc387bc52530e0687395ec15a101cfebffd0d42921	8913
 corefile	core	glovebox/menu.gd	f0d2b105b47c0a1d6898728c045678b1c30716e4a49ee0cc32fc14e35b8637a6	25108
 corefile	core	glovebox/rights.gd	f4c366f9e3aad505ccf11cdf8b0b016cbec6f95148166ea4da8cbca8b91b2da5	22462
-corefile	core	glovebox/ru.txt	d408c0db8a32fc40d05026f44ef9e67421f9c9fc4dd2ccdb90a5f373fe648c47	85515
+corefile	core	glovebox/ru.txt	fd0f9fcad215a78f16dd080a9a94f3c454b6eed1ebe857364d6ab51903127a96	86247
 corefile	core	glovebox/share.gd	62250df6e377188d2acf60bf4419a4324cba7f1ad8f7d6ea1cb667bbb9d9e355	13303
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -278,6 +278,12 @@ file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	
 file	rv	stow.gd	b17ba8d12f3c2c9eda158707cf5fdc0d2161d2f7c2ad06f82df57ba6ac648479	15047
 file	rv	toilet.gd	e76416706f261b25d1051e422c628c7326ef434006ce05fe18d910bcff83cb83	7407
 file	rv	wear.gd	63b6a3eb8b9d90b150dd43dfe7c3a0bc34fdd0125db367e02acc5536501a8d14	5134
+mod	sandy	1.0	Sandy cars	CubePixels420	Driving through the sand leaves its marks: first in the wheel arches and behind the wheels, then along the sills and up the back, and after a long way or a dust storm a film on everything. Wash it off with a sponge, or let the rain do it. Suggested by Dreizeh.
+part	sandy
+file	sandy	mod.gd	6a27ca53f479ac624fc883aaef16742ba14a704b982c788c5609431fb24a221d	5094
+file	sandy	mod.txt	08e42a9a9c80c5668704c4cf5c0eb4d821552839f4eb00db0c7f446cf0ed625c	325
+file	sandy	sand.gd	dfb1f666586fbb141b259713cf9ceaafe0325de5a69d72cf2134c1c96537a746	18563
+file	sandy	skin.gd	8056c2eda1a1e1ee05ca4c14117c82a9c28148a0a7b0265715743aef7f832329	7585
 mod	scorpion-snack	1.1	Scorpion snack	CubePixels420	Dead scorpions can be eaten. Pick one up and click, like any other food.
 part	scorpion-snack
 file	scorpion-snack	mod.gd	603ac538846d726012db77ad8571347af69c81f2d42327d3a3c70adf4678b39d	1102
@@ -410,6 +416,7 @@ change	1.9.1, December 30, 2026	Radio knobs work in the Peel P50 and the Targonc
 change	1.9.1, December 30, 2026	Interiors 2.1: a radio you put in the Targonca isn't invisible anymore.
 change	1.9.1, December 30, 2026	Car speakers 1.1: single speakers play anywhere in a car now, also when they just lie there, and F puts one in the trunk.
 change	1.9.1, December 30, 2026	Police 1.7: holding E for 5 seconds in the back of a police car doesn't let you out anymore, also when nobody is near. Somebody has to open it from outside.
+change	1.9.1, December 30, 2026	New, sandy cars 1.0: cars get sandy when you drive in the sand, first round the wheels and in the wheel wells, then along the sides and up the back. Dust storms leave a film on everything. Wash it off with a sponge or let the rain do it (suggested by Dreizeh).
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

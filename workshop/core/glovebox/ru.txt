@@ -768,6 +768,13 @@ The back doors only open from outside.	Задние двери открываю�
 Locked. The back windows don't go down	Заперто. Задние окна не опускаются
 Lock the rear doors for the inside	Запереть задние двери изнутри
 Unlock the rear doors for the inside	Отпереть задние двери изнутри
-Nobody is here to let you out. Hold {interact} for 5 seconds to get out.	Здесь некому вас выпустить. Удерживайте {interact} 5 секунд, чтобы выйти.
 Bass shakes the screen	Басы трясут экран
 With three or more subwoofers on full, and right next to one. Off: only the car shakes.	С тремя и более сабвуферами на полной громкости и рядом с любым из них. Выкл: трясётся только машина.
+Cars get sandy	Машины покрываются песком
+Driving in the sand leaves it on the car, most of all round the wheels. A sponge or the rain takes it off.	При езде по песку он остаётся на машине, больше всего вокруг колёс. Его смывает губка или дождь.
+How fast cars get sandy	Как быстро машины покрываются песком
+At normal you see it after a few hundred metres in the sand. Heavy takes a few kilometres.	При обычной скорости песок заметен через несколько сотен метров. Чтобы машина покрылась сильно, нужно несколько километров.
+Slow	Медленно
+Normal	Обычно
+Fast	Быстро
+Hold {tld_hand} + mouse  Wash the sand off	Удерживайте {tld_hand} + мышь  Смыть песок
