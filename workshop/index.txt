@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.49
+core	1.8.50
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	e8decae04ed9a04d53e650d43e4f8598cbfd7096994fc1bf48bd2b9e57dee4af	9015
+corefile	core	glovebox/loader.gd	aea0fb80dadd10f782ddf95994c24b73604059b1888916a02aa2bd76850e398c	9015
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	925675f32f0eeb6955c1c52758c3e33de02bc75ca8f952033dd876eedef78396	119824
+corefile	core	glovebox/ru.txt	48a0b3041460610e64917c7ff9c75f4076409ed03d4caf9ca8e7d286fadb0e21	123051
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -374,21 +374,32 @@ file	plane	sound.gd	ae04f5c5541df1fa8ab19cad200220954c81a25370e203535b5dd284a5d5
 file	plane	starter.ogg	d1201d0afe423b6b99528506c41e9ac13ad4f046d47c6e7bb655802ead547577	16692
 file	plane	wear.gd	6aa47746c356f90ae970be5004060e66311be2427dfae5d601e87a93bc331b8e	1776
 file	plane	wind.ogg	f74820627a2d8b6d33aba5f526112a9557ba9321bad6f7c115003a2ae6a14fc2	43644
-mod	police	1.10	Police	CubePixels420	Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
+mod	police	2.0	Police	CubePixels420	Police lights, sirens and paint for your own cars. Police cars stand parked along the road, with an officer in each. They leave you alone, unless you shot somebody in the last five minutes: then they come after you with lights and siren and keep at it for five minutes, or as long as you set, however far you get. They're bad shots, but a hit costs 30 health.
 part	police
+file	police	bar-classic.png	bc921da4124bc19b5b22e6c44e890c24b92319b104f6340aeb608f50b99e673e	22839
+file	police	bar-dome.png	f144f20afaf22a42221f08cef3033f12cacb69b2c0a7a8507c4e1f7f7934520d	38205
+file	police	bar-led.png	bb2a64ed3445e3870fc10fcbf11135b2af347b63c0072de01b9133b074bb592c	17280
+file	police	beacon.gd	d4371f551ab3562e2b04614fca2b108a35c5e3cd4965422878ed657f2bbf09f4	11335
 file	police	cage.gd	9ef9b19d40284d0489d02cd11812513ecbd1bf5a62ebe4e626174712af1ad0ba	25556
 file	police	car.png	58d72263a7540a850406b9dcb44d4f68a60af01bcd8f721cbee18c721999d4ba	36052
 file	police	cruiser.gd	b57addbb9ccbffea70e20816a99aabd7c7671ac81b87822a3c1b332189e69aed	7982
 file	police	dress.gd	3e6f806301e83905170bc289354994bc30a4c28ee18ac30104d3b0f8ae7bea1b	4710
-file	police	livery.gd	bc6e06da6d8777624777dff46c97dc0bf0530a2898d5e835eeb88b967da43b69	11718
+file	police	hilo.ogg	84aa320af65c9489d6d3cfe52ce42d9f6876ae204b2f1cafde742a6092843af8	34408
+file	police	horn.ogg	47607d668c8eb570f703937a16435b8d9bd88f0977dbbd18be258a322cd31dbf	18183
+file	police	lights.glb	953a821d1de5df4cdd2ba0723370fb98c1912a62d197b5f2dc10d76b9d4cd1c6	625960
+file	police	livery.gd	338460f053a45f357a41d3634c0a693d228fd2567cf5a91c511aede01acd7d7d	2573
 file	police	man.png	650465c9256a02dc243a04db2463c5d39d64bd056e5d5c0bdc7552d795d73abd	20139
-file	police	mod.gd	220074ea188a6effab82d167de9be3070509133e3431f664d372f802c879a28a	29808
-file	police	mod.txt	495ad938038ab80520beca050eee20170f0c70332afeb5ed064c12aa29b4915b	370
+file	police	mod.gd	3f59fd8c5a6cc9900d602cdc471fd927e29afec3502cce2849e9c572db8abb89	32697
+file	police	mod.txt	212e87a07334bb646b140a255406e670349273837dd3e061f5c0ac17b7d2dcef	420
 file	police	officer.gd	8b663962261dff09bb6d3b7106e1cb13e04cc3d3d2b15a0e7b093cbb23237f9b	8800
+file	police	paint.gd	2b506d87d5f9a113707ac1bc23509cfffa96a91bb6923af1269fb76272835ce5	18609
 file	police	patrol.png	ba882f8bce68d79cea3475e114bb90a2cb33b2f280d991bcdaf089fdff892379	42378
-file	police	siren.ogg	516572ad078631fa007b91c37e583d27d09a384c9c44305ce4996e01a2ecae6a	53110
+file	police	roof.gd	66cc779309d5b7090a79130e014e015a269f715a64f80ead60d786cac3724907	7734
+file	police	siren.gd	18b12f2e483560850449f885a002fca8101937dedf005d9f0f32905266deec9c	4127
 file	police	tough.gd	1ae33130bff7c8ab53d1098a44f7807d03645c33f108e19324f9d7ab48761d38	1331
-file	police	word.png	a998d97973e83f7d18bebfa18cb62b43734d97ad20aa64f6c7ac6eca7871a8aa	14466
+file	police	wail.ogg	d4edc5f7ad7ce8a2257ace5582731a490dcdbdb57d33e4751af554b19e2d4a4a	52678
+file	police	words.png	bb96049d3f3e5859d098138f8f8bc2b4e812432ae4be01a1bd9afed6f9fdb0b8	87883
+file	police	yelp.ogg	5908ec89db7fb0d76422de9094696248934dfcb8c73ccfb2a4f844bfb5edd782	42845
 mod	punching	1.2	Punching switch	CubePixels420	A setting that turns punching off.
 part	punching
 file	punching	fingers.gd	fceb129c74d794d3a3c247713f7c05cbfb6b39311815ca26ec9efbdebd7164aa	2073
@@ -668,6 +679,9 @@ change	1.9.2, December 31, 2026	Dev tab, Places: Jump to airfield takes you to t
 change	1.9.2, December 31, 2026	VR: your hands are really there. Grab the steering wheel, the gear stick, the helicopter's stick, doors and things, aim guns by hand and point at the menus. Right trigger is gas, left is brake, the top button interacts. The others see your head and arms move.
 change	1.9.2, December 31, 2026	VR works together with a real steering wheel.
 change	1.9.2, December 31, 2026	Try VR without a headset, on the Tools tab: move your head and hands with the mouse and see yourself from outside.
+change	1.9.2, December 31, 2026	Police lights for your own cars: an old light bar with turning mirrors, a flat LED bar and a magnet lamp, in five color sets. They fit the roof of any car, bus or truck.
+change	1.9.2, December 31, 2026	New sirens: long, fast and two tones, and an air horn when you hold H. J is only the lights.
+change	1.9.2, December 31, 2026	Police paint for every vehicle, also buses, the RV, the helicopter and the plane: black and white, or white with a blue band. It's on the Tools tab.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

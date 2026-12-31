@@ -97,6 +97,9 @@
 - VR: your hands are really there. Grab the steering wheel, the gear stick, the helicopter's stick, doors and things, aim guns by hand and point at the menus. Right trigger is gas, left is brake, the top button interacts. The others see your head and arms move.
 - VR works together with a real steering wheel.
 - Try VR without a headset, on the Tools tab: move your head and hands with the mouse and see yourself from outside.
+- Police lights for your own cars: an old light bar with turning mirrors, a flat LED bar and a magnet lamp, in five color sets. They fit the roof of any car, bus or truck.
+- New sirens: long, fast and two tones, and an air horn when you hold H. J is only the lights.
+- Police paint for every vehicle, also buses, the RV, the helicopter and the plane: black and white, or white with a blue band. It's on the Tools tab.
 
 ## 1.8, December 29, 2026
 

@@ -1010,3 +1010,25 @@ VR is off after you restart the game.	VR выключится после пер�
 VR is on after you restart the game. Start your headset's software first.	VR включится после перезапуска игры. Сначала запустите программу шлема.
 Hold Z or X and move the mouse: that's your left and right hand.	Удерживайте Z или X и двигайте мышь: это ваша левая и правая рука.
 Your head and hands move with the mouse, so you can see how it works. Hold Z for the left hand or X for the right one and move the mouse. Left button: trigger. Right button: close or open the fist. Mouse wheel: nearer or further. Q opens the board with all the other keys. Press this again to stop.	Голова и руки двигаются мышью, чтобы вы увидели, как это работает. Удерживайте Z для левой руки или X для правой и двигайте мышь. Левая кнопка: курок. Правая кнопка: сжать или разжать кулак. Колесо: ближе или дальше. Q открывает панель со всеми остальными клавишами. Нажмите ещё раз, чтобы закончить.
+Police light bar, old style	Полицейская люстра, старая
+Police light bar, LED	Полицейская люстра, светодиодная
+Magnet police light	Полицейская мигалка на магните
+Police lights	Полицейские огни
+Police paint	Полицейская раскраска
+Colors	Цвета
+Red and blue	Красный и синий
+Blue	Синий
+Amber	Жёлтый
+Green	Зелёный
+Black and white	Чёрно-белая
+White with a blue band	Белая с синей полосой
+Take it off	Снять
+For the car, bus, plane or helicopter you're looking at.	Для машины, автобуса, самолёта или вертолёта, на который вы смотрите.
+Next siren	Другая сирена
+Siren: wail	Сирена: протяжная
+Siren: yelp	Сирена: частая
+Siren: two tones	Сирена: два тона
+{vehicle_horn} siren, hold it for the horn. {police_lights} only the lights. {police_tone} another siren.	{vehicle_horn} сирена, удерживайте для сигнала. {police_lights} только огни. {police_tone} другая сирена.
+Two colored domes with turning mirrors inside and a loudspeaker in the middle. Fits the roof of any car, bus or truck: hold it, look at the roof and press F. H is the siren, hold H for the horn, J is only the lights. The settings icon has the colors.	Два цветных колпака с вращающимися зеркалами и громкоговоритель посередине. Подходит на крышу любой машины, автобуса или грузовика: держите в руках, посмотрите на крышу и нажмите F. H включает сирену, удерживайте H для сигнала, J включает только огни. Цвета в настройках предмета.
+Flat, with rows of LEDs that flash. Fits the roof of any car, bus or truck: hold it, look at the roof and press F. H is the siren, hold H for the horn, J is only the lights. The settings icon has the colors.	Плоская, с рядами мигающих светодиодов. Подходит на крышу любой машины, автобуса или грузовика: держите в руках, посмотрите на крышу и нажмите F. H включает сирену, удерживайте H для сигнала, J включает только огни. Цвета в настройках предмета.
+One small lamp with a magnet. Fits the roof of any car, bus or truck: hold it, look at the roof and press F. H is the siren, hold H for the horn, J is only the lights. The settings icon has the colors.	Одна маленькая лампа на магните. Подходит на крышу любой машины, автобуса или грузовика: держите в руках, посмотрите на крышу и нажмите F. H включает сирену, удерживайте H для сигнала, J включает только огни. Цвета в настройках предмета.

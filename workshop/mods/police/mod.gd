@@ -5,7 +5,12 @@ extends Node
 const MAN := "res://addons/tld_items/tld_munkas.tscn"
 const PEACEFUL := preload("res://addons/tld_items/tld_peaceful.gd")
 const LIVING := preload("res://addons/tld_items/tld_living.gd")
+const PART := "res://addons/tld_items/car01_part.tscn"
 const Livery := preload("livery.gd")
+const Roof := preload("roof.gd")
+const Siren := preload("siren.gd")
+const Paint := preload("paint.gd")
+const Beacon := preload("beacon.gd")
 const Dress := preload("dress.gd")
 const CAR := "res://addons/tld_items/cars/car05_full.tscn"
 const KEY := "glovebox_police"
@@ -27,6 +32,7 @@ var _farmers: Node
 var _officer: PackedScene
 var _plain: PackedScene
 var Cruiser: GDScript
+var _colors := 0
 var _t := 0.0
 var _place_t := 0.0
 var _marks: Array[float] = []   # where along the road there was one
@@ -41,6 +47,7 @@ func _ready() -> void:
 	var tough := load(here.path_join("tough.gd")) as GDScript if ResourceLoader.exists(GLASS) else null
 	if tough and tough.can_instantiate():
 		tough.take_over_path(GLASS)
+	_kit()
 	_farmers = get_node_or_null(^"/root/Glovebox/farmers")
 	if _farmers == null or _farmers.get("Man") == null or not ResourceLoader.exists(CAR):
 		glovebox.say("The police need the farmers mod, so there won't be any.")
@@ -79,6 +86,55 @@ func _ready() -> void:
 	var net := _net()
 	if net:
 		net.connect(&"big_message", _heard)
+
+# The lights for your own cars. Which colors they have is on their settings.
+func _kit() -> void:
+	Siren.define()
+	_colors = clampi(int(glovebox.kept("police_colors", 0)), 0, Beacon.COLORS.size() - 1)
+	glovebox.add_panel(func() -> Control:
+		var row := HFlowContainer.new()
+		row.name = "PoliceLights"
+		var l := Label.new()
+		l.text = "Colors"
+		row.add_child(l)
+		var o := OptionButton.new()
+		for c: Array in Beacon.COLORS:
+			o.add_item(c[0])
+		o.selected = _colors
+		o.item_selected.connect(func(i: int) -> void:
+			_colors = i
+			glovebox.keep("police_colors", i))
+		row.add_child(o)
+		return row, "Police lights")
+	glovebox.add_panel(_paint_panel, "Police paint")
+	for k: Array in [["Classic", "Two colored domes with turning mirrors inside and a loudspeaker in the middle."], ["Led", "Flat, with rows of LEDs that flash."], ["Dome", "One small lamp with a magnet."]]:
+		glovebox.add_item(Roof.NAMES[k[0]], func() -> Dictionary: return { scene = PART, data = Roof.data(k[0], _colors) }, k[1] + " Fits the roof of any car, bus or truck: hold it, look at the roof and press F. H is the siren, hold H for the horn, J is only the lights. The settings icon has the colors.", "Vehicle parts", "Police lights")
+		glovebox.items[-1]["picture"] = Beacon.DIR + "bar-%s.png" % str(k[0]).to_lower()
+		glovebox.items[-1]["found"] = { chance = 0.25 }
+
+func _paint_panel() -> Control:
+	var row := HFlowContainer.new()
+	row.name = "PolicePaint"
+	for i in Paint.STYLES.size():
+		var b := Button.new()
+		b.text = Paint.STYLES[i] if i > 0 else "Take it off"
+		b.tooltip_text = "For the car, bus, plane or helicopter you're looking at."
+		b.pressed.connect(func() -> void:
+			var car := _looked_at()
+			var c := car.get_node_or_null(^"GloveboxLivery") if car else null
+			if c:
+				c.call("be", i)
+			else:
+				Core.toast("Look at a car first."))
+		row.add_child(b)
+	return row
+
+func _looked_at() -> Node:
+	var tools: Node = get_node(^"/root/Menu").get("dev_tools")
+	var n: Node = (tools.call("aim", 60.0) as Dictionary).get("collider") if tools else null
+	while n and not n.is_in_group(&"vehicle"):
+		n = n.get("vehicle") if n.get("vehicle") is Node else n.get_parent()
+	return n
 
 # ---------- by hand ----------
 
@@ -159,6 +215,18 @@ func _may(peer: int, right: String) -> bool:
 	return rights != null and bool(rights.call("lets", peer, right))
 
 func car_added(car: Node) -> void:
+	if not car.has_node(^"GloveboxLivery"):
+		var c := Paint.new()
+		c.name = "GloveboxLivery"
+		c.car = car
+		car.add_child(c)
+	# Anything with a roof takes the lights. What flies has its own lamps, and a trailer nobody to switch them on.
+	if not str(car.get("vclass")) in ["bike", "trailer"] and not car.has_method("tail_dead") and not car.has_method("acro") and not car.has_node(^"GloveboxSiren"):
+		Roof.put_on(car)
+		var q := Siren.new()
+		q.name = "GloveboxSiren"
+		q.car = car
+		car.add_child(q)
 	if car.scene_file_path != CAR:
 		return
 	await get_tree().process_frame
