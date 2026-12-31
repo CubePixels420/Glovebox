@@ -317,7 +317,7 @@ func _pocket() -> void:
 # ---------- the windows ----------
 
 var _calm := 0.0            # how long nothing that happens to it counts as a crash
-var _sat: Variant
+var _who_sat: Variant
 var _door_at := 0.0
 var _fast := 0.0
 var _jump := 0.0
@@ -330,9 +330,9 @@ var _broken := -1
 func _mind_glass(dt: float) -> void:
 	var who: Variant = driver()
 	var door := _door.amount if is_instance_valid(_door) else 0.0
-	if not is_same(who, _sat) or absf(door - _door_at) > 0.001 or _safe > 0.0:
+	if not is_same(who, _who_sat) or absf(door - _door_at) > 0.001 or _safe > 0.0:
 		_calm = 1.5
-	_sat = who
+	_who_sat = who
 	_door_at = door
 	_calm -= dt
 	_jump = maxf(_jump * (1.0 - dt), (linear_velocity - _was_v).length() * 3.6)

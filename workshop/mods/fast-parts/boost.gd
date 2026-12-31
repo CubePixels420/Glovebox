@@ -13,7 +13,7 @@ const ALL := ["sc", "tb", "t2"]           # one supercharger and two turbos at m
 const NAMES := { "sc": "Supercharger", "tb": "Turbocharger", "t2": "Turbocharger", "v1": "Blow-off valve, red", "v2": "Blow-off valve, blue", "v3": "Blow-off valve, gold", "v4": "Blow-off valve, black" }
 const KILOS := { "sc": 24.0, "tb": 14.0 }
 # A blower pushes from the first metre and does nothing for the top. A turbo wakes up late and makes the car faster than it ever was.
-const PUSH := { "sc": 0.95, "tb": 0.30, "t2": 0.22 }    # how much more engine
+const PUSH := { "sc": 1.35, "tb": 0.30, "t2": 0.22 }    # how much more engine
 const FAR := { "tb": 0.22, "t2": 0.16 }                 # how much higher the top speed is, in every gear
 const NOS := &"glovebox_nos"                            # the nos mod says here how hard it's blowing, 0 to 1
 const NOS_PUSH := 0.85
@@ -424,7 +424,7 @@ func more() -> float:
 	# How fast it's going for a car like this. Weak ones run out of breath long before the speed they could do.
 	var fast := absf(float(car.call("forward_speed")))
 	var v := clampf(maxf(fast / maxf(float(car.get("max_speed")) / _taller(), 5.0), (fast - 6.0) / 14.0 * 0.85 if fast < 20.0 else 0.85), 0.0, 1.0)
-	var out := float(PUSH.sc) * (1.0 - 0.75 * smoothstep(0.30, 0.95, v)) if "sc" in mods else 0.0
+	var out := float(PUSH.sc) * (1.0 - 0.75 * smoothstep(0.45, 1.05, v)) if "sc" in mods else 0.0
 	# The faster it goes, the more air there is to push away.
 	out += ((PUSH.tb if "tb" in mods else 0.0) + (PUSH.t2 if "t2" in mods else 0.0)) * spool * (1.0 + 2.6 * smoothstep(0.2, 0.9, v))
 	return out + NOS_PUSH * _nos()

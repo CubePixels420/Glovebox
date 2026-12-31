@@ -1,6 +1,6 @@
 extends "res://addons/tld_items/tld_hud.gd"
-# The game's own code only knows the first four places. For the ones after that, they trade places with the first four for a
-# moment, so everything the game does with a slot (hoses, stacks, the left hand, other players) also happens here.
+# The game's own code can store and show as many as there are, but its keys only reach the first four. To pick one after that, they
+# trade places with the first four for a moment, so everything the game does with a slot (hoses, the left hand) also happens here.
 
 const OWN := SLOTS
 const MOST := 4
@@ -24,7 +24,7 @@ func _ready() -> void:
 	for i in MOST:
 		InputSetup.add_action(action(i), [InputSetup.key((KEY_1 + OWN + i) as Key)])
 		InputSetup.set_label(action(i), "Slot %d" % (OWN + i + 1))
-	_fit()
+	_how_many()
 	Net.big_message.connect(_heard)
 	Net.player_left.connect(func(peer: int) -> void:
 		_four.erase(peer)
@@ -49,7 +49,9 @@ func _there(i: int) -> bool:
 
 # --- How many there are ---
 
-func _fit() -> void:
+func _how_many() -> void:
+	if on_body:
+		return                   # in VR they hang on your body, and there are four of those
 	var want := OWN + clampi(extra, 0, MOST)
 	var was := slots.size()
 	if was < want:
@@ -74,8 +76,8 @@ func _process(dt: float) -> void:
 		if slots[i] != null and not is_instance_valid(slots[i]):
 			slots[i] = null
 			_slots_view.queue_redraw()
-	if slots.size() != OWN + clampi(extra, 0, MOST):
-		_fit()
+	if not on_body and slots.size() != OWN + clampi(extra, 0, MOST):
+		_how_many()
 	_look_t -= dt
 	if _look_t <= 0.0:
 		_look_t = 1.0
@@ -99,61 +101,15 @@ func _trade_back(n: int) -> void:
 	selected = (selected + OWN) % (OWN * 2)
 
 func select(i: int) -> void:
-	if i < OWN:
+	if i < OWN or on_body:
 		super(i)
 	elif i < slots.size():
 		var n := _trade()
 		super(i - OWN)
 		_trade_back(n)
 
-func _stack_in(body: RigidBody3D) -> void:
-	super(body)
-	if slots.size() > OWN and is_instance_valid(body) and interactor and interactor.held == body:
-		var n := _trade(self)
-		super(body)
-		_trade_back(n)
-
-func _stacks_in(body: Node, from: int, to: int) -> bool:
-	return Stack.of(body) != null and range(from, to).any(func(i: int) -> bool:
-		return _there(i) and slots[i] != body and Stack.of(slots[i]) != null and Stack.count(slots[i]) + Stack.count(body) <= Stack.MAX)
-
-func stow(body: RigidBody3D) -> bool:
-	if slots.size() <= OWN or not is_instance_valid(body):
-		return super(body)
-	# A stack further along comes before an empty place.
-	var rest_first := _stacks_in(body, OWN, slots.size()) and not _stacks_in(body, 0, OWN)
-	if not rest_first and super(body):
-		return true
-	var n := _trade(self)
-	var done := super(body)
-	_trade_back(n)
-	return done
-
-func put_in_slot(body: RigidBody3D) -> bool:
-	if super(body):
-		return true
-	if slots.size() <= OWN:
-		return false
-	var n := _trade(self)
-	var done := super(body)
-	_trade_back(n)
-	return done
-
-func drop_all(v: Vector3) -> void:
-	super(v)
-	if slots.size() <= OWN or interactor == null:
-		return
-	var rest := slots.slice(OWN)
-	var n := _trade()
-	super(v)
-	_trade_back(n)
-	# Above the first four, not in them.
-	for b: Variant in rest:
-		if is_instance_valid(b):
-			(b as RigidBody3D).global_position += Vector3.UP * 0.45
-
 func _unhandled_input(event: InputEvent) -> void:
-	for i in slots.size() - OWN:
+	for i in 0 if on_body else slots.size() - OWN:
 		if event.is_action_pressed(action(i), false):
 			select(OWN + i)
 			get_viewport().set_input_as_handled()
@@ -172,6 +128,8 @@ func _stand_in() -> int:
 # The first four are saved as always, so a save also works without the mod: what's in the others then lies at your feet.
 func save_data() -> Dictionary:
 	var d := super()
+	if on_body:
+		return d
 	var all: Array = d.slots
 	var rest := all.slice(OWN)
 	d.slots = all.slice(0, OWN)
@@ -197,16 +155,6 @@ func load_data(d: Dictionary) -> void:
 		if int(d.get("more_selected", -1)) >= OWN:
 			d["selected"] = int(d.more_selected)
 	super(d)
-
-func _tuck(list: Variant, sel: int) -> void:
-	super(list, sel)
-	var scene := get_tree().current_scene if is_inside_tree() else null
-	if scene == null or not list is Array:
-		return
-	for i in range(OWN, (list as Array).size()):
-		var b := scene.get_node_or_null(NodePath(str(list[i]))) as RigidBody3D if i != sel and str(list[i]) != "" else null
-		if b:
-			_put_away(b)
 
 func _restore_slots(list: Variant, sel: int, tab := false) -> void:
 	if not list is Array or (sel < OWN and not (list as Array).slice(OWN).any(func(p: Variant) -> bool: return str(p) != "")):
@@ -243,7 +191,7 @@ func _restore_slots(list: Variant, sel: int, tab := false) -> void:
 
 # The host remembers what guests carry. A host without this mod turns down more than four, so the rest is told apart from those.
 func _tell_slots(dt: float) -> void:
-	if not Net.is_connected_session() or Net.is_hosting():
+	if not Net.is_connected_session() or Net.is_hosting() or on_body:
 		_more_told = NONE
 		super(dt)
 		return
@@ -295,35 +243,3 @@ func _put_together(peer: int) -> void:
 	var sel := int(_more[peer][1])
 	_theirs[peer] = [(first + (_more[peer][0] as Array)).map(func(p: Variant) -> String: return str(p) if p != null else ""),
 			sel if sel >= OWN and sel < OWN + MOST else int(_four[peer][1])]
-
-# --- Looks ---
-
-func _draw_slots() -> void:
-	super()
-	var view := _slots_view.size
-	var font := ThemeDB.fallback_font
-	var w := roundf(clampf(view.x * 0.142, 120.0, 320.0) * SLOT_SCALE)
-	var h := roundf(w * 0.39)
-	var gap := roundf(maxf(view.x * 0.005, 4.0))
-	var tag := roundf(h * 0.27)
-	var small := int(maxf(tag * 0.85, 9.0))
-	var big := int(maxf(h * 0.24, 11.0))
-	for i in range(OWN, slots.size()):
-		var at := Vector2(gap * 0.8 + i * (w + gap), _slots_top(view))
-		_slots_view.draw_rect(Rect2(at, Vector2(w, h)), SELECTED_COLOR if i == selected else SLOT_COLOR)
-		_slots_view.draw_rect(Rect2(at + Vector2(2, 2), Vector2(tag, tag)), Color(0, 0, 0, 0.85))
-		var wide := font.get_string_size(str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, small).x
-		_slots_view.draw_string(font, at + Vector2(2 + (tag - wide) * 0.5, 2 + (tag + small * 0.7) * 0.5), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, small)
-		if not _there(i):
-			continue
-		var body := slots[i] as Node
-		var picture: Texture2D = DRAWINGS.for_thing(body)
-		if picture:
-			_slots_view.draw_texture_rect(picture, Rect2(at + Vector2((w - h) * 0.5 + 2, 2), Vector2.ONE * (h - 4)), false)
-		var label: String = NAMES.of(body)
-		if Stack.count(body) > 1:
-			label = "%d x %s" % [Stack.count(body), label]
-		var room := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x
-		var under := at + Vector2(maxf((w - room) * 0.5, 2.0), h + big * 1.05)
-		_slots_view.draw_string_outline(font, under, label, HORIZONTAL_ALIGNMENT_LEFT, w, big, maxi(int(big * 0.45), 5), Color.BLACK)
-		_slots_view.draw_string(font, under, label, HORIZONTAL_ALIGNMENT_LEFT, w, big)

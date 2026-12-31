@@ -66,7 +66,7 @@ static var finds: Array = []    # [how likely, [things to put down], big]
 static var keep: Array = []     # so the cars are only read from disk once
 
 var _lying := {}                # building: [[node, where it was put], ...]
-var _look := 0.0
+var _look_t := 0.0
 
 # The game has 22 cars, so ours get a little help: each is twice as likely as one of those.
 func _car_pick(j: int, k: int) -> String:
@@ -81,10 +81,10 @@ func _car_pick(j: int, k: int) -> String:
 
 func _process(dt: float) -> void:
 	super(dt)
-	_look -= dt
-	if _look > 0.0:
+	_look_t -= dt
+	if _look_t > 0.0:
 		return
-	_look = 0.7
+	_look_t = 0.7
 	var net := get_node_or_null(^"/root/Net")
 	if finds.is_empty() or net and net.call("is_online") and not net.call("is_server"):
 		return
@@ -142,7 +142,7 @@ func _lay_out(j: int, b: Node3D) -> Array:
 		if f.is_empty():
 			continue
 		var all: Array = f[1]
-		var spots := _yard(j, b, all.size(), i) if f[2] else _shelves(j, b, all.size(), i)
+		var spots := _outside(j, b, all.size(), i) if f[2] else _shelves(j, b, all.size(), i)
 		for n in mini(all.size(), spots.size()):
 			var made := _make_ours(all[n], spots[n])
 			if made:
@@ -193,10 +193,10 @@ func _shelves(j: int, b: Node3D, count: int, i: int) -> Array:
 		keys.remove_at(n)
 		if _room(b, spot.global_position + Vector3.UP * 0.16, Vector3(0.16, 0.2, 0.16)):
 			out.append(Transform3D(Basis(Vector3.UP, _rand(j, 8200 + out.size()) * TAU), spot.global_position + Vector3.UP * 0.08))
-	return out if out.size() == count else _yard(j, b, count, i)
+	return out if out.size() == count else _outside(j, b, count, i)
 
 # Big things lie outside, next to each other by the wall.
-func _yard(j: int, b: Node3D, count: int, i: int) -> Array:
+func _outside(j: int, b: Node3D, count: int, i: int) -> Array:
 	var box := _box(b)
 	if box.size.length() < 2.0:
 		return []

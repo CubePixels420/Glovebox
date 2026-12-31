@@ -10,6 +10,7 @@ class Calm extends Node3D:
 	var touched := true
 	func aim() -> float: return speed
 	func eager() -> float: return 0.0
+	func calls_in() -> bool: return false
 
 var man: CharacterController
 var halt := false            # stands on the brake

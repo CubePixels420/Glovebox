@@ -115,6 +115,9 @@
 - **Fixed the crash when you open Glovebox** after The Long Drive's update of December 31. If the game's spawn list changes again, Glovebox shows its own list instead of crashing. (reported by Dreizehh)
 - The spawn list has the game's new things too: Recent, and color and condition for its own cars and parts.
 - The pictures in the spawn list come back by themselves after a crash.
+- **Everything works with The Long Drive's December 31 update again:** helicopter, old plane, RV, SUV, trailers, Peel P50, police, people on the road, extra inventory slots, extra gear and the world settings.
+- The game's engines work differently now, so the SUV and the RV got stronger ones and the supercharger was tuned again: more pull off the line than a turbo.
+- Fixed people on the road who sat in their cars and didn't drive off.
 
 ## 1.8, December 29, 2026
 

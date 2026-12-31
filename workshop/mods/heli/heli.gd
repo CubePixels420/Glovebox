@@ -2,6 +2,7 @@ extends "res://addons/tld_items/tld_car.gd"
 # The helicopter. Under the skin it's one of the game's own cars without wheels, so doors, seats, fuel, lights, paint, saving and
 # playing together all work the way they do everywhere else. What flies it is in here and in flight.gd.
 
+const AirHeat := preload("res://addons/tld_items/tld_engine_heat.gd")      # how warm it is outside
 const Body := preload("body.gd")
 const Model := preload("model.gd")
 const Flight := preload("flight.gd")
@@ -568,7 +569,7 @@ func _engine_sim(dt: float) -> void:
 		fuel = maxf(fuel - used, 0.0)
 		fuel_rate = used / maxf(dt, 0.0001)
 	var took := cooling()
-	var to := 82.0 + 14.0 * maxf(collective, 0.0) + 28.0 * hurt + 62.0 * (1.0 - took) if engine_on else AIR_TEMP
+	var to := 82.0 + 14.0 * maxf(collective, 0.0) + 28.0 * hurt + 62.0 * (1.0 - took) if engine_on else float(AirHeat.air)
 	engine_temp = lerpf(engine_temp, to, 1.0 - exp(-dt / (90.0 if not engine_on else lerpf(60.0, 14.0, took) if to > engine_temp else 14.0)))
 	boiling = 0.0
 	if engine_temp > 110.0 and coolant > 0.0 and _place("coolant_mount") and took > 0.0:

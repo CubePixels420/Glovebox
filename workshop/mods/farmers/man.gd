@@ -13,7 +13,7 @@ var hits := 0                # how often he was rammed
 var _dizzy := 0.0            # seconds since the last hit during which a spin is your doing
 var _hit_rest := 0.0
 var _v_was: Array[Vector3] = []
-var _stood := 0.0
+var _was_slow := 0.0
 var _calm := 0.0
 var _honk := 0.0
 
@@ -262,14 +262,14 @@ func _drive(dt: float) -> void:
 		pilot.halt = flats > 1
 	# Only when he can't go any further does he get out.
 	var slow := v.length() < 0.8 and gap < (INF if flats > 1 else AWAY if _dizzy > 0.0 or pilot.spun else NEAR)
-	_stood = _stood + dt if slow else maxf(_stood - dt * 2.0, 0.0)
+	_was_slow = _was_slow + dt if slow else maxf(_was_slow - dt * 2.0, 0.0)
 	_honk -= dt
 	var ahead := side.z < -1.0 and absf(side.x) < 2.0 and gap < 22.0
 	if (ahead or slow) and _honk < -0.9:
 		_honk = randf_range(0.4, 0.9)
 	if "horn_button" in car:
 		car.set("horn_button", _honk > 0.0)
-	if _stood > PATIENCE:
+	if _was_slow > PATIENCE:
 		pilot.halt = true
 		_get_out(who)
 	elif gap < 25.0 and _talk_t <= 0.0:
@@ -282,7 +282,7 @@ func _rage() -> void:
 		pilot.box.speed = minf(pilot.box.speed * 1.35 + 5.0, 110.0)
 
 func _get_out(who: Node3D) -> void:
-	_stood = 0.0
+	_was_slow = 0.0
 	if "horn_button" in car:
 		car.set("horn_button", false)
 	car.call("server_set_seat", self, -1)

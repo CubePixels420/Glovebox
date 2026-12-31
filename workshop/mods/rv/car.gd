@@ -205,11 +205,19 @@ func windows_open() -> float:
 			sum += clampf(o.amount * 1.5, 0.0, 1.0)
 	return clampf(sum, 0.0, 1.0)
 
+# A motorhome weighs twice what this engine is used to.
+func _engine() -> void:
+	super()
+	engine_force *= 1.3
+	engine_power *= 1.7
+	_base_force = engine_force
+	_base_power = engine_power
+
 func _look_box(_body: Node3D) -> AABB:
 	return AABB(at(-1.15, 3.3, 0.45), Vector3(2.3, 2.57, 6.9))
 
 func _find_openings(body: Node3D) -> Array:
-	var out := super(body)
+	var out: Array = await super(body)      # the game makes a car a bit at a time
 	var hd := body.get_node(^"Slots/HouseDoorSlot/HouseEntry")
 	out.append([hd, 2.65, "housedoor", Vector3.UP])
 	for h: Array in [["L1", 1.745], ["L2", 1.745], ["R1", -1.745]]:

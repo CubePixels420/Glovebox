@@ -1,5 +1,5 @@
 name=Trailers
-version=1.0
+version=1.1
 author=CubePixels420
 about=A small trailer, a car trailer and a little camper. Put boards, a rack, a box or a canvas top on them.
 part=yes

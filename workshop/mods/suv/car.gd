@@ -69,6 +69,14 @@ func _after() -> void:
 	var zones: Array[AABB] = [AABB(at(-0.92, 0.55, -1.0), Vector3(1.84, 1.38, 3.62))]
 	cargo_zones = zones
 
+# The V8 was made for a car half as heavy. It gets as much more power as it has to carry, and a bit on top.
+func _engine() -> void:
+	super()
+	engine_force *= 1.5
+	engine_power *= 2.3
+	_base_force = engine_force
+	_base_power = engine_power
+
 func _look_box(_body: Node3D) -> AABB:
 	return AABB(at(-0.98, 0.34, -2.55), Vector3(1.96, 1.62, 5.32))
 

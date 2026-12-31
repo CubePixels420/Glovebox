@@ -1,5 +1,5 @@
 name=Extra gear
-version=1.0
+version=1.1
 author=CubePixels420
 about=Every car, bus and motorbike has one more gear on top, a tall one: calmer revs when you cruise, and about 15 % more top speed. The automatic uses it by itself.
 part=yes

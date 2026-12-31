@@ -1,5 +1,5 @@
 name=Farmers on the road
-version=1.5
+version=1.6
 author=CubePixels420
 about=Now and then a farmer drives along the road ahead of you, or comes the other way. He stops for nobody: spin him out with a tap on the side of his back end, or get in front of him and brake. Then he gets out for a fight, and his car and what is in it are yours if you win. How often is on the World page of the settings.
 part=yes

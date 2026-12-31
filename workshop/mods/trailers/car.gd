@@ -102,7 +102,7 @@ func _add_wheel(body: Node3D, i: int, c: Array, front: bool, colliders: Array, u
 	return low
 
 func _find_openings(body: Node3D) -> Array:
-	var out := super(body)
+	var out: Array = await super(body)      # the game makes a car a bit at a time
 	if what == "C":
 		var d := body.get_node(^"CamperDoor") as Node3D
 		d.set_meta(&"tld_title", "Door")

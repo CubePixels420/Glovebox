@@ -1,5 +1,5 @@
 name=Old plane
-version=1.3
+version=1.4
 author=CubePixels420
 about=A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
 part=yes

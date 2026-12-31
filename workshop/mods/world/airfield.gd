@@ -53,7 +53,7 @@ static func prepare() -> void:
 			t.create_from(m.mesh, i)
 			t.generate_tangents()
 			t.commit(own)
-			own.surface_set_material(i, _look(m.mesh.surface_get_material(i), mats))
+			own.surface_set_material(i, _same_look(m.mesh.surface_get_material(i), mats))
 		var n := str(m.name)
 		if n == "Tire":
 			_tires(top, own)
@@ -90,7 +90,7 @@ static func prepare() -> void:
 	top.free()
 	_scene.take_over_path(SCENE)
 
-static func _look(was: Material, mats: Dictionary) -> Material:
+static func _same_look(was: Material, mats: Dictionary) -> Material:
 	var n := was.resource_name if was else ""
 	if mats.has(n):
 		return mats[n]
