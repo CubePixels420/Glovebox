@@ -58,13 +58,14 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 1. Sit on the left. Hold **Space**: the engine starts, and holding it on gives more throttle. The throttle stays where you leave it. **Ctrl** takes it back.
 2. Roll straight ahead, **A** and **D** steer on the ground. At about 100 km/h pull **S** a little and it takes off. It needs about 100 meters.
 3. In the air **W** is nose down, **S** is nose up, **A** and **D** roll it. The left and right arrow keys are the rudder.
-4. To land, take the throttle back, come down slowly, and pull **S** a little just before the ground so it lands on all three wheels. On the ground **Ctrl** brakes.
+4. To land, take the throttle back, come down slowly, and pull **S** a little just before the ground so it lands on all three wheels. On the ground keep holding **Ctrl**: it shuts the throttle and brakes, and it stops in about 100 meters.
 
 - Nothing limits you: you can fly loops and rolls. When it gets too slow, the wings let go and it falls. Push **W** and give it throttle.
 - The big switch on the red plate in the dash is the **gyro**. With it on, **A** and **D** turn the plane, it levels out when you let go, it can't roll over, and it comes down softly near the ground. Good for learning.
 - The switch beside it is the cabin light. **L** is the landing light.
 - The **engine**, a car's V8, is under the cover on the left side of the nose. Hold the cover and pull it up. Any car engine fits, and so does the jet, which makes it a lot faster. A moped's engine won't get it off the ground.
-- The **radiator** is in the scoop under the nose, the **battery** on the floor between the seats, and the red **fuel cap** behind the left door.
+- The **radiator** is in the nose behind the two openings, the **battery** on the floor between the seats, and the red **fuel cap** behind the left door.
+- Too quick or too slow for you? There's a slider in the settings, **Old plane: how fast it answers**.
 - If the propeller breaks or it ends up on its roof, sit in it and hold **Space** to mend it. Stay out of the propeller.
 - You find old planes at the [airfields](#airfields), or in the spawn menu.
 
