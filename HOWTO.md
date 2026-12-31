@@ -15,6 +15,8 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 ## Contents
 
 
+**Places:** [Maps](#maps)
+
 **Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Limousine](#limousine), [SUV](#suv), [Trailers](#trailers), [Camper trailer](#camper-trailer), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
 
 **Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
@@ -32,6 +34,16 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 **World and settings:** [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
 
 ## Cars and other vehicles
+
+### Maps
+
+Places to go to with your car: press **Glovebox > Maps**, pick one and press **Go**. Everybody in the game can do that, also guests.
+
+- If you're driving, the car comes along with its trailer, what lies in it and everyone who's sitting in it. On foot you go alone.
+- The maps are part of the world, far out in the desert east of the starter house, in the same place for everybody. So you see each other there, and you can also just drive there.
+- **Back to where I was** takes you back with your car.
+- **Slippery roads on the maps** gives you less grip on the asphalt, so any car drifts. Everybody sets that for himself.
+- **Drift track:** 1.2 kilometers with curbs and tire walls, pits, stands and a round pad in the middle. At night the floodlights are on.
 
 ### Helicopter
 
