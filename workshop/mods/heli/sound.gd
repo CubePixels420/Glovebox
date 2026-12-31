@@ -8,14 +8,18 @@ const HUB := Vector3(0, 3.05, 0)
 const TAIL := Vector3(0.36, 2.10, 6.30)
 const PIPE := Vector3(0, 2.40, 1.58)
 const ENGINE := Vector3(0, 2.40, 0.8)
-const NEAR := 14.0           # up to here it's as loud as it gets, from there on it falls off slowly: you hear these from far away
-const FAR := 1500.0
+const NEAR := 40.0           # up to here it's as loud as it gets, from there on it falls off slowly: you hear these from far away
+const FAR := 2600.0
 const SOUND := 343.0
 const QUIET := -58.0
 # How much of each sound the air swallows, in dB for a hundred metres. From far off only the beat is left.
-const AIR := { thump = 0.35, swish = 4.5, slap = 1.1, tail = 1.8, whine = 7.0, roar = 2.4 }
+const AIR := { thump = 0.25, swish = 2.6, slap = 0.6, tail = 1.3, whine = 4.5, roar = 1.5 }
+const LOUDER := 8.0          # dB, for everybody who isn't sitting in it. What's too much is held back at the end
+# From outside you always hear the blades chop. That part is what gets through a car's engine and small speakers, the thump is too low.
+const CHOP := 0.42
 
 static var _files := {}
+static var _mine: Node
 
 var heli: Node3D
 var spool := 0.0             # how fast the gas generator turns, 0 to 1. The turbine is there long before the blades
@@ -62,11 +66,21 @@ static func bus() -> StringName:
 		l.resonance = 0.35
 		l.db = AudioEffectFilter.FILTER_12DB
 		AudioServer.add_bus_effect(i, l)
+		var amp := AudioEffectAmplify.new()
+		amp.volume_db = LOUDER
+		AudioServer.add_bus_effect(i, amp)
 		var top := AudioEffectHardLimiter.new()
 		top.ceiling_db = -1.5
 		top.release = 0.12
 		AudioServer.add_bus_effect(i, top)
 	return BUS
+
+func _exit_tree() -> void:
+	if _mine == self:
+		_mine = null
+		var amp := AudioServer.get_bus_effect(AudioServer.get_bus_index(BUS), 1) as AudioEffectAmplify
+		if amp:
+			amp.volume_db = LOUDER
 
 func _ready() -> void:
 	bus()
@@ -176,7 +190,7 @@ func _process(dt: float) -> void:
 	var down := smoothstep(0.8, 4.5, -_v.y) * smoothstep(3.0, 14.0, fast) * (1.0 - 0.5 * smoothstep(9.0, 16.0, -_v.y))
 	var turn := maxf(smoothstep(0.12, 0.7, 1.0 - heli.global_basis.y.normalized().y) * smoothstep(8.0, 25.0, fast), smoothstep(0.35, 1.3, _spin) * 0.7)
 	var hard := smoothstep(0.55, 1.0, pull) * 0.35 + smoothstep(38.0, 60.0, fast) * 0.55
-	slap = lerpf(slap, clampf(0.10 + 0.85 * down + 0.7 * turn + hard, 0.0, 1.2), 1.0 - exp(-dt * 3.0))
+	slap = lerpf(slap, clampf(lerpf(CHOP, 0.10, _in) + 0.85 * down + 0.7 * turn + hard, 0.0, 1.2), 1.0 - exp(-dt * 3.0))
 
 	var inside: bool = heli.has_method("inside") and bool(heli.call("inside"))
 	_in = move_toward(_in, 1.0 if inside else 0.0, dt * 5.0)
@@ -185,10 +199,16 @@ func _process(dt: float) -> void:
 		_muffled = _in > 0.0
 		low.cutoff_hz = lerpf(20000.0, 1250.0, pow(_in, 0.4))
 
+	if _in > 0.0 or _mine == self:            # only the one you sit in turns it down
+		_mine = self if _in > 0.0 else null
+		var amp := AudioServer.get_bus_effect(AudioServer.get_bus_index(BUS), 1) as AudioEffectAmplify
+		if amp:
+			amp.volume_db = LOUDER * (1.0 - _in)
+
 	var cam := get_viewport().get_camera_3d()
 	var to := heli.to_local(cam.global_position) - HUB if cam else Vector3.ZERO
 	var d := to.length()
-	var away := -15.0 * log(maxf(d, NEAR) / NEAR) / log(10.0)
+	var away := -10.0 * log(maxf(d, NEAR) / NEAR) / log(10.0)
 	away += linear_to_db(maxf(1.0 - smoothstep(FAR * 0.6, FAR, d), 0.0001))
 	var hundred := maxf(d - NEAR, 0.0) / 100.0
 	var ahead := -to.normalized().z if d > 5.0 else 0.0
