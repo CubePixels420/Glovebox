@@ -8,6 +8,9 @@ const BLOOD := "res://addons/tld_items/tld_blood.gd"
 const SPLAT := "res://assets/shared/sounds/blood01.ogg"
 const WINDOW := 0.1        # seconds over which a change of speed counts as one hit
 const QUIET := 1.0         # after a hit, bouncing and scraping do not count as more hits
+const DENT_FROM := 11.0    # km/h it loses in one hit
+const DEEPEST := 0.19      # m
+const Dents := preload("dents.gd")
 const LEAST := 8.0         # km/h; below this nothing ever happens, however worn the car is
 const PARTS := Vector2(15, 40)
 const HORN := Vector2(60, 75)
@@ -29,6 +32,8 @@ const WORN := [1.0, 0.8, 0.6, 0.4, 0.2]
 
 var glovebox: Node
 var parts_on := true
+var dents_on := true
+var taps := {}            # car -> what touched it in the last moment
 var blood_on := true
 var wreck: GDScript
 var blood: GDScript
@@ -40,6 +45,7 @@ var last := []            # the last crash: when, and how hard
 func _ready() -> void:
 	glovebox.add_switch("crash_parts", "Parts fall off in a crash", "Doors, bumpers, wheels and more, like in the old version. In multiplayer the host's switch counts.", true, func(on: bool) -> void: parts_on = on)
 	glovebox.add_switch("crash_blood", "Blood in a crash", "When you hit something at about 80 km/h or more.", true, func(on: bool) -> void: blood_on = on)
+	glovebox.add_switch("crash_dents", "Dents in a crash", "Metal bends where you hit something. The window hammer knocks dents out again.", true, func(on: bool) -> void: dents_on = on)
 	wreck = load(WRECK) if ResourceLoader.exists(WRECK) else null
 	blood = load(BLOOD) if ResourceLoader.exists(BLOOD) else null
 	var w := preload("witness.gd").new()
@@ -60,9 +66,100 @@ func _physics_process(dt: float) -> void:
 			continue
 		there[car.get_instance_id()] = true
 		_watch(car)
+		if dents_on:
+			_feel(car, dt)
 	for id: int in was.keys():
 		if not there.has(id):
 			was.erase(id)
+			taps.erase(id)
+
+func car_added(car: Node) -> void:
+	if car.has_node(^"GloveboxDents") or not "mounts" in car or str(car.get("vclass")) == "bike" or "acro" in car:
+		return
+	var d := Dents.new()
+	d.name = "GloveboxDents"
+	d.car = car
+	car.add_child(d)
+
+# Where it was touched and how hard. The physics knows, it only has to be asked to write it down.
+func _feel(car: RigidBody3D, dt: float) -> void:
+	var id := car.get_instance_id()
+	var rid := car.get_rid()
+	var e: Dictionary = taps.get(id, {})
+	if e.is_empty():
+		e = { t = -1.0, at = [], ask = 0.0, sum = 0.0 }
+		taps[id] = e
+	e.ask -= dt
+	if e.ask <= 0.0:
+		e.ask = 2.0
+		if PhysicsServer3D.body_get_max_contacts_reported(rid) < 12:
+			PhysicsServer3D.body_set_max_contacts_reported(rid, 12)
+	var st := PhysicsServer3D.body_get_direct_state(rid)
+	if st == null:
+		return
+	var inv := car.global_transform.affine_inverse()
+	for i in st.get_contact_count():
+		var by := st.get_contact_impulse(i).length() / car.mass
+		if by < 0.25:
+			continue
+		if e.t < 0.0:
+			e.t = 0.07
+		e.sum += by
+		e.at.append([inv * st.get_contact_local_position(i), inv.basis * st.get_contact_local_normal(i), by])
+	if e.t < 0.0:
+		return
+	e.t -= dt
+	if e.t > 0.0:
+		return
+	var at: Array = e.at
+	var kmh: float = e.sum * 3.6
+	taps.erase(id)
+	if kmh >= DENT_FROM and t >= float((was.get(id, {}) as Dictionary).get("calm", 0.0)):
+		dent(car, at, kmh)
+
+# Touches close together make one dent, a wall along the whole front makes a few.
+func dent(car: Node3D, at: Array, kmh: float) -> int:
+	var d := car.get_node_or_null(^"GloveboxDents")
+	if d == null:
+		return 0
+	var spots: Array = []
+	var all_ := 0.0
+	for a: Array in at:
+		all_ += a[2]
+		var found := false
+		for s: Array in spots:
+			if (s[0] as Vector3).distance_to(a[0]) < 0.6 and (s[1] as Vector3).dot(a[1]) > 0.5:
+				s[0] = (s[0] as Vector3).lerp(a[0], a[2] / (a[2] + s[2]))
+				s[2] += a[2]
+				found = true
+				break
+		if not found:
+			spots.append(a.duplicate())
+	spots.sort_custom(func(x: Array, y: Array) -> bool: return x[2] > y[2])
+	var hard := clampf(inverse_lerp(DENT_FROM, 100.0, kmh), 0.0, 1.0)
+	var n := 0
+	var box: AABB = car.get("_body_box") if car.get("_body_box") is AABB else AABB()
+	for s: Array in spots.slice(0, 4):
+		var way: Vector3 = s[1]
+		if way.dot(box.get_center() - (s[0] as Vector3)) < 0.0:
+			way = -way
+		if way.y > 0.7:
+			continue             # it only touched down
+		n += int(d.call("hit", s[0], way, lerpf(0.28, 0.80, hard) * randf_range(0.9, 1.15), lerpf(0.022, 0.17, hard) * sqrt(float(s[2]) / all_ * minf(spots.size(), 2.0))))
+	return n
+
+# An explosion next to it.
+func blast(car: Node3D, at: Vector3, far: float) -> void:
+	var d := car.get_node_or_null(^"GloveboxDents")
+	if d == null or not dents_on or not _mine(car):
+		return
+	var box: AABB = car.get("_body_box") if car.get("_body_box") is AABB else AABB()
+	var from := car.global_transform.affine_inverse() * at
+	var near := from.clamp(box.position, box.end)
+	var k := clampf(1.0 - from.distance_to(near) / far, 0.0, 1.0)
+	if k > 0.15:
+		var way := box.get_center() - near
+		d.call("hit", near, way * Vector3(1.0, 0.4, 1.0), lerpf(0.35, 0.95, k), DEEPEST * k)
 
 func _net() -> Node:
 	var n := get_node_or_null(^"/root/Net")

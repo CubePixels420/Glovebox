@@ -1,5 +1,5 @@
 name=Sandy cars
-version=1.2
+version=1.3
 author=CubePixels420
 about=Driving through the sand leaves its marks: first in the wheel arches and behind the wheels, then along the sills and up the back, and after a long way or a dust storm a film on everything. Wash it off with a sponge, or let the rain do it. Suggested by Dreizeh.
 part=yes

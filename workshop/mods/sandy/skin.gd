@@ -164,5 +164,7 @@ static func only(mesh: Mesh, surfs: PackedInt32Array) -> Mesh:
 				a[k] = null
 		if a[Mesh.ARRAY_NORMAL] != null and not (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).is_empty():
 			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	if mesh.has_meta(&"glovebox_dented"):
+		return out if out.get_surface_count() > 0 else null      # only this one car has it
 	_cut[key] = [mesh, out if out.get_surface_count() > 0 else null]
 	return _cut[key][1]

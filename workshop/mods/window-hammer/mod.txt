@@ -1,5 +1,5 @@
 name=Window hammer
-version=1.1
+version=1.2
 author=CubePixels420
 about=A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings, and it fixes shot door locks.
 part=yes
