@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.46
+core	1.8.47
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	29f026958efa1ee5bba6c2fa24524bf57cf16a19a03fc34ab369577d72e35af7	9015
+corefile	core	glovebox/loader.gd	ad53292c4690c13d5e17483eef5b20340b2814d8c7f1970510f2c60e9d9f281a	9015
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	ad64e4d922135204593636da8fa1d6390b4c1c97002d0b52882fdffe1f851478	114943
+corefile	core	glovebox/ru.txt	c8c02c2c0664725c48c6d89683dfd5284a6e69dc98ff6f2d6ccd5ed9a07a98b9	115295
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -347,21 +347,21 @@ part	people
 file	people	fall.gd	d949ed0ae3c8226e2970af293a00d0e4619fa72feb0c39b72dd4ee62c5296999	4458
 file	people	mod.gd	d92179f91805bca9e3f211642bb30d76c132400988b9aba37a885d16f03736b7	467
 file	people	mod.txt	316a6afd6b87b05b559aeb66d398d928eec7af4a2b9cb4be9ced15ec125d1610	215
-mod	plane	1.0	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
+mod	plane	1.1	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
 part	plane
-file	plane	body.gd	be179072ea5ed3ecb82b5cd9ba6e32048631909067342aa962d1797cca9fb07a	5289
+file	plane	body.gd	d398d3ed6ceb6a63ee767276dc552d45b5f352f39fdfdbb8284eec143eae6862	5296
 file	plane	cabin.gd	087dbdc083044b900d877d25037762057d2bc11631b8fbae2be1aa57310347a1	6428
-file	plane	flight.gd	c23a11b06824af022e961ee2d95c1bd6f4ab34470c7ee3106785ab411bc76a03	12065
+file	plane	flight.gd	7781cd14f47e0e7730a92215474f08a6603fce69491b5ff76f78ed0d8956c115	13246
 file	plane	gauges.png	14d5289446df7ac2833ed4e965a7f5b3cf461c41b29e146e6304228b509c687b	132220
-file	plane	hint.gd	a574c9dbd9b557da643f2c6d930952b2860cfe09dac97ced80390b1ad26594c4	3726
+file	plane	hint.gd	66bb59a55da96f9d2e9e92fa6179e7cd0eb43b4aa60ea9d06f39b8eb6129fe2d	3843
 file	plane	idle.ogg	5c9194952aad1e3cca8cc6416657edb3cd90e5d51c8d4dabf87d961148c736bf	44091
 file	plane	lights.gd	ab27fa796f75b4ea5215a7b212a5b495d92aea219946c6b67be24e454f8f30ba	992
-file	plane	mod.gd	6ae272adfed3d468355ba25552e6a527a70f29763f48a450afeea39afa476d42	1058
-file	plane	mod.txt	7e408f82083c4093f49f3836fb57f5ecd33d6e3438c76c9ee3a58954854be64d	259
+file	plane	mod.gd	849dea28db6e91141fda4ec396995c9198c40d435c912a1b7dc3e72467eec75a	1317
+file	plane	mod.txt	08cafca350cbff7944ef7b25c047084d8d5fbd0ac308a948a2bc6678f611deba	259
 file	plane	model.gd	2206049ca58e8bd3ecffd2a69e0ce837ac67376e84c54375778af6d23709babe	5972
-file	plane	plane.gd	7d28fbe8f640a6d939d9c0e042a8471d3eefa12ddafaa93d5f98a0f1c1d4d109	26692
-file	plane	plane.glb	68274acdf71e881182d002151404bcb9a7fca24c4e1715e221d8ab3c0d1e0242	1337096
-file	plane	plane.png	75b34ed399a04c35f2297f659acc5e7c9666374b8a736bd20715c073aff277ed	23870
+file	plane	plane.gd	49934dfcfb4f1934f865d9778a6f24a97975e19d922cd95283f63475ba5e73d0	26958
+file	plane	plane.glb	a8dc5cfb68f5e67751d0b56c5a0413afa6ad247d2609d50245817154deee538e	1324296
+file	plane	plane.png	4b272c44394cef9e76075a26175a2b40511df34f14651a6ae65455349511cf23	23596
 file	plane	prop.gd	6502eb3927a7cab366d55562f09c13072d8ac560051c58c3b14b3fc49a15e742	3590
 file	plane	prop.ogg	4cc39c8c0de6bb0b22b887c97a6df59a09cbe6ac4bc2cdc3df80f507e64f7db3	37155
 file	plane	slice.gd	21b35cddd9c77aa46f641a697039378f34545a970851ed76c9bf82113d3bc8c0	1056
@@ -553,93 +553,95 @@ file	world	airfield.glb	4283d5c74b0192a71b892d28bd7fc92106263c13dd1495b38122d4ed
 file	world	mod.gd	3d127b1acda3a1689845ea71ecf9fe9cc91d342bf760fc61b3e940ca0f870968	6776
 file	world	mod.txt	203ce6333903bfb13e313ab9b7aa0a3756418dd1b42b11fc885315eb708e6b67	395
 file	world	sets.gd	7a21f819e2bb3c74a6d33b23cc48c006d644dee35811bd58c065aa610d9288ea	8548
-change	1.9.1, December 30, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
-change	1.9.1, December 30, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.
-change	1.9.1, December 30, 2026	The Glovebox app is less than half the size and has no other programs packed inside, which is what some antivirus programs didn't like. The mod loader for the old version of the game is its own download now, fetched when you set up mods there.
-change	1.9.1, December 30, 2026	Force close no longer asks for administrator rights.
-change	1.9.1, December 30, 2026	The app is in Russian on a Russian computer. Pick the language in Settings.
-change	1.9.1, December 30, 2026	New: NOS. Put the bottle on the floor on the passenger side of any car and turn the valve: it purges through the hood. Then it gives more power and more revs in every gear when you floor it, for about two minutes. Fill it up again with a nitrous refill tank.
-change	1.9.1, December 30, 2026	NOS: the purge comes out by the gap on the driver's side of the hood now, from a nearly flat nozzle. With the valve open the bottle loses 1 percent every three seconds.
-change	1.9.1, December 30, 2026	New: a subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car. All the way up, the trunk shakes. New: your own music on the car radio, from the glovebox/music folder. Tune all the way down and keep scrolling. Everyone you play with hears it.
-change	1.9.1, December 30, 2026	Subwoofer 1.1: songs for the others are sent slowly enough that the game doesn't lag, start after a few seconds and always arrive; closing the trunk on a box can't throw the car away any more; the texts name the right key (G) for putting things down. Glovebox gives slow computers more time before it says somebody doesn't have it.
-change	1.9.1, December 30, 2026	Subwoofer 1.2: a lot more bass with the gain all the way up, with a bit of distortion and a trunk lid you hear rattling; a radio on full is louder than the car; F puts the box or amplifier flush into an open trunk and a loose speaker into an empty box, and a click puts them down instead of throwing them; an amplifier on a loose box can't throw the car away when the trunk shuts; you're told when somebody's Glovebox is too old to hear your songs.
-change	1.9.1, December 30, 2026	Car paint 1.2: a toy car look for the Peel P50 (red with a yellow roof), and a button that takes all the rust off the car you look at. Window banner 1.3: E puts it on too, the windshield is easier to aim at, and it tells you when the windshield is broken. Spoilers 1.3: a spoiler on a car that was just brought back keeps looking for its place until it has it.
-change	1.9.1, December 30, 2026	Glovebox 1.8.17: the owner, the co-owner and the VIP have their own colored tag in front of their name in every game. It goes by the Steam account, so nobody else can have one.
-change	1.9.1, December 30, 2026	Explosives 1.5, iron sights 1.3: the rocket launcher stays firmly on your shoulder. Tab or the middle mouse button no longer makes it jump around and lock your view while you aim. Saved cars 1.3: a car you bring back can't stay hanging in the air. Glovebox 1.8.18: another player no longer flickers in and out of the ground on your screen when the ground there is different on their computer.
-change	1.9.1, December 30, 2026	Subwoofer 1.3: every box you add makes it louder, the bass gets dirtier the further you turn the gain up, and it's strong at low gain too. Car radios are louder, and from outside you hear them much better and clearer when a door, a window, the trunk or the soft top is open. Interiors 1.9: the inside lamp in the convertible Beetle works now. Look at it and press E. So do the one in the starter car and the second one at the back of the van.
-change	1.9.1, December 30, 2026	Interiors 2.0: the Targonca has a place for a radio on its dashboard. Any radio out of another car fits.
-change	1.9.1, December 30, 2026	New: car speakers and flat speaker boxes. Put them in a car (F at an open trunk, G anywhere else) and its radio plays louder and clearer, without an amplifier. The subwoofer still does the low bass. Glovebox 1.8.19: the setting for people without Glovebox can hold them at the start, in a parked car, until they come back with it.
-change	1.9.1, December 30, 2026	Punching 1.2: other players' hands (and yours) no longer stay clenched and twisted after a punch or after holding a gun.
-change	1.9.1, December 30, 2026	Police 1.6: the back is a real police car's now: a steel partition with a net behind the front seats, bars on the rear windows, and a bolt on the outside of the rear doors. Whoever is in the back can't get out until somebody opens it from outside; if nobody is near, hold E for 5 seconds (suggested by maxyman629).
-change	1.9.1, December 30, 2026	Loose guns 1.10, Van 1.2, Explosives 1.6: nothing you or the police shoot gets through a partition, in police cars and in vans.
-change	1.9.1, December 30, 2026	Subwoofer 1.4: turned up, the whole car shakes with the beat now, not just the trunk lid. With three or more subs on full, and right next to any sub, the screen shakes with the beat too (switch it off in the settings).
-change	1.9.1, December 30, 2026	Subwoofer 1.4: less distortion with one sub on full. It still grows with every sub you add.
-change	1.9.1, December 30, 2026	Radio knobs work in the Peel P50 and the Targonca now. Before, you could only take the radio out.
-change	1.9.1, December 30, 2026	Interiors 2.1: a radio you put in the Targonca isn't invisible anymore.
-change	1.9.1, December 30, 2026	Car speakers 1.1: single speakers play anywhere in a car now, also when they just lie there, and F puts one in the trunk.
-change	1.9.1, December 30, 2026	Police 1.7: holding E for 5 seconds in the back of a police car doesn't let you out anymore, also when nobody is near. Somebody has to open it from outside.
-change	1.9.1, December 30, 2026	New, sandy cars 1.0: cars get sandy when you drive in the sand, first round the wheels and in the wheel wells, then along the sides and up the back. Dust storms leave a film on everything. Wash it off with a sponge or let the rain do it (suggested by Dreizeh).
-change	1.9.1, December 30, 2026	Police 1.8: you can't get from the back of a police car to its front seats anymore.
-change	1.9.1, December 30, 2026	Holding players without Glovebox at the start: they wait in a car next to the starter house now. Before, they waited wherever the host was when they joined.
-change	1.9.1, December 30, 2026	Explosives 1.7: a blast sets off everything explosive near it: grenades with the pin still in, thrown ones that are still counting, rockets, loaded launchers and rockets that fly past. A wall in between protects them.
-change	1.9.1, December 30, 2026	Weather 1.5: dust storms stay out of buildings now. Inside the air is clear and the wind is quieter, and outside the window it still blows.
-change	1.9.1, December 30, 2026	Weather 1.5: new Weather page on the Glovebox tools: clear up, light rain, rain storm, dust storm, and the time of day.
-change	1.9.1, December 30, 2026	Sandy cars 1.1: anything wet washes the sand off: pee, a bucket, a water can.
-change	1.9.1, December 30, 2026	New, camping 1.0: outdoor carpets as big as the RV's awning that roll out where you look, in 8 styles, plus lawn chairs and a wooden chair you can sit on, and two folding tables. Some RVs in the world have a camp next to them (suggested by maxyman629).
-change	1.9.1, December 30, 2026	Spawning: an autoclicker can't flood the game anymore. Everybody can spawn about four things a second and a car every few seconds. The host's game enforces it for everyone, also for players without Glovebox.
-change	1.9.1, December 30, 2026	Camping 1.1: a carpet can be rolled up from anywhere you see it, not only right at your feet, and it's no longer invisible in your hands afterwards. You sit on the lawn chairs now and not in them.
-change	1.9.1, December 30, 2026	Subwoofer 1.5: the bass is louder, and clean up to 80 percent on the knob, however many subs you have. Only past that it starts to distort. The rattling noise is gone.
-change	1.9.1, December 30, 2026	Fixed: things from mods that lay in the world or were stuck to a car were gone after saving and loading: subs, amps, speakers, NOS bottles, grenades, launchers, tow ropes, hammers and more. They all come back now, where they were and with their settings.
-change	1.9.1, December 30, 2026	New, extra gear 1.0: every car, bus and motorbike has one more gear on top. Calmer revs when you cruise, and about 15 % more top speed for most of them. Works with the automatic and with shifting by hand. You can switch it off in the settings.
-change	1.9.1, December 30, 2026	Fast parts 3.3: superchargers, turbos, NOS and other engines work with the extra gear.
-change	1.9.1, December 30, 2026	Police 1.9: a police car's windows take five shots. The first one cracks them, and no bullet gets through until the fifth breaks them.
-change	1.9.1, December 30, 2026	Loose guns 1.11: fixed: bullets through a car window went past players in that car. They hit now.
-change	1.9.1, December 30, 2026	People who fly while their game says they walk get put back too. People without Glovebox get the link after 15 seconds instead of 30.
-change	1.9.1, December 30, 2026	The Peel P50 has a window crank on its door. Hold it and move the mouse, or scroll, and the window winds down into the door.
-change	1.9.1, December 30, 2026	New: handcuffs. Cuff farmers, workers and police officers, take them along, and put them in any car seat or the back of a police car. Officers drop a pair when they die.
-change	1.9.1, December 30, 2026	New: window tint. Hold the roll, look at a car's window and press E. How dark, the color and the windshield are in its settings. Sun visors hardly shake with the bass anymore.
-change	1.9.1, December 30, 2026	Carpets: click one corner, see how big it gets, click the opposite corner. They also go on floors in buildings, cars, buses and the RV. Subs and speakers are as loud in third person as from the seat.
-change	1.9.1, December 30, 2026	Driving on the road throws the sand off the wheels: the tyres first, then the rims and wheel arches. Faster is quicker.
-change	1.9.1, December 30, 2026	Hold a carpet, look at a car's floor and press F: the whole floor becomes that carpet. F with empty hands takes it out, F with another carpet swaps them. Also in the trunk and on truck beds.
-change	1.9.1, December 30, 2026	Picking something up from a carpet takes that thing and not the carpet. Carpets in cars no longer sink through the floor or climb the wheel arches, and the end of the roll disappears when it's laid.
-change	1.9.1, December 30, 2026	New: Creatures. Turn wheelborgs, rabbits, scorpions, ratbugs, wasps, crows and tumbleweeds off, each on its own. The saved cars page and the other tool pages scroll now, and pictures of saved cars with soft tops or sand on them come out right.
-change	1.9.1, December 30, 2026	Cars with extra speakers are louder and a lot clearer from outside and further away, also with the doors shut.
-change	1.9.1, December 30, 2026	Driver bot: a small green button next to his speed dial. Lit, he stops at buildings. Dark, he drives past them. Press it while he's waiting and he drives on.
-change	1.9.1, December 30, 2026	**New: a helicopter.** Five seats, in the spawn list under Vehicles. Space starts it and goes up, Ctrl goes down, W and S tilt it, A and D turn it. It leans into turns and levels out by itself. It comes in different colours and conditions, with cabin lights, a landing light, a searchlight (K), a radio and room for subs and speakers.
-change	1.9.1, December 30, 2026	Helicopter: it warns you when the fuel runs low, and if it falls out of the sky it explodes. There's a switch for that in the settings.
-change	1.9.1, December 30, 2026	Helicopter: the rotor blows up a lot of dust, and whoever gets into it is cut in half.
-change	1.9.1, December 30, 2026	Driver bot: he flies the helicopter too, always flat out along the road. His dial is then how high he flies. He also comes back after loading a save, and players who join later see him.
-change	1.9.1, December 30, 2026	Explosives: dying in a helicopter crash no longer says it was a rocket.
-change	1.9.1, December 30, 2026	Helicopter: when you respawn on someone who's sitting in a helicopter, you get a free seat in it instead of landing on the rotor. If it's full, you wake up on the ground next to it.
-change	1.9.1, December 30, 2026	Helicopter: the gaps round the doors are closed, and there's a proper switch panel under the roof.
-change	1.9.1, December 30, 2026	Helicopter: the red lever over your head is a brake now. In the air it stops dead and hovers until you let go of it, on the ground it stops the engine and the rotor.
-change	1.9.1, December 30, 2026	Helicopter: subs, amps and speakers stay wherever you let go of them in it, instead of jumping into the luggage room.
-change	1.9.1, December 30, 2026	Helicopter: its engine and tail can be shot. It smokes first, then it spins and falls. It also spins and falls when the pilot jumps out in the air.
-change	1.9.1, December 30, 2026	Helicopter: people sitting inside no longer lose their heads to the rotor, its music carries about four times as far, and the underglow sits on the skids.
-change	1.9.1, December 30, 2026	Driver bot: in the helicopter he lands at buildings, waits and takes off again. The green button works there too.
-change	1.9.1, December 30, 2026	**New: people fall like people.** Farmers, workers and officers wave their arms on the way down, a hard landing hurts or kills them, and in deep water they drown.
-change	1.9.1, December 30, 2026	Helicopter: the red lever now stops the engine and the rotor completely, also in the air. Then nothing holds it any more and it falls nose first, until you let go of the lever and start it again.
-change	1.9.1, December 30, 2026	Helicopter: a gyro switch on the overhead panel, the one on the red plate. Off, it flies like an FPV drone: W and S tilt it and it stays tilted, the left and right arrow keys roll it, A and D only turn it, and nothing stops it from rolling over.
-change	1.9.1, December 30, 2026	**New: parachutes.** There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float to where you look, W is faster, S is slower. Everybody sees your canopy.
-change	1.9.1, December 30, 2026	Helicopter: rockets and grenades damage it now. A direct hit blows it up.
-change	1.9.1, December 30, 2026	Helicopter: it goes up in a much bigger explosion, with a ball of fire and several blasts in a row.
-change	1.9.1, December 30, 2026	Parachute: it can be shot. The first hit makes a hole and you come down faster, the second tears it to rags, and you spin down with what's left of it.
-change	1.9.1, December 30, 2026	Helicopter 1.8: it has a real jet engine on the roof now, and a radiator in front of the rotor. Take the engine out from the ground (look at it and press F) and put it in any car, or put a car's engine in the helicopter: it climbs a lot worse with one. Without water in the radiator it overheats after about two minutes and quits. A shot engine can be swapped for another one. Fast parts 3.4: the jet engine is in the menu too. In a car it pushes by itself, with fire out of the back, so it doesn't matter what the wheels stand on. It just needs a moment to spin up.
-change	1.9.1, December 30, 2026	New: [how to use the mods](HOWTO.md), a page with short steps for every one of them.
-change	1.9.1, December 30, 2026	Helicopter 1.9: a proper fuel filler. The red cap sits in a round recess with a metal ring, and it hangs beside the hole while it's off.
-change	1.9.1, December 30, 2026	Helicopter 1.10: helicopters are loud. You hear the blades chop from far away now, over your own car's engine too. In the cabin it's as loud as before.
-change	1.9.1, December 30, 2026	Tow rope 1.2, helicopter 1.11: a helicopter lifts a car with people in it now. Before, a car with a driver hung on it as if it was as heavy as the helicopter itself. It carries up to three tons on a rope. When it's shot down or nobody flies it, it tips nose down and rolls over while it spins, and doesn't stay level any more.
-change	1.9.1, December 30, 2026	Helicopter 1.12, fast parts 3.5: the engine and the exhaust are under a metal cover again. On the left there's a flap: hold it, pull it up, and take the engine out through there. The jet engine is made of the game's own old, rusty metal now, with an oil tank and an oil cap where they belong. Parachute 1.2: parachutes and their packs are made of real cloth.
-change	1.9.1, December 30, 2026	Glovebox 1.8.40: another VIP has the tag in front of their name.
-change	1.9.1, December 30, 2026	New: infinite pee. A switch in the settings, off until you turn it on: the pee bar doesn't go down any more. Weather 1.6: dust storms are 100 meters high. In a helicopter you can climb out of one, and the air up there is clear and calm. Glovebox 1.8.41.
-change	1.9.1, December 30, 2026	Driver bot 2.0: he doesn't crash the RV any more with the big engines in it. He slows down before a bend and not in the middle of it, feels when the tires slip and steers against it, and takes bends slower once he has slid wide. When you press stop, he keeps steering along the road until it stands. He also goes round cars that stand in the middle of the road now, he used to wait behind them forever.
-change	1.9.1, December 30, 2026	Helicopter 1.13, RV, Peel P50: now and then one of these came out with the wheels and insides of another car when the game was loading that car somewhere down the road. The helicopter then stood 40 cm over the ground and tipped over. That can't happen any more.
-change	1.9.1, December 30, 2026	New: old airfields, very rare. A rusty hangar with a workbench and tools, a dirt strip marked with old tires, a fuel tank, a windsock and a helicopter pad. In four of ten there's no helicopter. In most of the others it's there with something missing: the engine, which sometimes lies in the hangar, or the radiator, and hardly any fuel. Once in a while it's complete with a nearly full tank. A button on the Tools tab says how far the nearest one is, and how often they come is in the settings. World 1.3, Glovebox 1.8.42.
-change	1.9.1, December 30, 2026	Fixed: a helicopter that burnt out looked green. It's black with soot and rust now. Helicopter 1.14.
-change	1.9.1, December 30, 2026	New switch in the settings, off at first: Show how far you've traveled. It's in the top right corner of the screen. Walking, driving, riding along and flying all count, and it's saved with the world. Distance traveled 1.0, Glovebox 1.8.43.
-change	1.9.1, December 30, 2026	New: the old plane, a worn-out two-seater with a tail wheel and a car's V8 in the nose. Space is more throttle, Ctrl less. W and S nose down and up, A and D roll, the arrows are the rudder, and nothing limits you: loops, rolls and stalls all work. A gyro switch in the dash makes A and D turn it instead, and then it can't roll over. Doors, engine, radiator, wheels, battery and radio come out like on a car, the jet engine fits too, and there's a parachute under both seats. It stands at airfields now and then, and it's in the spawn menu. Old plane 1.0, World 1.4, Helicopter 1.15, Fast parts 3.6, Driver bot 2.1, NOS 1.2, Spoilers 1.4, Glovebox 1.8.44.
-change	1.9.1, December 30, 2026	New: steering wheels with pedals, made for the Logitech G920. The car's wheel follows yours exactly, the pedals count by how far they're down, and the clutch pedal is the clutch. Plug it in, press Set up a steering wheel on the Tools tab once, and drive. How far you have to turn it is in the settings. Steering wheel 1.0, Glovebox 1.8.45.
-change	1.9.1, December 30, 2026	Steering wheels push back when the game is started from Glovebox 1.9.2 or newer: the wheel pulls straight, more the faster you go, gets light when the front slides, shakes on sand and gravel, knocks on bumps and crashes, and stops at the end. How hard is in the settings. Steering wheel 1.1, Glovebox 1.8.46.
+change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
+change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
+change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.
+change	1.9.2, December 31, 2026	The Glovebox app is less than half the size and has no other programs packed inside, which is what some antivirus programs didn't like. The mod loader for the old version of the game is its own download now, fetched when you set up mods there.
+change	1.9.2, December 31, 2026	Force close no longer asks for administrator rights.
+change	1.9.2, December 31, 2026	The app is in Russian on a Russian computer. Pick the language in Settings.
+change	1.9.2, December 31, 2026	New: NOS. Put the bottle on the floor on the passenger side of any car and turn the valve: it purges through the hood. Then it gives more power and more revs in every gear when you floor it, for about two minutes. Fill it up again with a nitrous refill tank.
+change	1.9.2, December 31, 2026	NOS: the purge comes out by the gap on the driver's side of the hood now, from a nearly flat nozzle. With the valve open the bottle loses 1 percent every three seconds.
+change	1.9.2, December 31, 2026	New: a subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car. All the way up, the trunk shakes. New: your own music on the car radio, from the glovebox/music folder. Tune all the way down and keep scrolling. Everyone you play with hears it.
+change	1.9.2, December 31, 2026	Subwoofer 1.1: songs for the others are sent slowly enough that the game doesn't lag, start after a few seconds and always arrive; closing the trunk on a box can't throw the car away any more; the texts name the right key (G) for putting things down. Glovebox gives slow computers more time before it says somebody doesn't have it.
+change	1.9.2, December 31, 2026	Subwoofer 1.2: a lot more bass with the gain all the way up, with a bit of distortion and a trunk lid you hear rattling; a radio on full is louder than the car; F puts the box or amplifier flush into an open trunk and a loose speaker into an empty box, and a click puts them down instead of throwing them; an amplifier on a loose box can't throw the car away when the trunk shuts; you're told when somebody's Glovebox is too old to hear your songs.
+change	1.9.2, December 31, 2026	Car paint 1.2: a toy car look for the Peel P50 (red with a yellow roof), and a button that takes all the rust off the car you look at. Window banner 1.3: E puts it on too, the windshield is easier to aim at, and it tells you when the windshield is broken. Spoilers 1.3: a spoiler on a car that was just brought back keeps looking for its place until it has it.
+change	1.9.2, December 31, 2026	Glovebox 1.8.17: the owner, the co-owner and the VIP have their own colored tag in front of their name in every game. It goes by the Steam account, so nobody else can have one.
+change	1.9.2, December 31, 2026	Explosives 1.5, iron sights 1.3: the rocket launcher stays firmly on your shoulder. Tab or the middle mouse button no longer makes it jump around and lock your view while you aim. Saved cars 1.3: a car you bring back can't stay hanging in the air. Glovebox 1.8.18: another player no longer flickers in and out of the ground on your screen when the ground there is different on their computer.
+change	1.9.2, December 31, 2026	Subwoofer 1.3: every box you add makes it louder, the bass gets dirtier the further you turn the gain up, and it's strong at low gain too. Car radios are louder, and from outside you hear them much better and clearer when a door, a window, the trunk or the soft top is open. Interiors 1.9: the inside lamp in the convertible Beetle works now. Look at it and press E. So do the one in the starter car and the second one at the back of the van.
+change	1.9.2, December 31, 2026	Interiors 2.0: the Targonca has a place for a radio on its dashboard. Any radio out of another car fits.
+change	1.9.2, December 31, 2026	New: car speakers and flat speaker boxes. Put them in a car (F at an open trunk, G anywhere else) and its radio plays louder and clearer, without an amplifier. The subwoofer still does the low bass. Glovebox 1.8.19: the setting for people without Glovebox can hold them at the start, in a parked car, until they come back with it.
+change	1.9.2, December 31, 2026	Punching 1.2: other players' hands (and yours) no longer stay clenched and twisted after a punch or after holding a gun.
+change	1.9.2, December 31, 2026	Police 1.6: the back is a real police car's now: a steel partition with a net behind the front seats, bars on the rear windows, and a bolt on the outside of the rear doors. Whoever is in the back can't get out until somebody opens it from outside; if nobody is near, hold E for 5 seconds (suggested by maxyman629).
+change	1.9.2, December 31, 2026	Loose guns 1.10, Van 1.2, Explosives 1.6: nothing you or the police shoot gets through a partition, in police cars and in vans.
+change	1.9.2, December 31, 2026	Subwoofer 1.4: turned up, the whole car shakes with the beat now, not just the trunk lid. With three or more subs on full, and right next to any sub, the screen shakes with the beat too (switch it off in the settings).
+change	1.9.2, December 31, 2026	Subwoofer 1.4: less distortion with one sub on full. It still grows with every sub you add.
+change	1.9.2, December 31, 2026	Radio knobs work in the Peel P50 and the Targonca now. Before, you could only take the radio out.
+change	1.9.2, December 31, 2026	Interiors 2.1: a radio you put in the Targonca isn't invisible anymore.
+change	1.9.2, December 31, 2026	Car speakers 1.1: single speakers play anywhere in a car now, also when they just lie there, and F puts one in the trunk.
+change	1.9.2, December 31, 2026	Police 1.7: holding E for 5 seconds in the back of a police car doesn't let you out anymore, also when nobody is near. Somebody has to open it from outside.
+change	1.9.2, December 31, 2026	New, sandy cars 1.0: cars get sandy when you drive in the sand, first round the wheels and in the wheel wells, then along the sides and up the back. Dust storms leave a film on everything. Wash it off with a sponge or let the rain do it (suggested by Dreizeh).
+change	1.9.2, December 31, 2026	Police 1.8: you can't get from the back of a police car to its front seats anymore.
+change	1.9.2, December 31, 2026	Holding players without Glovebox at the start: they wait in a car next to the starter house now. Before, they waited wherever the host was when they joined.
+change	1.9.2, December 31, 2026	Explosives 1.7: a blast sets off everything explosive near it: grenades with the pin still in, thrown ones that are still counting, rockets, loaded launchers and rockets that fly past. A wall in between protects them.
+change	1.9.2, December 31, 2026	Weather 1.5: dust storms stay out of buildings now. Inside the air is clear and the wind is quieter, and outside the window it still blows.
+change	1.9.2, December 31, 2026	Weather 1.5: new Weather page on the Glovebox tools: clear up, light rain, rain storm, dust storm, and the time of day.
+change	1.9.2, December 31, 2026	Sandy cars 1.1: anything wet washes the sand off: pee, a bucket, a water can.
+change	1.9.2, December 31, 2026	New, camping 1.0: outdoor carpets as big as the RV's awning that roll out where you look, in 8 styles, plus lawn chairs and a wooden chair you can sit on, and two folding tables. Some RVs in the world have a camp next to them (suggested by maxyman629).
+change	1.9.2, December 31, 2026	Spawning: an autoclicker can't flood the game anymore. Everybody can spawn about four things a second and a car every few seconds. The host's game enforces it for everyone, also for players without Glovebox.
+change	1.9.2, December 31, 2026	Camping 1.1: a carpet can be rolled up from anywhere you see it, not only right at your feet, and it's no longer invisible in your hands afterwards. You sit on the lawn chairs now and not in them.
+change	1.9.2, December 31, 2026	Subwoofer 1.5: the bass is louder, and clean up to 80 percent on the knob, however many subs you have. Only past that it starts to distort. The rattling noise is gone.
+change	1.9.2, December 31, 2026	Fixed: things from mods that lay in the world or were stuck to a car were gone after saving and loading: subs, amps, speakers, NOS bottles, grenades, launchers, tow ropes, hammers and more. They all come back now, where they were and with their settings.
+change	1.9.2, December 31, 2026	New, extra gear 1.0: every car, bus and motorbike has one more gear on top. Calmer revs when you cruise, and about 15 % more top speed for most of them. Works with the automatic and with shifting by hand. You can switch it off in the settings.
+change	1.9.2, December 31, 2026	Fast parts 3.3: superchargers, turbos, NOS and other engines work with the extra gear.
+change	1.9.2, December 31, 2026	Police 1.9: a police car's windows take five shots. The first one cracks them, and no bullet gets through until the fifth breaks them.
+change	1.9.2, December 31, 2026	Loose guns 1.11: fixed: bullets through a car window went past players in that car. They hit now.
+change	1.9.2, December 31, 2026	People who fly while their game says they walk get put back too. People without Glovebox get the link after 15 seconds instead of 30.
+change	1.9.2, December 31, 2026	The Peel P50 has a window crank on its door. Hold it and move the mouse, or scroll, and the window winds down into the door.
+change	1.9.2, December 31, 2026	New: handcuffs. Cuff farmers, workers and police officers, take them along, and put them in any car seat or the back of a police car. Officers drop a pair when they die.
+change	1.9.2, December 31, 2026	New: window tint. Hold the roll, look at a car's window and press E. How dark, the color and the windshield are in its settings. Sun visors hardly shake with the bass anymore.
+change	1.9.2, December 31, 2026	Carpets: click one corner, see how big it gets, click the opposite corner. They also go on floors in buildings, cars, buses and the RV. Subs and speakers are as loud in third person as from the seat.
+change	1.9.2, December 31, 2026	Driving on the road throws the sand off the wheels: the tyres first, then the rims and wheel arches. Faster is quicker.
+change	1.9.2, December 31, 2026	Hold a carpet, look at a car's floor and press F: the whole floor becomes that carpet. F with empty hands takes it out, F with another carpet swaps them. Also in the trunk and on truck beds.
+change	1.9.2, December 31, 2026	Picking something up from a carpet takes that thing and not the carpet. Carpets in cars no longer sink through the floor or climb the wheel arches, and the end of the roll disappears when it's laid.
+change	1.9.2, December 31, 2026	New: Creatures. Turn wheelborgs, rabbits, scorpions, ratbugs, wasps, crows and tumbleweeds off, each on its own. The saved cars page and the other tool pages scroll now, and pictures of saved cars with soft tops or sand on them come out right.
+change	1.9.2, December 31, 2026	Cars with extra speakers are louder and a lot clearer from outside and further away, also with the doors shut.
+change	1.9.2, December 31, 2026	Driver bot: a small green button next to his speed dial. Lit, he stops at buildings. Dark, he drives past them. Press it while he's waiting and he drives on.
+change	1.9.2, December 31, 2026	**New: a helicopter.** Five seats, in the spawn list under Vehicles. Space starts it and goes up, Ctrl goes down, W and S tilt it, A and D turn it. It leans into turns and levels out by itself. It comes in different colours and conditions, with cabin lights, a landing light, a searchlight (K), a radio and room for subs and speakers.
+change	1.9.2, December 31, 2026	Helicopter: it warns you when the fuel runs low, and if it falls out of the sky it explodes. There's a switch for that in the settings.
+change	1.9.2, December 31, 2026	Helicopter: the rotor blows up a lot of dust, and whoever gets into it is cut in half.
+change	1.9.2, December 31, 2026	Driver bot: he flies the helicopter too, always flat out along the road. His dial is then how high he flies. He also comes back after loading a save, and players who join later see him.
+change	1.9.2, December 31, 2026	Explosives: dying in a helicopter crash no longer says it was a rocket.
+change	1.9.2, December 31, 2026	Helicopter: when you respawn on someone who's sitting in a helicopter, you get a free seat in it instead of landing on the rotor. If it's full, you wake up on the ground next to it.
+change	1.9.2, December 31, 2026	Helicopter: the gaps round the doors are closed, and there's a proper switch panel under the roof.
+change	1.9.2, December 31, 2026	Helicopter: the red lever over your head is a brake now. In the air it stops dead and hovers until you let go of it, on the ground it stops the engine and the rotor.
+change	1.9.2, December 31, 2026	Helicopter: subs, amps and speakers stay wherever you let go of them in it, instead of jumping into the luggage room.
+change	1.9.2, December 31, 2026	Helicopter: its engine and tail can be shot. It smokes first, then it spins and falls. It also spins and falls when the pilot jumps out in the air.
+change	1.9.2, December 31, 2026	Helicopter: people sitting inside no longer lose their heads to the rotor, its music carries about four times as far, and the underglow sits on the skids.
+change	1.9.2, December 31, 2026	Driver bot: in the helicopter he lands at buildings, waits and takes off again. The green button works there too.
+change	1.9.2, December 31, 2026	**New: people fall like people.** Farmers, workers and officers wave their arms on the way down, a hard landing hurts or kills them, and in deep water they drown.
+change	1.9.2, December 31, 2026	Helicopter: the red lever now stops the engine and the rotor completely, also in the air. Then nothing holds it any more and it falls nose first, until you let go of the lever and start it again.
+change	1.9.2, December 31, 2026	Helicopter: a gyro switch on the overhead panel, the one on the red plate. Off, it flies like an FPV drone: W and S tilt it and it stays tilted, the left and right arrow keys roll it, A and D only turn it, and nothing stops it from rolling over.
+change	1.9.2, December 31, 2026	**New: parachutes.** There's one under every seat of the helicopter. Look under a seat and click to put it on, and when you fall, press Space. You float to where you look, W is faster, S is slower. Everybody sees your canopy.
+change	1.9.2, December 31, 2026	Helicopter: rockets and grenades damage it now. A direct hit blows it up.
+change	1.9.2, December 31, 2026	Helicopter: it goes up in a much bigger explosion, with a ball of fire and several blasts in a row.
+change	1.9.2, December 31, 2026	Parachute: it can be shot. The first hit makes a hole and you come down faster, the second tears it to rags, and you spin down with what's left of it.
+change	1.9.2, December 31, 2026	Helicopter 1.8: it has a real jet engine on the roof now, and a radiator in front of the rotor. Take the engine out from the ground (look at it and press F) and put it in any car, or put a car's engine in the helicopter: it climbs a lot worse with one. Without water in the radiator it overheats after about two minutes and quits. A shot engine can be swapped for another one. Fast parts 3.4: the jet engine is in the menu too. In a car it pushes by itself, with fire out of the back, so it doesn't matter what the wheels stand on. It just needs a moment to spin up.
+change	1.9.2, December 31, 2026	New: [how to use the mods](HOWTO.md), a page with short steps for every one of them.
+change	1.9.2, December 31, 2026	Helicopter 1.9: a proper fuel filler. The red cap sits in a round recess with a metal ring, and it hangs beside the hole while it's off.
+change	1.9.2, December 31, 2026	Helicopter 1.10: helicopters are loud. You hear the blades chop from far away now, over your own car's engine too. In the cabin it's as loud as before.
+change	1.9.2, December 31, 2026	Tow rope 1.2, helicopter 1.11: a helicopter lifts a car with people in it now. Before, a car with a driver hung on it as if it was as heavy as the helicopter itself. It carries up to three tons on a rope. When it's shot down or nobody flies it, it tips nose down and rolls over while it spins, and doesn't stay level any more.
+change	1.9.2, December 31, 2026	Helicopter 1.12, fast parts 3.5: the engine and the exhaust are under a metal cover again. On the left there's a flap: hold it, pull it up, and take the engine out through there. The jet engine is made of the game's own old, rusty metal now, with an oil tank and an oil cap where they belong. Parachute 1.2: parachutes and their packs are made of real cloth.
+change	1.9.2, December 31, 2026	Glovebox 1.8.40: another VIP has the tag in front of their name.
+change	1.9.2, December 31, 2026	New: infinite pee. A switch in the settings, off until you turn it on: the pee bar doesn't go down any more. Weather 1.6: dust storms are 100 meters high. In a helicopter you can climb out of one, and the air up there is clear and calm. Glovebox 1.8.41.
+change	1.9.2, December 31, 2026	Driver bot 2.0: he doesn't crash the RV any more with the big engines in it. He slows down before a bend and not in the middle of it, feels when the tires slip and steers against it, and takes bends slower once he has slid wide. When you press stop, he keeps steering along the road until it stands. He also goes round cars that stand in the middle of the road now, he used to wait behind them forever.
+change	1.9.2, December 31, 2026	Helicopter 1.13, RV, Peel P50: now and then one of these came out with the wheels and insides of another car when the game was loading that car somewhere down the road. The helicopter then stood 40 cm over the ground and tipped over. That can't happen any more.
+change	1.9.2, December 31, 2026	New: old airfields, very rare. A rusty hangar with a workbench and tools, a dirt strip marked with old tires, a fuel tank, a windsock and a helicopter pad. In four of ten there's no helicopter. In most of the others it's there with something missing: the engine, which sometimes lies in the hangar, or the radiator, and hardly any fuel. Once in a while it's complete with a nearly full tank. A button on the Tools tab says how far the nearest one is, and how often they come is in the settings. World 1.3, Glovebox 1.8.42.
+change	1.9.2, December 31, 2026	Fixed: a helicopter that burnt out looked green. It's black with soot and rust now. Helicopter 1.14.
+change	1.9.2, December 31, 2026	New switch in the settings, off at first: Show how far you've traveled. It's in the top right corner of the screen. Walking, driving, riding along and flying all count, and it's saved with the world. Distance traveled 1.0, Glovebox 1.8.43.
+change	1.9.2, December 31, 2026	New: the old plane, a worn-out two-seater with a tail wheel and a car's V8 in the nose. Space is more throttle, Ctrl less. W and S nose down and up, A and D roll, the arrows are the rudder, and nothing limits you: loops, rolls and stalls all work. A gyro switch in the dash makes A and D turn it instead, and then it can't roll over. Doors, engine, radiator, wheels, battery and radio come out like on a car, the jet engine fits too, and there's a parachute under both seats. It stands at airfields now and then, and it's in the spawn menu. Old plane 1.0, World 1.4, Helicopter 1.15, Fast parts 3.6, Driver bot 2.1, NOS 1.2, Spoilers 1.4, Glovebox 1.8.44.
+change	1.9.2, December 31, 2026	New: steering wheels with pedals, made for the Logitech G920. The car's wheel follows yours exactly, the pedals count by how far they're down, and the clutch pedal is the clutch. Plug it in, press Set up a steering wheel on the Tools tab once, and drive. How far you have to turn it is in the settings. Steering wheel 1.0, Glovebox 1.8.45.
+change	1.9.2, December 31, 2026	Steering wheels push back when the game is started from Glovebox 1.9.2 or newer: the wheel pulls straight, more the faster you go, gets light when the front slides, shakes on sand and gravel, knocks on bumps and crashes, and stops at the end. How hard is in the settings. Steering wheel 1.1, Glovebox 1.8.46.
+change	1.9.2, December 31, 2026	Old plane: the scoop under the nose is gone, the radiator sits behind the two openings in the nose. It rolls and turns about half as fast and the controls take a moment, and there's a slider in the settings for that. Holding Ctrl on the ground shuts the throttle at once and brakes, about 100 meters from 100 km/h, without tipping onto its nose. Old plane 1.1, Glovebox 1.8.47.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.

@@ -26,6 +26,10 @@ var _on := 0.0
 var _pitch := NAN            # with the gyro: where the nose stays
 var _tick := 0
 var _disc: CylinderShape3D
+var _hand := Vector3.ZERO    # the controls don't jump from one end to the other
+var _since := 9.0            # since a wheel was on the ground
+
+static var quick := 1.0      # the slider in the settings
 
 func calm(s: float) -> void:
 	_calm = maxf(_calm, s)
@@ -70,7 +74,15 @@ func _touching() -> int:
 		n += int(is_instance_valid(w) and w.get("contact") == true)
 	return n
 
+# How hard it may brake without going over.
+func nose_room() -> float:
+	return smoothstep(-0.05, 0.03, -plane.global_basis.z.y)
+
+func near_ground() -> bool:
+	return _since < 0.6 and float(plane.get("altitude")) < 1.5
+
 func _mind_ground(dt: float) -> void:
+	_since = 0.0 if _touching() > 0 else _since + dt
 	var on := _touching() > 0 or plane.global_basis.y.y < 0.5 and plane.linear_velocity.length() < 1.5
 	_off = 0.0 if on else _off + dt
 	_on = _on + dt if on else 0.0
@@ -111,13 +123,14 @@ func _fly(dt: float) -> void:
 	var way := v / speed
 	var a := atan2(-v.dot(b.y), ahead)               # how steep the air comes from below
 	var side := atan2(v.dot(b.x), maxf(absf(ahead), 0.1)) if ahead > -1.0 else 0.0
-	var c := lift_at(a) if not burnt else 0.0
+	var stop: float = plane.get("brakes")
+	var c := lift_at(a) * (1.0 - 0.75 * stop) if not burnt else 0.0      # braking, it presses itself onto its wheels
 	var up := b.x.cross(way)
 	if up.length() > 0.05:
 		up = up.normalized()
 		var most := plane.mass * G * 6.5
 		plane.apply_central_force(up * clampf(q * WING * c * (1.0 - 0.3 * hurt), -most, most))
-	var drag := DRAG + 0.055 * c * c + 1.3 * pow(sin(a), 2.0) + 0.5 * absf(sin(side)) + (0.02 if plane.get("engine_on") != true else 0.0)
+	var drag := DRAG + 0.055 * c * c + 1.3 * pow(sin(a), 2.0) + 0.5 * absf(sin(side)) + (0.02 if plane.get("engine_on") != true else 0.0) + 0.12 * stop
 	plane.apply_central_force(-way * minf(q * WING * drag, plane.mass * speed / dt * 0.5))
 	plane.apply_central_force(-b.x * clampf(q * WING * 0.55 * clampf(side, -0.6, 0.6), -plane.mass * 25.0, plane.mass * 25.0))
 	plane.set("stalls", plane.get("landed") != true and a > STALL - 0.03 and absf(a) < 1.6)
@@ -126,7 +139,10 @@ func _fly(dt: float) -> void:
 	_steer(dt, b, v, ahead, a, side)
 
 func _steer(dt: float, b: Basis, v: Vector3, ahead: float, a: float, side: float) -> void:
-	var held: Vector3 = plane.get("held") if plane.call("driver") != null else Vector3.ZERO
+	var want_: Vector3 = plane.get("held") if plane.call("driver") != null else Vector3.ZERO
+	for i in 3:                                          # they need a moment to get there, and less to get back
+		_hand[i] = move_toward(_hand[i], want_[i], dt * (2.2 if absf(want_[i]) > absf(_hand[i]) else 4.0) * lerpf(quick, 1.0, 0.4))
+	var held := _hand
 	var dead: bool = plane.call("tail_dead")
 	if dead:
 		held.y = 0.0
@@ -148,6 +164,9 @@ func _steer(dt: float, b: Basis, v: Vector3, ahead: float, a: float, side: float
 		spin.x += push * dt * 2.0
 		if nose < -0.05:                                    # nor when it brakes hard
 			spin.x = maxf(spin.x, 0.0) + (-0.05 - nose) * 6.0 * dt
+		var stop: float = plane.get("brakes")
+		if stop > 0.0 and nose < 0.12:                      # braking wants to throw it on its nose, the elevator holds the tail down
+			spin.x = lerpf(spin.x, (0.12 - nose) * 3.5, (1.0 - exp(-dt * 14.0)) * stop)
 		spin.x *= 1.0 - minf(1.2 * dt, 1.0)
 		spin.y += (-held.z * 0.9 - side * 2.0) * works * dt * 2.0
 		spin.y *= 1.0 - minf((1.0 + 2.0 * works) * dt, 1.0)
@@ -162,15 +181,15 @@ func _steer(dt: float, b: Basis, v: Vector3, ahead: float, a: float, side: float
 	else:
 		_pitch = NAN
 		# The harder the wings already work, the less the elevator gets out of them. It's still enough to make them let go.
-		want.x = held.y * minf(1.25, 62.0 / maxf(speed, 20.0)) * tail * (1.0 if held.y < 0.0 else lerpf(1.0, 0.22, smoothstep(STALL - 0.09, STALL, a)))
-		want.z = -held.x * 2.5 * works
+		want.x = held.y * minf(0.62 * quick, 46.0 / maxf(speed, 20.0)) * tail * (1.0 if held.y < 0.0 else lerpf(1.0, 0.22, smoothstep(STALL - 0.09, STALL, a)))
+		want.z = -held.x * 1.15 * quick * works
 		# Hands off it finds back to level by itself from a small lean, and the nose sinks before it gets too slow.
 		var lean := atan2(-b.x.y, b.y.y)
 		if held.x == 0.0 and absf(lean) < 0.45:
 			want.z += lean * 0.45 * works
 		if held.y == 0.0 and b.y.y > 0.3:
 			want.x -= 0.22 * (1.0 - smoothstep(25.0, 32.0, ahead)) * works
-		want.y = -held.z * 0.55 * tail
+		want.y = -held.z * 0.32 * quick * tail
 	# It points where it flies, like an arrow, and more so the faster it goes.
 	var arrow := smoothstep(3.0, 30.0, speed)
 	want.y -= side * 2.6 * arrow
@@ -195,7 +214,7 @@ func _level(dt: float, b: Basis, speed: float, ahead: float, a: float, held: Vec
 	if is_nan(_pitch):
 		_pitch = clampf(nose, -NOSE, NOSE)
 	if absf(held.y) > 0.05:
-		_pitch = clampf(move_toward(_pitch, signf(held.y) * NOSE, absf(held.y) * 0.75 * dt), nose - 0.35, nose + 0.35)
+		_pitch = clampf(move_toward(_pitch, signf(held.y) * NOSE, absf(held.y) * 0.42 * quick * dt), nose - 0.35, nose + 0.35)
 	else:                                                # hands off it stops climbing or sinking
 		_pitch = move_toward(_pitch, clampf(nose - 1.15 * asin(clampf(plane.linear_velocity.y / maxf(speed, 1.0), -1.0, 1.0)), -0.45, 0.35), 0.40 * dt)
 	var most := NOSE
@@ -207,14 +226,14 @@ func _level(dt: float, b: Basis, speed: float, ahead: float, a: float, held: Vec
 	var climbs := asin(clampf(plane.linear_velocity.y / maxf(speed, 1.0), -1.0, 1.0))
 	most = maxf(most, lerpf(0.15, -0.18, smoothstep(2.0, 10.0, h)))
 	_pitch = clampf(_pitch, clampf(nose - climbs - may, -NOSE, most), most)
-	var turn := held.x * minf(0.65, G * tan(BANK) / maxf(speed, 15.0))
-	if held.z != held.x:
+	var turn := held.x * minf(0.45 * minf(quick, 1.4), G * tan(BANK) / maxf(speed, 15.0))
+	if absf(held.z - held.x) > 0.01:
 		turn += held.z * 0.10
 	var to := clampf(atan(speed * turn / G), -BANK, BANK)
-	var roll := clampf(wrapf(to - lean, -PI, PI) * 2.8, -1.7, 1.7)
+	var roll := clampf(wrapf(to - lean, -PI, PI) * 1.9, -0.85 * quick, 0.85 * quick)
 	# Turning round the way up is partly the nose going up and partly the rudder, however it leans.
 	var spin := b.inverse() * (Vector3.UP * -turn)
-	spin.x += clampf((_pitch - nose) * 3.2, -0.9, 0.9) * cos(lean)
+	spin.x += clampf((_pitch - nose) * 2.6, -0.7, 0.7) * cos(lean)
 	spin.z -= roll
 	return spin
 

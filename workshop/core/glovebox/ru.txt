@@ -970,3 +970,6 @@ In percent. Force feedback needs Glovebox 1.9.2 or newer: start the game with Pl
 Steering wheel: push the other way	Руль: толкать в другую сторону
 If it pulls you into a bend instead of out of it, turn this on.	Если руль тянет в поворот, а не из него, включите.
 %s: force feedback is on.	%s: обратная связь включена.
+Old plane: how fast it answers	Старый самолёт: насколько резко он слушается
+In percent. Lower is calmer and heavier, higher rolls and turns quicker.	В процентах. Меньше — спокойнее и тяжелее, больше — резче крен и повороты.
+Braking	Торможение

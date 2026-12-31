@@ -7,8 +7,8 @@ const HIPS := [Vector3(-0.30, 1.02, -0.22), Vector3(0.30, 1.02, -0.22)]
 const APART := ["Prop"]                      # that turns, plane.gd takes it
 
 const V8 := "res://assets/items/cars/full/car07_full/car07_full.tscn"
-const ENGINE := Vector3(0, 1.20, -1.93)      # the middle of it, under the cowling
-const COOLER := Vector3(-0.095, 0.575, -2.12)       # in the scoop under the nose
+const ENGINE := Vector3(0, 1.20, -1.88)      # the middle of it, under the cowling
+const COOLER := Vector3(-0.095, 1.125, -2.44)      # in the nose, behind the two openings
 const RADIO := Vector3(0.075, 1.27, -1.01)
 # name of the wheel, where its middle is
 const WHEELS := [["FR", Vector3(1.225, 0.31, -0.80)], ["FL", Vector3(-1.225, 0.31, -0.80)], ["RR", Vector3(0, 0.94, 4.70)]]
@@ -104,7 +104,7 @@ func _radio() -> void:
 		n.transform = _over(n).affine_inverse() * at.translated_local(Vector3(0, 0, -0.035))
 	d.free()
 
-# The place for the engine under the cowling and the one for the radiator in the scoop. They're the big V8's own, so the
+# The place for the engine under the cowling and the one for the radiator in the nose. They're the big V8's own, so the
 # game knows how to take them out, fill them up and keep them. 
 func _places() -> void:
 	var from := load(V8) as PackedScene
