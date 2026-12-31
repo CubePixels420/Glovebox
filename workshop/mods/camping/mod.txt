@@ -1,0 +1,5 @@
+name=Camping
+version=1.0
+author=CubePixels420
+about=Outdoor carpets as big as the RV's awning that roll out where you look, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
+part=yes

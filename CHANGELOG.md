@@ -34,6 +34,7 @@
 - Weather 1.5: dust storms stay out of buildings now. Inside the air is clear and the wind is quieter, and outside the window it still blows.
 - Weather 1.5: new Weather page on the Glovebox tools: clear up, light rain, rain storm, dust storm, and the time of day.
 - Sandy cars 1.1: anything wet washes the sand off: pee, a bucket, a water can.
+- New, camping 1.0: outdoor carpets as big as the RV's awning that roll out where you look, in 8 styles, plus lawn chairs and a wooden chair you can sit on, and two folding tables. Some RVs in the world have a camp next to them (suggested by maxyman629).
 
 ## 1.8, December 29, 2026
 
