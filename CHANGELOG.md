@@ -37,6 +37,7 @@
 - New, camping 1.0: outdoor carpets as big as the RV's awning that roll out where you look, in 8 styles, plus lawn chairs and a wooden chair you can sit on, and two folding tables. Some RVs in the world have a camp next to them (suggested by maxyman629).
 - Spawning: an autoclicker can't flood the game anymore. Everybody can spawn about four things a second and a car every few seconds. The host's game enforces it for everyone, also for players without Glovebox.
 - Camping 1.1: a carpet can be rolled up from anywhere you see it, not only right at your feet, and it's no longer invisible in your hands afterwards. You sit on the lawn chairs now and not in them.
+- Subwoofer 1.5: the bass is louder, and clean up to 80 percent on the knob, however many subs you have. Only past that it starts to distort. The rattling noise is gone.
 
 ## 1.8, December 29, 2026
 
