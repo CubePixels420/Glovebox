@@ -103,6 +103,8 @@
 - Dents: metal gives way where you hit something, wobbles and stays bent. The harder the hit, the deeper. Explosions do it too. Everybody sees the same dents and they're saved with the car.
 - The window hammer knocks dents out: look at one and click a few times.
 - Limousine: the boxy four-door, two meters longer. Eight seats, a sofa, a bar with a lit fridge, a starry ceiling, lights in six colors, a window to the driver and a television that shows the speed.
+- Trailers you can change: a small one and a car trailer with a ramp you drive cars onto. Put boards, a rack, a closed box or a canvas top on them, and a tool box, a spare wheel or cans on the front. They can be hung one behind the other.
+- Camper trailer: a small camper in the style of the RV, with two beds, a table for four, a kitchen and lights. You can walk around in it while somebody drives.
 
 ## 1.8, December 29, 2026
 

@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.52
+core	1.8.53
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -10,10 +10,10 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	8e0e32457dfb7ac6d14dec8574ad4d3408d1aa659e7cd587b9ace504e1034a7d	9015
+corefile	core	glovebox/loader.gd	eb6883d2e48593b40d3d9d70f48818f26bb68d49d17a5af002b63f8cf5dab25f	9015
 corefile	core	glovebox/menu.gd	55ff789e3a35e0f148c08f5797756612b807ffe69418dff83dba51c7d74ee787	25800
 corefile	core	glovebox/rights.gd	608e3e8fe9bb58f1306da91b48b56c3fc1ef6f12380d560c5cb6ca7f5281a6c3	27813
-corefile	core	glovebox/ru.txt	ade89252e103dff1e7acbf7b467a3e822862742407caeeaf464b890d95b51fff	124744
+corefile	core	glovebox/ru.txt	48b72cf0d237f1f611627f1957c1499b03bec71722c2a41ed69c69504b047328	129106
 corefile	core	glovebox/share.gd	192b8e87d01aa75a2b32391d149b6b4bc1a06b7b59dd6255ef9542489c0c07aa	13333
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -508,6 +508,30 @@ file	tow-rope	mod.txt	fdfb791e5b17065e25f31c761630847c50beebc1659fee8a69ae20b36c
 file	tow-rope	rope.gd	1e6ef39eb0ecbdde012f44f20f825ca78a59a4753b1597ab4f91862b07da5076	9731
 file	tow-rope	rope.glb	0a332c3d516e2d139d9aa91ab855060b4df1c3b70665e1c436d2bfe4133a335d	310080
 file	tow-rope	rope.png	3c5787b510adee47a17924c9eb86b1666ca750072d91aecae9a81d2950c1daaa	58616
+mod	trailers	1.0	Trailers	CubePixels420	A small trailer, a car trailer and a little camper. Put boards, a rack, a box or a canvas top on them.
+part	trailers
+file	trailers	body.gd	6a50bc76223b264f75b266cd4e1b62e31e7d22aa6ac64f10430ce1b814680f66	2649
+file	trailers	button.gd	c4c188881e4b26a7621813b6bae32bbe30e235b736813d73cd7c1b9575c1f970	754
+file	trailers	camper.gd	3b78db594ff3263ba5c97fd214f19a1d58024a4a22c5929d3705ed930a1aeaf9	7823
+file	trailers	camper.png	99616dcda28fe2d35a5118fd46572bd94db978b758eac434c0f7b6f8752f4ba9	87833
+file	trailers	car.gd	5915f4eace8c337e8bd69e5466ef675063384767203080657bc42934caae0324	6221
+file	trailers	fit.gd	c1bed067dc0b07c4dac552baf49683e227766344c93d39bd498097d7031ba11f	5533
+file	trailers	kit-boards.png	65225a4b93cf4c1d6ce783be4d381cf8d8080c864dfb55674ffbe42289a5d4b5	24375
+file	trailers	kit-box.png	23af9e05ae610cbdddff17555fe39a13583ed75538c7842eb96a0562e2852160	24059
+file	trailers	kit-cans.png	61b4d56fb109468d8b502371b72f35fcbd4baa52bbd5911e862899168c0df159	42655
+file	trailers	kit-spare.png	d3a6e7ce22e464821874426b3cdd6281a28b47cff4630598d83e8a87e2bc7d68	17184
+file	trailers	kit-stakes.png	b5a0b5522851f8e152cfc9675ee2839cbff35cbb323d24eab4182e50888a850d	45893
+file	trailers	kit-tarp.png	29c350be696ef8b04038e7a41f6bd26ac5b20501fa32232d4b4f9bf80aa19c1d	16679
+file	trailers	kit-tools.png	f70d7dd5924521f900c5ae320952a8531885d89f283a86815d2e6917efa1039d	17429
+file	trailers	kit.gd	4bf415f863d99d8b1aa1eb1b5b4114165e2b114ec074ae584b2c96f1f1aeb9b9	4759
+file	trailers	long.gd	9debaed711e082e60523293492d2f5a8191db2699a8d26865d1d4db1ab3f96a8	61
+file	trailers	long.png	f3194749ae8c5cb108fb87ada48a82a6ba7ca2520b5d5ef05fdf2a87b2351506	58805
+file	trailers	mod.gd	777710ffd2bb83f8febcff257abfbf8c27046810e9837cd679a2a43f333fbbcb	3782
+file	trailers	mod.txt	e6835ec663420681c08004e9496888f9aefd802fdcb122e7afa2a50e15c67f4b	165
+file	trailers	model.gd	a7c2d6f1338a8c6f22d70ab787e1eaad8a745dd913abce9c3f7f8608bcf4adea	3768
+file	trailers	small.gd	801a2609e0d63d7fa4f1a64c2be4f81433a87ee0558b87a113b456e544ae2aff	61
+file	trailers	small.png	723a220202ffdb4d5210b9828a1f7826650408ddaccef6139eb9a3e7283e0cf9	59959
+file	trailers	trailers.glb	69896b8d75047987dda354808789a2b280d5b5ba995fd3ac62ee191b28435c83	2323760
 mod	trip	1.0	Distance traveled	CubePixels420	Shows how far you've traveled in this world, in the top right corner. Off until you turn it on in the settings.
 part	trip
 file	trip	meter.gd	114f8d584d3c246e1940b1d21352a3f2d30bbd2f6a261a1f18a8414655cb32a4	1304
@@ -698,6 +722,8 @@ change	1.9.2, December 31, 2026	Police paint for every vehicle, also buses, the 
 change	1.9.2, December 31, 2026	Dents: metal gives way where you hit something, wobbles and stays bent. The harder the hit, the deeper. Explosions do it too. Everybody sees the same dents and they're saved with the car.
 change	1.9.2, December 31, 2026	The window hammer knocks dents out: look at one and click a few times.
 change	1.9.2, December 31, 2026	Limousine: the boxy four-door, two meters longer. Eight seats, a sofa, a bar with a lit fridge, a starry ceiling, lights in six colors, a window to the driver and a television that shows the speed.
+change	1.9.2, December 31, 2026	Trailers you can change: a small one and a car trailer with a ramp you drive cars onto. Put boards, a rack, a closed box or a canvas top on them, and a tool box, a spare wheel or cans on the front. They can be hung one behind the other.
+change	1.9.2, December 31, 2026	Camper trailer: a small camper in the style of the RV, with two beds, a table for four, a kitchen and lights. You can walk around in it while somebody drives.
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
