@@ -14,6 +14,13 @@ class Rig extends CameraRig:
 	func is_third_person_view() -> bool:
 		return true
 
+	# It belongs to no player, so the game's own way of working these out would fall over.
+	func physics_view() -> Transform3D:
+		return camera.global_transform if is_instance_valid(camera) else Transform3D()
+
+	func look_scale() -> float:
+		return 1.0
+
 var mod: Node
 var pl: Node3D
 var it: Node

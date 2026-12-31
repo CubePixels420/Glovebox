@@ -121,6 +121,7 @@
 - **Dev tools, the host decides who gets them:** Glovebox > Players has a row for your Steam friends now, one for everyone else and one for each player, and a button that takes everything away from everybody. It works together with the game's own new developer switch, so somebody you allowed something isn't taken away by its ghosts. (suggested by Dreizehh)
 - **More FPS:** smoke, sparks, stains and small lamps aren't drawn any more when they're too far away to see, and what Glovebox adds to a car (locks, boost, air lift, spacers) stops working on parked cars far from you. The slider for it is Skip tiny far parts. (suggested by Dreizehh)
 - Window hammer: it repairs windows again after the game's update, and you can't reach through a window once it's back
+- VR: it works again after the game's update. Before this, turning it on could close the game
 
 ## 1.8, December 29, 2026
 

@@ -1,5 +1,5 @@
 name=VR
-version=1.1
+version=1.2
 author=CubePixels420
 about=Play in VR with your real hands: grab the steering wheel, the gear stick, doors and things, aim guns by hand, point at the menus. The others see your head and arms move. You can also try it without a headset.
 part=yes

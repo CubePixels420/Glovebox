@@ -586,16 +586,16 @@ file	van	mod.gd	2efd5411d85884426bbed32c918f01e867a1ea6fb6e43347b74c164301ec1b14
 file	van	mod.txt	e42d60828a92fcadcafccd0e7a16a71e32dc01c5d9cf4f86561951a19052303e	240
 file	van	shield.gd	9954ddafd3245d167ade99618e41389db784bed93b0e639fc4b40641b64498dd	1111
 file	van	van.png	52da0757b49bad5912a2643b53b2cb57f700226c0cd806f03855f2cc82d3f7a6	30604
-mod	vr	1.1	VR	CubePixels420	Play in VR with your real hands: grab the steering wheel, the gear stick, doors and things, aim guns by hand, point at the menus. The others see your head and arms move. You can also try it without a headset.
+mod	vr	1.2	VR	CubePixels420	Play in VR with your real hands: grab the steering wheel, the gear stick, doors and things, aim guns by hand, point at the menus. The others see your head and arms move. You can also try it without a headset.
 part	vr
 file	vr	air.gd	86519c2e4ce4dadc9289686a454eac2148a2078604f4be62777c2cd3a4301523	196
 file	vr	body.gd	4edbff32148aff5553ceb3857d2e2cd78b54765ac15f199439931e13e9d0a7ee	6985
 file	vr	buttons.gd	a62ce7ad68a90a224ae6ca617567413d69ad7c4ec118bf670c42f2a09293bfa1	6714
 file	vr	cockpit.gd	cbb1b40b3350c5d179989c1917dee01f04ef104242c99bd60f61dfa44ba8642e	9665
-file	vr	hands.gd	d1f7d0dec0cd9268074365c4a125e2abb0348abeaf4b1f45540da6b7aa183517	21562
+file	vr	hands.gd	eb34644ee8abbf194b75f6c60181bf8eae12144a325089a132cc8e9180c29335	21812
 file	vr	keys.gd	ed7fd48a0281328cc6fbde7dde00e121b9959862bdb624ed7d2cea5223d77a82	3318
 file	vr	mod.gd	8da85eeebe0c34015331714dfdf7abe65e3e1c07af842c988e80136dbd970906	11153
-file	vr	mod.txt	9db0bf4fcb7e858530a7c2ed243ef8e9d536e0a2a8bd8c3c40968a87850f4ea4	265
+file	vr	mod.txt	1ff02cdfa9f921bb9f9594a4fdb5e3401048d58e7a0ed10367823f97ffb7c57b	265
 file	vr	others.gd	b53a8d4a199f177e7e98ed94a159f54467dfd29ecd5b2f5b03313a1bf5abf7f7	3847
 file	vr	sim.gd	0478d9d63db1702e83d55a36e085c5ef686079a9501f326af4e7941c17550c09	4027
 file	vr	track.gd	4e07398fb3da79f36723c34a8f59960fc3fc18414f5dd0de8e8477bf4811cb20	3654
@@ -775,6 +775,7 @@ change	1.9.2, December 31, 2026	Fixed people on the road who sat in their cars a
 change	1.9.2, December 31, 2026	**Dev tools, the host decides who gets them:** Glovebox > Players has a row for your Steam friends now, one for everyone else and one for each player, and a button that takes everything away from everybody. It works together with the game's own new developer switch, so somebody you allowed something isn't taken away by its ghosts. (suggested by Dreizehh)
 change	1.9.2, December 31, 2026	**More FPS:** smoke, sparks, stains and small lamps aren't drawn any more when they're too far away to see, and what Glovebox adds to a car (locks, boost, air lift, spacers) stops working on parked cars far from you. The slider for it is Skip tiny far parts. (suggested by Dreizehh)
 change	1.9.2, December 31, 2026	Window hammer: it repairs windows again after the game's update, and you can't reach through a window once it's back
+change	1.9.2, December 31, 2026	VR: it works again after the game's update. Before this, turning it on could close the game
 change	1.8, December 29, 2026	The Glovebox app has one Mods page now. Glovebox mods holds everything of ours, Imported mods holds what you add yourself. The Workshop tab is gone.
 change	1.8, December 29, 2026	Every mod has an Update button instead of Remove. You can still switch mods off.
 change	1.8, December 29, 2026	Import button at the bottom of the Mods page.
