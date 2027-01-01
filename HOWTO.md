@@ -363,7 +363,7 @@ Hold the roll, look at **one** headlight or tail light and press **E**, **F** or
 <img src="workshop/mods/rear-sticker/sticker.png" width="72" align="right" alt="">
 
 Lettering like a metal band's. Hold it, look at a car's rear window and press **E**, **F** or click. Do it again to take it off.
-- The settings icon has the word on top and the one below it (leave one empty for a single row), the color, the size, and a **Steel** look.
+- The settings icon has the word on top and the one below it (leave one empty for a single row), the color, the size, and the look: **Steel**, which shines, or **Plain**.
 
 ### Windshield banner
 
