@@ -1,0 +1,57 @@
+# Builds Glovebox.exe on GitHub, proves where it came from, and prepares the release as a draft.
+# Actions tab > Release > Run workflow. Then check the draft on the Releases page and press Publish.
+name: Release
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write       # the draft release
+      id-token: write       # the attestation
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the compilers
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends mono-devel binutils-mingw-w64-x86-64
+
+      - name: Build Glovebox.exe
+        run: bash build.sh exe
+
+      # A published file never changes: the app compares it with version.txt before it updates.
+      - name: Look at the version
+        id: v
+        run: |
+          v=$(sed -E 's/^version=([0-9.]+) .*/\1/' out/version.txt)
+          [[ "$v" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "::error::Strange version: $v"; exit 1; }
+          state=$(gh release list --limit 100 --json tagName,isDraft --jq ".[] | select(.tagName == \"v$v\") | .isDraft")
+          if [ "$state" = false ]; then echo "::error::v$v is already published. Raise the version in src/app.rc and src/Program.cs first."; exit 1; fi
+          if [ "$state" = true ]; then gh release delete "v$v" --yes; fi
+          awk -v h="## $v," 'index($0, "## ") == 1 { on = index($0, h) == 1; next } on' CHANGELOG.md | sed -e '/./,$!d' > out/notes.md
+          [ -s out/notes.md ] || { echo "::error::CHANGELOG.md has no part for $v"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Prove it was built here
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: out/Glovebox.exe
+
+      - name: Draft the release
+        env:
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          gh release create "v$V" out/Glovebox.exe out/version.txt --draft --target "$GITHUB_SHA" --title "Glovebox $V" --notes-file out/notes.md
+          { echo "**Glovebox $V is ready as a draft.** Open [Releases](https://github.com/$GH_REPO/releases), check it and press Publish."; echo; echo '```'; cat out/version.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
