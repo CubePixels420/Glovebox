@@ -1135,3 +1135,75 @@ Only you have: %s	Есть только у вас: %s
 Without them, some things can be missing or in another place for you. Get them in TLD Workshop, then join again.	Без них некоторых вещей может не быть, или они будут в другом месте. Установите их в TLD Workshop и зайдите снова.
 Leave the game	Выйти из игры
 Glovebox only runs from its own app. Get it at github.com/CubePixels420/Glovebox. Your other mods work next to it.	Glovebox работает только через своё приложение. Скачайте его: github.com/CubePixels420/Glovebox. Остальные ваши моды работают рядом с ним.
+ECU	Блок управления двигателем
+Take off the ecu	Снять блок управления двигателем
+Bolts into the engine bay of any car: hold it there and press F. Then look at it and press G to tune the car: backfire, sound, gears, shift points, rev limiter, launch control and more.	Крепится под капотом любой машины: поднесите его туда и нажмите F. Затем посмотрите на него и нажмите G, чтобы настроить машину: прострелы, звук, передачи, моменты переключения, ограничитель оборотов, лаунч-контроль и другое.
+Put it in an engine bay first: hold it there and press F.	Сначала установите его под капот: поднесите туда и нажмите F.
+{tld_grab}  Tune the ECU	{tld_grab}  Настроить блок управления
+Stock	Заводские
+Street	Для города
+Crackle	Треск
+Drag	Драг
+Economy	Экономия
+Copy	Копировать
+Paste	Вставить
+Everything like it came out of the factory.	Всё как с завода.
+Shifts later, and pops a few times when you let off the gas.	Переключается позже и несколько раз хлопает, когда вы отпускаете газ.
+Crackles for a long time when you let off the gas.	Долго трещит, когда вы отпускаете газ.
+Launch control, hard limiter, bangs when it shifts, late shifts and more power.	Лаунч-контроль, жёсткий ограничитель, выстрелы при переключении, поздние переключения и больше мощности.
+Shifts early and holds back, to use less fuel.	Переключается рано и бережёт топливо.
+Remembers everything that's set in this one.	Запоминает все настройки этого блока.
+Sets what you copied from another one.	Вставляет настройки, скопированные из другого блока.
+Copy one first.	Сначала скопируйте настройки.
+Engine off	Двигатель выключен
+Backfire	Прострелы
+Sound	Звук
+Gears	Передачи
+Engine	Двигатель
+Kind	Вид
+Pops	Хлопки
+Bangs	Выстрелы
+Burble	Бульканье
+Machine gun	Пулемёт
+Pops: single ones. Crackle: lots of small sharp ones. Bangs: few and big. Burble: deep and soft, without fire. Machine gun: quick and even.	Хлопки: одиночные. Треск: много мелких и резких. Выстрелы: редкие и громкие. Бульканье: низкое и мягкое, без огня. Пулемёт: частые и ровные.
+Try it	Попробовать
+One backfire, right now.	Прострелы прямо сейчас.
+Time between two	Время между ними
+How uneven	Неравномерность
+At 0 they come like clockwork.	При 0 они идут ровно, как часы.
+How long it goes on	Как долго длится
+After you let off the gas.	После того как вы отпустили газ.
+From	Начиная с
+Below these revs nothing happens.	Ниже этих оборотов ничего не происходит.
+Loudness	Громкость
+Pitch	Высота звука
+Lower sounds like a bigger engine.	Чем ниже, тем больше кажется двигатель.
+Fire	Огонь
+How big the flames are. 0 is none.	Размер пламени. 0 — без огня.
+When you let off the gas	Когда вы отпускаете газ
+When it changes up	При переключении вверх
+At the rev limiter and at launch	На ограничителе и при старте
+Engine pitch	Высота звука двигателя
+Engine loudness	Громкость двигателя
+The sound itself stays the engine's own. Start the engine and you hear it while you move the sliders.	Сам звук остаётся родным. Заведите двигатель, и вы услышите изменения, пока двигаете ползунки.
+This one has no gears to set.	Здесь нет передач для настройки.
+Gears it uses	Сколько передач использовать
+Never more than the gearbox has.	Не больше, чем есть в коробке.
+My own shift points	Свои моменты переключения
+For the automatic. Off: the car decides.	Для автомата. Выкл.: решает машина.
+Shift earlier with little gas	Раньше переключаться при слабом газе
+Calm when you cruise. With the gas down your own shift points count.	Спокойно в обычной езде. При полном газе действуют ваши моменты переключения.
+Changes down below	Переключать вниз ниже
+0: the car decides.	0: решает машина.
+Car's own	Как у машины
+Rev limiter	Ограничитель оборотов
+Hard limiter	Жёсткий ограничитель
+Cuts the spark, so the revs bounce.	Отключает искру, и обороты скачут.
+Idle	Холостой ход
+Launch control	Лаунч-контроль
+Hold the gas and the brake while you stand: the revs stay here. Let go of the brake and it goes. With a manual, hold the clutch and the gas.	Стоя на месте, держите газ и тормоз: обороты останутся на этом значении. Отпустите тормоз — и вперёд. С механикой держите сцепление и газ.
+Top speed	Максимальная скорость
+No limit	Без ограничения
+Power	Мощность
+Engine braking	Торможение двигателем
+For manual gears: how hard the engine slows the car down when you let off the gas.	Для механики: насколько сильно двигатель тормозит машину, когда вы отпускаете газ.

@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.70
+core	1.8.71
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	52b1adc0a7ed8d9bf66513eb0628c306b50205bae063af7f4
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	c6adf95243c9f3cee22b0d333886aa627d46a191f35d4f8332eada6426268cee	10058
+corefile	core	glovebox/loader.gd	24b5778c0c19689d70d1546f2f1143b318d01cd66f70e4034fb930aee07c89c9	10058
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
-corefile	core	glovebox/ru.txt	9c150507ecb4c41d861460ffbdd7e4c372e94697e28c012eb11c94616a64e871	136595
+corefile	core	glovebox/ru.txt	a76294b717a8eace993bf4eb34a426b6e18edc39feb9e5844dd27e669ff8644c	142834
 corefile	core	glovebox/share.gd	5744136bb30c7a4d6738b608804888e55e7a44a82ae00f50e8020b82e0a8b651	17734
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -108,6 +108,36 @@ file	driver-bot	rig.gd	ecad7086421e7b6c672dc7a60d0fe910dfb4290b70d67a72b50124982
 file	driver-bot	seat.gd	9540e5ba4b50f76e15bfd0ed9ce40b983c8d3ea0744ed82b565f05f9530ccabd	2820
 file	driver-bot	wings.gd	0db77ce8d77b8c33cedc006a57404aa00284a997136a4af504bd5e6d973b5a2b	17020
 file	driver-bot	yard.gd	68b7d4ce09a0c40123fafd531b90cb0e23c9ffd69d26f9e883762f47bd538004	7998
+mod	ecu	1.0	ECU	CubePixels420	Tune the engine of any car: backfire, pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, speed limiter, power and engine braking.
+part	ecu
+file	ecu	bang1.ogg	849a611c63ba6ce32bd212da2135ddd0473ab274b8eb5f21f017f2b14f9697e4	10755
+file	ecu	bang2.ogg	ceec51393aa661ea68119c100b638a4d4f23aea9f38dbcf9c0d60d6310f2a6e1	10666
+file	ecu	bang3.ogg	b7fa54aaa13735583165424d8380bba12066daee94ffa0e220dcd4d1e1ad1796	10650
+file	ecu	bang4.ogg	872411df3d6321eeaa28cfac968d3ad268d5514b28c580ad6f4812af5dbb0b18	10467
+file	ecu	board.jpg	e54be330ca8fb324c79d33a3df451aa79097edd0605b63d90290668a018f5138	281146
+file	ecu	box.gd	47181c7425610ef7f4647a00bee83513d1eaf5c79e28155ba73d436b0d167a26	1766
+file	ecu	burble1.ogg	ee2e5eeeaac8a9c8fd72fc2d27d177eeabf9b778939d8c2bc839b9fb98bfc258	6660
+file	ecu	burble2.ogg	f30d1d7c7d302f7c79c851c31e7b8eafa64ffac8ec671523d6378be033dbde50	6609
+file	ecu	burble3.ogg	98badd0d0fc9b363fd3d0c608867ed9caec5a9c61cd0bb54dd7c4e0e79c8f4df	6679
+file	ecu	burble4.ogg	b6a9477006f8da9e2e607528c19804a59b7d3f7d2aa214f08c633bb162c08449	6715
+file	ecu	crackle1.ogg	7404ead7d82aebd6c1ca7110913e667cfbcdad5f2c7ec4fd2c6e23754b49fa3a	5095
+file	ecu	crackle2.ogg	0524c4892fae90d78417827c45aea6b2593fc0af26fbee77971eb258b26ee21f	5323
+file	ecu	crackle3.ogg	28f321230be97cc713ff2c57bfba9a99b0e8f1934b93fa419f9b6f9f77e5f0c7	5115
+file	ecu	crackle4.ogg	304da759ed95fb2f74b6669d5807d95b6df9d72c0344ece2af97841ba7b66108	5145
+file	ecu	ecu.gd	5218666b88a301e940d8c6c6fcff8be8ca226bd73261ba29008fc55b41905370	12465
+file	ecu	ecu.glb	f93902c151b9c4a1a095476c4805f9045ad8efe8d9603b4a1b69241d1fca6800	824636
+file	ecu	ecu.png	e5586409929718a51a1d77be3ba34027c6e1761976bcf6897193ede5a443dc6d	47834
+file	ecu	fire.gd	021f61c4d5d0391b4aef02fcc1a54f9c2c1a10ad730b7b1932102c2c1ea6e341	5420
+file	ecu	label.jpg	5f1e19ac593a11f9dad9fce7702cc998e864f6fbb4e00d36e5c19dba44d53897	27233
+file	ecu	look.gd	47448ed20fcbd5350cd558bf35ca3b3017457b380cd557efde0f292895810d29	2243
+file	ecu	mod.gd	5b9e2d2bdc8fc4936c830ba3562afb0e19ea10c68f0bc9a75b2d5e4eb9237669	3634
+file	ecu	mod.txt	69d3ee9e241f2e1b74d04aa703ac6f395390b92f2598b2a35e6639a0f6e4b1a7	259
+file	ecu	panel.gd	a436c34897a10a0c68ca933b28076da5d00ecd29eb138eb1a67c8c8f76534dcf	13022
+file	ecu	place.gd	4175daf895118282d6cfd72a577438093c2be4c1f0d60cf71bb791e37489f201	14742
+file	ecu	pop1.ogg	f5e214abfc5ae30168680e64e617b75718467712b22e66e0d7150b3c12f60592	6387
+file	ecu	pop2.ogg	f98fcebf104f3909badcf40ed5c977f2eaa321aeb2f9eb11c018ad979a9916e9	6374
+file	ecu	pop3.ogg	ad6d69fcb6ece883683987355113fedd9a46a983d367cbd21c471b7b762e9128	6386
+file	ecu	pop4.ogg	08c2f24a3d346ef1578c9cc32c3d63da5336fb4ed4f8e7d1d619e1992b8ce826	6409
 mod	explosives	1.10	Grenades and rocket launcher	CubePixels420	Hand grenades, and a rocket launcher with rockets. Explosions hurt whoever is near, break windows, pop tires and tear parts off cars. Everybody in your game sees and hears them.
 part	explosives
 file	explosives	boom.ogg	50667a682edd810092c0990b331af1b4caf4755b3d58dc4add3f094e2449b1ad	35175
@@ -689,6 +719,7 @@ change	Mods, December 31, 2026	Trailers: bare worn metal like the game's own tra
 change	Mods, December 31, 2026	The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
 change	Mods, December 31, 2026	Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
 change	Mods, December 31, 2026	Limousine: the bar's drawers, cupboards and fridges open and hold real things, the windows have curtains, and a wooden partition slides up between you and the driver. The leather, carpet and metal have real textures
+change	Mods, December 31, 2026	New: an ECU for every car. Bolt it into the engine bay with **F**, look at it and press **G**: backfire (pops, crackle, bangs, burble, machine gun, with the time between them), pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, top speed, power and engine braking. The tune stays in the ECU when you move it to another car.
 change	1.10, December 31, 2026	A small arrow next to Play: Restart the game, or Play without Glovebox to see what other players see
 change	1.10, December 31, 2026	Mods from TLD Workshop can be imported on the Mods page
 change	1.10, December 31, 2026	Fixed the crash a few seconds after a world loads

@@ -15,6 +15,7 @@
 - The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
 - Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
 - Limousine: the bar's drawers, cupboards and fridges open and hold real things, the windows have curtains, and a wooden partition slides up between you and the driver. The leather, carpet and metal have real textures
+- New: an ECU for every car. Bolt it into the engine bay with **F**, look at it and press **G**: backfire (pops, crackle, bangs, burble, machine gun, with the time between them), pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, top speed, power and engine braking. The tune stays in the ECU when you move it to another car.
 
 ## 1.10, December 31, 2026
 
