@@ -41,6 +41,7 @@
 - SUV: the steering wheel sits higher and out of the dash, and the handbrake lever comes up when you pull it
 - Spoilers go on tall cars from further away, and on the SUV also without its tailgate
 - **F** just drops a subwoofer or speaker box in a helicopter or plane. **G** sticks it somewhere
+- Old plane and helicopters: what you hold in your seat stays inside instead of going through the walls
 
 ## 1.10.1, January 1, 2027
 

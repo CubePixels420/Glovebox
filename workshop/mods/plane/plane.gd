@@ -127,7 +127,7 @@ func _after() -> void:
 	_cabin = Cabin.new()
 	_cabin.call("setup", self, get_node(^"Body"))
 	# What the helicopter has as well.
-	for q: Array in [[HELI + "fuel.gd", "PlaneFuel"], [HELI + "burn.gd", "PlaneBurn"], [HELI + "harm.gd", "PlaneHarm"], [HELI + "chutes.gd", "PlaneChutes"], [DIR + "wear.gd", "PlaneWear"], [DIR + "lights.gd", "PlaneLights"], [DIR + "slice.gd", "PlaneSlice"]]:
+	for q: Array in [[HELI + "fuel.gd", "PlaneFuel"], [HELI + "burn.gd", "PlaneBurn"], [HELI + "harm.gd", "PlaneHarm"], [HELI + "chutes.gd", "PlaneChutes"], [HELI + "solid.gd", "PlaneSolid"], [DIR + "wear.gd", "PlaneWear"], [DIR + "lights.gd", "PlaneLights"], [DIR + "slice.gd", "PlaneSlice"]]:
 		if not FileAccess.file_exists(q[0]) or not FileAccess.file_exists(HELI + "heli.gd"):
 			continue
 		var s := load(q[0]) as GDScript
