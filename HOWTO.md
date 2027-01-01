@@ -33,7 +33,7 @@ Next to the switch you see how it will look. Everybody sees it in the list, also
 
 **Places:** [Maps](#maps)
 
-**Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Limousine](#limousine), [SUV](#suv), [Trailers](#trailers), [Camper trailer](#camper-trailer), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
+**Cars and other vehicles:** [Helicopter](#helicopter), [Army, rescue and attack helicopter](#army-rescue-and-attack-helicopter), [Old plane](#old-plane), [RV](#rv), [Limousine](#limousine), [SUV](#suv), [Trailers](#trailers), [Camper trailer](#camper-trailer), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
 
 **Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [ECU](#ecu), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
 
@@ -79,6 +79,25 @@ Places to go to with your car: press **Glovebox > Maps**, pick one and press **G
 - The fuel cap is the red one on the right side behind the doors. Look at it and press **E**. It burns petrol, diesel or a mix.
 - If the rotor breaks or it falls over, land, sit down as the pilot and hold **Space** to mend it.
 - Stay away from the blades.
+
+### Army, rescue and attack helicopter
+
+They fly like the first one: **Space** up, **Ctrl** down, **W A S D** to tilt and turn. They're in the spawn list under **Vehicles**.
+
+**Army helicopter.** Seven seats and a minigun in each open door.
+- Sit at a gun and hold the **left mouse button**: it fires where you look. With nobody at the guns, the pilot fires both straight ahead.
+- Look at a gun and press **F** to take it off. In your hands it fires from the hip, and it's heavy. Hold it to a mount and press **F** to put it back.
+- On the ground, click an ammo box to fill it up.
+
+**Rescue helicopter.** Sliding doors, and a winch over the right door. The pilot works it:
+- **Page Down** lets the cable down, **Page Up** pulls it up, **End** hooks on what hangs next to it: a barrel, a crate, a whole car. **End** again lets go.
+- Somebody on the ground can look at the seat at the end of the cable and press **E**. Pull him up, and with the sliding door open he can climb in with **E**.
+
+**Attack helicopter.** Eight seats, and the two in front have the weapons.
+- **X** changes between rockets, missiles and guns. The **left mouse button** fires.
+- Missiles: keep a car in the middle of your view until the square turns red, then fire. The missile follows it.
+- The two seats behind the front ones work the miniguns in the side windows.
+- On the ground, click a rocket pod, a missile rack or an ammo box to load it.
 
 ### Old plane
 
