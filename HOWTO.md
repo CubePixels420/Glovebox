@@ -26,7 +26,7 @@ In the Glovebox app, version 1.10 or newer:
 
 **Cars and other vehicles:** [Helicopter](#helicopter), [Old plane](#old-plane), [RV](#rv), [Limousine](#limousine), [SUV](#suv), [Trailers](#trailers), [Camper trailer](#camper-trailer), [Peel P50](#peel-p50), [Van with a solid partition](#van-with-a-solid-partition), [Steering wheel](#steering-wheel-logitech-g920), [VR](#vr), [Driver bot](#driver-bot), [Saved cars](#saved-cars)
 
-**Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
+**Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [ECU](#ecu), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
 
 **How a car looks:** [Car paint](#car-paint), [Window tint](#window-tint), [Windshield banner](#windshield-banner), [Spoilers](#spoilers), [Underglow](#underglow), [Sandy cars](#sandy-cars)
 
@@ -263,6 +263,21 @@ Hold one, look at an engine with a turbo on it that's out of the car, and press 
 3. Floor it.
 
 A full bottle lasts five minutes with the valve open, so close it when you don't need it. To fill it, hold the refill tank, look at the bottle and keep the left mouse button down.
+
+### ECU
+
+A small computer that tunes the engine of any car. It's in the spawn list under **Vehicle parts**.
+
+1. Open the hood. Hold the ECU over the engine bay and press **F**. In vans, buses and the RV its place is inside, next to the engine cover.
+2. Look at it and press **G**. The menu opens, and the game goes on behind it, so you hear what you change.
+3. Pick a ready-made tune (**Street**, **Crackle**, **Drag**, **Economy**), or set everything yourself:
+   - **Backfire**: pops, crackle, bangs, burble or machine gun. Set the time between two, how long it goes on, from which revs, how loud and how much fire. **Try it** lets you hear it right away.
+   - **Sound**: pitch and loudness of the engine.
+   - **Gears**: how many gears it uses (never more than the car has), and at which revs each gear changes up.
+   - **Engine**: rev limiter, idle, launch control, top speed, power and engine braking.
+4. **Launch control**: stand still, hold the gas and the brake, then let go of the brake.
+
+The tune is stored in the ECU. Take it off with **F** and put it in another car, and the tune goes with it. **Copy** and **Paste** take a tune from one ECU to another.
 
 ### High-grip, NT03 and big rig wheels
 
