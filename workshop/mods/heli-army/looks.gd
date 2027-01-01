@@ -62,7 +62,7 @@ void fragment() {
 	o = over(o, vec3(0.30, 0.30, 0.25), row * 0.34);
 	// Bare metal round the openings, along the lower edge and on top where you step.
 	if (side && at.z < 1.0) {
-		vec2 q = abs(vec2(at.z + 0.40, at.y - 1.405)) - vec2(1.26, 0.605);
+		vec2 q = abs(vec2(at.z + 0.23, at.y - 1.405)) - vec2(1.09, 0.605);
 		float d = abs(length(max(q, 0.0)) + min(max(q.x, q.y), 0.0));
 		vec2 r = abs(vec2(at.z + 2.60, at.y - 1.30)) - vec2(0.56, 0.66);
 		d = min(d, abs(length(max(r, 0.0)) + min(max(r.x, r.y), 0.0)) + 0.02);

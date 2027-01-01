@@ -1,5 +1,5 @@
 name=Army helicopter
-version=1.1
+version=1.2
 author=CubePixels420
 about=A 1960s army transport helicopter with seven seats, open at both sides, with a minigun in each door. Sit at a gun and fire where you look, or fire both as the pilot. The miniguns come off and can be carried and fired by hand. It needs the Helicopter mod.
 part=yes

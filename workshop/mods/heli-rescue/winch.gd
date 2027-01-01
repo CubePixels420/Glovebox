@@ -108,7 +108,7 @@ func _ready() -> void:
 	for n: Node in [_hook, _seat, _line]:
 		if n is Node3D:
 			(n as Node3D).physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	for q: Array in [["seat", Vector3.ZERO], ["up", Vector3(0.855, 1.41, -0.237)], ["down", Vector3(0.855, 1.33, -0.237)]]:
+	for q: Array in [["seat", Vector3.ZERO], ["up", Vector3(0.853, 1.41, -0.222)], ["down", Vector3(0.853, 1.33, -0.222)]]:
 		var g := Grip.new()
 		g.name = "Winch" + str(q[0]).capitalize()
 		g.winch = self

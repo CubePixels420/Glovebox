@@ -10,12 +10,14 @@ const ROUNDS := 2000
 const SPIN_UP := 0.4         # seconds
 const SPIN_DOWN := 1.4
 const TURN := 24.0           # rad/s. Really it's twice that, but then it seems to stand still
-const RATE := 50.0           # rounds a second. That's what goes out of the box
+const RATE := 33.0           # rounds a second, as fast as you hear them in gun_loop.ogg. That's what goes out of the box
 const REAL := 20.0           # as many of them are real bullets
 const TRACERS := 25.0        # and as many you see
 const FAR := 420.0           # metres
 const FAST := 330.0          # m/s, what you see of them
 const MANY := 36
+
+const METAL := { "p_gun": "res://assets/shared/materials/darkmetal1_used.tres", "p_metal": "res://assets/shared/surfaces/metal2_2_middle/metal2_2_middle.tres", "p_dark": "res://assets/shared/materials/darkmetal2_middle.tres" }
 
 static var _model: Node3D
 static var _files := {}
@@ -37,6 +39,7 @@ var _light: OmniLight3D
 var _brass: CPUParticles3D
 var _loop: AudioStreamPlayer3D
 var _motor: AudioStreamPlayer3D
+var _echo: AudioStreamPlayer3D    # of the last shot, over the desert
 var _streaks: MultiMeshInstance3D
 var _dust: MultiMeshInstance3D
 var _flying: Array = []      # [from, way, how far it goes, how far it is, does it hit something]
@@ -64,6 +67,10 @@ static func model() -> Node3D:
 						var mat := m.mesh.surface_get_material(s) as BaseMaterial3D
 						if mat:
 							mat.cull_mode = BaseMaterial3D.CULL_BACK
+							# The metal it's made of is the game's own, the same as on its cars.
+							var own: String = METAL.get(mat.resource_name, "")
+							if own != "" and ResourceLoader.exists(own):
+								m.mesh.surface_set_material(s, load(own))
 	return _model
 
 # The bumps in the pictures need to know which way the picture runs.
@@ -96,6 +103,7 @@ func _ready() -> void:
 	_make_fire()
 	_loop = _player(sound("gun_loop", true), 26.0)
 	_motor = _player(null, 9.0)
+	_echo = _player(sound("gun_echo", false), 26.0)
 	_body = RigidBody3D.new()
 	_body.freeze = true
 	var k := Node3D.new()
@@ -320,9 +328,11 @@ func _spread(b: Basis) -> Vector3:
 func _fire_looks(dt: float) -> void:
 	if firing != _loop.playing and _loop.stream:
 		if firing:
-			_loop.play(_rng.randf() * 1.5)
+			_loop.play(_rng.randf() * 3.5)
 		else:
 			_loop.stop()
+			if _echo.stream:
+				_echo.play()
 	_brass.emitting = firing
 	_flash.visible = firing
 	_light.visible = firing

@@ -298,24 +298,25 @@ file	heli	tick.ogg	3c02ce6048aeaa8cfabbe11cd306cc518dc18239bee7ec54d2e3f1e07eefc
 file	heli	wash.gd	1e6327239b5cfdf7cc7c6e9fc619794e5247439665bcd3e1ca4294920ac7c5e5	9804
 file	heli	wear.gd	c95cb71a736b75c99a2aac63ba718cc356b7b6f27e035a00690d3e76d4e7307b	9814
 file	heli	whine.ogg	12c6bc69db727e332415494ef0a608756438d8c52ead7847bbfbca6c7d82d167	103292
-mod	heli-army	1.1	Army helicopter	CubePixels420	A 1960s army transport helicopter with seven seats, open at both sides, with a minigun in each door. Sit at a gun and fire where you look, or fire both as the pilot. The miniguns come off and can be carried and fired by hand. It needs the Helicopter mod.
+mod	heli-army	1.2	Army helicopter	CubePixels420	A 1960s army transport helicopter with seven seats, open at both sides, with a minigun in each door. Sit at a gun and fire where you look, or fire both as the pilot. The miniguns come off and can be carried and fired by hand. It needs the Helicopter mod.
 part	heli-army
-file	heli-army	fire.gd	ec05f5eee618b3501c0719d72b516cba6d7834383edeebce0e4caca011bf35ec	15145
-file	heli-army	gun.gd	508f431dc294ec66eb6c86ad00de9383735ab113eadecd921ecbb907e5a03767	17684
-file	heli-army	gun.glb	8360606aeafbf2ca5d1bbeb7afb162e019436f6a63d74ccefcff1b3b94bdeb76	128692
-file	heli-army	gun_down.ogg	5f88755e88f95f7b8514a44ff7398e310d493febb4b379da5799d291e649c7cc	17274
-file	heli-army	gun_loop.ogg	bef01e97a178280cfc17abdc1e2bfc5e0853c07c24e61262440b739371d33a01	16594
+file	heli-army	fire.gd	9207f346e78224c68d541b50e961b055637ab3e8ec3c81c869a341afc21de12a	15807
+file	heli-army	gun.gd	3b611621a2e36b115f9c23330acc020c481ac03e7bc6dce858bb23f82473fd45	19356
+file	heli-army	gun.glb	a2d09b214d536b7cf24b088e7b3b12876dfde92bf8d83e13c1d15d4f44cd1676	767204
+file	heli-army	gun_down.ogg	5bc8ba83dcb53b0e2d95c993928b13d5f63bb402f06ae0381bf4055d8a088441	17274
+file	heli-army	gun_echo.ogg	b47335748a32cb717c82ab632ba22b00aa3e995387acaddcae40a45e17340f6f	24121
+file	heli-army	gun_loop.ogg	42c4cc77644bdafef158b2fa5cec028ab967cac0f5c8b5b4650734ba0625e92d	53216
 file	heli-army	gun_mount.gd	b7c66237603c3e153d9c92d006a12c2551654dfbfe79810cf006622a8672eff1	3535
 file	heli-army	gun_up.ogg	e3b395a91acfa8cd994e32123a686547c6d343e1b498d0255eb0b70a5010793c	7724
 file	heli-army	hand.gd	02e9c2f432b1b7f33f4c30f1ed8f7400156a9bd2f25d62ca136db06123cf355f	8770
 file	heli-army	icon.png	66910bf40cb32681bff7f608eaaf284f5eef252f07037c1c862c95c75e682f43	43786
-file	heli-army	looks.gd	1677770dd6f57cb354a8be2731cf83edb6cb81764a1ea786b260c28c29f2d7ae	9068
-file	heli-army	minigun.png	a804bd836e8438507a7aa579a1990812688fe9becf093d4ef0ff8a2fffa376ef	26932
+file	heli-army	looks.gd	0df21619f7f45e46d2d14b4523b76d3ad10cf72032a183292101bdf801c06e1d	9068
+file	heli-army	minigun.png	a219d739ff7ff3eb9105307fd66d199e7d997125aa0141b0ad19e86c826c6705	27645
 file	heli-army	mod.gd	c05277767dbf443402f5f8b5f9db606a9a3264c820e8bd457a81488f07f3c6fc	1346
-file	heli-army	mod.txt	cb5adf7241828f1126a67bd139d6e3366cea71bd343edc5d79c52b99e52ae4a3	324
+file	heli-army	mod.txt	500988bfe7bbbf8c9668f31927cede0d67f6b24541b42b03f3bae1623dc03c17	324
 file	heli-army	place.gd	691996c2409793b9b469e95752238a2962f7078ca6eb3680d8554f5a16e5e0ca	889
-file	heli-army	ship.gd	a7d590091c325bcd1d8989cc1ec3652c53cffaeed00567ad194aa47829e72752	10185
-file	heli-army	ship.glb	85122dc33cd4b115af4db264e7073ba5025683608918ee9249ee746a21c4a44d	1326992
+file	heli-army	ship.gd	4756fa75e768e514e4444d5d53d303b4fe9a7f21d446382c5cae399b89339db0	10185
+file	heli-army	ship.glb	21d6e17d848a057ffe6311ed270f57de547bd4ade617528dce814e0c5343654b	1346744
 mod	heli-attack	1.0	Attack helicopter	CubePixels420	A big military transport helicopter with two engines and eight seats. The two in front fire rockets and guided missiles: X changes the weapon, the left mouse button fires. Two more sit at the miniguns in the side windows. It needs the Helicopter mod, the explosives mod for the rockets and missiles, and the Army helicopter mod for the miniguns.
 part	heli-attack
 file	heli-attack	cloth.jpg	ff2f016d47fd38adae684504f62f3385023d1f41d4966c621ddea5fbffdbec81	73074
@@ -338,15 +339,15 @@ file	heli-attack	sight.gd	5de00064a715607cbd1194978efc0b2dee59c675d386aa5a4911a1
 file	heli-attack	weapons.gd	412d1b356c184f4a81e8e16515298bbc01d2727c867a4fb79c0c1356fe8b77e4	22000
 file	heli-attack	worn.jpg	5f9dd60f34452fb2e6ac7605075e608d6996f8caf8ccad166c56850c4b1b650a	66108
 file	heli-attack	worn_n.jpg	29a1f3e7d518427b62256a78baa08125bc61b610b67933f1a865638a2aa8d0cb	99405
-mod	heli-rescue	1.0	Rescue helicopter	CubePixels420	A fast red rescue helicopter with room for five, sliding doors and wheels. The winch over the right door lets down 30 metres of cable with a seat and a hook on it: lift up a friend, a barrel or a whole car. Needs the Helicopter mod.
+mod	heli-rescue	1.1	Rescue helicopter	CubePixels420	A fast red rescue helicopter with room for five, sliding doors and wheels. The winch over the right door lets down 30 metres of cable with a seat and a hook on it: lift up a friend, a barrel or a whole car. Needs the Helicopter mod.
 part	heli-rescue
 file	heli-rescue	icon.png	3fa284b7726323bac73e2c9035b86ea04ffd9f6a3acac634e8a3d5fc5df803ce	30168
 file	heli-rescue	looks.gd	101a3354372d8a0b3d3e578bb5742808e66bf53a706445239d1df3bb4d7689fd	10870
 file	heli-rescue	mod.gd	5edf90b7c7d21a31fa07842061258d2fc8340e6557ecfec36126eb0a08de5863	1783
-file	heli-rescue	mod.txt	cf17f15cbafdf88263350454db75f7a18d21f072a7971e727f2c8901a237af3e	304
+file	heli-rescue	mod.txt	4c210857663f51a104f16ad25f42410ee33362d2080713ecb5e7ee3c898b386b	304
 file	heli-rescue	ship.gd	1a2ef65fe6536aa722ac2bccf7b7d6afa5ae66f61e186f87af5f835fa0be751c	10320
-file	heli-rescue	ship.glb	4640aaffd12484e6111624d8f2411750170b056f345a2a90c116632e0e0f9cde	1395372
-file	heli-rescue	winch.gd	fd64eb1447381a9e401a79614b6ec9b50921191a0cacca0642894b208bd175f6	22647
+file	heli-rescue	ship.glb	e877f43740340452f5365037bf797942f395dcdf90e184be35a57fd7f040b3c1	1501096
+file	heli-rescue	winch.gd	71a72d5c5b1c1eac5a1016d380ad21c8994749cbfc897b49062375f1b11dc835	22647
 file	heli-rescue	winch.ogg	e027798a1853194b88199936a5acfc78ca083b82d0d49e55cb57b919931e4c99	17171
 mod	hornet-spray	1.0	Hornet spray	CubePixels420	Any spray kills hornets. Point the spray paint or the Jizz-o-nit at one and spray.
 part	hornet-spray
@@ -783,6 +784,10 @@ change	Mods, January 1, 2027	SUV seats: the headrests sit right on the seats wit
 change	Mods, January 1, 2027	Army helicopter minigun sounds deeper and punchier, with a real low thump instead of a thin buzz, and no click where the sound loops.
 change	Mods, January 1, 2027	Fixed: after the host left the game, the icons in the middle of the screen were gone and you couldn't punch, grab or open anything until a restart
 change	Mods, January 1, 2027	SUV: a lot more grip on sand and other loose ground. It turns in tighter and stops from 80 km/h in 36 meters instead of 56
+change	Mods, January 1, 2027	Miniguns: the sound is made from recordings of real machine guns now, shot by shot, with the echo over the desert when you let go. They fire 33 rounds a second instead of 50, so a box lasts a minute
+change	Mods, January 1, 2027	Miniguns: a whole new model in the game's own metal. While you aim there's a small ring in the middle instead of the seat icon
+change	Mods, January 1, 2027	Army helicopter: the openings at the sides are shorter
+change	Mods, January 1, 2027	Rescue helicopter: a proper control for the winch beside the right door, and the gap around the rear side windows is closed
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

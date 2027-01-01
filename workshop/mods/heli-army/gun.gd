@@ -377,6 +377,52 @@ func _show_line(dt: float, mine: bool) -> void:
 	if _label.text != say:
 		_label.text = say
 	_layer.visible = say != "" and Core.mouse_should_be_captured()
+	_aim_mark(aims)
+
+# In a seat the game shows the picture for getting out right where you aim. At a gun there's a ring there instead. What else you can do with what
+# you look at still shows.
+var _ring: CanvasLayer
+var _hid: Control
+
+func _aim_mark(aims: bool) -> void:
+	var sc := get_tree().current_scene
+	var cross := sc.get_node_or_null(^"Hud/Crosshair") as Control if sc and aims else null
+	var on: bool = aims and (cross == null or str(cross.get("use")) in ["", "sit_exit"]) and Core.mouse_should_be_captured()
+	if on and cross:
+		cross.visible = false
+		_hid = cross
+	elif is_instance_valid(_hid):
+		_hid.visible = true
+		_hid = null
+	if on and _ring == null:
+		_ring = CanvasLayer.new()
+		_ring.layer = 5
+		var r := Ring.new()
+		r.set_anchors_preset(Control.PRESET_FULL_RECT)
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ring.add_child(r)
+		add_child(_ring)
+	if _ring:
+		_ring.visible = on and not bool(Core.ui_hidden)
+
+func _exit_tree() -> void:
+	if is_instance_valid(_hid):
+		_hid.visible = true
+		_hid = null
+
+class Ring extends Control:
+	func _draw() -> void:
+		var mid := (size * 0.5).round()
+		var k := maxf(size.y / 1080.0, 0.5)
+		for d: Array in [[2.6, Color(0, 0, 0, 0.45)], [1.3, Color(1, 1, 1, 0.9)]]:
+			draw_arc(mid, 13.0 * k, 0.0, TAU, 40, d[1], float(d[0]) * k, true)
+			for w: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.DOWN]:
+				draw_line(mid + w * 13.0 * k, mid + w * 21.0 * k, d[1], float(d[0]) * k, true)
+		draw_circle(mid, 2.4 * k, Color(0, 0, 0, 0.45), true, -1.0, true)
+		draw_circle(mid, 1.5 * k, Color(1, 1, 1, 0.95), true, -1.0, true)
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_RESIZED:
+			queue_redraw()
 
 # ---------- the ammo box ----------
 
