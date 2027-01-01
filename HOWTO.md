@@ -86,7 +86,7 @@ Places to go to with your car: press **Glovebox > Maps**, pick one and press **G
 
 <img src="workshop/mods/rv/rv.png" width="72" align="right" alt="">
 
-Drive it like a car, or live in it. Doors, windows, drawers and cupboards open when you hold them and pull. You can sleep in the beds, and the toilet works. A fire extinguisher hangs by the door: hold the left mouse button to spray.
+Drive it like a car, or live in it. Doors, windows, drawers and cupboards open when you hold them and pull. To sleep, lie down in a bed and hold **V**, you don't have to be tired. The toilet works too. A fire extinguisher hangs by the door: hold the left mouse button to spray.
 
 ### Limousine
 
@@ -135,6 +135,10 @@ Wide cars don't fit between the boards. Take them off first.
 <img src="workshop/mods/trailers/camper.png" width="72" align="right" alt="">
 
 A small camper in the style of the RV, with two beds, a table for four and a kitchen. Open the door and walk in, also while somebody else drives. The light switch is behind the door. It can be cleaned and painted like the RV.
+
+- **Everything opens:** drawer, cupboards, fridge, oven, windows, roof hatch, curtains, and the lockers under the benches and beds. Press **E**, or hold it and pull. Hold something and look into an open one to put it in.
+- **Sleep:** look at a bed and press **E** to lie down, then hold **V**. In a bed you don't have to be tired. With others, everybody has to lie down.
+- **Parked**, two legs at the back come down and keep it level. They go up when you hitch it.
 
 ### Peel P50
 
