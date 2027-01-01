@@ -4,6 +4,8 @@ A free mod loader and mod manager for The Long Drive (TLD), with 50+ mods that w
 
 **Clips and news on TikTok: [@glovebox.tld](https://www.tiktok.com/@glovebox.tld)**
 
+> **Is it a virus? No.** Windows or your antivirus may warn you about `Glovebox.exe`. That's a false positive: a mod loader downloads files, unpacks them into the game folder and restarts the game, and antivirus tools guess that's risky. All the app's code is public in [`src/`](src/), nothing is hidden. [More on this, and how to check your download](#why-does-windows-or-my-antivirus-warn-me)
+
 ![Flying the helicopter with a friend in multiplayer](art/helicopter.webp)
 
 *The helicopter mod, in multiplayer*
