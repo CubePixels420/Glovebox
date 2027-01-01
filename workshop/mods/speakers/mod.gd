@@ -3,6 +3,7 @@ extends Node
 # that work are in a car, as the car's "glovebox_speakers".
 
 const DIR := "res://glovebox/mods/speakers/"
+const Look := preload("look.gd")
 const GROUP := &"glovebox_speaker"
 const COUNT := &"glovebox_speakers"
 const MOST := 8
@@ -15,6 +16,8 @@ var _live: Array = []        # things whose cones move
 var _t := 0.0
 var _host_t := 0.0
 var _phase := 0.0
+var _was := 0.0              # how loud it was
+var _thump := 0.0
 
 func _ready() -> void:
 	for k: String in ["spk_box_full", "spk_box", "spk"]:
@@ -108,12 +111,14 @@ func _count() -> void:
 		c.set_meta(COUNT, now[c])
 	_cars = now
 
-# The cones move a little with the music.
+# The cones move with the music, and the rubber around them stretches along.
 func _shiver(dt: float) -> void:
 	if _live.is_empty():
 		return
 	var i := AudioServer.get_bus_index(RADIO_BUS)
 	var peak := clampf(db_to_linear(maxf(AudioServer.get_bus_peak_volume_left_db(i, 0), AudioServer.get_bus_peak_volume_right_db(i, 0))), 0.0, 1.0) if i >= 0 else 0.0
+	_thump = clampf(maxf(_thump * exp(-dt * 16.0), (peak - _was) * 1.6), 0.0, 1.0)
+	_was = lerpf(_was, peak, 1.0 - exp(-dt * 9.0))
 	_phase = fmod(_phase + dt * 61.0 * TAU, TAU * 1000.0)
 	var cam := get_viewport().get_camera_3d()
 	for q: Array in _live:
@@ -123,7 +128,7 @@ func _shiver(dt: float) -> void:
 		var ch: Variant = r.get("_ch") if r else null
 		var on: bool = is_instance_valid(ch) and r.get("on") == true and (ch as AudioStreamPlayer3D).playing
 		for k in (q[0].get("cones") as Array).size():
-			(q[0].get("cones")[k] as Node3D).position.z = sin(_phase + k * 0.7) * 0.0022 * peak if on else 0.0
+			Look.Stretch.put(q[0].get("cones")[k] as MeshInstance3D, (sin(_phase + k * 0.7) * 0.35 * peak + _thump * 0.7) if on else 0.0)
 
 # ---------- the speakers in and out of their box. The host does it ----------
 

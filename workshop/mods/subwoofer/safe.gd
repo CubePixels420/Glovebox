@@ -24,7 +24,8 @@ func _physics_process(dt: float) -> void:
 			continue
 		var b: RigidBody3D = q[0]
 		if not b.freeze:
-			continue
+			if not _hold(b, q[1]):
+				continue
 		var car := _car(b)
 		if car and not car in b.get_collision_exceptions():
 			b.add_collision_exception_with(car)
@@ -33,6 +34,22 @@ func _physics_process(dt: float) -> void:
 				var g := get_node_or_null(^"/root/Glovebox")
 				if g:
 					g.call("say", "Kept %s from pushing %s away." % [b.name, (car as Node).name])
+
+# Stuck on, but it can still move: then it falls and hits the road under the car while it's put back in its place every step.
+# It rattles back and forth, drags the car to a stop and can turn it over. So it's held again.
+func _hold(b: RigidBody3D, a: Node) -> bool:
+	if a.get("attached") != true or str(a.get("target_path")) == "" or not b.has_meta(&"attached_to") or b.has_meta(&"carried_by") or b.has_meta(&"held_by_other"):
+		return false
+	b.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+	b.freeze = true
+	b.linear_velocity = Vector3.ZERO
+	b.angular_velocity = Vector3.ZERO
+	b.collision_mask = 0
+	b.set_meta(&"carry_frozen", true)
+	var g := get_node_or_null(^"/root/Glovebox")
+	if g:
+		g.call("once", "held%d" % b.get_instance_id(), "Held %s again: it was stuck on, but loose." % b.name)
+	return true
 
 # The car it's in, also when it's stuck to something that's in a car: an amplifier on a box in the trunk.
 func _car(b: Node) -> Vehicle:

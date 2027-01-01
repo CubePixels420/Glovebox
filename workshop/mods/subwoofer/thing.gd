@@ -11,7 +11,9 @@ var kind := "box"            # box, sub or amp
 var loaded := false          # a box with its speaker in it
 var gain := 0.5              # of the amplifier
 var share: Node
-var cone: Node3D
+var cone: MeshInstance3D
+var at := 0.0                # where its cone is in its swing, 1 is as far out as it can go
+var going := 0.0
 var speaker: Node3D
 var led: Array[MeshInstance3D] = []
 var knob: Node3D
@@ -127,6 +129,22 @@ func net_spawned(_d: Dictionary) -> void:
 
 func get_interact_text() -> String:
 	return { "box": "Pick up: subwoofer box" if loaded else "Pick up: empty subwoofer box", "sub": "Pick up: subwoofer", "amp": "Pick up: amplifier" }[kind]
+
+# How far the cone may go depends on the gain. "beat" is a new bass note, and "hum" is what the music does all the time.
+# The note throws the cone out, it swings back in past the middle and settles.
+func work(beat: float, hum: float, gain_now: float, dt: float) -> void:
+	going += beat * 42.0
+	for i in 4:
+		going += (-at * 1100.0 - going * 20.0) * dt * 0.25
+		at += going * dt * 0.25
+	var most := lerpf(0.10, 1.0, smoothstep(0.0, 1.0, gain_now))
+	var x := at + hum * 0.30
+	Look.Stretch.put(cone, (x / (1.0 + absf(x) * 0.25)) * 1.2 * most)
+
+func rest() -> void:
+	at = 0.0
+	going = 0.0
+	Look.Stretch.put(cone, 0.0)
 
 func set_loaded(on: bool) -> void:
 	if loaded != on:

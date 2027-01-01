@@ -33,6 +33,8 @@
 - New: **Light film**. Put it on one headlight or tail light at a time. Clear makes a red tail light white, and there's smoked, yellow, red and blue too
 - New: **Rear window sticker**. GLOVE BOX in metal band lettering across the whole rear window, or your own words, one on top and one below, in any color
 - Subwoofer: stand in front of one, outside the car, and every beat comes at you as a wave. It shoves you back, runs through the picture in rings and darkens the edges. Further back it reaches you a moment later. **Bass shakes the screen** in the settings switches it off
+- Fixed: subwoofers and speaker boxes stuck in a car rattled back and forth, braked the car and could flip it, mostly after undoing a delete
+- Subwoofer cones move a lot more, right on the beat, and further the higher the gain. The rubber around them stretches and folds with the cone, on the car speakers too
 
 ## 1.10.1, January 1, 2027
 

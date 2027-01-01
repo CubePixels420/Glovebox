@@ -376,7 +376,7 @@ func _drop(l: Dictionary) -> void:
 	_thin(l, null)
 	_still(l)
 	if is_instance_valid(l.box) and is_instance_valid(l.box.cone):
-		l.box.cone.position = Vector3.ZERO
+		l.box.rest()
 
 # Two wires from the amplifier to the box, drawn again when one of them has moved.
 func _cables(l: Dictionary) -> void:
@@ -417,7 +417,7 @@ func _play(l: Dictionary, peak: float) -> void:
 		if p.playing:
 			p.stop()
 			_shake(l, 0.0)
-			l.box.cone.position = Vector3.ZERO
+			l.box.rest()
 			_thin(l, null)
 			_shake(l, 0.0)
 		return
@@ -441,7 +441,7 @@ func _play(l: Dictionary, peak: float) -> void:
 			p.play(at)
 	# The cone works, and a red light says that it's too much.
 	var hit := peak * clampf(gain * 1.3, 0.0, 1.0)
-	l.box.cone.position = Vector3(0, 0, sin(_phase) * 0.011 * hit)
+	l.box.work(_view.hit if _view else 0.0, sin(_phase) * hit, gain, get_process_delta_time())
 	l.amp.light(true, 1.0 if gain > 0.85 and peak > 0.6 else 0.0)
 	# From about half the gain, and more with every box.
 	var many := _in(l.car)

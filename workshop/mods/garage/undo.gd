@@ -227,6 +227,7 @@ func _car_back(k: Dictionary, done: Dictionary, fresh := false) -> void:
 			b = _again(r, at, done, k.path, now)
 			if b == null:
 				continue
+		_stick(b, r, done)
 		held.append([b, r.rel, b.collision_layer, b.collision_mask, b.freeze_mode])
 		var ent := _entity(b)
 		if _online() and ent and int(ent.get("owner_peer")) != 1:
@@ -254,6 +255,8 @@ func _settle(car: RigidBody3D, held: Array, k: Dictionary, done: Dictionary) -> 
 		if not is_instance_valid(h[0]):
 			continue
 		var b := h[0] as RigidBody3D
+		if b.has_meta(&"attached_to"):
+			continue             # stuck on: it's held where it is, and would only fight with the car if it were let go
 		b.collision_layer = h[2]
 		b.collision_mask = h[3]
 		b.freeze_mode = h[4]
@@ -265,6 +268,16 @@ func _settle(car: RigidBody3D, held: Array, k: Dictionary, done: Dictionary) -> 
 	if torch and is_instance_valid(car):
 		for a: String in k.welds:
 			torch.call("_put", str(done.get(a, a)), _moved(str(k.welds[a][0]), done), k.welds[a][1])
+
+# What was stuck to something that's called differently now, like a box on top of another one, looks for it by its new name.
+func _stick(b: RigidBody3D, r: Dictionary, done: Dictionary) -> void:
+	var a := b.get_node_or_null(^"Attachable")
+	var d: Variant = (r.get("parts", {}) as Dictionary).get("Attachable")
+	if a == null or not d is Dictionary or not done.has(str((d as Dictionary).get("target", ""))):
+		return
+	var x := (d as Dictionary).duplicate(true)
+	x.target = done[str(x.target)]
+	a.call("load_data", x)
 
 # Items are known by their names. A copy gets one of its own, in the same form.
 func _new_id(was: String) -> String:

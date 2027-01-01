@@ -2,6 +2,9 @@ extends RefCounted
 # The box, the speaker and the amplifier out of their files, and the cable between them.
 
 const DIR := "res://glovebox/mods/subwoofer/"
+const Stretch := preload("stretch.gd")
+const OUT := 0.034           # metres the cone comes out at most, and goes in
+const BACK := 0.026
 const HOLE := Vector3(-0.115, 0.215, 0.21)        # where the speaker sits in the box
 const BOX_PLUGS := [Vector3(0.416, 0.20, -0.025), Vector3(0.416, 0.20, -0.075)]
 const AMP_PLUGS := [Vector3(0.278, 0.026, 0.020), Vector3(0.278, 0.026, -0.020)]
@@ -20,7 +23,7 @@ static func add(to: Node3D, n: String, at := Transform3D()) -> MeshInstance3D:
 				continue
 			var made := doc.generate_scene(st)
 			for m: MeshInstance3D in made.find_children("*", "MeshInstance3D", true, false):
-				_parts[str(m.name)] = m.mesh
+				_parts[str(m.name)] = Stretch.of(m.mesh, [Vector2(0.112, 0.012), Vector2(0.131, 0.033), Vector2(0.151, 0.014)] as Array[Vector2], OUT, BACK) if m.name == &"Cone" else m.mesh
 			made.free()
 	var m := MeshInstance3D.new()
 	m.name = n

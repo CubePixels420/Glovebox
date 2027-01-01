@@ -39,6 +39,7 @@ var beat := 0.0              # how hard the bass note is that plays right now, 0
 var deep := 1.0              # how low it is: 1 for a deep note, 0 for one at the top of what a subwoofer plays
 var _ear: AudioEffectSpectrumAnalyzerInstance
 var _pitch: AudioEffectSpectrumAnalyzerInstance       # slower, but it can tell a low note from a high one
+var hit := 0.0               # a new one just now: how hard it hits
 var _quick := 0.0
 var _slow := 0.0
 var _most := 0.0
@@ -138,10 +139,10 @@ func _in_the_way(cam: Camera3D) -> float:
 			_off = d
 	return minf(out, 1.6)
 
-func _pass(dt: float, hit: float, cam: Camera3D) -> void:
+func _pass(dt: float, hard: float, cam: Camera3D) -> void:
 	_path = lerpf(_path, _in_the_way(cam), 1.0 - exp(-dt * 8.0))
-	if hit > 0.0 and _path > 0.02:
-		_coming.append([_off / WAVE, hit])
+	if hard > 0.0 and _path > 0.02:
+		_coming.append([_off / WAVE, hard])
 	for c: Array in _coming:
 		c[0] -= dt
 	_age += dt
@@ -176,7 +177,7 @@ func _draw_rings() -> void:
 
 func _process(dt: float) -> void:
 	dt = minf(dt, 0.05)
-	var hit := _hear(dt)
+	hit = _hear(dt)
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or not wanted:
 		_path = 0.0
