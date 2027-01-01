@@ -13,6 +13,8 @@
 - Our dust storm is gone. The game's new sandstorm takes its place, and **Sandstorms** in the settings (page World) switches it off. Climb over 100 meters and you see it roll along below you
 - Subwoofer: open the trunk and the music comes out louder, for you in the car too. High bass notes hardly shake the car any more, deep ones as much as before
 - No more flame out of the helicopters' engines. Hot gas comes out instead, and the air behind the pipe swims
+- Jet engine in a car: the flame looks like real fire now and comes out of the exhaust pipes
+- Subwoofer and speakers: right behind them the music carries more than twice as far, most of all with the trunk open
 
 ## 1.10.1, January 1, 2027
 

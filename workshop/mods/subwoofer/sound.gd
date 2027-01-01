@@ -127,7 +127,7 @@ func _mix(dt: float) -> void:
 			var ch: Variant = r.get("_ch")
 			if r.get("on") == true and is_instance_valid(ch) and r.get("volume") is int and int(r.get("volume")) > 0:
 				var d := (ch as Node3D).global_position.distance_to(cam.global_position)
-				if d < near:
+				if d < near + 240.0 * float(r.get_meta(&"glovebox_beam", 0.0)):
 					near = d
 					best = r
 	var loud := smoothstep(0.45, 1.0, float(best.get("volume")) / 10.0) if best else 0.0
@@ -186,6 +186,22 @@ static func power(gain: float, many: int) -> float:
 static func speakers(car: Node) -> float:
 	return 1.0 - pow(0.62, float(car.get_meta(&"glovebox_speakers", 0))) if car else 0.0
 
+# 1 right in front of a box or speaker, where it all goes, and 0 well beside it. From a shut trunk only some of that gets out.
+func beam(car: Node, cam: Camera3D) -> float:
+	if cam == null or car == null or sits_in(car):
+		return 0.0
+	var best := 0.0
+	for g: StringName in [GROUP, &"glovebox_speaker"]:
+		for t: Node in get_tree().get_nodes_in_group(g):
+			if g == GROUP and str(t.get("kind")) != "box" or not t is Node3D or not t.is_inside_tree():
+				continue
+			var at := (t as Node3D).global_position
+			if at.distance_squared_to((car as Node3D).global_position) > 64.0 or not is_same(car_of(t as Node3D), car):
+				continue
+			var to := (cam.global_position - at).normalized()
+			best = maxf(best, smoothstep(0.72, 0.95, to.dot((t as Node3D).global_basis.z.normalized())))
+	return best * lerpf(0.3, 1.0, openness(car))
+
 # How many times further than from a car: from something in the sky the music carries.
 static func reach(car: Node) -> float:
 	return float(car.call("music_reach")) if car != null and car.has_method("music_reach") else 1.0
@@ -241,6 +257,10 @@ func _carry(dt: float) -> void:
 		r.set_meta(&"glovebox_open", open)
 		var spk := speakers(car)
 		var far := 6.0 if inside_of(car, cam) else lerpf(3.5, 11.0, open) * (1.0 + 1.3 * spk)
+		var front := lerpf(float(r.get_meta(&"glovebox_beam", 0.0)), beam(car, cam), 1.0 - exp(-dt * 4.0))
+		r.set_meta(&"glovebox_beam", front)
+		if not inside_of(car, cam):
+			far *= 1.0 + 1.6 * front
 		var loud := reach(car)
 		if loud > 1.0 and not inside_of(car, cam):
 			far *= loud
@@ -250,7 +270,7 @@ func _carry(dt: float) -> void:
 				if sits_in(car):
 					far = size_for(p, cam, 6.0, 1.4)
 				p.unit_size = lerpf(p.unit_size, far, 1.0 - exp(-dt * 6.0))
-				p.max_distance = lerpf(55.0, 160.0, open) + 150.0 * spk
+				p.max_distance = (lerpf(55.0, 160.0, open) + 150.0 * spk) * (1.0 + 1.3 * front)
 				if loud > 1.0 and not sits_in(car):
 					p.max_distance *= loud
 				p.max_db = 6.0
@@ -402,11 +422,12 @@ func _play(l: Dictionary, peak: float) -> void:
 			_shake(l, 0.0)
 		return
 	_thin(l, ch)
-	# As loud everywhere in and around the car, and quieter from there on.
+	# As loud everywhere in and around the car, and quieter from there on. Right behind an open trunk it carries a lot further.
+	var front := float(r.get_meta(&"glovebox_beam", 0.0))
 	p.volume_db = clampf(ch.volume_db + lerpf(-13.0, LOUDER, gain), -60.0, 6.0)
 	p.max_db = clampf(p.volume_db, -24.0, 6.0)
-	p.unit_size = size_for(p, get_viewport().get_camera_3d(), 9.0, 2.2) if sits_in(l.car) else 9.0 * lerpf(1.0, reach(l.car), 0.8)
-	p.max_distance = 170.0 * reach(l.car)
+	p.unit_size = size_for(p, get_viewport().get_camera_3d(), 9.0, 2.2) if sits_in(l.car) else 9.0 * lerpf(1.0, reach(l.car), 0.8) * (1.0 + 1.6 * front)
+	p.max_distance = 170.0 * reach(l.car) * (1.0 + 1.3 * front)
 	var at := ch.get_playback_position() + AudioServer.get_time_since_last_mix()
 	l.sync -= get_process_delta_time()
 	if not is_same(p.stream, ch.stream) or not p.playing:

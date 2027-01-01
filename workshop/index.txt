@@ -181,7 +181,7 @@ file	farmers	mod.gd	c3e4bced442aff6827d293a4a3464c40a73fb400a677a880670d6fbe078f
 file	farmers	mod.txt	c5e6b104054cbabdc7b00273a4e4df7de463e06fbf0dd3461fa3c4308087b29d	393
 file	farmers	slump.gd	b0c17f1e30a047df0584551e16c2e730427b7ef3c8aa6046d34bfd4627249b07	7235
 file	farmers	wheel.gd	0d48c155eccb06ba5999415522f651b9499fc716f2fb4a6adec89e7915f987eb	2787
-mod	fast-parts	3.9	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, the jet engine from the helicopter, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	3.10	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, the jet engine from the helicopter, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
 file	fast-parts	boost.gd	c6f8269b281eb80558454e671409de1328049fe32183a39a52d8d3bedd5f724a	34237
 file	fast-parts	fitting.gd	06de8f09a5a0aa8dafdf39e097a5cb086c30053c886f6eed9a5860615da2fa3f	11997
@@ -192,10 +192,10 @@ file	fast-parts	flutter_mid1.ogg	52f2ede37cf74390d3d1d9ec28ca6826714fb887fc5ed10
 file	fast-parts	flutter_mid2.ogg	69359675c7630514f4405310a1e21cd47cbae6fff2657c72872197f06d9b6117	15741
 file	fast-parts	flutter_short1.ogg	7df5313a87c75e308c707fca6b1efc228496e2ca19418eb703c44964e32b4904	10819
 file	fast-parts	flutter_short2.ogg	098a28ef9c77371f57a26a67bcf5429890aebda71e596abc67ee9dad807dc2db	11535
-file	fast-parts	jet.gd	8bbd4b73c88ee2c7b72a14ca368aca5aabbe7494748c05b8728341bcf088604f	14921
+file	fast-parts	jet.gd	03e99701b5a99a1abc46641687319ad713acddda6a6d7c36892e54019b8beb9f	20650
 file	fast-parts	jet.glb	bcb34754c5726450e36335ad29b81b3094616986a8ee648b2e361a565e4699c5	1468376
 file	fast-parts	mod.gd	253e16c829165a4e7962cb184ab9f90a4de5a58ff70aee88aaae48a51257fb16	9844
-file	fast-parts	mod.txt	3e28f31f08a123b2bc322a4359991122241faf73f6577b6596b685540c6a84dd	643
+file	fast-parts	mod.txt	df7b653bbb1f2ff697b0a258fa69eb6c4d0937d3a59134684964388a985a99b3	644
 file	fast-parts	parts.gd	aced1bdf94d6e3bf768cd3fe59b5520aae82d3ce50be93eb57c9a3f0dd1c856d	24130
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
@@ -601,7 +601,7 @@ file	spoilers	mod.gd	dd8634f595de3605d56139779be636c2a1d485df192ae5d688b9e53a32f
 file	spoilers	mod.txt	bf887a8191413004f250892a9658912b79c7e1311bc9ebd7d569a2d7c9a39aa0	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.12	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.13	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
@@ -610,12 +610,12 @@ file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e67
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
 file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
-file	subwoofer	mod.txt	e9201b48dbc9b07ef1eef62128da74bc51ffddbce052d6059a4b768476a6f18a	364
+file	subwoofer	mod.txt	5dbfb137a150d5dd682e7e1d5612916b0aea639d326824e6813c9ddc40db4d75	364
 file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
 file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
 file	subwoofer	shake.gd	0acff0124c11edafb6e72d2d9ed2eb7eefe915b46542414994e4c585e0abe183	4142
-file	subwoofer	sound.gd	65bb6a1342026799dec02edeb4ac5081a17cbbbb86f77ed0c58e8446b6fceb37	20279
+file	subwoofer	sound.gd	b8f2af9421c9bdbc49756f3705da1f8b891fc44ae03c410218517ae943b3f6e0	21528
 file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d6588366	243240
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
@@ -769,6 +769,8 @@ change	Mods, January 1, 2027	New on **Glovebox > Players**: **Dev menu**. Tick i
 change	Mods, January 1, 2027	Our dust storm is gone. The game's new sandstorm takes its place, and **Sandstorms** in the settings (page World) switches it off. Climb over 100 meters and you see it roll along below you
 change	Mods, January 1, 2027	Subwoofer: open the trunk and the music comes out louder, for you in the car too. High bass notes hardly shake the car any more, deep ones as much as before
 change	Mods, January 1, 2027	No more flame out of the helicopters' engines. Hot gas comes out instead, and the air behind the pipe swims
+change	Mods, January 1, 2027	Jet engine in a car: the flame looks like real fire now and comes out of the exhaust pipes
+change	Mods, January 1, 2027	Subwoofer and speakers: right behind them the music carries more than twice as far, most of all with the trunk open
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub
