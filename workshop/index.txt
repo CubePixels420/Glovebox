@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.80
+core	1.8.81
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,11 @@ corefile	core	glovebox/hold.gd	210cef137a002884bd97d76e6d20072f3fa7065fc4a108b12
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	e8b9b15cf4dea3845598422099a94bc5e0e7c1e3642aec679bc1dbf99be639be	6249
-corefile	core	glovebox/loader.gd	3e26b82be9e931594861cfd3b1c0b61d018420dbfc8efcde0cc92b7932b0c4e7	10088
+corefile	core	glovebox/loader.gd	19f28847e6a47d0f326d71a0568f2c2e47516f3aea8a949acd2a058d0ac8ffc0	10118
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	4341789b3ca85f909814df8296d7f9f6130bb5e80899f7a1e172a4707674d6b2	36231
 corefile	core	glovebox/ru.txt	ba38a2de8fd8984c2533baf374fb55d722f7f48c854c2eadd4398cf9adada437	154195
+corefile	core	glovebox/self.gd	33f4436abf62ed7502de51fc74c0ee543f654736f119edacbcee25c73614a4b0	1964
 corefile	core	glovebox/share.gd	8858a8f52d1c200c3616abfbb0f601e07c983c77a35b0e208733e6813c411421	17586
 corefile	core	glovebox/sign.gd	5d75e57c22e582142e0fc495a24a361cfe4cd8ba69e768c8f577e3508eb177b3	8249
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
@@ -620,13 +621,13 @@ file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
 file	subwoofer	view.gd	7a3df115e11d6dbb02f12ac4836e56a929a8a5e52d48786cad873590c08c6635	5223
-mod	suv	1.4	SUV	CubePixels420	A big square SUV from the nineties with a V8, four driven wheels and seven seats.
+mod	suv	1.5	SUV	CubePixels420	A big square SUV from the nineties with a V8, four driven wheels and seven seats.
 part	suv
 file	suv	body.gd	f64d237f1ca58513324c172ed83005d2f3f358f57317d0a33de1c44c952f03f2	9131
-file	suv	car.gd	62e3db5702fe5dc532904997426f900e0dec795f331b30981bdd4f11316b7824	9570
+file	suv	car.gd	f742583b10a16b7a92227871d3bcfbcee9130be362dcfffa81a95faa268bfcd4	9690
 file	suv	gauges.gd	67fda7f2d9fc7f6d28752ab2c3015b023199ebbeaabe4986fb63ba8862968835	2588
 file	suv	mod.gd	8e75f4249e2b836c51a13dd9c011c6903dded7ba6a85ed7f9ddc180841237e5e	799
-file	suv	mod.txt	dd0831a6ad6cb3ef8f1a2c2aeb99d7200d59eff1e4f1ac671af2ede09a408958	139
+file	suv	mod.txt	e19cfd868042f3942df2e6037e655450199a30b84219ab767d8f6b5b42c02f0c	139
 file	suv	model.gd	1037c3c8f9002499b47f20ecdbe39b6530d190af45bd1e57d1e2e0dc8fafd602	3736
 file	suv	suv.glb	789531f723dd7335ac219edbbc9f6db41df09f53a0bed54cb4ee75d943fef885	1919012
 file	suv	suv.png	280be1fe441bc39a452f868c4e6a83552f8a183a002546a374980a6efb4eebae	49973
@@ -779,7 +780,9 @@ change	Mods, January 1, 2027	ECU: **Auto counter steer** with its own strength s
 change	Mods, January 1, 2027	ECU: a **Drift** tune for cars with rear-wheel drive, and a **Loose back** slider. The counter steer now lets go in time instead of throwing the car to the other side
 change	Mods, January 1, 2027	SUV rebuilt: the game's own head lights and tail lights that come off and fit other cars, real number plates and exhaust, and the game's paint, rust, leather, cloth and wood everywhere. New front seats and benches, door panels, seat belts and a fuel flap. No more gaps around the doors, windows and tailgate, and both head lights shine from the right spot.
 change	Mods, January 1, 2027	SUV seats: the headrests sit right on the seats without metal rods, and the backs aren't black any more.
-change	Mods, January 1, 2027	Army helicopter minigun sounds deeper and punchier, with a real low thump instead of a thin buzz, and no click where the sound loops. (suggested by maxyman629)
+change	Mods, January 1, 2027	Army helicopter minigun sounds deeper and punchier, with a real low thump instead of a thin buzz, and no click where the sound loops.
+change	Mods, January 1, 2027	Fixed: after the host left the game, the icons in the middle of the screen were gone and you couldn't punch, grab or open anything until a restart
+change	Mods, January 1, 2027	SUV: a lot more grip on sand and other loose ground. It turns in tighter and stops from 80 km/h in 36 meters instead of 56
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

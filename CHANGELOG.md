@@ -25,6 +25,8 @@
 - SUV rebuilt: the game's own head lights and tail lights that come off and fit other cars, real number plates and exhaust, and the game's paint, rust, leather, cloth and wood everywhere. New front seats and benches, door panels, seat belts and a fuel flap. No more gaps around the doors, windows and tailgate, and both head lights shine from the right spot.
 - SUV seats: the headrests sit right on the seats without metal rods, and the backs aren't black any more.
 - Army helicopter minigun sounds deeper and punchier, with a real low thump instead of a thin buzz, and no click where the sound loops.
+- Fixed: after the host left the game, the icons in the middle of the screen were gone and you couldn't punch, grab or open anything until a restart
+- SUV: a lot more grip on sand and other loose ground. It turns in tighter and stops from 80 km/h in 36 meters instead of 56
 
 ## 1.10.1, January 1, 2027
 

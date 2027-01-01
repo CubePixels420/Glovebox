@@ -145,6 +145,7 @@ func _tune(n: int, com: Node3D) -> void:
 	third_person_distance = 7.4
 	third_person_height = 1.5
 	max_steer = 0.62
+	min_ground_grip = 0.56      # big tires and four driven wheels: sand gives way less under it (the game's sand is 0.36)
 
 # The game guesses from the wheel's outline which way it turns, and with this one it guesses wrong.
 func _build_steering(old: Node3D, colliders: Array) -> void:
