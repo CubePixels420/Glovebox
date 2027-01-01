@@ -118,7 +118,9 @@ In the air, get out of your seat and you stand up in the cabin. You can walk aro
 - The **engine**, a car's V8, is under the cover on the left side of the nose. Hold the cover and pull it up. Any car engine fits, and so does the jet, which makes it a lot faster. A moped's engine won't get it off the ground.
 - The **radiator** is in the nose behind the two openings, the **battery** on the floor between the seats, and the red **fuel cap** behind the left door.
 - Too quick or too slow for you? There's a slider in the settings, **Old plane: how fast it answers**.
-- If the propeller breaks or it ends up on its roof, sit in it and hold **Space** to mend it. Stay out of the propeller.
+- If it ends up on its roof or full of holes, sit in it and hold **Space** to put it right.
+- A broken propeller comes off like any other part. Hold another one in front of the nose and press **F**. You find them around the world and in the spawn menu. Or straighten the broken one with the [window hammer](#window-hammer): two taps, on the plane or lying on the ground.
+- Stay out of the propeller while it turns.
 - You find old planes at the [airfields](#airfields), or in the spawn menu.
 
 ### RV
