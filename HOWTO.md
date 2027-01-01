@@ -91,6 +91,7 @@ They fly like the first one: **Space** up, **Ctrl** down, **W A S D** to tilt an
 
 **Rescue helicopter.** Sliding doors, and a winch over the right door. The pilot works it:
 - **Page Down** lets the cable down, **Page Up** pulls it up, **End** hooks on what hangs next to it: a barrel, a crate, a whole car. **End** again lets go.
+- From the cabin: look at the red or green button beside the right door and press **E**. Once to start, again to stop.
 - Somebody on the ground can look at the seat at the end of the cable and press **E**. Pull him up, and with the sliding door open he can climb in with **E**.
 
 **Attack helicopter.** Eight seats, and the two in front have the weapons.

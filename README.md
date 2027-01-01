@@ -77,4 +77,4 @@ Glovebox also sets up mods for Steam's `beta` branch: BepInEx, an in-game menu, 
 
 ## Credits
 
-This is a fan-made tool, not from the game's developers. The Long Drive is made by Genesz, and none of its files are included here. BepInEx is under the MIT license, and the Barlow and Liberation Sans fonts are under the SIL Open Font License. Their licenses are in `assets/NOTICES.txt`. TLD RevaMP is by its own authors under GPL-3.0 and is downloaded from its own GitHub page.
+This is a fan-made tool, not from the game's developers. The Long Drive is made by Genesz, and none of its files are included here. BepInEx is under the MIT license, and the Barlow and Liberation Sans fonts are under the SIL Open Font License. Their licenses are in `assets/NOTICES.txt`. The miniguns' sound is made from The Free Firearm Sound Library (CC0). TLD RevaMP is by its own authors under GPL-3.0 and is downloaded from its own GitHub page.
