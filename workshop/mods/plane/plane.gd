@@ -6,6 +6,7 @@ const AirHeat := preload("res://addons/tld_items/tld_engine_heat.gd")      # how
 const Body := preload("body.gd")
 const Model := preload("model.gd")
 const Flight := preload("flight.gd")
+const Propeller := preload("propeller.gd")
 const Hint := preload("hint.gd")
 const Wear := preload("wear.gd")
 const Cabin := preload("cabin.gd")
@@ -37,7 +38,10 @@ var starting := false
 var brakes := 0.0            # 0 to 1, while Ctrl is held on the ground
 var stalls := false          # too slow for its wings
 var hurt := 0.0              # 0 to 1
-var broken := false          # the propeller hit something
+var broken: bool:            # the propeller hit something, or there's none on it
+	get:
+		return prop == null or int(prop.call("state")) != 0
+var prop: VehicleMount       # where the propeller sits
 var landed := true
 var gyro := false            # the switch in the dash. On: A and D turn it, and it can't end upside down
 var brake := false           # it has none of its own, the helicopter's lights ask for it
@@ -90,6 +94,8 @@ func _build() -> void:
 
 func _ready() -> void:
 	super()
+	if not prop in mounts:       # the game finds it by itself
+		mounts.append(prop)
 	# The cabin and the nose, or people under the wings would be pushed away by thin air.
 	_body_box = AABB(Vector3(-0.66, 0.40, -2.50), Vector3(1.32, 1.65, 3.6))
 	# Where things that lie around ride along: the floor of the cabin with the seats on it, and the shelf behind them.
@@ -116,14 +122,7 @@ func _after() -> void:
 		w.steers = w.position.z > 2.0
 		w.driven = false
 		w.handbrake = w.position.z < 2.0
-	for n: String in Body.APART:
-		var p := Model.piece(n)
-		if p:
-			add_child(p)
-			for m: Node in p.find_children("*", "MeshInstance3D", true, false):
-				m.set_meta(&"tld_no_wear", true)
-				m.remove_meta(&"tld_cond")
-				(m as MeshInstance3D).visibility_range_end = 0.0
+	prop = Propeller.put_on(self, Vector3(0, 1.24, -2.62))
 	_cabin = Cabin.new()
 	_cabin.call("setup", self, get_node(^"Body"))
 	# What the helicopter has as well.
@@ -627,10 +626,30 @@ func set_remote(remote: bool) -> void:
 	super(remote)
 	fly.call("calm", 0.6)
 
-func break_rotor(why: String) -> void:
+func _part_extra(m: VehicleMount) -> Dictionary:
+	return { keep_boxes = true, boxes = Propeller.boxes_of() } if m == prop else super(m)
+
+# 0 as new, 1 bent, 2 a wreck, -1 gone.
+func set_prop(state: int) -> void:
+	if _remote or prop == null:
+		return
+	var i := mounts.find(prop)
+	var all := mount_states()
+	if i < 0 or state < 0 and not prop.mounted:
+		return
+	all[i][0] = state >= 0
+	if state >= 0:
+		all[i][2] = Propeller.source(state)
+	_mount_version += 1
+	var net := get_node_or_null(^"/root/Net")
+	if net and bool(net.call("is_online")) and bool(net.call("is_server")):
+		_set_mounts.rpc(all, _mount_version)
+	_apply_mounts(all)
+
+func break_rotor(why: String, hard := true) -> void:
 	if broken or _remote:
 		return
-	broken = true
+	set_prop(2 if hard else 1)
 	engine_on = false
 	ignition = false
 	starter = false
@@ -651,6 +670,8 @@ func explode(why: String) -> void:
 	if burnt or _remote:
 		return
 	break_rotor(why)
+	if int(prop.call("state")) >= 0:
+		set_prop(2)
 	hurt = 1.0
 	if not explodes():
 		return
@@ -694,11 +715,12 @@ func blown(at: Vector3, what: int) -> void:
 func music_reach() -> float:
 	return 2.0
 
-# A new propeller, and the holes patched.
-func mend_it() -> void:
+# The holes patched and back on its wheels, and for whoever isn't there to do it himself a new propeller too.
+func mend_it(all := true) -> void:
 	if _remote or burnt:
 		return
-	broken = false
+	if all:
+		set_prop(0)
 	if harm:
 		harm.call("mend")
 	hurt = 0.0
@@ -725,7 +747,7 @@ func _process(dt: float) -> void:
 
 func save_data() -> Dictionary:
 	var d := super()
-	d["plane"] = { rotor = rotor, gas = gas, hurt = hurt, broken = broken, landed = landed, burnt = burnt }
+	d["plane"] = { rotor = rotor, gas = gas, hurt = hurt, prop = prop.call("state"), landed = landed, burnt = burnt }
 	return d
 
 func load_data(data: Dictionary) -> void:
@@ -737,11 +759,11 @@ func load_data(data: Dictionary) -> void:
 		rotor = clampf(float(h.get("rotor", 0.0)), 0.0, 1.0)
 		gas = clampf(float(h.get("gas", 0.0)), 0.0, 1.0)
 		hurt = clampf(float(h.get("hurt", 0.0)), 0.0, 1.0)
-		broken = h.get("broken", false) == true
+		if not h.has("prop"):            # from before it could come off
+			set_prop(2 if h.get("broken", false) == true else 0)
 		landed = h.get("landed", true) == true
 		if h.get("burnt", false) == true:
 			burnt = true
-			broken = true
 			if burning:
 				burning.call("seen", true, false)
 	fly.call("calm", 1.5)
@@ -766,7 +788,6 @@ func apply_net_extra(x: Array) -> void:
 	if h[3] is Vector3 and (h[3] as Vector3).is_finite():
 		held = (h[3] as Vector3).clampf(-1.0, 1.0)
 	hurt = clampf(float(h[4]), 0.0, 1.0)
-	broken = h[5] == true
 	landed = h[6] == true
 	if h[7] is int and int(h[7]) > 0 and not burnt:
 		burnt = true

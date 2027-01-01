@@ -38,6 +38,11 @@ func find(from: Vector3, to: Vector3) -> Dictionary:
 		var hit: Dictionary = l.call("broken_on", from, to)
 		if not hit.is_empty() and (pane.is_empty() or from.distance_to(hit.at) < from.distance_to(pane.at) + 0.1):
 			return hit
+	# What other mods let it fix: a bent propeller.
+	for n in get_tree().get_nodes_in_group(&"glovebox_hammer"):
+		var hit: Dictionary = n.call("hammer_seek", from, to)
+		if not hit.is_empty() and (pane.is_empty() or from.distance_to(hit.at) < from.distance_to(pane.at) + 0.1):
+			return hit
 	return pane if not pane.is_empty() else _dent(from, to)
 
 # Bent metal, when there's no window to fix there.
@@ -78,6 +83,11 @@ func _pane(from: Vector3, to: Vector3) -> Dictionary:
 	return best
 
 func tap(hit: Dictionary) -> void:
+	if hit.has("fix"):
+		if is_instance_valid(hit.fix):
+			hit.fix.call("hammer_mend")
+		_sound(hit.at, true)
+		return
 	if hit.has("dents"):
 		if is_instance_valid(hit.dents):
 			hit.dents.call("mend", hit.i)

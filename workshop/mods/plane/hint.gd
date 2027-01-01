@@ -2,7 +2,7 @@ extends CanvasLayer
 # The keys, for the first seconds in the pilot's seat, how much throttle there is, and what's wrong when something is.
 
 const LONG := 12.0
-const MEND := 4.0            # seconds to put a new propeller on
+const MEND := 4.0            # seconds to patch it up
 
 var plane: Node3D
 var _t := 0.0
@@ -52,7 +52,7 @@ func _process(dt: float) -> void:
 	var say := ""
 	var landed: bool = plane.get("landed") == true
 	var shot: bool = plane.call("shot_dead")
-	var bad: bool = plane.get("broken") == true or shot or bool(plane.call("tipped"))
+	var bad: bool = shot or bool(plane.call("tipped"))
 	var lift := float(plane.get("collective"))
 	if plane.get("burnt") == true:
 		say = tr("It's burnt out. Nothing on it works any more.")
@@ -60,14 +60,16 @@ func _process(dt: float) -> void:
 	elif bad and landed and plane.linear_velocity.length() < 2.0:
 		# More throttle does nothing now, so it mends.
 		_mend = _mend + dt if lift > 0.1 else 0.0
-		say = c.call("hint", tr("The propeller is broken. Hold {vehicle_handbrake} to put a new one on.") if plane.get("broken") == true else tr("It's shot full of holes. Hold {vehicle_handbrake} to patch it up.") if shot else tr("It's lying on its roof. Hold {vehicle_handbrake} to put it back on its wheels."))
+		say = c.call("hint", tr("It's shot full of holes. Hold {vehicle_handbrake} to patch it up.") if shot else tr("It's lying on its roof. Hold {vehicle_handbrake} to put it back on its wheels."))
 		if _mend > 0.0:
 			say += "  %d%%" % mini(roundi(_mend / MEND * 100.0), 100)
 		if _mend >= MEND:
 			_mend = 0.0
-			plane.call("mend_it")
+			plane.call("mend_it", false)
 	elif plane.get("broken") == true:
-		say = tr("The propeller is broken! Glide down.")
+		var none: bool = (plane.get("prop") as Node).call("state") == -1
+		say = tr("The propeller is broken! Glide down.") if not landed else tr("There's no propeller on it. Hold one in front of the nose and press {pick_up}.") if none else tr("The propeller is broken. Take it off and put another one on, or straighten it with the window hammer.")
+		say = c.call("hint", say)
 	else:
 		_mend = 0.0
 		if not plane.call("has_engine"):

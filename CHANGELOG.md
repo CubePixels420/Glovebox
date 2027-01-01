@@ -42,6 +42,8 @@
 - Spoilers go on tall cars from further away, and on the SUV also without its tailgate
 - **F** just drops a subwoofer or speaker box in a helicopter or plane. **G** sticks it somewhere
 - Old plane and helicopters: what you hold in your seat stays inside instead of going through the walls
+- Old plane: a broken propeller looks broken, with curled and torn blades. Take it off, put on another one that you found or spawned, or straighten it with the window hammer
+- New: a propeller, in the spawn menu under Vehicle parts and around the world
 
 ## 1.10.1, January 1, 2027
 

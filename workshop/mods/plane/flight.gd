@@ -275,4 +275,4 @@ func _strike() -> void:
 	var hit := plane.get_world_3d().direct_space_state.intersect_shape(q, 1)
 	if not hit.is_empty():
 		var what := hit[0].collider as Node
-		plane.call("break_rotor", "it hit %s" % (str(what.name) if what else "something"))
+		plane.call("break_rotor", "it hit %s" % (str(what.name) if what else "something"), plane.linear_velocity.length() > 14.0 or float(plane.get("rotor")) > 0.55)

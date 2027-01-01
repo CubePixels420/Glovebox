@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.85
+core	1.8.86
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	210cef137a002884bd97d76e6d20072f3fa7065fc4a108b12
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	e8b9b15cf4dea3845598422099a94bc5e0e7c1e3642aec679bc1dbf99be639be	6249
-corefile	core	glovebox/loader.gd	88982b79e2c839694f37792c6dc5aa9360c9831d5d9e6b2f35e5d9199afe7ad2	10118
+corefile	core	glovebox/loader.gd	9586e0dc18499dd763831695895f7670734a426945377a7680da193623bd9ad6	10118
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	4341789b3ca85f909814df8296d7f9f6130bb5e80899f7a1e172a4707674d6b2	36231
-corefile	core	glovebox/ru.txt	4eb600e94a95de05287882d226d24ef279c0cf99ad16a444a3a8ead97fa17d99	157886
+corefile	core	glovebox/ru.txt	19f93f899527c3c3c71c6b50d126e3c7f5866aeb2fc683638efb5b27e8e7d178	158656
 corefile	core	glovebox/self.gd	33f4436abf62ed7502de51fc74c0ee543f654736f119edacbcee25c73614a4b0	1964
 corefile	core	glovebox/share.gd	8858a8f52d1c200c3616abfbb0f601e07c983c77a35b0e208733e6813c411421	17586
 corefile	core	glovebox/sign.gd	5d75e57c22e582142e0fc495a24a361cfe4cd8ba69e768c8f577e3508eb177b3	8249
@@ -490,26 +490,30 @@ part	people
 file	people	fall.gd	d949ed0ae3c8226e2970af293a00d0e4619fa72feb0c39b72dd4ee62c5296999	4458
 file	people	mod.gd	d92179f91805bca9e3f211642bb30d76c132400988b9aba37a885d16f03736b7	467
 file	people	mod.txt	316a6afd6b87b05b559aeb66d398d928eec7af4a2b9cb4be9ced15ec125d1610	215
-mod	plane	1.7	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
+mod	plane	1.8	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
 part	plane
 file	plane	body.gd	d398d3ed6ceb6a63ee767276dc552d45b5f352f39fdfdbb8284eec143eae6862	5296
 file	plane	cabin.gd	087dbdc083044b900d877d25037762057d2bc11631b8fbae2be1aa57310347a1	6428
-file	plane	flight.gd	7781cd14f47e0e7730a92215474f08a6603fce69491b5ff76f78ed0d8956c115	13246
+file	plane	flight.gd	a5950b44fd15375320a36f812053141f5a9ad09eb9b08c3d5129095db0e20e27	13321
 file	plane	gauges.png	14d5289446df7ac2833ed4e965a7f5b3cf461c41b29e146e6304228b509c687b	132220
 file	plane	gust.gd	06a1d601325ad4a0a9eb91f0f1712ec5b6da1ba31ca04448278323de549f7aec	3134
 file	plane	gust.ogg	0c83ae768b6dca64209a3eca3774c451c19bb1e02f2cc7e0cab3afe5647d6eee	83802
-file	plane	hint.gd	66bb59a55da96f9d2e9e92fa6179e7cd0eb43b4aa60ea9d06f39b8eb6129fe2d	3843
+file	plane	hint.gd	5800c4ca7de4b47e93299985101a3b94b20a79d4aeb173465bf66780180d02ea	4015
 file	plane	hull.gd	0efa34fefe165a1ac22cd47534a6ced413a9b5fba9ab38f4ecabfd7d5f468d7a	3432
 file	plane	idle.ogg	5c9194952aad1e3cca8cc6416657edb3cd90e5d51c8d4dabf87d961148c736bf	44091
 file	plane	lights.gd	ab27fa796f75b4ea5215a7b212a5b495d92aea219946c6b67be24e454f8f30ba	992
-file	plane	mod.gd	849dea28db6e91141fda4ec396995c9198c40d435c912a1b7dc3e72467eec75a	1317
-file	plane	mod.txt	5f8ebf7867593dd6fc4720481fde02eb07abe44372d77a31dbfd94a9f8531f98	259
+file	plane	mend.gd	0048022217079981aeaad6f6bdaf2a986cf75a20d828a3a3f8333e51ef29b2ba	1460
+file	plane	mod.gd	8929b42becd6757ee1a03cd289344c7224b743f7dc8ee6c58d96ba9b20cf30dd	2916
+file	plane	mod.txt	2c3323dad9332ce8b9361fb001a5715db1ef4dedbf8d691b38890efc193dd7e7	259
 file	plane	model.gd	2206049ca58e8bd3ecffd2a69e0ce837ac67376e84c54375778af6d23709babe	5972
-file	plane	plane.gd	1d03c8a32db9990427762abedc1c7cf73e9d1b3aaabd784fb3904741b0d12978	27794
+file	plane	plane.gd	d9febce143e75ab540585d8d45c9f13b227e44cc53c83c9aabb5dde590c534e2	28688
 file	plane	plane.glb	a8dc5cfb68f5e67751d0b56c5a0413afa6ad247d2609d50245817154deee538e	1324296
 file	plane	plane.png	4b272c44394cef9e76075a26175a2b40511df34f14651a6ae65455349511cf23	23596
-file	plane	prop.gd	6502eb3927a7cab366d55562f09c13072d8ac560051c58c3b14b3fc49a15e742	3590
+file	plane	prop.gd	7a7f8a7d0cc42ebeb1c9fb21c724b0542bf14bafc111eb62f0866135729e04de	3300
 file	plane	prop.ogg	4cc39c8c0de6bb0b22b887c97a6df59a09cbe6ac4bc2cdc3df80f507e64f7db3	37155
+file	plane	propeller.gd	48fe273de99f6d488b89c8b9321cf23c931244b2482e8300191da16799cc42d1	5780
+file	plane	propeller.png	827cddb43a13d487efa5cc176d9faa63b964b5056656e201d98bc773e9b32f0c	21938
+file	plane	props.glb	b86f81fabbf208fa6b483f7ed8e63f238d679580fc159f199b1b59e5fcb12329	570708
 file	plane	slice.gd	21b35cddd9c77aa46f641a697039378f34545a970851ed76c9bf82113d3bc8c0	1056
 file	plane	sound.gd	ae04f5c5541df1fa8ab19cad200220954c81a25370e203535b5dd284a5d5b34e	4831
 file	plane	starter.ogg	d1201d0afe423b6b99528506c41e9ac13ad4f046d47c6e7bb655802ead547577	16692
@@ -760,13 +764,13 @@ file	window-banner	mod.gd	4892cf3296ad5f31cb84ccf7b7f612d96d2248435a71a5c7737410
 file	window-banner	mod.txt	5c912ada8782604d0115c47d9f9a89976159294257987347d7732b5693351881	250
 file	window-banner	pane.gd	80c8f6810099269d24d94c9728ec256bea114fa2835f96eb8fe2349e8b46d950	12712
 file	window-banner	word.png	c8078ff33c2a4562b25b148975005f0b2a187daf6933c4caed22d7378ea609a7	29197
-mod	window-hammer	1.3	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings, and it fixes shot door locks.
+mod	window-hammer	1.4	Window hammer	CubePixels420	A little hammer that fixes windows. Tap a broken one and the glass comes back with cracks in it. Tap it again and it's like new. Works on cars and buildings, and it fixes shot door locks and bent propellers.
 part	window-hammer
-file	window-hammer	hammer.gd	81fe8af6c55ad7d3713d8b8f91a2736cfde174018bff216ec11dc6429b1aa5b8	4190
+file	window-hammer	hammer.gd	a00ffed930b259d74d87ae65d03efd55e7b42c26bd1292e819f132e1592adf83	4242
 file	window-hammer	hammer.glb	09ce16cb8eb47eb6c7a6e6c0d3aeb929680b8747f2ded0447ea6f0b70e5d0d55	72516
 file	window-hammer	hammer.png	8b3a8089e95689de569d0d3cfb7921fafbf9274a3762ec919bf4012d5ed06373	32251
-file	window-hammer	mod.gd	b1fb252c439c2e7dc728b35265bfc989839ef0924ac85f5344ebd0769c2627d3	6907
-file	window-hammer	mod.txt	d42f0e128b7b293627109c11e35195e81015465dada540c21b80a445e48f4156	255
+file	window-hammer	mod.gd	896f46cb8a073b1d9f0eab75fbefeaeceec8b29374550c702dbe2bbc1eaf484c	7312
+file	window-hammer	mod.txt	1b1825dfe232023adec7038ca2dcfb1279fa68d54eaf2b75838bf10c94a80b00	275
 mod	window-tint	1.0	Window tint	CubePixels420	Tint the windows of any car as dark as you want, in any color. From inside you see out better than others see in. Everybody sees it, and it's saved with the car.
 part	window-tint
 file	window-tint	item.gd	d9e0c96f14cf62834a662f8fbb145417ec9fc438ab0690785d511a399e72bad0	3007
@@ -820,6 +824,8 @@ change	Mods, January 1, 2027	SUV: the steering wheel sits higher and out of the 
 change	Mods, January 1, 2027	Spoilers go on tall cars from further away, and on the SUV also without its tailgate
 change	Mods, January 1, 2027	**F** just drops a subwoofer or speaker box in a helicopter or plane. **G** sticks it somewhere
 change	Mods, January 1, 2027	Old plane and helicopters: what you hold in your seat stays inside instead of going through the walls
+change	Mods, January 1, 2027	Old plane: a broken propeller looks broken, with curled and torn blades. Take it off, put on another one that you found or spawned, or straighten it with the window hammer
+change	Mods, January 1, 2027	New: a propeller, in the spawn menu under Vehicle parts and around the world
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

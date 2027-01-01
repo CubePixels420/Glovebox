@@ -936,7 +936,13 @@ Old plane	Старый самолёт
 Sit on the left. Hold Space for more throttle, Ctrl for less and to brake on the ground. W nose down, S nose up, A and D roll, the left and right arrows are the rudder. It wants about 100 km/h to take off.	Садитесь слева. Пробел прибавляет газ, Ctrl убавляет и тормозит на земле. W нос вниз, S нос вверх, A и D крен, стрелки влево и вправо это руль направления. Для взлёта нужно около 100 км/ч.
 Gyro on: {vehicle_steer_left} {vehicle_steer_right} turn it, and it can't roll over any more.	Гироскоп включён: {vehicle_steer_left} {vehicle_steer_right} поворачивают, перевернуться больше нельзя.
 Gyro off: {vehicle_steer_left} {vehicle_steer_right} roll it, and nothing stops you.	Гироскоп выключен: {vehicle_steer_left} {vehicle_steer_right} кренят, и вас ничто не ограничивает.
-The propeller is broken. Hold {vehicle_handbrake} to put a new one on.	Винт сломан. Удерживайте {vehicle_handbrake}, чтобы поставить новый.
+The propeller is broken. Take it off and put another one on, or straighten it with the window hammer.	Винт сломан. Снимите его и поставьте другой или выправьте молотком для стёкол.
+There's no propeller on it. Hold one in front of the nose and press {pick_up}.	Винта нет. Поднесите винт к носу самолёта и нажмите {pick_up}.
+Left click: straighten it	ЛКМ: выправить
+Propeller	Винт
+Bent propeller	Погнутый винт
+Broken propeller	Сломанный винт
+For the old plane. Take the broken one off, hold this one in front of the nose and press F. The window hammer straightens a bent one.	Для старого самолёта. Снимите сломанный винт, поднесите этот к носу и нажмите F. Погнутый винт выправляет молоток для стёкол.
 It's shot full of holes. Hold {vehicle_handbrake} to patch it up.	Он весь в дырах от пуль. Удерживайте {vehicle_handbrake}, чтобы залатать.
 It's lying on its roof. Hold {vehicle_handbrake} to put it back on its wheels.	Он лежит на крыше. Удерживайте {vehicle_handbrake}, чтобы поставить его на колёса.
 The propeller is broken! Glide down.	Винт сломан! Планируйте вниз.
