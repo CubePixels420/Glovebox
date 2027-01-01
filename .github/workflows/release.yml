@@ -42,6 +42,16 @@ jobs:
           if [ "$state" = true ]; then gh release delete "v$v" --yes; fi
           awk -v h="## $v," 'index($0, "## ") == 1 { on = index($0, h) == 1; next } on' CHANGELOG.md | sed -e '/./,$!d' > out/notes.md
           [ -s out/notes.md ] || { echo "::error::CHANGELOG.md has no part for $v"; exit 1; }
+          cat >> out/notes.md <<'END'
+
+          **Verified build**
+
+          GitHub built this `Glovebox.exe` straight from the public code, and it has an artifact attestation that proves it. To check your download with [GitHub CLI](https://cli.github.com):
+
+          ```
+          gh attestation verify Glovebox.exe -R CubePixels420/Glovebox
+          ```
+          END
           echo "version=$v" >> "$GITHUB_OUTPUT"
 
       - name: Prove it was built here
