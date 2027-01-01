@@ -128,6 +128,9 @@ What you can put on them, from the spawn menu:
 
 Hold a part, look at the trailer and press **F**. Press **F** on it to take it off again. The box has a roller door and the tool box a lid, both open with **E**. The settings icon in the spawn menu chooses what a new trailer comes with.
 
+- **Spare wheel:** it's a real wheel. Press **F** on it to take it off. To hang one up, hold any wheel, look at the holder and press **F**. The camper has one on the back.
+- **Can rack:** it starts empty. Put up to three fuel cans in it, they stay in while you drive.
+
 Wide cars don't fit between the boards. Take them off first.
 
 ### Camper trailer
