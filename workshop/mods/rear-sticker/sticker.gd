@@ -2,7 +2,7 @@ extends Node
 # The sticker on one car's rear window. Shared with the other players and saved with the car.
 
 const Words := preload("words.gd")
-const NOT := ["mirror", "tukor", "lamp", "light", "clock", "gauge", "lampa", "index", "kmh", "bodyin"]
+const NOT := ["mirror", "tukor", "lamp", "light", "clock", "gauge", "lampa", "index", "kmh", "bodyin", "separator"]
 const OUT := 0.0032          # in front of the glass, and of window film
 const HEAD := "shader_type spatial;
 render_mode %s;
@@ -238,7 +238,7 @@ func _build(g: Node) -> void:
 	# As big as fits: the glass is narrower at the top, and its rubber covers the edge.
 	var mid := lerpf(lo, hi, 0.5)
 	var long := float(pic.get_width()) / pic.get_height()
-	var h := (hi - lo) * 0.88
+	var h := (hi - lo) * (0.95 if words == Words.OWN else 0.88)
 	var x := 0.0
 	for k in 40:
 		var a := _wide(sets, up, mid + h * 0.42)
@@ -248,11 +248,10 @@ func _build(g: Node) -> void:
 		if h * long <= (c.y - c.x) * 0.9:
 			break
 		h *= 0.95
-	# Two short words in a wide window: wider letters fill it better. The picture stays as it is.
+	# Two short words in a wide window: wider letters fill it better.
 	var l := _wide(sets, up, mid + h * 0.42)
 	var r := _wide(sets, up, mid - h * 0.42)
-	if words != Words.OWN:
-		long *= clampf((minf(l.y, r.y) - maxf(l.x, r.x)) * 0.86 / (h * long), 1.0, 1.4)
+	long *= clampf((minf(l.y, r.y) - maxf(l.x, r.x)) * 0.88 / (h * long), 1.0, 1.4)
 	h *= size
 	if _shader == null:
 		_shader = paint_shader()
