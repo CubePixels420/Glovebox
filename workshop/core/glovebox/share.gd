@@ -9,7 +9,6 @@ const KINDS := ["gd", "txt", "cfg", "md", "glb", "png", "jpg", "ogg", "wav", "js
 const MOST := 60 * 1024 * 1024
 const PACK := "CubePixels420-Glovebox"
 const TLD := "tld:"
-const LEFT_OUT := ["hose-mod"]     # not in the packed one, because the TLD Workshop doesn't take it
 const PATIENCE := 15.0       # seconds in the world before somebody counts as not having Glovebox
 const TAG := "[G] "          # in front of the name of everybody who has it, for everyone to see
 
@@ -135,7 +134,7 @@ func _tell(p: int) -> void:
 	var who := bare(str(net.call("player_name_of", p)))
 	if _policy == 2:
 		_toast("%s doesn't have Glovebox and was sent to get it." % who)
-		net.call("kick", p, "This game needs Glovebox (free): github.com/%s" % REPO)
+		net.call("kick", p, "This game runs on Glovebox. Try the better modloader at github.com/%s ;)" % REPO)
 		return
 	if _policy == 3:
 		_toast("%s doesn't have Glovebox and is held at the start." % who)
@@ -143,11 +142,11 @@ func _tell(p: int) -> void:
 	_toast("%s doesn't have Glovebox, so they can't see your mods." % who)
 	var chat := get_node_or_null(^"/root/Chat")
 	if _policy == 0 and chat and chat.has_method("_line"):
-		chat.rpc_id(p, &"_line", "This game has mods. To see them, get Glovebox (free): github.com/%s" % REPO)
+		chat.rpc_id(p, &"_line", "This game runs on Glovebox, and you can't see its mods. Try the better modloader at github.com/%s ;)" % REPO)
 		# Chat lines are gone after a few seconds, so once more a minute later.
 		await get_tree().create_timer(60.0, true).timeout
 		if without.has(p) and _hosting() and (_net().get("players") as Dictionary).has(p):
-			chat.rpc_id(p, &"_line", "Glovebox, to see the mods: github.com/%s" % REPO)
+			chat.rpc_id(p, &"_line", "Try the better modloader at github.com/%s ;)" % REPO)
 
 static func bare(n: String) -> String:
 	while n.begins_with(TAG.strip_edges()):
@@ -201,8 +200,6 @@ func _list(theirs: Dictionary) -> void:
 		if not id is String or need.size() >= 40 or not _fine(id) or not theirs[id] is Array or (theirs[id] as Array).size() < 2:
 			continue
 		var extra: bool = (theirs[id] as Array).size() < 3 or theirs[id][2] == true
-		if glovebox.packed and not have.has(id) and id in LEFT_OUT:
-			continue
 		if not have.has(id) and extra:
 			need.append(id)
 		elif not have.has(id) or _less(have[id][1], str(theirs[id][1])):
@@ -213,14 +210,9 @@ func _list(theirs: Dictionary) -> void:
 	_look_at_others(theirs, need.is_empty())
 	if not older.is_empty() and not _said.has("old"):
 		_said["old"] = true
-		_toast(("Your %s is older than the host's. Close the game and update Glovebox in the Workshop." if glovebox.packed else "Your %s is older than the host's. Close the game and open Glovebox to update.") % " and ".join(older))
+		_toast("Your %s is older than the host's. Close the game and open Glovebox to update." % " and ".join(older))
 	need = need.filter(func(id: String) -> bool: return not _refused.has(id))
 	if need.is_empty() or _busy or _ask:
-		return
-	if glovebox.packed:           # all in one file, so single mods can't be added
-		for id in need:
-			_refused[id] = true
-		_toast("The host has mods that your Glovebox doesn't have: %s." % ", ".join(need.map(func(id: String) -> String: return str(theirs[id][0]).left(40))))
 		return
 	if _always:
 		_bring(need)

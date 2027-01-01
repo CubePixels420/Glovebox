@@ -65,7 +65,6 @@ It isn't in this repo and must not be added to it. `tools/peek/Peek.cs` copies t
 4. Run `python3 tools/publish.py`. It checks the mods and rewrites `workshop/index.txt` and the zip in `download/`.
 5. Try it in the game: copy `workshop/mods/my-mod` to `The Long Drive/glovebox/mods/`, start the game, and read `glovebox/log.txt`.
 6. Commit all of it together.
-7. After pushing, run `python3 tools/pack.py --put`. It updates the version for TLD Workshop, on the branch `tldworkshop`.
-8. Commit under the owner's name, not your own: `git config user.name "CubePixels420"` and `git config user.email "CubePixels420@users.noreply.github.com"`, with no `Co-authored-by` lines.
+7. Commit under the owner's name, not your own: `git config user.name "CubePixels420"` and `git config user.email "CubePixels420@users.noreply.github.com"`, with no `Co-authored-by` lines.
 
 The history was rewritten on December 31, 2026. If your copy of the repo is older than that, don't merge or push it: move your uncommitted changes aside, make a fresh clone and put them back in there.

@@ -56,7 +56,7 @@ namespace Glovebox {
       return l.OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase).ToList();
     }
     public void Check(OutMod m) {
-      if (m.Id == "CubePixels420-Glovebox") throw new UserError("That's Glovebox itself, made for TLD Workshop. You already have it here.");
+      if (m.Id == "CubePixels420-Glovebox") throw new UserError("That's an old copy of Glovebox itself, made for TLD Workshop. You already have the real one here.");
       if (m.Hooks && !File.Exists(P("modloader", "mod-hooks.zip"))) throw new UserError("\"" + m.Name + "\" changes the game's own scripts. Only the TLD Workshop app can prepare that, so install it there. It runs next to Glovebox.");
     }
     // Puts it in, in place of an older copy. Returns the mods it needs that aren't here yet.
@@ -67,7 +67,9 @@ namespace Glovebox {
     }
     static bool Same(string a, string b) { return string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase); }
     string Aside(OutMod m) { string to = P("glovebox", "mods-removed", Path.GetFileName(m.File_)); Directory.CreateDirectory(Path.GetDirectoryName(to)); if (File.Exists(to)) File.Delete(to); File.Move(m.File_, to); return to; }
-    public void Toggle(OutMod m, bool on) { Parked(); if (m.On == on) return; if (on) SetUp(); string to = Path.Combine(on ? OnDir : OffDir, Path.GetFileName(m.File_)); Directory.CreateDirectory(Path.GetDirectoryName(to)); if (File.Exists(to)) File.Delete(to); File.Move(m.File_, to); m.File_ = to; m.On = on; }
+    public void Toggle(OutMod m, bool on) { Parked(); if (m.On == on) return; if (on) { Check(m); SetUp(); } string to = Path.Combine(on ? OnDir : OffDir, Path.GetFileName(m.File_)); Directory.CreateDirectory(Path.GetDirectoryName(to)); if (File.Exists(to)) File.Delete(to); File.Move(m.File_, to); m.File_ = to; m.On = on; }
+    // Glovebox used to come as a .zip for the TLD mod loader too. An old one lies over the files of this one, so the game would run a mix of both.
+    public int ClearOurs() { if (Running()) return 0; int n = 0; foreach (var m in Mods()) if (m.On && m.Id == "CubePixels420-Glovebox") try { Aside(m); n++; } catch (IOException) { } catch (UnauthorizedAccessException) { } return n; }
     public string Remove(OutMod m) { Parked(); return Aside(m); }
     public void Undo(OutMod m, string from) { Parked(); if (!File.Exists(m.File_)) File.Move(from, m.File_); }
   }

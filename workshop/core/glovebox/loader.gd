@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "1.8.67"
+const VERSION := "1.8.68"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -9,10 +9,7 @@ const CARS := ["tld_car.gd", "car01_vehicle.gd", "car01e_vehicle.gd"]
 const NEEDS := ["res://addons/alapok_vehicle/vehicle.gd", "res://addons/alapok_vehicle/vehicle_mount.gd", "res://addons/alapok_vehicle/vehicle_opening.gd", "res://addons/alapok_character/usable.gd", "res://addons/tld_items/tld_car.gd"]
 const PAGE := "Glovebox"
 
-const OWN := "user://glovebox"       # where a packed one keeps its log, your music and your saved cars
-
 var home := ""
-var packed := false                 # it runs inside another mod loader, from one zip file, and can't write next to itself
 var items: Array[Dictionary] = []   # buttons on the Mods page: { label, what, about }
 var tools: Array[Dictionary] = []   # buttons on the Mods page that do something: { label, run, about }
 var panels: Array[Dictionary] = []  # extra tabs on the Mods page: { make, tab }
@@ -25,9 +22,11 @@ var _loading := ""                  # heading for the mod that's being loaded
 func _ready() -> void:
 	name = &"Glovebox"
 	home = (get_script() as Script).resource_path.get_base_dir()
-	packed = ProjectSettings.get_setting("glovebox/packed", false) == true
-	if packed:
-		DirAccess.make_dir_recursive_absolute(OWN)
+	# It belongs in its own folder, where the app puts it and keeps it up to date. As a mod of another mod loader it stays off.
+	if ProjectSettings.get_setting("glovebox/packed", false) == true:
+		say("Glovebox doesn't run as a mod in another mod loader. Get the Glovebox app instead: your other mods work next to it.")
+		_tell_them()
+		return
 	var f := FileAccess.open(place().path_join("log.txt"), FileAccess.WRITE)
 	if f:
 		f.close()
@@ -59,16 +58,19 @@ func _ready() -> void:
 
 # Where it may write.
 func place() -> String:
-	return OWN if packed else home
+	return home
+
+func _tell_them() -> void:
+	await get_tree().create_timer(6.0).timeout
+	var core := get_node_or_null(^"/root/Core")
+	if core and core.has_method("toast"):
+		core.call("toast", tr("Glovebox only runs from its own app. Get it at github.com/CubePixels420/Glovebox. Your other mods work next to it."))
 
 # ---------- mods: glovebox/mods/<name>/mod.gd ----------
 
 func _mods() -> void:
 	var names := {}
-	if packed:          # an older folder of ours may still be on the disk, and what's in there doesn't count
-		for n in FileAccess.get_file_as_string(home.path_join("packed.txt")).get_slice("mods=", 1).strip_edges().split(","):
-			names[n] = true
-	for d: String in [] if packed else [ProjectSettings.globalize_path(home), OS.get_executable_path().get_base_dir().path_join("glovebox"), home]:
+	for d: String in [ProjectSettings.globalize_path(home), OS.get_executable_path().get_base_dir().path_join("glovebox"), home]:
 		if not DirAccess.dir_exists_absolute(d.path_join("mods")) or d == home and not names.is_empty():
 			continue
 		for n in DirAccess.get_directories_at(d.path_join("mods")):

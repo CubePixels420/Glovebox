@@ -65,7 +65,7 @@ namespace Glovebox {
     // ---- actions ----
     void Setup() { bool fix = Loader == LoaderState.Broken; Work(fix ? "Repairing" : "Installing", G.InstallLoader, () => { S.ModsOn = true; S.Save(); Say(fix ? "Mod loader repaired." : "Mod loader installed. You're ready to drive."); }); }
     void Play() {
-      if (Out || Waiting && (DateTime.Now - launchAt).TotalSeconds < 3) return; IntPtr top = TopLevelControl == null ? Handle : TopLevelControl.Handle; Work("Starting", () => { if (!G.Running()) G.Tidy(); Fresh(); G.Prepare(S); TakeWheel(top); }, () => { if (Wheel.On) Say(Wheel.Name + " is ready. Leave Glovebox open while you play."); try { if (LaunchHook != null) LaunchHook("steam"); else Steam.Launch(); } catch (Exception) { Ask("Steam didn't open", "Start Steam yourself, then press Play again."); return; }
+      if (Out || Waiting && (DateTime.Now - launchAt).TotalSeconds < 3) return; IntPtr top = TopLevelControl == null ? Handle : TopLevelControl.Handle; Work("Starting", () => { if (!G.Running()) G.Tidy(); if (Out2 != null) Out2.ClearOurs(); Fresh(); G.Prepare(S); TakeWheel(top); }, () => { if (Wheel.On) Say(Wheel.Name + " is ready. Leave Glovebox open while you play."); try { if (LaunchHook != null) LaunchHook("steam"); else Steam.Launch(); } catch (Exception) { Ask("Steam didn't open", "Start Steam yourself, then press Play again."); return; }
         Waiting = true; launchAt = DateTime.Now; if (G.BackupProblem) Say("Your saves couldn't be backed up this time. Starting anyway."); Invalidate(); }); // only the running game counts as playing: Steam's own window can be cancelled
     }
     // Before the game starts, or it has the wheel for itself. While Glovebox is open and the game runs, it stays ours.

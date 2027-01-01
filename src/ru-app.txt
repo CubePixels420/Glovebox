@@ -291,6 +291,6 @@ It needs another mod	Нужен ещё один мод
 Get this from TLD Workshop too, or it won't start:	Установите его из TLD Workshop, иначе этот мод не запустится:
 That .zip isn't packed the way TLD Workshop mods are, so it can't run.	Этот .zip упакован не так, как моды TLD Workshop, поэтому работать не будет.
 That mod's manifest.json can't be read, so it can't run.	Файл manifest.json этого мода не читается, поэтому работать он не будет.
-That's Glovebox itself, made for TLD Workshop. You already have it here.	Это сам Glovebox, сделанный для TLD Workshop. Он у вас уже есть.
+That's an old copy of Glovebox itself, made for TLD Workshop. You already have the real one here.	Это старая копия самого Glovebox, сделанная для TLD Workshop. Настоящий Glovebox у вас уже есть.
 "%s" changes the game's own scripts. Only the TLD Workshop app can prepare that, so install it there. It runs next to Glovebox.	«%s» меняет скрипты самой игры. Подготовить это может только приложение TLD Workshop, установите мод там. Он будет работать рядом с Glovebox.
 Glovebox can't read this one.	Glovebox не может прочитать этот мод.

@@ -34,8 +34,6 @@ var _list: Array = []
 var _list_at := -INF
 
 static func folder() -> String:
-	if ProjectSettings.get_setting("glovebox/packed", false):      # inside another mod loader it can't write next to itself
-		return ProjectSettings.globalize_path("user://glovebox/music")
 	var d := OS.get_executable_path().get_base_dir().path_join("glovebox")
 	if not DirAccess.dir_exists_absolute(d):
 		d = ProjectSettings.globalize_path("res://glovebox")

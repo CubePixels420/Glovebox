@@ -21,11 +21,9 @@ Everyone you play with should have the same mods. Mods update by themselves each
 
 You need your own copy of the game on Steam.
 
-### With TLD Workshop
+### Mods from TLD Workshop
 
-Glovebox can also run mods from TLD Workshop: [how to import them](HOWTO.md#mods-from-tld-workshop).
-
-You already use [TLD Workshop](https://tldworkshop.com), or want mods from other people too? All of Glovebox also comes as one mod for it: **[download the zip](https://github.com/CubePixels420/Glovebox/raw/tldworkshop/CubePixels420-Glovebox.zip)** and follow **[the steps](TLDWORKSHOP.md)**.
+Mods for the Godot version from [TLD Workshop](https://tldworkshop.com) work in Glovebox: [how to import them](HOWTO.md#mods-from-tld-workshop). It doesn't go the other way: Glovebox only runs from its own app.
 
 ### Without the app
 
@@ -57,8 +55,6 @@ Glovebox also sets up mods for Steam's `beta` branch: BepInEx, an in-game menu, 
 ### Putting out changes
 
 **Mods:** follow the last section of [AGENTS.md](AGENTS.md). Players get them as soon as they're on `main`.
-
-**For the TLD mod loader:** after publishing mods, `python3 tools/pack.py --put` packs everything into one mod and puts it where [TLDWORKSHOP.md](TLDWORKSHOP.md) links to.
 
 **The app:** raise the version in `src/Program.cs` and `src/app.rc`, add it to `CHANGELOG.md`, and run `build.sh`. Then make a GitHub release tagged `v` plus the version, such as `v1.5`, and attach `out/Glovebox.exe` and `out/version.txt` with those names.
 

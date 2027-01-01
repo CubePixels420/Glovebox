@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.67
+core	1.8.68
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -7,15 +7,15 @@ corefile	core	glovebox/count.gd	c455d09e9a78e7a5d7cbc202d3ea72e426150555930baba3
 corefile	core	glovebox/far.gd	1a0d19b739bc95c541a576a9a2d4455d05e6ce2f7d8569a21b89f8d079b6f17c	2433
 corefile	core	glovebox/feet.gd	622f503a305a60cfee2020cd550dc75196432240495aa176cd636370f5c58d96	6284
 corefile	core	glovebox/gate.gd	2d573fd43cb1bd5e7356deb7ba987c32eb3f7a3caee2e5be3ad0a15c30e853bb	1821
-corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d0608131f03bd1b0116	5338
+corefile	core	glovebox/hold.gd	52b1adc0a7ed8d9bf66513eb0628c306b50205bae063af7f44e424912faf4a7f	5363
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	47bdf176f8db81b369d5d004a4f229b5fd62c169cb93cde9e9a3a99e2e932853	10057
+corefile	core	glovebox/loader.gd	1d84e3c1b268fddcb823aada0e8f420c30113fccd67b56db58fd573d536e5302	10058
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
-corefile	core	glovebox/ru.txt	c531d07e6bb0bde86e89f30c65b3dffc39607ba17e50affd798b07346fd2196c	136035
-corefile	core	glovebox/share.gd	14e34bfa46ac4426f5b6298a9789dc5e9e1c7b44d1ca49a96b54d9afbc2a829c	18243
+corefile	core	glovebox/ru.txt	089bc64a10f802ed65700560c9914fa92886c4af1d67668f31fe79830568a7ab	136017
+corefile	core	glovebox/share.gd	5744136bb30c7a4d6738b608804888e55e7a44a82ae00f50e8020b82e0a8b651	17734
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
 corefile	core	glovebox/tags.txt	aaae20f36cf9e181c9fa09ccc1973565eb7dc4892808cac264b54850066fd4d9	378
@@ -206,10 +206,10 @@ file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f
 file	fps-boost	mod.gd	a7ed37d5b44cbab5e00a0f9e51da1051f787e1ff7e69e36fac5ab4b4198308cd	15914
 file	fps-boost	mod.txt	2e7e5d1e0289f389bb8fea90e3af7282184e17779be7eee6e3784c029dc86f3e	237
 file	fps-boost	rest.gd	240c2612d1cfb3739d4a7bf9489a2f249cdd72da4b5acaacb7596923f5f199a3	5189
-mod	garage	1.5	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
+mod	garage	1.6	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
 part	garage
-file	garage	mod.gd	7c336e6e138adb4f68e99342ff5c5246d83e40ad361e06e4d500adae0135cd8a	16226
-file	garage	mod.txt	0d54ccb85d79d69427d6f30cf9229ad3a61bbda0f231c963fdb91eef2ffabe63	355
+file	garage	mod.gd	406fb9c197cdafe855d669818520421097596d3756549d23f6720674aae8c015	16034
+file	garage	mod.txt	87c8ef2b20abb57fd31d106366dc4942b133eaca220f6b6d8c3bd0eabed650f8	355
 file	garage	shot.gd	c31d24b1b027cc835811b75e4272f985c04aa199067748e694dd33e075d67390	3989
 file	garage	undo.gd	d8dd6c4556d348e97315f4770e77d5435f98a4c2a1885693d14d29400a57c5aa	15985
 mod	gas-bladder	1.1	Gas bladder	CubePixels420	Gas you drink goes into your pee bar and stays gas. Aim at an open fuel tank or a can and pee to put it back. Engines run on pee too: aim at an open fuel tank.
@@ -508,7 +508,7 @@ file	spoilers	mod.gd	dd8634f595de3605d56139779be636c2a1d485df192ae5d688b9e53a32f
 file	spoilers	mod.txt	bf887a8191413004f250892a9658912b79c7e1311bc9ebd7d569a2d7c9a39aa0	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.10	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.11	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
@@ -517,8 +517,8 @@ file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e67
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
 file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
-file	subwoofer	mod.txt	7d2270d4c59138015c1a7370071607ea937e243b0358fa1eef6d6193878db6b4	364
-file	subwoofer	music.gd	40bdd8d07b015f4f195dbf8db3a84bc9996d08eb9b1e0fa1f7bab25935ab8424	13425
+file	subwoofer	mod.txt	9a28dd5a0f8c99ab4742d64c134051556a56c1ebe58bee73614571e6ead3393c	364
+file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
 file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
 file	subwoofer	shake.gd	0acff0124c11edafb6e72d2d9ed2eb7eefe915b46542414994e4c585e0abe183	4142
@@ -659,6 +659,9 @@ file	world	mod.txt	9aeca27646cdeb442f10d56e30ae172f848495858eb337e90020f0d78119f
 file	world	sets.gd	58a4f35e16a71a38e3bc6a346d054efa0e56d9ef98fb7f8c70471cc30198bda7	8565
 change	1.10, December 31, 2026	The app: mods from TLD Workshop work in Glovebox now. There's a new tab on the Mods page. Press **Open TLD Workshop**, download a mod for the Godot version, then press **Import** or drop the .zip on the window. Glovebox sets up what they need by itself, and they run next to your Glovebox mods. You can switch each one off or remove it.
 change	1.10, December 31, 2026	Fixed the game closing by itself a few seconds after a world loads. Since the December 31 update that happened when an RV, SUV, Peel P50 or trailer from Glovebox stood near the start, or turned up further down the road. Cars along the road also get all their Glovebox parts again.
+change	1.10, December 31, 2026	Glovebox no longer runs as a mod inside the TLD mod loader, only from its own app. Mods from TLD Workshop still work in Glovebox: import them on the Mods page
+change	1.10, December 31, 2026	The app: an old Glovebox .zip left in the TLD mod loader's folder is moved out of the way when you press Play, so it can't cover the newer files
+change	1.10, December 31, 2026	New message for people who join your game without Glovebox. To show it as a pop-up, set **People without Glovebox** to **Keep them out** in the settings
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.
