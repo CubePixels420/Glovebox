@@ -1,5 +1,20 @@
 # What's new
 
+## Mods, January 1, 2027
+
+- New: an ECU for every car. Bolt it into the engine bay with **F**, look at it and press **G**: backfire (pops, crackle, bangs, burble, machine gun, with the time between them), pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, top speed, power and engine braking. The tune stays in the ECU when you move it to another car.
+- New on the **Host** tab: **Fancy name**. Other letters for your game's name in the list, a picture on each side, and the two change places. Everybody sees it, also without Glovebox, and long names are no longer cut off.
+- New: the army helicopter, with seven seats and a minigun in each open door. The guns come off and can be fired by hand (suggested by tomatosandwhich567-debug)
+- New: the rescue helicopter, with sliding doors and a winch that lifts a friend, a barrel or a whole car (suggested by tomatosandwhich567-debug)
+- New: the attack helicopter, with rockets, guided missiles and two miniguns (suggested by tomatosandwhich567-debug)
+- The ECU only goes into cars now, not into helicopters and planes
+
+## 1.10.1, January 1, 2027
+
+- Fixed the "Still there" message after the game was already closed
+- Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
+- The update window shows the same text as the release on GitHub
+
 ## Mods, December 31, 2026
 
 - The app: mods from TLD Workshop work in Glovebox now. There's a new tab on the Mods page. Press **Open TLD Workshop**, download a mod for the Godot version, then press **Import** or drop the .zip on the window. Glovebox sets up what they need by itself, and they run next to your Glovebox mods. You can switch each one off or remove it.
@@ -15,12 +30,6 @@
 - The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
 - Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
 - Limousine: the bar's drawers, cupboards and fridges open and hold real things, the windows have curtains, and a wooden partition slides up between you and the driver. The leather, carpet and metal have real textures
-- New: an ECU for every car. Bolt it into the engine bay with **F**, look at it and press **G**: backfire (pops, crackle, bangs, burble, machine gun, with the time between them), pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, top speed, power and engine braking. The tune stays in the ECU when you move it to another car.
-- New on the **Host** tab: **Fancy name**. Other letters for your game's name in the list, a picture on each side, and the two change places. Everybody sees it, also without Glovebox, and long names are no longer cut off.
-- New: the army helicopter, with seven seats and a minigun in each open door. The guns come off and can be fired by hand (suggested by tomatosandwhich567-debug)
-- New: the rescue helicopter, with sliding doors and a winch that lifts a friend, a barrel or a whole car (suggested by tomatosandwhich567-debug)
-- New: the attack helicopter, with rockets, guided missiles and two miniguns (suggested by tomatosandwhich567-debug)
-- The ECU only goes into cars now, not into helicopters and planes
 
 ## 1.10, December 31, 2026
 
