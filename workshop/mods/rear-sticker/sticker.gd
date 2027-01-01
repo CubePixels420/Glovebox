@@ -241,7 +241,7 @@ func _build(g: Node) -> void:
 	# Two short words in a wide window: wider letters fill it better.
 	var l := _wide(sets, up, mid + h * 0.42)
 	var r := _wide(sets, up, mid - h * 0.42)
-	long *= clampf((minf(l.y, r.y) - maxf(l.x, r.x)) * 0.88 / (h * long), 1.0, 1.4)
+	long *= clampf((minf(l.y, r.y) - maxf(l.x, r.x)) * (0.95 if words == Words.OWN else 0.88) / (h * long), 1.0, 2.0 if words == Words.OWN else 1.4)
 	h *= size
 	if _shader == null:
 		_shader = paint_shader()

@@ -38,6 +38,7 @@
 - Rear window sticker: GLOVE BOX has a new drawing of its own, in plain white. Steel is in its settings, and any other words still work
 - Rear window sticker: GLOVE BOX is bigger and wider and fills the window. It no longer ends up on the window behind the driver when a van has no back doors
 - Rear window sticker: the steel look is gone, it's plain color everywhere. Stickers that were steel change by themselves
+- Rear window sticker: GLOVE BOX goes across the whole window, from edge to edge
 
 ## 1.10.1, January 1, 2027
 

@@ -1,5 +1,5 @@
 name=Rear window sticker
-version=1.4
+version=1.5
 author=CubePixels420
 about=Big metal lettering across a car's rear window. Write what you want on it. Everybody sees it, and it's saved with the car.
 part=yes
