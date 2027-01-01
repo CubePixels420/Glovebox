@@ -676,20 +676,23 @@ file	world	airfield.glb	4283d5c74b0192a71b892d28bd7fc92106263c13dd1495b38122d4ed
 file	world	mod.gd	def447da06ebf548258ea1e7b1468faf90ea6a193f53ce8a265b7a0443948407	8246
 file	world	mod.txt	9aeca27646cdeb442f10d56e30ae172f848495858eb337e90020f0d78119fb99	395
 file	world	sets.gd	58a4f35e16a71a38e3bc6a346d054efa0e56d9ef98fb7f8c70471cc30198bda7	8565
-change	1.10, December 31, 2026	Camping adds a crossed-out wrench design to the outdoor carpets.
-change	1.10, December 31, 2026	The app: mods from TLD Workshop work in Glovebox now. There's a new tab on the Mods page. Press **Open TLD Workshop**, download a mod for the Godot version, then press **Import** or drop the .zip on the window. Glovebox sets up what they need by itself, and they run next to your Glovebox mods. You can switch each one off or remove it.
-change	1.10, December 31, 2026	Fixed the game closing by itself a few seconds after a world loads. Since the December 31 update that happened when an RV, SUV, Peel P50 or trailer from Glovebox stood near the start, or turned up further down the road. Cars along the road also get all their Glovebox parts again.
-change	1.10, December 31, 2026	Glovebox no longer runs as a mod inside the TLD mod loader, only from its own app. Mods from TLD Workshop still work in Glovebox: import them on the Mods page
-change	1.10, December 31, 2026	The app: an old Glovebox .zip left in the TLD mod loader's folder is moved out of the way when you press Play, so it can't cover the newer files
-change	1.10, December 31, 2026	New message for people who join your game without Glovebox. To show it as a pop-up, set **People without Glovebox** to **Keep them out** in the settings
-change	1.10, December 31, 2026	Limousine: the tail lights are at the back again and not in the middle of the lounge (the game's update had moved them). The metal rods that hung in the air belong to the front headrests and are back there
-change	1.10, December 31, 2026	Camper trailer: the drawer, cupboards, fridge, oven, windows, roof hatch and lockers open and hold things. The curtains can be drawn like in the RV, and the front ones hang on a rod now
-change	1.10, December 31, 2026	Camper trailer: you can lie down in both beds. In a bed you can always sleep with V, also in the RV, even if you aren't tired
-change	1.10, December 31, 2026	Camper trailer: parked, it stands on two legs at the back that keep it level. The mugs on the table are gone
-change	1.10, December 31, 2026	Trailers: bare worn metal like the game's own trailer, a tool box of diamond plate, an empty rack that holds three real fuel cans, and real spare wheels you can take off and use. The camper has one on the back too.
-change	1.10, December 31, 2026	The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
-change	1.10, December 31, 2026	Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
-change	1.10, December 31, 2026	Limousine: the bar's drawers, cupboards and fridges open and hold real things, the windows have curtains, and a wooden partition slides up between you and the driver. The leather, carpet and metal have real textures
+change	Mods, December 31, 2026	The app: mods from TLD Workshop work in Glovebox now. There's a new tab on the Mods page. Press **Open TLD Workshop**, download a mod for the Godot version, then press **Import** or drop the .zip on the window. Glovebox sets up what they need by itself, and they run next to your Glovebox mods. You can switch each one off or remove it.
+change	Mods, December 31, 2026	Fixed the game closing by itself a few seconds after a world loads. Since the December 31 update that happened when an RV, SUV, Peel P50 or trailer from Glovebox stood near the start, or turned up further down the road. Cars along the road also get all their Glovebox parts again.
+change	Mods, December 31, 2026	Glovebox no longer runs as a mod inside the TLD mod loader, only from its own app. Mods from TLD Workshop still work in Glovebox: import them on the Mods page
+change	Mods, December 31, 2026	The app: an old Glovebox .zip left in the TLD mod loader's folder is moved out of the way when you press Play, so it can't cover the newer files
+change	Mods, December 31, 2026	New message for people who join your game without Glovebox. To show it as a pop-up, set **People without Glovebox** to **Keep them out** in the settings
+change	Mods, December 31, 2026	Limousine: the tail lights are at the back again and not in the middle of the lounge (the game's update had moved them). The metal rods that hung in the air belong to the front headrests and are back there
+change	Mods, December 31, 2026	Camper trailer: the drawer, cupboards, fridge, oven, windows, roof hatch and lockers open and hold things. The curtains can be drawn like in the RV, and the front ones hang on a rod now
+change	Mods, December 31, 2026	Camper trailer: you can lie down in both beds. In a bed you can always sleep with V, also in the RV, even if you aren't tired
+change	Mods, December 31, 2026	Camper trailer: parked, it stands on two legs at the back that keep it level. The mugs on the table are gone
+change	Mods, December 31, 2026	Trailers: bare worn metal like the game's own trailer, a tool box of diamond plate, an empty rack that holds three real fuel cans, and real spare wheels you can take off and use. The camper has one on the back too.
+change	Mods, December 31, 2026	The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
+change	Mods, December 31, 2026	Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
+change	Mods, December 31, 2026	Limousine: the bar's drawers, cupboards and fridges open and hold real things, the windows have curtains, and a wooden partition slides up between you and the driver. The leather, carpet and metal have real textures
+change	1.10, December 31, 2026	A small arrow next to Play: Restart the game, or Play without Glovebox to see what other players see
+change	1.10, December 31, 2026	Mods from TLD Workshop can be imported on the Mods page
+change	1.10, December 31, 2026	Fixed the crash a few seconds after a world loads
+change	1.10, December 31, 2026	Much more mods added and discontinued support for TLDWorkshop 🤣
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.

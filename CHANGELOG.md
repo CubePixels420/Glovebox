@@ -1,8 +1,7 @@
 # What's new
 
-## 1.10, December 31, 2026
+## Mods, December 31, 2026
 
-- Camping adds a crossed-out wrench design to the outdoor carpets.
 - The app: mods from TLD Workshop work in Glovebox now. There's a new tab on the Mods page. Press **Open TLD Workshop**, download a mod for the Godot version, then press **Import** or drop the .zip on the window. Glovebox sets up what they need by itself, and they run next to your Glovebox mods. You can switch each one off or remove it.
 - Fixed the game closing by itself a few seconds after a world loads. Since the December 31 update that happened when an RV, SUV, Peel P50 or trailer from Glovebox stood near the start, or turned up further down the road. Cars along the road also get all their Glovebox parts again.
 - Glovebox no longer runs as a mod inside the TLD mod loader, only from its own app. Mods from TLD Workshop still work in Glovebox: import them on the Mods page
@@ -16,6 +15,13 @@
 - The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
 - Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
 - Limousine: the bar's drawers, cupboards and fridges open and hold real things, the windows have curtains, and a wooden partition slides up between you and the driver. The leather, carpet and metal have real textures
+
+## 1.10, December 31, 2026
+
+- A small arrow next to Play: Restart the game, or Play without Glovebox to see what other players see
+- Mods from TLD Workshop can be imported on the Mods page
+- Fixed the crash a few seconds after a world loads
+- Much more mods added and discontinued support for TLDWorkshop 🤣
 
 ## 1.9.2, December 31, 2026
 
