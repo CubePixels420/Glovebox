@@ -1,8 +1,8 @@
 1 ICON "assets/app.ico"
 1 24 "src/app.manifest"
 1 VERSIONINFO
-FILEVERSION 1,9,2,0
-PRODUCTVERSION 1,9,2,0
+FILEVERSION 1,10,0,0
+PRODUCTVERSION 1,10,0,0
 FILEOS 0x4
 FILETYPE 0x1
 BEGIN
@@ -14,8 +14,8 @@ BEGIN
    VALUE "ProductName", "Glovebox"
    VALUE "CompanyName", "CubePixels420"
    VALUE "LegalCopyright", "CubePixels420, github.com/CubePixels420/Glovebox"
-   VALUE "FileVersion", "1.9.2"
-   VALUE "ProductVersion", "1.9.2"
+   VALUE "FileVersion", "1.10"
+   VALUE "ProductVersion", "1.10"
    VALUE "OriginalFilename", "Glovebox.exe"
   END
  END

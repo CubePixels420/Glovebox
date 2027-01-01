@@ -277,3 +277,20 @@ Your steering wheel needs Glovebox	Рулю нужен Glovebox
 The game gets the wheel from Glovebox. If you close it now, the wheel stops working until you start the game again.	Игра получает руль от Glovebox. Если закрыть его сейчас, руль перестанет работать до следующего запуска игры.
 Minimize	Свернуть
 Close anyway	Всё равно закрыть
+TLD Workshop	TLD Workshop
+Open TLD Workshop	Открыть TLD Workshop
+Mods by other people, from tldworkshop.com. They run next to Glovebox.	Моды других авторов с tldworkshop.com. Они работают рядом с Glovebox.
+1. Press Open TLD Workshop and download a mod for the Godot version.	1. Нажмите «Открыть TLD Workshop» и скачайте мод для версии Godot.
+2. Press Import and pick the .zip, or drop it on this window.	2. Нажмите «Импорт» и выберите .zip или перетащите его в это окно.
+Friends you play with need the same ones.	Друзьям, с которыми вы играете, нужны те же моды.
+Add this mod?	Добавить этот мод?
+Add these mods?	Добавить эти моды?
+Mods from other people can do anything a program on your PC can. Only add ones you got from TLD Workshop or from somebody you trust.	Чужие моды могут делать на компьютере всё то же, что и любая программа. Добавляйте только моды из TLD Workshop или от тех, кому доверяете.
+%s %s, by %s	%s %s, автор %s
+It needs another mod	Нужен ещё один мод
+Get this from TLD Workshop too, or it won't start:	Установите его из TLD Workshop, иначе этот мод не запустится:
+That .zip isn't packed the way TLD Workshop mods are, so it can't run.	Этот .zip упакован не так, как моды TLD Workshop, поэтому работать не будет.
+That mod's manifest.json can't be read, so it can't run.	Файл manifest.json этого мода не читается, поэтому работать он не будет.
+That's Glovebox itself, made for TLD Workshop. You already have it here.	Это сам Glovebox, сделанный для TLD Workshop. Он у вас уже есть.
+"%s" changes the game's own scripts. Only the TLD Workshop app can prepare that, so install it there. It runs next to Glovebox.	«%s» меняет скрипты самой игры. Подготовить это может только приложение TLD Workshop, установите мод там. Он будет работать рядом с Glovebox.
+Glovebox can't read this one.	Glovebox не может прочитать этот мод.

@@ -31,7 +31,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 
 **Doors and the inside of cars:** [Hand doors](#hand-doors), [Door locks](#door-locks), [Interiors, mirrors and visors](#interiors-mirrors-and-visors)
 
-**World and settings:** [Who may do what](#who-may-do-what), [Mods the others need](#mods-the-others-need), [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
+**World and settings:** [Who may do what](#who-may-do-what), [Mods the others need](#mods-the-others-need), [Mods from TLD Workshop](#mods-from-tld-workshop), [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
 
 ## Cars and other vehicles
 
@@ -473,6 +473,18 @@ When you join a game, Glovebox compares your mods from TLD Workshop with the hos
 - **Copy the list of my mods** under **Tools** copies what somebody needs to play with you. Paste it in a chat.
 - **Say which mods I'm missing** in **My settings** turns the message off.
 - You and the host both need Glovebox for this.
+
+### Mods from TLD Workshop
+
+Needs Glovebox 1.10 or newer.
+
+1. In the Glovebox app, open **Mods**, then the **TLD Workshop** tab.
+2. Press **Open TLD Workshop** and download a mod for the Godot version.
+3. Press **Import** and pick the .zip, or drop it on the window. Then press **Play**.
+
+- Each one has its own switch and a **Remove** button.
+- A few mods change the game's own scripts. Glovebox tells you, and you install those with the TLD Workshop app. They still run next to Glovebox.
+- These mods are made by other people. Only add ones you trust.
 
 ### Airfields
 

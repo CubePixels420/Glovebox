@@ -1,6 +1,6 @@
-# Glovebox
+# Glovebox, a mod loader for The Long Drive
 
-Mods for The Long Drive, and an app that installs them.
+A free mod loader and mod manager for The Long Drive (TLD), with 50+ mods that work in multiplayer: helicopters, police, NOS, superchargers, trailers, new maps and more. For the new Godot version on Steam's `new-test` branch.
 
 **Clips and news on TikTok: [@glovebox.tld](https://www.tiktok.com/@glovebox.tld)**
 
@@ -22,6 +22,8 @@ Everyone you play with should have the same mods. Mods update by themselves each
 You need your own copy of the game on Steam.
 
 ### With TLD Workshop
+
+Glovebox can also run mods from TLD Workshop: [how to import them](HOWTO.md#mods-from-tld-workshop).
 
 You already use [TLD Workshop](https://tldworkshop.com), or want mods from other people too? All of Glovebox also comes as one mod for it: **[download the zip](https://github.com/CubePixels420/Glovebox/raw/tldworkshop/CubePixels420-Glovebox.zip)** and follow **[the steps](TLDWORKSHOP.md)**.
 

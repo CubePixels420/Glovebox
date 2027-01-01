@@ -657,6 +657,7 @@ file	world	airfield.glb	4283d5c74b0192a71b892d28bd7fc92106263c13dd1495b38122d4ed
 file	world	mod.gd	def447da06ebf548258ea1e7b1468faf90ea6a193f53ce8a265b7a0443948407	8246
 file	world	mod.txt	9aeca27646cdeb442f10d56e30ae172f848495858eb337e90020f0d78119fb99	395
 file	world	sets.gd	58a4f35e16a71a38e3bc6a346d054efa0e56d9ef98fb7f8c70471cc30198bda7	8565
+change	1.10, December 31, 2026	The app: mods from TLD Workshop work in Glovebox now. There's a new tab on the Mods page. Press **Open TLD Workshop**, download a mod for the Godot version, then press **Import** or drop the .zip on the window. Glovebox sets up what they need by itself, and they run next to your Glovebox mods. You can switch each one off or remove it.
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.
