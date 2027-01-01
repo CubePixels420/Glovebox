@@ -13,7 +13,15 @@ void fragment() {
 	// From inside you see its back.
 	ALBEDO = color.rgb * (FRONT_FACING ? 1.0 : 0.5);
 	EMISSION = color.rgb * (FRONT_FACING ? 0.05 : 0.0);
-	ALPHA = texture(words, UV).a;
+	// A touch out of focus, like something printed.
+	vec2 px = 2.3 / vec2(textureSize(words, 0));
+	float a = 0.0;
+	for (int x = -1; x <= 1; x++) {
+		for (int y = -1; y <= 1; y++) {
+			a += texture(words, UV + vec2(float(x), float(y)) * px, 0.4).a * (x == 0 ? 2.0 : 1.0) * (y == 0 ? 2.0 : 1.0);
+		}
+	}
+	ALPHA = a / 16.0;
 	ROUGHNESS = 0.5;
 	SPECULAR = 0.3;
 }"
