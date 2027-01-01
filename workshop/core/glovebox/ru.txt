@@ -587,14 +587,8 @@ Rain stays out of cars	В машины не попадает дождь
 No drops or splashes inside a closed car. Off: like in the plain game.	В закрытой машине нет капель и брызг. Выкл: как в обычной игре.
 Rain sounds softer in a car	В машине дождь звучит тише
 With the doors and windows shut you hear the rain on the roof, and the storm outside is muffled.	Если двери и окна закрыты, слышно, как дождь стучит по крыше, а буря снаружи звучит глухо.
-Dust storms	Пыльные бури
-Dust storm	Пыльная буря
-How often one comes. 1 is about every half hour to hour of playing, 0 is never. A closed car keeps the dust out.	Как часто они бывают. 1: примерно раз в полчаса-час игры, 0: никогда. В закрытую машину пыль не попадает.
 The storm dies down.	Буря стихает.
-A dust storm is coming. Get in a car.	Идёт пыльная буря. Садитесь в машину.
-Starts a dust storm, or ends the one that's blowing.	Начинает пыльную бурю или останавливает ту, что идёт.
 Weather	Погода
-Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.	Пыльные бури и погода, которая остаётся снаружи. В закрытой машине нет дождя, брызг и пыли, и буря слышна издалека. Как часто бывают бури, задаётся в настройках, раздел «Мир».
 # welding
 Welding torch	Сварочная горелка
 welding torch	сварочная горелка
@@ -653,8 +647,6 @@ Slot 5	Ячейка 5
 Slot 6	Ячейка 6
 Slot 7	Ячейка 7
 Slot 8	Ячейка 8
-Dust storm strength	Сила пыльных бурь
-1 is the full thing: you can hardly see the front of your car. Lower is easier to drive in and lighter on the computer.	1 — полная сила: едва видно капот. Меньше — легче ехать и легче компьютеру.
 Police along the road	Полиция у дороги
 How many police cars are parked along the road. 1 is one every one and a half to three kilometers, 0 is none.	Сколько полицейских машин стоит у дороги. 1 — одна на полтора-три километра, 0 — ни одной.
 Park a police car	Поставить полицейскую машину
@@ -788,7 +780,6 @@ Morning	Утро
 Noon	Полдень
 Evening	Вечер
 Night	Ночь
-Clear up stops the rain and the dust storm.	«Прояснить» прекращает дождь и пыльную бурю.
 Time of day	Время суток
 Stops rain and dust storms that are going on.	Прекращает идущий дождь и пыльную бурю.
 Outdoor carpet, desert	Уличный ковёр, пустыня
@@ -1266,3 +1257,12 @@ Dev menu	Меню разработчика
 Turns on the game's own dev menu for them, the one on F1. Players without Glovebox need this tick for everything else too	Включает им меню разработчика самой игры, то, что на F1. Игрокам без Glovebox эта галочка нужна и для всего остального
 The host gave you the dev menu. Press F1.	Хост дал вам меню разработчика. Нажмите F1.
 Flying	Полёт
+Sandstorms	Песчаные бури
+Sandstorm	Песчаная буря
+The game's own sandstorms. Off: none comes by itself, and one that's blowing stops. In multiplayer the host's setting counts.	Песчаные бури самой игры. Выключено: сами они не приходят, а та, что идёт, прекращается. В сетевой игре действует настройка хоста.
+How often sandstorms come	Как часто бывают песчаные бури
+1 is like in the plain game, every 20 to 90 minutes. 2 is twice as often, 0 is never.	1: как в обычной игре, раз в 20–90 минут. 2: вдвое чаще, 0: никогда.
+A sandstorm is coming. Get in a car.	Идёт песчаная буря. Садитесь в машину.
+Starts a sandstorm, or ends the one that's blowing.	Начинает песчаную бурю или останавливает ту, что идёт.
+Clear up stops the rain and the sandstorm.	«Прояснить» прекращает дождь и песчаную бурю.
+Weather that stays outside: no rain or splashes in a closed car. Switch the game's sandstorms off or make them come more often, and climb out of them: 100 meters up you see the storm roll along below you.	Погода, которая остаётся снаружи: в закрытой машине нет дождя и брызг. Песчаные бури игры можно выключить или сделать чаще, и из них можно вылететь: на высоте 100 метров видно, как буря катится под вами.

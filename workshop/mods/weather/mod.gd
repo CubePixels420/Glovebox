@@ -3,7 +3,7 @@ extends Node
 # on the seats. Here nothing is drawn inside a closed car, and rain sounds like rain on a roof when you're in one.
 
 const Cabin := preload("cabin.gd")
-const Dust := preload("dust.gd")
+const Storm := preload("storm.gd")
 const MOST := 8              # cars at once, the nearest ones
 const REACH := 60.0
 const BUS := &"GloveboxWeather"
@@ -64,16 +64,19 @@ func _ready() -> void:
 		on = yes
 		_dress())
 	glovebox.add_switch("weather/sound", "Rain sounds softer in a car", "With the doors and windows shut you hear the rain on the roof, and the storm outside is muffled.", true, func(yes: bool) -> void: sound = yes)
-	dust = Dust.new()
-	dust.name = "Dust"
+	dust = Storm.new()
+	dust.name = "Storm"
 	dust.mod = self
 	add_child(dust)
-	glovebox.add_slider("weather/dust", "Dust storms", "How often one comes. 1 is about every half hour to hour of playing, 0 is never. A closed car keeps the dust out.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: dust.often = v, "World")
-	glovebox.add_slider("weather/dust_strong", "Dust storm strength", "1 is the full thing: you can hardly see the front of your car. Lower is easier to drive in and lighter on the computer.", 0.2, 1.0, 0.1, 1.0, func(v: float) -> void: dust.strong = v, "World")
-	glovebox.add_tool("Dust storm", func() -> void:
+	glovebox.add_switch("weather/storms", "Sandstorms", "The game's own sandstorms. Off: none comes by itself, and one that's blowing stops. In multiplayer the host's setting counts.", true, func(yes: bool) -> void:
+		dust.allowed = yes
+		if not yes and dust.call("_host"):
+			dust.stop(), "World")
+	glovebox.add_slider("weather/dust", "How often sandstorms come", "1 is like in the plain game, every 20 to 90 minutes. 2 is twice as often, 0 is never.", 0.0, 5.0, 0.25, 1.0, func(v: float) -> void: dust.often = v, "World")
+	glovebox.add_tool("Sandstorm", func() -> void:
 		var was: bool = dust.blowing
 		dust.toggle()
-		get_node(^"/root/Core").call("toast", "The storm dies down." if was else "A dust storm is coming. Get in a car."), "Starts a dust storm, or ends the one that's blowing.")
+		get_node(^"/root/Core").call("toast", "The storm dies down." if was else "A sandstorm is coming. Get in a car."), "Starts a sandstorm, or ends the one that's blowing.")
 	glovebox.add_panel(_panel, "Weather")
 	_shader = Shader.new()
 	_shader.code = DRAW
@@ -97,9 +100,9 @@ func _day() -> Node:
 	return sc.get_node_or_null(^"DayNight") if sc else null
 
 # Only the host's game can. A guest who may use the tools asks it.
-func order(what: String, value: Variant = 0.0) -> void:
+func order(what: String, value: Variant = 0.0, who := 0) -> void:
 	if not dust.call("_host"):
-		get_node(^"/root/Net").call("send_big", 1, Dust.KEY, [what, value])
+		get_node(^"/root/Net").call("send_big", 1, Storm.KEY, [what, value])
 		return
 	if weather == null:
 		_find()
@@ -118,7 +121,7 @@ func order(what: String, value: Variant = 0.0) -> void:
 			if weather:
 				weather.call("_do_ask", "")
 			if not dust.blowing:
-				dust.start()
+				dust.start("any", who)
 		"hour":
 			var d := _day()
 			if d == null or not (value is float or value is int) or not is_finite(float(value)):
@@ -136,10 +139,10 @@ func _panel() -> Control:
 	all.add_theme_constant_override("separation", 14)
 	var row := HFlowContainer.new()
 	all.add_child(row)
-	for b: Array in [["Clear up", "clear"], ["Light rain", "light"], ["Rain storm", "heavy"], ["Dust storm", "dust"]]:
+	for b: Array in [["Clear up", "clear"], ["Light rain", "light"], ["Rain storm", "heavy"], ["Sandstorm", "dust"]]:
 		_button(row, b[0], order.bind(b[1]))
 	var l := Label.new()
-	l.text = "Clear up stops the rain and the dust storm."
+	l.text = "Clear up stops the rain and the sandstorm."
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	all.add_child(l)
 	all.add_child(HSeparator.new())
@@ -301,7 +304,7 @@ func _hear(dt: float, wet: float) -> void:
 		for p: Variant in [weather.get("_audio"), weather.get("_rumble")] + (weather.get("_thunder") if weather.get("_thunder") is Array else []):
 			if is_instance_valid(p) and p is AudioStreamPlayer and p.bus != BUS:
 				p.bus = BUS
-	var k := maxf(within, dust.indoors * 0.8 if dust and dust.level > 0.0 else 0.0) if sound else 0.0
+	var k := within if sound else 0.0
 	(AudioServer.get_bus_effect(b, 0) as AudioEffectLowPassFilter).cutoff_hz = 20000.0 * pow(700.0 / 20000.0, k)
 	AudioServer.set_bus_volume_db(b, -4.0 * k)
 	var heavy := 0.45

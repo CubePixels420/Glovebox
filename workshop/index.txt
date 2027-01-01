@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.75
+core	1.8.76
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	210cef137a002884bd97d76e6d20072f3fa7065fc4a108b12
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	e8b9b15cf4dea3845598422099a94bc5e0e7c1e3642aec679bc1dbf99be639be	6249
-corefile	core	glovebox/loader.gd	5f4e41bebd19bd5398a67d471b916c979023c3c253ddf16e61fa9c2a8d56339f	10088
+corefile	core	glovebox/loader.gd	e78541045fc9fdc330e8c4d2453d08644dd6155d5dfc7456e2bf592f325559a7	10088
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	4341789b3ca85f909814df8296d7f9f6130bb5e80899f7a1e172a4707674d6b2	36231
-corefile	core	glovebox/ru.txt	e7d8b9a4f0254c509c71ef23ff3244fdafa67ad802781a909cfe90f147a5a35a	150214
+corefile	core	glovebox/ru.txt	4df39fb1c3e0fdfc15cb792f59b513ff1643c0e63bc9c968f046be52c983e761	150311
 corefile	core	glovebox/share.gd	8858a8f52d1c200c3616abfbb0f601e07c983c77a35b0e208733e6813c411421	17586
 corefile	core	glovebox/sign.gd	5d75e57c22e582142e0fc495a24a361cfe4cd8ba69e768c8f577e3508eb177b3	8249
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
@@ -703,14 +703,14 @@ file	vr	sim.gd	0478d9d63db1702e83d55a36e085c5ef686079a9501f326af4e7941c17550c09	
 file	vr	track.gd	4e07398fb3da79f36723c34a8f59960fc3fc18414f5dd0de8e8477bf4811cb20	3654
 file	vr	ui.gd	488ec4f8a87452fe62760a06d093db9b054fd1072a1c22763d502cd511fd4b78	17806
 file	vr	view.gd	b4924e2ac5e3cefedcb3e86020ffeb232fb215c7db5c1294d0034550b5de472d	2837
-mod	weather	1.6	Weather	CubePixels420	Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
+mod	weather	1.7	Weather	CubePixels420	Weather that stays outside: no rain or splashes in a closed car. Switch the game's sandstorms off or make them come more often, and climb out of them: 100 meters up you see the storm roll along below you.
 part	weather
 file	weather	cabin.gd	a6e273053effe287f661b3d2de03f84e3eb370a56a424487e8c98946c52169f2	2924
-file	weather	dust.gd	d2ef1cdb9e469bdaf8dc091ac09059465e6c7751f518b4b1fee9825032c78343	18177
-file	weather	grit.ogg	28011f0c6e27a934fa6b29061ce19d069f33c6361e075b65bea4cf8d53e3faaa	170372
-file	weather	mod.gd	947f87ba4157d55f583ca3182d342f1174c56f5908d55e7b7f789015ce142735	11724
-file	weather	mod.txt	627e8fb54c0e0871d0c6250a01c3775e81bfbb31489bcdd92771e62b33f96471	256
+file	weather	high.gd	ae477f49c03737174a32c2bf69312d04425539d379dd86770af220c969b03f6d	8394
+file	weather	mod.gd	a71cf9a974426bea7e93af6587ed775323a9f2bef486149616b8e39271cb305b	11703
+file	weather	mod.txt	20b355173dab6c6f341ebf4531daf76b2f9027d97692ef5481054297bb7092fd	266
 file	weather	roof.ogg	045a9050b9a4815e44f59df3edfa2b2ef973ed1e535aa0960c8509c9d83ef916	164544
+file	weather	storm.gd	223cce5566fbbe411e73d319f3b76c831a2f8ba51a1343aeedd60978addf8477	3072
 file	weather	wind.ogg	4efad73910f2c29725c15bbcec6f33c6f9b1c4462cfc70db90ff172c1b36eb69	343957
 mod	weld-torch	1.1	Welding torch	CubePixels420	A propane torch that welds anything to anything. Click a thing, then where it goes: a chair on a roof, a barrel on a bumper, even on doors. Works on moving cars, stays after saving, and everybody sees it.
 file	weld-torch	flame.wav	6ca5fa3f24ca662c7a2608c27074ac73ba13dba7cfdd95b35ff3847018eb7d36	44144
@@ -766,6 +766,7 @@ change	Mods, January 1, 2027	New: the attack helicopter, with rockets, guided mi
 change	Mods, January 1, 2027	The ECU only goes into cars now, not into helicopters and planes
 change	Mods, January 1, 2027	Players without Glovebox now read one message: "You need the modloader to play this server", with the link
 change	Mods, January 1, 2027	New on **Glovebox > Players**: **Dev menu**. Tick it and that player gets the game's own dev menu, also without Glovebox. Who may start weather and events can now really do it, without ghosts coming for him
+change	Mods, January 1, 2027	Our dust storm is gone. The game's new sandstorm takes its place, and **Sandstorms** in the settings (page World) switches it off. Climb over 100 meters and you see it roll along below you
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

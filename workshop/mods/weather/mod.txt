@@ -1,5 +1,5 @@
 name=Weather
-version=1.6
+version=1.7
 author=CubePixels420
-about=Dust storms, and weather that stays outside. No rain, splashes or dust in a closed car, and the storm sounds far away in there. How often a dust storm comes is on the World page of the settings.
+about=Weather that stays outside: no rain or splashes in a closed car. Switch the game's sandstorms off or make them come more often, and climb out of them: 100 meters up you see the storm roll along below you.
 part=yes
