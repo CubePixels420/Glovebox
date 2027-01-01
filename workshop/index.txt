@@ -297,21 +297,21 @@ file	heli	tick.ogg	3c02ce6048aeaa8cfabbe11cd306cc518dc18239bee7ec54d2e3f1e07eefc
 file	heli	wash.gd	1e6327239b5cfdf7cc7c6e9fc619794e5247439665bcd3e1ca4294920ac7c5e5	9804
 file	heli	wear.gd	c95cb71a736b75c99a2aac63ba718cc356b7b6f27e035a00690d3e76d4e7307b	9814
 file	heli	whine.ogg	12c6bc69db727e332415494ef0a608756438d8c52ead7847bbfbca6c7d82d167	103292
-mod	heli-army	1.0	Army helicopter	CubePixels420	A 1960s army transport helicopter with seven seats, open at both sides, with a minigun in each door. Sit at a gun and fire where you look, or fire both as the pilot. The miniguns come off and can be carried and fired by hand. It needs the Helicopter mod.
+mod	heli-army	1.1	Army helicopter	CubePixels420	A 1960s army transport helicopter with seven seats, open at both sides, with a minigun in each door. Sit at a gun and fire where you look, or fire both as the pilot. The miniguns come off and can be carried and fired by hand. It needs the Helicopter mod.
 part	heli-army
 file	heli-army	fire.gd	ec05f5eee618b3501c0719d72b516cba6d7834383edeebce0e4caca011bf35ec	15145
 file	heli-army	gun.gd	508f431dc294ec66eb6c86ad00de9383735ab113eadecd921ecbb907e5a03767	17684
 file	heli-army	gun.glb	8360606aeafbf2ca5d1bbeb7afb162e019436f6a63d74ccefcff1b3b94bdeb76	128692
-file	heli-army	gun_down.ogg	51cc8301779b3b51c392f20fdeebb37095ff622e19a1555af1b87fb3c7f17ad4	17314
-file	heli-army	gun_loop.ogg	54492cd63467c9ae3ac3c52a575b2e5f0e943dcdad5bfdebbd44b541b7af4019	22067
+file	heli-army	gun_down.ogg	5f88755e88f95f7b8514a44ff7398e310d493febb4b379da5799d291e649c7cc	17274
+file	heli-army	gun_loop.ogg	bef01e97a178280cfc17abdc1e2bfc5e0853c07c24e61262440b739371d33a01	16594
 file	heli-army	gun_mount.gd	b7c66237603c3e153d9c92d006a12c2551654dfbfe79810cf006622a8672eff1	3535
-file	heli-army	gun_up.ogg	057ae91e572b43c598f57ec5f42e2da7681f772f72904284f2c46700be7a52e3	7763
+file	heli-army	gun_up.ogg	e3b395a91acfa8cd994e32123a686547c6d343e1b498d0255eb0b70a5010793c	7724
 file	heli-army	hand.gd	02e9c2f432b1b7f33f4c30f1ed8f7400156a9bd2f25d62ca136db06123cf355f	8770
 file	heli-army	icon.png	66910bf40cb32681bff7f608eaaf284f5eef252f07037c1c862c95c75e682f43	43786
 file	heli-army	looks.gd	1677770dd6f57cb354a8be2731cf83edb6cb81764a1ea786b260c28c29f2d7ae	9068
 file	heli-army	minigun.png	a804bd836e8438507a7aa579a1990812688fe9becf093d4ef0ff8a2fffa376ef	26932
 file	heli-army	mod.gd	c05277767dbf443402f5f8b5f9db606a9a3264c820e8bd457a81488f07f3c6fc	1346
-file	heli-army	mod.txt	426f81c2b198e2eb6eced3f1870a6eb5d591ba0d7970dc81ece9d9745ff53daf	324
+file	heli-army	mod.txt	cb5adf7241828f1126a67bd139d6e3366cea71bd343edc5d79c52b99e52ae4a3	324
 file	heli-army	place.gd	691996c2409793b9b469e95752238a2962f7078ca6eb3680d8554f5a16e5e0ca	889
 file	heli-army	ship.gd	a7d590091c325bcd1d8989cc1ec3652c53cffaeed00567ad194aa47829e72752	10185
 file	heli-army	ship.glb	85122dc33cd4b115af4db264e7073ba5025683608918ee9249ee746a21c4a44d	1326992
@@ -778,6 +778,7 @@ change	Mods, January 1, 2027	ECU: **Auto counter steer** with its own strength s
 change	Mods, January 1, 2027	ECU: a **Drift** tune for cars with rear-wheel drive, and a **Loose back** slider. The counter steer now lets go in time instead of throwing the car to the other side
 change	Mods, January 1, 2027	SUV rebuilt: the game's own head lights and tail lights that come off and fit other cars, real number plates and exhaust, and the game's paint, rust, leather, cloth and wood everywhere. New front seats and benches, door panels, seat belts and a fuel flap. No more gaps around the doors, windows and tailgate, and both head lights shine from the right spot.
 change	Mods, January 1, 2027	SUV seats: the headrests sit right on the seats without metal rods, and the backs aren't black any more.
+change	Mods, January 1, 2027	Army helicopter minigun sounds deeper and punchier, with a real low thump instead of a thin buzz, and no click where the sound loops. (suggested by maxyman629)
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub
