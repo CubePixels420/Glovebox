@@ -524,7 +524,8 @@ You decide who gets the dev tools in your games: spawning, deleting, god mode, f
 - **Take everything away from everybody** is the emergency brake. Press it twice.
 - From the start nobody but you may do anything. Who tries it anyway gets taken away by ghosts. That's the game's own idea, and you can turn it off with **Ghosts for cheaters** in **My settings**.
 - The game has a switch of its own, **Clients can use developer mode**, and that one is for everybody at once. As soon as you take something away on the Players page, it goes off.
-- It works for players without Glovebox too, but their game only knows all or nothing: if you give one of them only spawning, he could also try to fly. He's put back when he does.
+- **Dev menu** gives somebody the game's own dev menu. With Glovebox it turns on in his game right away and opens with **F1**. Without Glovebox he gets a chat message that tells him how: **Esc**, click the **D** of Drive in the game's name at the top right, then **F1**.
+- Players without Glovebox need the **Dev menu** tick for everything else too, because their game only knows all or nothing. If **Flying** isn't ticked and one of them flies anyway, he's put back.
 
 ### Mods the others need
 
