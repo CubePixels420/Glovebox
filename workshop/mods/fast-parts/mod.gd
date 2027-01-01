@@ -84,7 +84,7 @@ func _wheels() -> Control:
 	row.add_child(_label("Rim"))
 	row.add_child(look)
 	var percent := func(v: float) -> String: return "%d%%" % roundi(v * 100)
-	_slide(row, "Grip", how.g, 1.0, 3.0, 0.1, func(v: float) -> String: return "x%.1f" % v, func(v: float) -> void: how.g = v)
+	_slide(row, "Grip", how.g, 0.1, 3.0, 0.05, func(v: float) -> String: return "x%.2f" % v, func(v: float) -> void: how.g = v)
 	_slide(row, "Stability", how.b, 0.0, 1.0, 0.05, percent, func(v: float) -> void: how.b = v)
 	_slide(row, "Size", how.s, 0.1, 1.5, 0.05, percent, func(v: float) -> void: how.s = v)
 	_slide(row, "Width", how.w, 0.6, 2.5, 0.05, percent, func(v: float) -> void: how.w = v)

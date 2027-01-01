@@ -1268,3 +1268,13 @@ Clear up stops the rain and the sandstorm.	«Прояснить» прекращ
 Weather that stays outside: no rain or splashes in a closed car. Switch the game's sandstorms off or make them come more often, and climb out of them: 100 meters up you see the storm roll along below you.	Погода, которая остаётся снаружи: в закрытой машине нет дождя и брызг. Песчаные бури игры можно выключить или сделать чаще, и из них можно вылететь: на высоте 100 метров видно, как буря катится под вами.
 Performance monitor on Shift + P	Монитор производительности на Shift + P
 The game's own green numbers at the top right, in developer mode. Off: running and peeing at the same time doesn't bring them up.	Зелёные цифры самой игры справа вверху, в режиме разработчика. Выключено: они не появляются, если бежать и писать одновременно.
+Steering	Руль
+Steering angle	Угол поворота
+How far the front wheels turn.	Насколько поворачиваются передние колёса.
+Steering speed	Скорость поворота
+How quickly the wheels turn when you press the keys.	Как быстро поворачиваются колёса, когда вы нажимаете клавиши.
+Full angle at any speed	Полный угол на любой скорости
+Off: the faster you go, the less the wheels turn, like in the plain game. On: easier to drift, and easier to spin.	Выключено: чем быстрее вы едете, тем меньше поворачиваются колёса, как в обычной игре. Включено: легче дрифтовать, но легче и закрутиться.
+This one has no steering to set.	Здесь нечего настраивать в рулевом управлении.
+A big angle helps in drifts and tight turns. If the car gets twitchy, lower the steering speed.	Большой угол помогает в заносах и крутых поворотах. Если машина становится нервной, уменьшите скорость поворота.
+Low-grip wheel	Скользкое колесо

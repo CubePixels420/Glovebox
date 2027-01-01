@@ -2,7 +2,7 @@ extends CanvasLayer
 # The ECU's menu. The game goes on behind it, so with the engine running you hear every change.
 
 const Ecu := preload("ecu.gd")
-const TABS := ["Backfire", "Sound", "Gears", "Engine"]
+const TABS := ["Backfire", "Sound", "Gears", "Engine", "Steering"]
 
 var ecu: Node
 var mod: Node
@@ -177,6 +177,15 @@ func _show() -> void:
 			_slide("Top speed", "", "speed", 0.0, 300.0, 5.0, func(v: float) -> String: return tr("No limit") if v <= 0.0 else "%d km/h" % roundi(v))
 			_slide("Power", "", "power", 0.3, 1.5, 0.05, cent)
 			_slide("Engine braking", "For manual gears: how hard the engine slows the car down when you let off the gas.", "brake", 0.0, 3.0, 0.1, cent)
+		4:
+			if not "max_steer" in ecu.car:
+				_note("This one has no steering to set.")
+				return
+			var own := roundf(ecu.own_turn())
+			_slide("Steering angle", "How far the front wheels turn.", "turn", 10.0, 65.0, 1.0, func(v: float) -> String: return "%d°" % roundi(v), float(k.turn) if float(k.turn) > 0.0 else own, own)
+			_slide("Steering speed", "How quickly the wheels turn when you press the keys.", "quick", 0.2, 4.0, 0.05, cent)
+			_switch("Full angle at any speed", "Off: the faster you go, the less the wheels turn, like in the plain game. On: easier to drift, and easier to spin.", "far")
+			_note("A big angle helps in drifts and tight turns. If the car gets twitchy, lower the steering speed.")
 
 func _gear(g: int, red: float, rpm: Callable) -> void:
 	var ups: Array = ecu.kept.ups

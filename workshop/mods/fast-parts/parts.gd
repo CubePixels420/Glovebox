@@ -33,7 +33,7 @@ const CAR_SIZES := Vector2(0.1, 0.42)     # wheels the "fits any car" kind chang
 # How a wheel is set up. It's written into the wheel's own name for its looks, so it's saved and every player gets the same.
 # f: takes the car's own wheel size. n: which look, see LOOKS. g: grip. b: stability. s: size. w: width.
 const PLAIN := { f = 0.0, n = 0.0, g = GRIP, b = 0.5, s = 1.0, w = 1.0 }
-const LIMITS := { f = Vector2(0, 1), n = Vector2(0, 2), g = Vector2(1, 3), b = Vector2(0, 1), s = Vector2(0.1, 1.5), w = Vector2(0.6, 2.5) }
+const LIMITS := { f = Vector2(0, 1), n = Vector2(0, 2), g = Vector2(0.1, 3), b = Vector2(0, 1), s = Vector2(0.1, 1.5), w = Vector2(0.6, 2.5) }
 const MARK := "|make_wheel"
 # The looks: name, what it's called in wheels.glb, how much wider than the car's own tyre.
 const LOOKS := [["Red", "", 1.0], ["NT03, semi slick", "NT", 1.18], ["Big rig show wheel", "Show", 1.25]]
@@ -58,7 +58,7 @@ static func wheel_data(size: String, how := {}) -> Dictionary:
 	h.f = 1.0 if size == "small" else 0.0
 	h.merge(how, true)
 	var r: float = RADIUS[size] * h.s
-	return { type = "wheel", title = "High-grip wheel" if not plain(h) else ["Red wheel", "NT03 wheel", "Big rig wheel"][clampi(roundi(h.n), 0, 2)], mass = MASS[size], tyre = true,
+	return { type = "wheel", title = ("Low-grip wheel" if h.g < 0.999 else "High-grip wheel") if not plain(h) else ["Red wheel", "NT03 wheel", "Big rig wheel"][clampi(roundi(h.n), 0, 2)], mass = MASS[size], tyre = true,
 			source = "maker:%s%s:L~%s%s#%s" % [SELF, MARK, DIR, WHEELS[size], write(h)], boxes = [[Vector3(WIDTH[size] * h.w * minf(1.0, h.s / 0.7), r * 2.0, r * 2.0), Transform3D()]] }
 
 static func write(h: Dictionary) -> String:
@@ -74,7 +74,7 @@ static func read(src: String) -> Dictionary:
 
 # One of ours that only looks good: as much grip as the car's own.
 static func plain(h: Dictionary) -> bool:
-	return h.g <= 1.001 and h.b <= 0.001
+	return absf(h.g - 1.0) <= 0.001 and h.b <= 0.001
 
 static func is_grip(src: String) -> bool:
 	return src.begins_with("maker:" + SELF + MARK)
@@ -344,6 +344,7 @@ func _physics_process(dt: float) -> void:
 	var good := 0
 	var grips := 0.0
 	var calm := 0.0
+	var sure := 0.0
 	for m: Node in car.get("mounts"):
 		if m is VehicleWheel and m.mounted:
 			on += 1
@@ -352,14 +353,15 @@ func _physics_process(dt: float) -> void:
 				if not plain(h):
 					good += 1
 					grips += h.g
-					calm += h.b
+					calm += h.b * minf(h.g, 1.0)          # slippery ones are there to slide
+					sure += float(h.g > 0.999)
 				# The game doesn't believe in wheels under 10 cm and would keep the old height for them.
 				var look: Variant = m.get("_look")
 				if is_instance_valid(look):
 					var b: AABB = m.call("_bounds_in", look, m, [])
 					if b.size.y > 0.01 and b.size.y <= 0.1:
 						m.radius = b.size.y * 0.5
-	var k := float(good) / float(maxi(on, 1))
+	var k := sure / float(maxi(on, 1))
 	stable = calm / float(maxi(on, 1))
 	var g := own_grip * (1.0 + (grips - good) / float(maxi(on, 1)))
 	car.set("grip", g)

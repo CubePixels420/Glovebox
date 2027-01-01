@@ -9,9 +9,9 @@ const Place := preload("place.gd")
 const DIR := "res://glovebox/mods/ecu/"
 const STOCK := { "kind": 0, "gap": 0.16, "mess": 0.5, "long": 0.8, "from": 2800.0, "loud": 1.0, "fire": 1.0, "tone": 1.0, "off_gas": true, "shifts": false, "red": false,
 	"pitch": 1.0, "volume": 1.0, "gears": 0, "own": false, "ups": [], "down": 0.0, "calm": false,
-	"limit": 0.0, "hard": false, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 1.0, "brake": 1.0 }
-const LOW := { "gap": 0.03, "mess": 0.0, "long": 0.1, "from": 1000.0, "loud": 0.1, "fire": 0.0, "tone": 0.5, "pitch": 0.5, "volume": 0.1, "down": 0.0, "limit": 0.0, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 0.3, "brake": 0.0 }
-const HIGH := { "gap": 1.5, "mess": 1.0, "long": 5.0, "from": 9000.0, "loud": 3.0, "fire": 2.5, "tone": 2.0, "pitch": 2.0, "volume": 3.0, "down": 9000.0, "limit": 12000.0, "idle": 2500.0, "launch": 9000.0, "speed": 400.0, "power": 1.5, "brake": 3.0 }
+	"limit": 0.0, "hard": false, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 1.0, "brake": 1.0, "turn": 0.0, "quick": 1.0, "far": false }
+const LOW := { "gap": 0.03, "mess": 0.0, "long": 0.1, "from": 1000.0, "loud": 0.1, "fire": 0.0, "tone": 0.5, "pitch": 0.5, "volume": 0.1, "down": 0.0, "limit": 0.0, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 0.3, "brake": 0.0, "turn": 0.0, "quick": 0.2 }
+const HIGH := { "gap": 1.5, "mess": 1.0, "long": 5.0, "from": 9000.0, "loud": 3.0, "fire": 2.5, "tone": 2.0, "pitch": 2.0, "volume": 3.0, "down": 9000.0, "limit": 12000.0, "idle": 2500.0, "launch": 9000.0, "speed": 400.0, "power": 1.5, "brake": 3.0, "turn": 65.0, "quick": 4.0 }
 # The kinds of backfire: [name, sound, how long you have between two, how uneven, how loud, how big the fire, how long it burns]
 const KINDS := [["Off", "", 0.16, 0.5, 0.0, 0.0, 0.0], ["Pops", "pop", 0.16, 0.5, -3.0, 0.8, 0.08], ["Crackle", "crackle", 0.055, 0.9, -7.0, 0.42, 0.045],
 	["Bangs", "bang", 0.45, 0.35, 1.0, 1.35, 0.12], ["Burble", "burble", 0.10, 0.6, -5.0, 0.0, 0.05], ["Machine gun", "pop", 0.085, 0.0, -3.0, 0.7, 0.06]]
@@ -112,6 +112,7 @@ func _count() -> void:
 	tune = kept
 	_quiet = is_stock()
 	_fit_box()
+	_steer()
 	if _in:
 		var d := {}
 		for k: String in kept:
@@ -171,6 +172,57 @@ func _fit_box() -> void:
 	if _box and car.get("driveline") != _box and _needs_box():
 		car.set("driveline", _box)
 
+# ---------- steering ----------
+
+var _own := {}               # what the car itself has: key -> [as we left it, its own]
+
+# How far the front wheels turn, in degrees, without an ECU.
+func own_turn() -> float:
+	return rad_to_deg(float((_own["max_steer"] as Array)[1] if _own.has("max_steer") else car.get("max_steer"))) if "max_steer" in car else 0.0
+
+# On everybody's machine, because the steering wheel you see is worked out from it too.
+func _steer() -> void:
+	if _quiet and _own.is_empty() or not "max_steer" in car:
+		return
+	for k: String in ["max_steer", "steer_fade_speed"]:
+		var now := float(car.get(k))
+		var mine: float = (_own[k] as Array)[1] if _own.has(k) and is_equal_approx(now, (_own[k] as Array)[0]) else now
+		var want := mine
+		match k:
+			"max_steer":
+				want = deg_to_rad(maxf(float(tune.turn), 5.0)) if float(tune.turn) > 0.0 else mine
+			"steer_fade_speed":
+				want = 100000.0 if bool(tune.far) else mine
+		if not is_equal_approx(want, now):
+			car.set(k, want)
+		_own[k] = [want, mine]
+	if _quiet:
+		_own.clear()
+
+# The car works out its own speed for this in every step, slow at first and faster while you hold the key. The game multiplies that with
+# what you set for your keyboard, and that's where this goes. It's one number for all cars, so only the one you drive yourself touches it.
+static var _keys := [0.0, 1.0]      # [as we left it, what the game wanted]
+func _hurry() -> void:
+	var me: bool = not _quiet and float(tune.quick) != 1.0 and car.has_method("driver") and car.call("driver") != null and car.has_method("_local_occupant") and car.call("_local_occupant") == car.call("driver")
+	if not me:
+		_let_go()
+		return
+	if not _hurried or not is_equal_approx(Vehicle.key_steer, _keys[0]):
+		_keys[1] = Vehicle.key_steer
+	_hurried = true
+	Vehicle.key_steer = float(_keys[1]) * float(tune.quick)
+	_keys[0] = Vehicle.key_steer
+var _hurried := false
+
+func _let_go() -> void:
+	if _hurried:
+		_hurried = false
+		if is_equal_approx(Vehicle.key_steer, _keys[0]):
+			Vehicle.key_steer = _keys[1]
+
+func _exit_tree() -> void:
+	_let_go()
+
 # ---------- gears ----------
 
 func _shifts_itself() -> bool:
@@ -183,6 +235,8 @@ func _physics_process(dt: float) -> void:
 			take(Place.tune_of(mount.look_src))
 		else:
 			_count()
+	_steer()
+	_hurry()
 	if _quiet or car.get("_remote") == true:
 		return
 	_fit_box()
