@@ -1,5 +1,5 @@
 extends Node
-# Rear window sticker: metal lettering across the rear window. The page has the two words, the color, the size and a steel look.
+# Rear window sticker: metal lettering across the rear window. The page has the two words, the color and the size.
 
 const DIR := "res://glovebox/mods/rear-sticker/"
 const SCENE := DIR + "sticker.tscn"
@@ -13,7 +13,6 @@ var glovebox: Node
 var words := "GLOVE\nBOX"
 var color := Color.WHITE
 var size := 1.0
-var steel := false
 var _scene: PackedScene      # keeps it known to the game under that name
 var _spot: Node3D
 var _car: Node3D             # whose rear window you look at with the sticker in your hands
@@ -43,7 +42,6 @@ func _ready() -> void:
 	words = Words.clean(str(glovebox.kept("sticker_words", words)))
 	color = glovebox.kept("sticker_color", color)
 	size = clampf(glovebox.kept("sticker_size", size), 0.3, 1.0)
-	steel = glovebox.kept("sticker_steel", steel) == true
 	var r := RigidBody3D.new()
 	r.name = "RearSticker"
 	r.set_script(load(DIR + "item.gd"))
@@ -54,7 +52,7 @@ func _ready() -> void:
 	_scene.pack(r)
 	r.free()
 	_scene.take_over_path(SCENE)
-	glovebox.add_item("Rear window sticker", SCENE, "Metal band lettering for the rear window. Hold it, look at a car's rear window and press E, F or click. Do it again to take it off. The settings icon has the two words, the color, the size and a steel look.", "Vehicle parts", "Rear window sticker")
+	glovebox.add_item("Rear window sticker", SCENE, "Metal band lettering for the rear window. Hold it, look at a car's rear window and press E, F or click. Do it again to take it off. The settings icon has the two words, the color and the size.", "Vehicle parts", "Rear window sticker")
 	glovebox.items[-1]["picture"] = DIR + "sticker.png"
 	glovebox.items[-1]["found"] = { chance = 0.3 }
 	glovebox.add_panel(_panel, "Rear window sticker")
@@ -83,14 +81,13 @@ func _panel() -> Control:
 	show.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	show.custom_minimum_size = Vector2(0, 190)
 	show.texture = Words.picture(words)
+	# In the picture is how high the letters are too. Only their shape counts here.
 	var look := ShaderMaterial.new()
 	look.shader = Shader.new()
-	look.shader.code = "shader_type canvas_item;\nuniform sampler2D words : filter_linear_mipmap, repeat_disable;\nuniform vec4 hue : source_color = vec4(1.0);\nuniform float steel = 0.0;\n" + Words.METAL + "void fragment() {\n	vec2 wide = vec2(textureSize(words, 0));\n	float lod = max(log2(max(length(dFdx(UV) * wide), length(dFdy(UV) * wide))), 0.6);\n	COLOR = vec4(mix(hue.rgb, forged(words, UV, lod, vec2(0.0), hue.rgb), steel), texture(words, UV).a);\n}"
+	look.shader.code = "shader_type canvas_item;\nuniform vec4 hue : source_color = vec4(1.0);\nvoid fragment() {\n	COLOR = vec4(hue.rgb, texture(TEXTURE, UV).a);\n}"
 	var fresh := func() -> void:
 		show.texture = Words.picture(words)
-		look.set_shader_parameter("words", show.texture)
 		look.set_shader_parameter("hue", color)
-		look.set_shader_parameter("steel", 1.0 if steel else 0.0)
 	show.material = look
 	fresh.call()
 	var two := words.split("\n")
@@ -108,16 +105,6 @@ func _panel() -> Control:
 			glovebox.keep("sticker_words", words)
 			_new_look())
 		row.add_child(t)
-	var f := OptionButton.new()
-	for n: String in ["Plain", "Steel"]:
-		f.add_item(n)
-	f.selected = 1 if steel else 0
-	f.item_selected.connect(func(i: int) -> void:
-		steel = i == 1
-		fresh.call()
-		glovebox.keep("sticker_steel", steel)
-		_new_look())
-	row.add_child(f)
 	var pick := ColorPickerButton.new()
 	pick.color = color
 	pick.edit_alpha = false
@@ -178,7 +165,7 @@ static func _car_of(n: Node) -> Node:
 	return n
 
 func put(car: Node, on: bool) -> void:
-	car.get_node(NODE).call("choose", words if on else "", color, size, steel)
+	car.get_node(NODE).call("choose", words if on else "", color, size)
 	if not ResourceLoader.exists(CLICK):
 		return
 	var s := AudioStreamPlayer3D.new()
@@ -232,7 +219,7 @@ func look(from: Vector3, dir: Vector3, _most: float) -> float:
 	return maxf(from.distance_to(hit.at) - 0.06, 0.02)
 
 func _same() -> bool:
-	return words != "" and bool(_car.get_node(NODE).call("is_like", words, color, size, steel))
+	return words != "" and bool(_car.get_node(NODE).call("is_like", words, color, size))
 
 func says() -> String:
 	return "" if not aims() else "Take the sticker off" if _same() else "Put the sticker on"

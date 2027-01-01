@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.83
+core	1.8.84
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	210cef137a002884bd97d76e6d20072f3fa7065fc4a108b12
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	e8b9b15cf4dea3845598422099a94bc5e0e7c1e3642aec679bc1dbf99be639be	6249
-corefile	core	glovebox/loader.gd	c42c5844431175416cc8cb5290f56dc463ffd70bf6e8d3e97456584fd86a97e7	10118
+corefile	core	glovebox/loader.gd	c265f983a5c0b5062d64b373c72f8d15bd73a4c1e3c9398bdada85f84f53bae0	10118
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	4341789b3ca85f909814df8296d7f9f6130bb5e80899f7a1e172a4707674d6b2	36231
-corefile	core	glovebox/ru.txt	25cbc6cd1c90d2d19e4c647c95082b7bebe290a68c7a84d3a56ca122bf269f94	157498
+corefile	core	glovebox/ru.txt	b7994cec5cee38d60c5407e36502794c03e75d015bf98ebb14a3dcd7c8d919dd	157421
 corefile	core	glovebox/self.gd	33f4436abf62ed7502de51fc74c0ee543f654736f119edacbcee25c73614a4b0	1964
 corefile	core	glovebox/share.gd	8858a8f52d1c200c3616abfbb0f601e07c983c77a35b0e208733e6813c411421	17586
 corefile	core	glovebox/sign.gd	5d75e57c22e582142e0fc495a24a361cfe4cd8ba69e768c8f577e3508eb177b3	8249
@@ -545,17 +545,17 @@ part	punching
 file	punching	fingers.gd	fceb129c74d794d3a3c247713f7c05cbfb6b39311815ca26ec9efbdebd7164aa	2073
 file	punching	mod.gd	f7c0aa8433ea0d8229452557b13607718ce2b2e1632db60f7c9dc8019b06dad3	967
 file	punching	mod.txt	0ff322cd79c283197b39b7e84f935f2df8e3ab5d12e24e5b0b0afc6d541582c4	104
-mod	rear-sticker	1.3	Rear window sticker	CubePixels420	Big metal lettering across a car's rear window. Write what you want on it. Everybody sees it, and it's saved with the car.
+mod	rear-sticker	1.4	Rear window sticker	CubePixels420	Big metal lettering across a car's rear window. Write what you want on it. Everybody sees it, and it's saved with the car.
 part	rear-sticker
 file	rear-sticker	glovebox.png	2d08e79c87c29aad203e75723b5e0b0239b1dea67c5f90fed024b3c371180f8a	280254
-file	rear-sticker	item.gd	0e135f8c10a4f771898c98f8aa7fa34a1db44de4c39bf82b551866145549c7b5	3909
+file	rear-sticker	item.gd	1b98ba89ee7c190ea1f68e7ed6259735b955dd8b1387eeebeed35a6e2e76f000	3822
 file	rear-sticker	letters.json	a42d34f6d8cce1509b6fc3db1902787167af72ccfe9ef4a1660d175292ed71f9	4485
 file	rear-sticker	metal.png	93feab599d043fa90f49f109ec1fde0e25556eee7be6091a111a8537ad8a480f	366310
-file	rear-sticker	mod.gd	87e16b62e190c355cde51c7dbd181f67ad723800b3d3c7c8aa2fefe632be5112	8632
-file	rear-sticker	mod.txt	e30409e1485aadbb109c6751698e44693f9cc2d412d7cec58c9595c12622a874	196
-file	rear-sticker	sticker.gd	c6a1431e53274c49853572f1779ab7231b321a10ee5996f3ea0c000a39d67a68	11927
+file	rear-sticker	mod.gd	980fcf57f1b849d1388397b205d7e0fb6da80e1eb987ba5be7e6d47944e90fe2	7925
+file	rear-sticker	mod.txt	893531f3f977187c1c8fa37436e04a905946f12f0cc9dc7a13902ccb4e53a6af	196
+file	rear-sticker	sticker.gd	c4df0a6bcdbd820263ff5e650a5c6f5e2b52a9e9213efd62e7843986a79d41a7	11264
 file	rear-sticker	sticker.png	9fbd8826bbc2fdec092a5f9fc835dac4749d8f948ed5bb5e712e3ccfa45062e2	54630
-file	rear-sticker	words.gd	22af4cd69645e9e94f1ddd42c27c4c56827a8e02c6cc03d313fa4f68d9f4c956	6740
+file	rear-sticker	words.gd	f922236e26a4a23218129d0b234f14874110c4fba97f380628e21cba742b1783	5456
 mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in the normal game. There's a switch for it in the settings.
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
@@ -812,6 +812,7 @@ change	Mods, January 1, 2027	Subwoofer: stand in front of one, outside the car, 
 change	Mods, January 1, 2027	Rear window sticker: the lettering is shining, forged steel now, with an edge down the middle of every blade and light that runs over it as you walk past. **Plain** is still there in its settings
 change	Mods, January 1, 2027	Rear window sticker: GLOVE BOX has a new drawing of its own, in plain white. Steel is in its settings, and any other words still work
 change	Mods, January 1, 2027	Rear window sticker: GLOVE BOX is bigger and wider and fills the window. It no longer ends up on the window behind the driver when a van has no back doors
+change	Mods, January 1, 2027	Rear window sticker: the steel look is gone, it's plain color everywhere. Stickers that were steel change by themselves
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

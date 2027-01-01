@@ -68,7 +68,7 @@ func model() -> Node3D:
 	paper.albedo_texture = t
 	paper.roughness = 0.75
 	_print = ShaderMaterial.new()
-	_print.shader = Sticker.paint_shader("cull_back")
+	_print.shader = Sticker.paint_shader()
 	for q: Array in [["Paper", _sheet(Vector2.ONE, 0.0, true), paper], ["Words", _sheet(Vector2(0.94, 0.9), 0.0012, false), _print]]:
 		var p := MeshInstance3D.new()
 		p.name = q[0]
@@ -87,7 +87,6 @@ func paint() -> void:
 	(get_node(^"Model/Words") as Node3D).visible = pic != null
 	_print.set_shader_parameter("words", pic)
 	_print.set_shader_parameter("color", m.get("color") if m else Color.WHITE)
-	_print.set_shader_parameter("steel", 1.0 if m and m.get("steel") else 0.0)
 	if pic:          # as it is, not pulled to the shape of the paper
 		var long := float(pic.get_width()) / pic.get_height()
 		var of := (LONG * 0.94) / (TALL * 0.9)

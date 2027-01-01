@@ -1298,11 +1298,9 @@ Take the film off	Снять плёнку
 Pick up: light film	Взять: плёнка для фар
 Rear window sticker	Наклейка на заднее стекло
 Big metal lettering across a car's rear window. Write what you want on it. Everybody sees it, and it's saved with the car.	Большая надпись в стиле метал-групп на заднее стекло. Напишите на ней что хотите. Её видят все, и она сохраняется вместе с машиной.
-Metal band lettering for the rear window. Hold it, look at a car's rear window and press E, F or click. Do it again to take it off. The settings icon has the two words, the color, the size and a steel look.	Надпись в стиле метал-групп на заднее стекло. Держите её, посмотрите на заднее стекло машины и нажмите E, F или кнопку мыши. Повторите, чтобы снять. В настройках: два слова, цвет, размер и стальной вид.
+Metal band lettering for the rear window. Hold it, look at a car's rear window and press E, F or click. Do it again to take it off. The settings icon has the two words, the color and the size.	Надпись в стиле метал-групп на заднее стекло. Держите её, посмотрите на заднее стекло машины и нажмите E, F или кнопку мыши. Повторите, чтобы снять. В настройках: два слова, цвет и размер.
 Top	Сверху
 Bottom	Снизу
-Plain	Обычная
-Steel	Сталь
 Take its sticker off	Снять с неё наклейку
 This one has no rear window.	У этой машины нет заднего стекла.
 Put the sticker on	Наклеить наклейку

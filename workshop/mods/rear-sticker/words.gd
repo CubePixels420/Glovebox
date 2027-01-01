@@ -1,30 +1,10 @@
 extends RefCounted
-# Writes one or two words in the metal letters, one above the other: taller towards both ends, with long tusks at the sides. The letters are
+# Writes one or two words in metal band letters, one above the other: taller towards both ends, with long tusks at the sides. The letters are
 # drawn for this (metal.png), letters.json says where each one is, and how deep a tusk has to go to reach it.
 
 const DIR := "res://glovebox/mods/rear-sticker/"
 const OWN := "GLOVE\nBOX"        # these two are a picture of their own, glovebox.png
 const MOST := 14             # letters in a row
-const METAL := "
-// How high the metal is there is in the picture's brightness: a ridge along the middle of every blade. This is what it mirrors.
-vec3 forged(sampler2D pic, vec2 uv, float lod, vec2 lean, vec3 tint) {
-	vec2 px = 1.5 / vec2(textureSize(pic, 0));
-	vec2 g = vec2(textureLod(pic, uv + vec2(px.x, 0.0), lod).r - textureLod(pic, uv - vec2(px.x, 0.0), lod).r, textureLod(pic, uv + vec2(0.0, px.y), lod).r - textureLod(pic, uv - vec2(0.0, px.y), lod).r);
-	vec3 n = normalize(vec3(-g * 6.5, 1.0));
-	float t = clamp(0.5 - n.y * 0.55 + (0.5 - uv.y) * 0.08 - n.x * 0.12 + clamp(lean.y, -0.6, 0.6) * 0.10 + lean.x * n.x * 0.35, 0.0, 1.0);
-	float c = mix(0.04, 0.16, smoothstep(0.0, 0.2, t));
-	c = mix(c, 0.40, smoothstep(0.2, 0.38, t));
-	c = mix(c, 0.07, smoothstep(0.38, 0.47, t));
-	c = mix(c, 0.66, smoothstep(0.47, 0.53, t));
-	c = mix(c, 1.0, smoothstep(0.53, 0.62, t));
-	c = mix(c, 0.72, smoothstep(0.62, 0.8, t));
-	c = mix(c, 1.0, smoothstep(0.8, 1.0, t));
-	float glint = pow(clamp(dot(n, normalize(vec3(-0.45 + lean.x * 0.9, -0.65 + lean.y * 0.6, 0.55))), 0.0, 1.0), 14.0);
-	// Far off it's mostly bright, or you couldn't read it.
-	c = mix(0.15 + 0.85 * c, 0.86, 0.45 * smoothstep(1.2, 3.4, lod));
-	return clamp(c + glint * 1.0, 0.0, 1.2) * vec3(0.93, 0.97, 1.03) * tint;
-}
-"
 
 static var _sheet: Image
 static var _info := {}

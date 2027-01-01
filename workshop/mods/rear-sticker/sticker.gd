@@ -4,31 +4,23 @@ extends Node
 const Words := preload("words.gd")
 const NOT := ["mirror", "tukor", "lamp", "light", "clock", "gauge", "lampa", "index", "kmh", "bodyin", "separator"]
 const OUT := 0.0032          # in front of the glass, and of window film
-const HEAD := "shader_type spatial;
-render_mode %s;
+const CODE := "shader_type spatial;
+render_mode cull_disabled, depth_draw_never;
 uniform sampler2D words : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform vec4 color : source_color = vec4(1.0);
-uniform float steel = 0.0;
-"
-const BODY := "void fragment() {
+void fragment() {
 	if (UV.x < 0.0 || UV.x > 1.0 || UV.y < 0.0 || UV.y > 1.0) discard;
-	float front = FRONT_FACING ? 1.0 : 0.0;
-	// Walk past it and the light walks over it.
-	vec2 lean = vec2(dot(VIEW, normalize(dFdx(VERTEX))), dot(VIEW, normalize(dFdy(VERTEX))));
-	vec2 wide = vec2(textureSize(words, 0));
-	float lod = max(log2(max(length(dFdx(UV) * wide), length(dFdy(UV) * wide))), 0.6);
-	vec3 m = forged(words, UV, lod, lean, color.rgb);
-	ALBEDO = mix(color.rgb, m * m, steel) * mix(0.5, 1.0, front);
-	EMISSION = mix(color.rgb * 0.05, m * m * 0.2, steel) * front;
-	METALLIC = 0.2 * steel * front;
+	// From inside you see its back.
+	ALBEDO = color.rgb * (FRONT_FACING ? 1.0 : 0.5);
+	EMISSION = color.rgb * (FRONT_FACING ? 0.05 : 0.0);
 	ALPHA = texture(words, UV).a;
-	ROUGHNESS = mix(0.38, 0.2, steel);
-	SPECULAR = mix(0.4, 0.7, steel);
+	ROUGHNESS = 0.5;
+	SPECULAR = 0.3;
 }"
 
-static func paint_shader(how := "cull_disabled, depth_draw_never") -> Shader:
+static func paint_shader() -> Shader:
 	var s := Shader.new()
-	s.code = HEAD % how + Words.METAL + BODY
+	s.code = CODE
 	return s
 
 static var _shader: Shader
@@ -37,7 +29,6 @@ var car: Node3D
 var words := ""              # nothing: no sticker
 var color := Color.WHITE
 var size := 1.0
-var steel := false
 var _bits: Array = []        # [the glass, its number there, our sticker]
 var _was := 0
 var _until := 0
@@ -49,23 +40,22 @@ func _enter_tree() -> void:
 	add_to_group(&"net_sync")
 	add_to_group(&"saveable")
 
-func choose(w: String, c: Color, s: float, m: bool) -> void:
+func choose(w: String, c: Color, s: float) -> void:
 	_until = Time.get_ticks_msec() + 1500
 	for k in get_children():
 		if k.has_method("take_control"):
 			k.call("take_control")
-	_take(w, c, s, m)
+	_take(w, c, s)
 
-func is_like(w: String, c: Color, s: float, m: bool) -> bool:
-	return words == w and steel == m and absf(size - s) < 0.005 and Vector3(color.r - c.r, color.g - c.g, color.b - c.b).length() < 0.01
+func is_like(w: String, c: Color, s: float) -> bool:
+	return words == w and absf(size - s) < 0.005 and Vector3(color.r - c.r, color.g - c.g, color.b - c.b).length() < 0.01
 
-func _take(w: String, c: Color, s: float, m: bool) -> void:
-	if is_like(w, c, s, m):
+func _take(w: String, c: Color, s: float) -> void:
+	if is_like(w, c, s):
 		return
 	words = Words.clean(w)
 	color = Color(c.clamp(), 1.0)
 	size = clampf(s, 0.3, 1.0)
-	steel = m
 	_clear()
 	_was = 0
 	_t = 0.0
@@ -280,7 +270,6 @@ func _build(g: Node) -> void:
 		mat.render_priority = 2
 		mat.set_shader_parameter("words", pic)
 		mat.set_shader_parameter("color", color)
-		mat.set_shader_parameter("steel", 1.0 if steel else 0.0)
 		m.material_override = mat
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		m.visibility_range_end = 220.0
@@ -306,18 +295,18 @@ func _wide(sets: Array, up: Vector3, at: float) -> Vector2:
 	return out if out.x < out.y else Vector2.ZERO
 
 func save_data() -> Dictionary:
-	return { words = words, color = color, size = size, steel = steel } if words != "" else {}
+	return { words = words, color = color, size = size } if words != "" else {}
 
 func load_data(d: Dictionary) -> void:
-	_heard(d.get("words", ""), d.get("color", Color.WHITE), d.get("size", 1.0), d.get("steel", false))
+	_heard(d.get("words", ""), d.get("color", Color.WHITE), d.get("size", 1.0))
 
 func get_net_state() -> Array:
-	return [words, color, snappedf(size, 0.01), steel]
+	return [words, color, snappedf(size, 0.01), false]       # the last one was something else once
 
 func apply_net_state(state: Array, _age := 0.0) -> void:
 	if state.size() == 4 and Time.get_ticks_msec() >= _until:
-		_heard(state[0], state[1], state[2], state[3])
+		_heard(state[0], state[1], state[2])
 
-func _heard(w: Variant, c: Variant, s: Variant, m: Variant) -> void:
-	if w is String and (w as String).length() <= 64 and c is Color and m is bool and (s is float or s is int) and is_finite(float(s) + c.r + c.g + c.b):
-		_take(Words.clean(w), c, float(s), m)
+func _heard(w: Variant, c: Variant, s: Variant) -> void:
+	if w is String and (w as String).length() <= 64 and c is Color and (s is float or s is int) and is_finite(float(s) + c.r + c.g + c.b):
+		_take(Words.clean(w), c, float(s))
