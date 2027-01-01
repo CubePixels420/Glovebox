@@ -20,7 +20,7 @@ func _ready() -> void:
 	process_priority = 20
 
 func car_added(car: Node) -> void:
-	if str(car.get("vclass")) in ["bike", "trailer"] or car.has_node(^"GloveboxEcu") or car.has_method("tail_dead") or not car.get("mounts") is Array:
+	if str(car.get("vclass")) in ["bike", "trailer"] or car.has_node(^"GloveboxEcu") or "collective" in car or "air_speed" in car or not car.get("mounts") is Array:
 		return
 	var m := car.get_node_or_null(^"EcuPlace") as VehicleMount      # some cars come with one
 	if m == null:

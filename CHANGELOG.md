@@ -17,6 +17,10 @@
 - Limousine: the bar's drawers, cupboards and fridges open and hold real things, the windows have curtains, and a wooden partition slides up between you and the driver. The leather, carpet and metal have real textures
 - New: an ECU for every car. Bolt it into the engine bay with **F**, look at it and press **G**: backfire (pops, crackle, bangs, burble, machine gun, with the time between them), pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, top speed, power and engine braking. The tune stays in the ECU when you move it to another car.
 - New on the **Host** tab: **Fancy name**. Other letters for your game's name in the list, a picture on each side, and the two change places. Everybody sees it, also without Glovebox, and long names are no longer cut off.
+- New: the army helicopter, with seven seats and a minigun in each open door. The guns come off and can be fired by hand (suggested by tomatosandwhich567-debug)
+- New: the rescue helicopter, with sliding doors and a winch that lifts a friend, a barrel or a whole car (suggested by tomatosandwhich567-debug)
+- New: the attack helicopter, with rockets, guided missiles and two miniguns (suggested by tomatosandwhich567-debug)
+- The ECU only goes into cars now, not into helicopters and planes
 
 ## 1.10, December 31, 2026
 

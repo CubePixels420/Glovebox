@@ -8,7 +8,7 @@ var under := Vector3(0, -0.305, -0.13)      # from where you sit
 const NEAR := 0.16
 
 var heli: Node3D
-var there := [true, true, true, true, true]
+var there := []
 var _packs: Array[Node3D] = []
 var _until := 0
 
@@ -29,6 +29,9 @@ class Place extends Node3D:
 		of.call("press", i)
 
 func _enter_tree() -> void:
+	if there.is_empty():
+		for k in _hips().size():
+			there.append(true)
 	add_to_group(&"net_sync")
 	add_to_group(&"saveable")
 
@@ -36,11 +39,14 @@ func _ready() -> void:
 	if not FileAccess.file_exists(LOOK):
 		return
 	var look := load(LOOK) as GDScript
-	var hips: Array = (heli.get("Body") as GDScript).get("HIPS")
+	var hips := _hips()
+	var turns: Array = heli.call("turns") if heli.has_method("turns") else []
 	for k in hips.size():
 		var p: Node3D = look.call("pack", true)
 		add_child(p)
-		p.position = (hips[k] as Vector3) + under
+		var turn := Basis(Vector3.UP, float(turns[k]) if k < turns.size() else 0.0)
+		p.basis = turn
+		p.position = (hips[k] as Vector3) + turn * under
 		(p.get_child(0) as GeometryInstance3D).visibility_range_end = 18.0
 		_packs.append(p)
 		var s := Place.new()
@@ -49,8 +55,12 @@ func _ready() -> void:
 		s.name = "Chute%d" % k
 		s.set_meta(&"attached_to", heli)
 		add_child(s)
-		s.position = p.position + Vector3(0, 0.0, -0.15)
+		s.position = p.position + turn * Vector3(0, 0.0, -0.15)
 	_show()
+
+# Where people sit in it. The plane only has the list.
+func _hips() -> Array:
+	return heli.call("hips") if heli.has_method("hips") else (heli.get("Body") as GDScript).get("HIPS")
 
 func aim(s: Node3D, from: Vector3, way: Vector3, most: float) -> float:
 	var mod := get_node_or_null(MOD)

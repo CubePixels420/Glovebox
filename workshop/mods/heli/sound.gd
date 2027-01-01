@@ -4,10 +4,10 @@ extends Node3D
 
 const DIR := "res://glovebox/mods/heli/"
 const BUS := &"GloveboxHeli"
-const HUB := Vector3(0, 3.05, 0)
-const TAIL := Vector3(0.36, 2.10, 6.30)
-const PIPE := Vector3(0, 2.36, 1.93)
-const ENGINE := Vector3(0, 2.40, 0.8)
+var HUB := Vector3(0, 3.05, 0)
+var TAIL := Vector3(0.36, 2.10, 6.30)
+var PIPE := Vector3(0, 2.36, 1.93)
+var ENGINE := Vector3(0, 2.40, 0.8)
 const NEAR := 40.0           # up to here it's as loud as it gets, from there on it falls off slowly: you hear these from far away
 const FAR := 2600.0
 const SOUND := 343.0

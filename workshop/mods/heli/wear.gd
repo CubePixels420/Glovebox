@@ -57,7 +57,7 @@ static func style(h: Node, kept: bool) -> void:
 		h.call("set_condition", DOORS[odd], (cond[DOORS[odd]] as Array).map(func(s: Array) -> int: return clampi(int(s[3]) + 1 + pick(seed_, "worse", 2), 0, 4)))
 	if not all.is_empty():
 		return
-	var c := colours(seed_)
+	var c: Array = h.call("colours", seed_)
 	for piece: String in cond:
 		var now := {}
 		for s: Array in cond[piece]:
@@ -120,7 +120,8 @@ func _look(m: MeshInstance3D, level: int, glass: bool) -> void:
 		return
 	var from := m.mesh.surface_get_material(0) as BaseMaterial3D
 	var all := _glass if glass else _plain
-	if not all.has(level) and from:
+	var key := [level, from]         # green glass stays green
+	if not all.has(key) and from:
 		var c := from.duplicate() as BaseMaterial3D
 		c.set_meta(&"heli_dirt", true)
 		c.resource_name = "glass" if glass else "plastic"
@@ -134,8 +135,8 @@ func _look(m: MeshInstance3D, level: int, glass: bool) -> void:
 		else:
 			c.albedo_color = from.albedo_color.lerp(Color(0.46, 0.38, 0.24), k * 0.8)
 			c.roughness = 0.9
-		all[level] = c
-	m.set_surface_override_material(0, all.get(level))
+		all[key] = c
+	m.set_surface_override_material(0, all.get(key))
 
 # Blotches and streaks. For glass they're in how see-through it is, else in how dark.
 static func grime(solid := false) -> Texture2D:
@@ -214,7 +215,7 @@ func _smoke(level: int) -> void:
 
 # The end of the exhaust.
 func _pipe() -> Vector3:
-	return Vector3(0, 2.35, 1.93)
+	return heli.call("_sz", "pipe") if heli and heli.has_method("_sz") and heli.call("_sz", "pipe") is Vector3 else Vector3(0, 2.35, 1.93)
 
 static func _behind(from: Array) -> ArrayMesh:
 	var st := SurfaceTool.new()

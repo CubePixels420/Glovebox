@@ -1,5 +1,5 @@
 name=ECU
-version=1.0
+version=1.1
 author=CubePixels420
 about=Tune the engine of any car: backfire, pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, speed limiter, power and engine braking.
 part=yes

@@ -3,11 +3,11 @@ extends Node3D
 # the small one at the tail turns at the height of your chest. It takes you apart at the waist, or takes your head if that's all it reaches.
 # Every game looks after its own player and says so the way the game does, so it needs nothing of its own over the net.
 
-const HUB := Vector3(0, 3.05, 0)
-const REACH := 5.2
+var HUB := Vector3(0, 3.05, 0)
+var REACH := 5.2
 const CONE := 0.045
-const TAIL := Vector3(0.36, 2.10, 6.30)
-const TAIL_REACH := 0.92
+var TAIL := Vector3(0.36, 2.10, 6.30)
+var TAIL_REACH := 0.92
 const SHARP := 0.25              # slower than this the blades only push
 var why := "a helicopter's rotor"
 const RAGDOLL := preload("res://addons/tld_items/tld_ragdoll.gd")
@@ -62,7 +62,7 @@ func _wakes(needs: Node, dt: float) -> void:
 	if _tick % 30 != 1 and not woke:
 		return
 	var who: Array = heli.get("occupants")
-	for i: int in [1, 2, 4, 3, 0]:
+	for i: int in range(1, who.size()) + [0]:
 		if i < who.size() and not is_instance_valid(who[i]):
 			heli.call("request_seat", me, i)
 			return

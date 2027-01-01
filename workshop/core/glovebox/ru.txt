@@ -1215,3 +1215,50 @@ Right	Справа
 Any picture or letters. Windows key + . opens the list of pictures.	Любая картинка или буквы. Клавиша Windows + . открывает список картинок.
 Change places	Меняются местами
 How long until they change places. Others see it when their list refreshes.	Через сколько они меняются местами. Другие увидят это, когда обновится их список.
+Army helicopter	Армейский вертолёт
+Minigun	Миниган
+Seven seats, open at both sides, with a gun in each door. Sit at a gun and hold the left button to fire where you look. With nobody at the guns the pilot fires both straight ahead. On the ground, click the ammo boxes to fill them.	Семь мест, открыт с обеих сторон, в каждой двери пулемёт. Сядьте к пулемёту и удерживайте левую кнопку, чтобы стрелять туда, куда смотрите. Если у пулемётов никого нет, пилот стреляет из обоих прямо вперёд. На земле нажмите на ящики с патронами, чтобы пополнить их.
+Six barrels and 2000 rounds, and very heavy. Hold the left button to fire it from the hip. It fits on the gun mounts of the army helicopter: hold it there and press F. The ammo boxes in there fill it.	Шесть стволов, 2000 патронов, очень тяжёлый. Удерживайте левую кнопку, чтобы стрелять от бедра. Подходит к креплениям армейского вертолёта: поднесите его туда и нажмите F. Пополняется из ящиков с патронами в вертолёте.
+The army helicopter needs the Helicopter mod.	Для армейского вертолёта нужен мод «Вертолёт».
+Ammo	Патроны
+{tld_hand}  Fire	{tld_hand}  Огонь
+Land and click the ammo box to fill it.	Приземлитесь и нажмите на ящик с патронами, чтобы пополнить его.
+Fill up the ammo	Пополнить патроны
+Fill it at the ammo box of a helicopter.	Пополните его у ящика с патронами в вертолёте.
+Attack helicopter	Ударный вертолёт
+Rockets	Ракеты
+Missiles	Управляемые ракеты
+Guns	Пулемёты
+left	левый
+right	правый
+Load the rockets	Зарядить ракеты
+Load the missiles	Зарядить управляемые ракеты
+Change the weapon (helicopter)	Сменить оружие (вертолёт)
+{heli_weapon} changes between rockets, missiles and guns, {tld_hand} fires.	{heli_weapon} — выбор: ракеты, управляемые ракеты, пулемёты; {tld_hand} — огонь.
+{heli_weapon} changes between rockets and missiles, {tld_hand} fires.	{heli_weapon} — выбор: ракеты или управляемые ракеты; {tld_hand} — огонь.
+No rockets left. Land and click a pod to load them.	Ракеты кончились. Приземлитесь и нажмите на блок, чтобы зарядить.
+No missiles left. Land and click a rack to load them.	Управляемые ракеты кончились. Приземлитесь и нажмите на подвеску, чтобы зарядить.
+Rockets and missiles need the explosives mod.	Для ракет нужен мод со взрывчаткой.
+The attack helicopter needs the Helicopter mod.	Ударному вертолёту нужен мод Helicopter.
+Flies like the other helicopters. In front, X changes between rockets, missiles and guns, and the left mouse button fires. Keep a missile's target in the middle of your view until the square turns red. The two behind them fire the miniguns where they look. Load the racks by clicking them on the ground.	Летает как другие вертолёты. Спереди X меняет оружие, левая кнопка мыши стреляет. Держите цель в центре, пока квадрат не покраснеет. Двое позади стреляют из миниганов туда, куда смотрят. Заряжайте подвески на земле, нажимая на них.
+Rescue helicopter	Спасательный вертолёт
+Five seats, sliding doors and a winch. Space goes up, Ctrl goes down. Page Down lets the cable down, Page Up pulls it up, End hooks something on. Somebody on the ground can sit on the seat at the end of it.	Пять мест, сдвижные двери и лебёдка. Пробел — вверх, Ctrl — вниз. Page Down опускает трос, Page Up поднимает, End цепляет груз. Человек на земле может сесть на сиденье на конце троса.
+The rescue helicopter needs the Helicopter mod.	Спасательному вертолёту нужен мод Helicopter.
+Rescue seat	Спасательное сиденье
+Sit on the rescue seat	Сесть на спасательное сиденье
+Hook it on	Прицепить
+Take it off the hook	Снять с крюка
+Let the cable down	Опустить трос
+Pull the cable up	Поднять трос
+Stop the winch	Остановить лебёдку
+Open the sliding door first, then you can climb in.	Сначала откройте сдвижную дверь, тогда вы сможете забраться внутрь.
+That's too heavy for the helicopter.	Это слишком тяжело для вертолёта.
+Winch: %d m	Лебёдка: %d м
+{rescue_winch_down} down   {rescue_winch_up} up	{rescue_winch_down} вниз   {rescue_winch_up} вверх
+{rescue_winch_hook} hook it on	{rescue_winch_hook} прицепить
+{rescue_winch_hook} take it off the hook	{rescue_winch_hook} снять с крюка
+{interact} climb in	{interact} забраться внутрь
+{interact} get off	{interact} слезть
+Winch down (rescue helicopter)	Лебёдка вниз (спасательный вертолёт)
+Winch up (rescue helicopter)	Лебёдка вверх (спасательный вертолёт)
+Winch hook on and off (rescue helicopter)	Крюк лебёдки: прицепить/снять (спасательный вертолёт)

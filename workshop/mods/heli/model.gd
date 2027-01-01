@@ -8,50 +8,77 @@ const FILES := ["heli.glb", "cabin.glb"]
 const MADE_OF := { "paint": ["car07paint", true], "band": ["car10paint", true], "low": ["car11paint", true], "lining": ["karpit", false], "dark": ["darkmetal", false],
 	"rubber": ["darkmetal", false], "chrome": ["metals", false], "metal": ["metals2", false], "seat": ["coloredleather", true], "wood": ["wood", false] }
 # What gets old together. Everything else outside goes with the body, and every door goes on its own.
-const ALIKE := { "Skids": "Skids", "SkidsMetal": "Skids", "BodyMetal": "Metal", "Floor": "Floor", "Walls": "Cabin", "Ceiling": "Cabin", "Overhead": "Dash", "Lever_Brake": "Dash", "Dash": "Dash", "DashTrim": "Dash", "Belts": "Belts", "Bay": "Floor",
+const ALIKE := { "Skids": "Skids", "SkidsMetal": "Skids", "Gear": "Skids", "BodyMetal": "Metal", "Floor": "Floor", "Walls": "Cabin", "Ceiling": "Cabin", "Overhead": "Dash", "Lever_Brake": "Dash", "Dash": "Dash", "DashTrim": "Dash", "Belts": "Belts", "Bay": "Floor",
 	"Cyclic_L": "Sticks", "Cyclic_R": "Sticks", "Collective_L": "Sticks" }
 const SKIDS := "car06paint"
+const INSIDE := ["Floor", "Walls", "Ceiling", "Belts", "Inside", "InsideDark", "InsideMetal"]      # of the other kinds, in whatever file they are
 const INSIDE_FAR := 70.0     # metres. From further off nobody sees the cabin
 
-static var _root: Node3D
-static var _task := -1
+static var _sets := {}       # folder: { files, borrow, root, task }
 
-static func start() -> void:
-	if _root == null and _task < 0:
-		_task = WorkerThreadPool.add_task(_read, false, "Helicopter model")
+# Another kind of helicopter: its own files, and what it borrows from this one's cabin with the way that has to move.
+static func add(dir: String, files: Array, borrow: Dictionary) -> void:
+	if not _sets.has(dir):
+		_sets[dir] = { files = files, borrow = borrow, root = null, task = -1 }
 
-static func root() -> Node3D:
-	if _root == null:
-		start()
-	if _task >= 0:
-		while not WorkerThreadPool.is_task_completed(_task):
+static func _set_of(dir: String) -> Dictionary:
+	if not _sets.has(dir):
+		_sets[dir] = { files = FILES, borrow = {}, root = null, task = -1 }
+	return _sets[dir]
+
+static func start(dir := DIR) -> void:
+	var s := _set_of(dir)
+	if s.root == null and int(s.task) < 0:
+		s.task = WorkerThreadPool.add_task(_read.bind(dir), false, "Helicopter model")
+
+static func root(dir := DIR) -> Node3D:
+	var s := _set_of(dir)
+	if s.root == null:
+		start(dir)
+	if int(s.task) >= 0:
+		while not WorkerThreadPool.is_task_completed(int(s.task)):
 			RenderingServer.force_sync()      # it needs answers from the graphics, and those come from this thread
 			OS.delay_msec(1)
-		WorkerThreadPool.wait_for_task_completion(_task)
-		_task = -1
-	return _root
+		WorkerThreadPool.wait_for_task_completion(int(s.task))
+		s.task = -1
+	return s.root
 
-static func _read() -> void:
+static func _file(path: String) -> Node3D:
+	if not FileAccess.file_exists(path):
+		return null
+	var doc := GLTFDocument.new()
+	var st := GLTFState.new()
+	return doc.generate_scene(st) as Node3D if doc.append_from_buffer(FileAccess.get_file_as_bytes(path), "", st) == OK else null
+
+static func _read(dir: String) -> void:
+	var set_ := _set_of(dir)
+	var borrow: Dictionary = set_.borrow
 	var all := Node3D.new()
 	all.name = "Pieces"
-	for f: String in FILES:
-		var got: Node3D = null
-		if FileAccess.file_exists(DIR + f):
-			var doc := GLTFDocument.new()
-			var st := GLTFState.new()
-			if doc.append_from_buffer(FileAccess.get_file_as_bytes(DIR + f), "", st) == OK:
-				got = doc.generate_scene(st) as Node3D
+	var todo := []                  # [the file, is it all of the inside, only what's borrowed]
+	for f: String in set_.files:
+		todo.append([dir + f, f == "cabin.glb", false])
+	if not borrow.is_empty():
+		todo.append([DIR + "cabin.glb", true, true])
+	for q: Array in todo:
+		var got := _file(q[0])
 		if got == null:
-			push_warning("[Helicopter] No " + f)
-			got = _boxes(f == "heli.glb")
+			push_warning("[Helicopter] No " + str(q[0]))
+			if dir != DIR:
+				continue
+			got = _boxes(str(q[0]).ends_with("heli.glb"))
 		for c in got.get_children():
-			if f == "cabin.glb":
+			if q[2] and (not borrow.has(str(c.name)) or all.has_node(NodePath(str(c.name)))):
+				continue
+			if q[1] or c is Node3D and str(c.name) in INSIDE or str(c.name).begins_with("Seat_"):
 				for m: Node in [c] + c.find_children("*", "MeshInstance3D", true, false):
 					m.set_meta(&"inside", true)
 			got.remove_child(c)
 			c.owner = null
 			for d in c.find_children("*", "", true, false):
 				d.owner = null
+			if q[2] and c is Node3D:
+				(c as Node3D).transform = (borrow[str(c.name)] as Transform3D) * (c as Node3D).transform
 			all.add_child(c)
 		got.free()
 	for m: MeshInstance3D in all.find_children("*", "MeshInstance3D", true, false):
@@ -71,7 +98,7 @@ static func _read() -> void:
 						im.generate_mipmaps()
 						mat.albedo_texture = ImageTexture.create_from_image(im)
 						mat.albedo_color = Color.WHITE
-	_root = all
+	set_.root = all
 
 # The game paints and rusts whole pieces. So whatever is made of something else becomes a piece of its own. On a door it goes next to the
 # first one, because the game takes away what hangs on a door's pieces. Elsewhere it hangs on it, and turns with it.
@@ -105,35 +132,36 @@ static func _what(mesh: Mesh, i: int) -> String:
 	return mat.resource_name.trim_prefix("p_") if mat else ""
 
 # A copy of a piece with everything on it, or null. Its place is where it belongs.
-static func piece(n: String) -> Node3D:
-	var r := root()
+static func piece(n: String, dir := DIR) -> Node3D:
+	var r := root(dir)
 	var p := r.get_node_or_null(NodePath(n)) as Node3D if r else null
 	if p == null:
 		return null
 	var c := p.duplicate() as Node3D
 	for m: Node in [c] + c.find_children("*", "MeshInstance3D", true, false):
 		if m is MeshInstance3D:
-			_mark(m as MeshInstance3D)
+			_mark(m as MeshInstance3D, dir)
 	return c
 
-static func names() -> PackedStringArray:
+static func names(dir := DIR) -> PackedStringArray:
 	var out := PackedStringArray()
-	for c in root().get_children():
+	for c in root(dir).get_children():
 		out.append(str(c.name))
 	return out
 
-static func _mark(m: MeshInstance3D) -> void:
+static func _mark(m: MeshInstance3D, dir: String) -> void:
+	var mine := "heli/" if dir == DIR else dir.trim_suffix("/").get_file() + "/"
 	var of: Array = MADE_OF.get(_what(m.mesh, 0) if m.mesh and m.mesh.get_surface_count() > 0 else "", [])
 	if of.is_empty():
 		m.set_meta(&"tld_no_wear", true)
 	else:
-		m.set_meta(&"tld_cond", ["heli/" + str(m.name), of[0], of[1], []])
+		m.set_meta(&"tld_cond", [mine + str(m.name), of[0], of[1], []])
 	var top: Node = m
 	while top.get_parent() is MeshInstance3D:
 		top = top.get_parent()
 	var n := str(top.name)
-	if n == "Skids" and of and of[1]:
-		m.set_meta(&"tld_cond", ["heli/Skids", SKIDS, true, []])      # the same paint by another name, so it can have a colour of its own
+	if n in ["Skids", "Gear"] and of and of[1]:
+		m.set_meta(&"tld_cond", [mine + "Skids", SKIDS, true, []])      # the same paint by another name, so it can have a colour of its own
 	if ALIKE.has(n) or n.begins_with("Seat_"):
 		m.set_meta(&"wear_part", ALIKE.get(n, n))
 	if m.has_meta(&"inside"):

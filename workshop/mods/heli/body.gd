@@ -12,7 +12,15 @@ const COOLER := Vector3(-0.10, 2.22, -0.71)
 const RADIO := Vector3(0.145, 1.17, -2.36)   # in the dash, where nobody has made a place for it
 
 static var donor: PackedScene
-static var cap_at := Vector3.INF
+var cap_at := Vector3.INF
+# What another kind of helicopter has in other places. They're kept in the packed scene, and that only keeps exported ones.
+@export var dir := Model.DIR         # where its pieces come from
+@export var hips: Array = HIPS
+@export var engine_at := ENGINE
+@export var cooler_at := COOLER
+@export var radio_at := RADIO
+@export var com := Vector3(0, 1.25, -0.25)
+@export var cap_out := 1.0           # the fuel cap is on the right, or -1 on the left
 
 func _enter_tree() -> void:
 	if get_child_count() == 0:
@@ -41,10 +49,10 @@ func _over(n: Node) -> Transform3D:
 	return t
 
 func _make() -> void:
-	for n: String in Model.names():
+	for n: String in Model.names(dir):
 		if n in APART or n == "FuelCap":
 			continue
-		var p := Model.piece(n)
+		var p := Model.piece(n, dir)
 		if n == "Door_Trunk" or n == "Door_Hood":
 			# The game's lids turn around their own Y. These are on the left side, with their hinges at the top.
 			var what := n.trim_prefix("Door_")
@@ -65,8 +73,8 @@ func _make() -> void:
 			p.free()
 		else:
 			add_child(p)
-	_mk("centerofmass", Transform3D(Basis(), Vector3(0, 1.25, -0.25)))
-	_mk("Colliders/Seat/SitPos", Transform3D(Basis(), HIPS[0]))
+	_mk("centerofmass", Transform3D(Basis(), com))
+	_mk("Colliders/Seat/SitPos", Transform3D(Basis(), hips[0]))
 	_radio()
 	_places()
 	_cap()
@@ -79,7 +87,7 @@ func _radio() -> void:
 	var d := from.instantiate() as Node3D
 	var n := d.get_node_or_null(^"Slots/RadioSlot") as Node3D
 	if n:
-		var at := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-16.0)), RADIO)
+		var at := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-16.0)), radio_at)
 		var p := find_child("RadioPlace", true, false) as Node3D
 		if p:
 			at = _over(p) * p.transform
@@ -99,7 +107,7 @@ func _places() -> void:
 		return
 	var d := from.instantiate() as Node3D
 	var room: AABB = (load("res://addons/tld_items/tld_engines.gd") as GDScript).call("spec", "car07engine1").box
-	for q: Array in [["EngineSlot", ENGINE - room.get_center()], ["CoolantSlot", COOLER]]:
+	for q: Array in [["EngineSlot", engine_at - room.get_center()], ["CoolantSlot", cooler_at]]:
 		var n := d.get_node_or_null(NodePath("Slots/" + str(q[0]))) as Node3D
 		if n == null:
 			continue
@@ -116,7 +124,7 @@ func _places() -> void:
 
 # The fuel cap, on the right side behind the doors, wherever the skin is there.
 func _cap() -> void:
-	var p := Model.piece("FuelCap")
+	var p := Model.piece("FuelCap", dir)
 	if p == null:
 		return
 	cap_at = p.position
@@ -125,7 +133,7 @@ func _cap() -> void:
 	var cap := _mk("CarStuff/TankCap/Cap", shut)
 	_mk("CarStuff/TankCap/ClosedPos", shut)
 	# Off, it hangs beside the hole.
-	_mk("CarStuff/TankCap/OpenPos", Transform3D(Basis(Vector3.RIGHT, 0.5), cap_at + Vector3(0.035, -0.01, 0.17)))
+	_mk("CarStuff/TankCap/OpenPos", Transform3D(Basis(Vector3.RIGHT, 0.5), cap_at + Vector3(0.035 * cap_out, -0.01, 0.17)))
 	p.position = Vector3.ZERO
 	cap.add_child(p)
 	for m in p.get_children():       # side by side: the game moves every piece of a cap by itself

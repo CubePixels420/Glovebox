@@ -23,7 +23,7 @@ func _ready() -> void:
 		if AudioServer.get_bus_index(&"Effects") >= 0:
 			_beep.bus = &"Effects"
 		add_child(_beep)
-		_beep.position = Vector3(0, 1.25, -2.3)
+		_beep.position = ((heli.call("hips") as Array)[0] as Vector3) + Vector3(0.42, 0.23, -0.68) if heli.has_method("hips") else Vector3(0, 1.25, -2.3)
 
 func _in_front() -> bool:
 	var all: Variant = heli.get("occupants")

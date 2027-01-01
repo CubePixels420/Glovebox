@@ -3,7 +3,7 @@ extends RefCounted
 # turns as much as its speed needs, and without any key it levels out, brakes and holds its height.
 
 const G := 9.8
-const MOST := 3000.0         # kilos on a rope
+var MOST := 3000.0         # kilos on a rope
 const CLIMB := 9.0           # m/s
 const SINK := 7.0
 const NOSE := 0.436          # 25 degrees
@@ -14,9 +14,9 @@ const SPIN_UP := 6.0         # seconds
 const SPIN_DOWN := 13.0
 const FREE := 8.5            # m/s it comes down without an engine
 const TOP := 900.0           # metres over the ground, where it stops climbing
-const HUB := Vector3(0, 3.05, 0)
-const SWEEP := 4.7           # a little less than the blades are long
-const TAIL := Vector3(0.36, 2.10, 6.30)
+var HUB := Vector3(0, 3.05, 0)
+var SWEEP := 4.7           # a little less than the blades are long
+var TAIL := Vector3(0.36, 2.10, 6.30)
 const SOFT := 4.0            # m/s, what the skids take without harm
 const HIGH := 15.0           # metres. Falling from further up, it explodes
 const HARD := 6.0            # m/s, if it hits the ground this hard

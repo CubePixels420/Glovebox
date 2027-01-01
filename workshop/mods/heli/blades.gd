@@ -1,8 +1,8 @@
 extends Node3D
 # Turns the two rotors. When they're fast you see a blur with the blades hardly showing in it, like the eye does.
 
-const RPM := 390.0
-const TAIL_RPM := 2085.0
+var RPM := 390.0
+var TAIL_RPM := 2085.0
 const HINGE := 0.34          # metres from the middle, where a blade bends up and down
 const DROOP := -0.042        # standing still they hang
 const CONE := 0.045          # and lifting they rise

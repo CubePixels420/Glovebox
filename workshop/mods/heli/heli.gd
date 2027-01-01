@@ -1,5 +1,6 @@
 extends "res://addons/tld_items/tld_car.gd"
-# The helicopter. Under the skin it's one of the game's own cars without wheels, so doors, seats, fuel, lights, paint, saving and
+# The helicopter, and what every other kind of helicopter is made from: see kinds.gd. Another kind extends this script and gives other
+# answers in the part "what makes it this one". Under the skin it's one of the game's own cars without wheels, so doors, seats, fuel, lights, paint, saving and
 # playing together all work the way they do everywhere else. What flies it is in here and in flight.gd.
 
 const AirHeat := preload("res://addons/tld_items/tld_engine_heat.gd")      # how warm it is outside
@@ -21,7 +22,7 @@ const ROLL_LEFT := &"heli_roll_left"
 const ROLL_RIGHT := &"heli_roll_right"
 const EYES := Vector3(0.0, 0.70, 0.04)      # over the hips
 
-static var _shell: PackedScene
+static var _shells := {}      # for each kind, the scene its body comes from
 static var explodes := true  # the switch in the settings
 
 # ---------- what the others in this folder read ----------
@@ -55,10 +56,69 @@ var fuel_watch: Node
 var harm: Node
 var _crank := 0.0
 
+# ---------- what makes it this one ----------
+
+# Its folder. The models come from there.
+func home() -> String:
+	return DIR
+
+# Where everybody sits: the point between the hips. The first one is the pilot.
+func hips() -> Array:
+	return Body.HIPS
+
+# Which way they look, for each seat: 0 ahead, PI / 2 to the left.
+func turns() -> Array:
+	return []
+
+# Everything that has a place or a size. Another kind gives back super().merged({ ... }, true).
+#   hub, tail: the middle of the big rotor and of the one at the tail. reach, tail_reach: how long their blades are. sweep: a little less
+#   than reach. rpm, tail_rpm: how fast they look. pipe: the end of the exhaust. engine, cooler, radio: where the engine, the radiator and
+#   the radio are. com: the centre of mass. hatch: how far the flap on the engine opens, in degrees. cap: 1 fuel cap on the right, -1 left.
+#   kilos, tank (litres), carries (kilos on a rope), far (how far away the camera is from outside), room: boxes things can lie in.
+#   around: the cabin with its roof, for bumping into people. look: where you can aim at seats. hull: what a rocket can hit.
+#   engine_hit, tail_hit: where bullets do harm. over: above this there are only blades. smoke: where it smokes. blast: the middle of it.
+#   glow: see glow_places(). shade: how deep the landing lamp looks down.
+func sizes() -> Dictionary:
+	return { hub = Vector3(0, 3.05, 0), reach = 5.2, sweep = 4.7, rpm = 390.0, tail = Vector3(0.36, 2.10, 6.30), tail_reach = 0.92, tail_rpm = 2085.0, pipe = Vector3(0, 2.36, 1.93), engine = Body.ENGINE,
+		cooler = Body.COOLER, radio = Body.RADIO, com = Vector3(0, 1.25, -0.25), hatch = 95.0, cap = 1.0, kilos = KILOS, tank = TANK, carries = 3000.0, far = 12.5,
+		room = [AABB(Vector3(-0.80, 0.55, -2.65), Vector3(1.60, 1.35, 2.55))], around = AABB(Vector3(-1.02, 0.0, -3.3), Vector3(2.04, 2.65, 5.3)), look = AABB(Vector3(-0.92, 0.45, -3.25), Vector3(1.84, 1.70, 3.15)),
+		hull = HULL, engine_hit = AABB(Vector3(-0.62, 2.02, -0.75), Vector3(1.24, 0.75, 2.85)), tail_hit = AABB(Vector3(-0.30, 1.05, 5.55), Vector3(0.95, 2.35, 1.55)), over = 2.78, smoke = Vector3(0, 2.45, 1.1),
+		blast = Vector3(0, 0.95, -0.9), shade = 0.28,
+		glow = { bars = [AABB(Vector3(-1.005, 0.045, -1.62), Vector3(0.024, 0.026, 2.85)), AABB(Vector3(0.981, 0.045, -1.62), Vector3(0.024, 0.026, 2.85))],
+			lamps = [Vector3(0, 0.44, -2.1), Vector3(0, 0.44, -0.9), Vector3(0, 0.46, 0.4)] } }
+
+# What you bump into and stand on, like SHAPES.
+func shapes() -> Array:
+	return SHAPES
+
+# Shapes that aren't straight: [size, where it is, can you look through it].
+func odd_shapes() -> Array:
+	# The front ends of the skids go up.
+	return [-1.05, 1.05].map(func(x: float) -> Array: return [Vector3(0.12, 0.07, 0.50), Transform3D(Basis(Vector3.RIGHT, 0.45), Vector3(x, 0.14, -1.79)), false])
+
+# [body, stripe, below the stripe, skids]
+func colours(seed_: int) -> Array:
+	return Wear.colours(seed_)
+
+# Once everything else is on it: the place for weapons, a winch and the like.
+func fittings() -> void:
+	pass
+
+var size_: Dictionary = {}      # sizes(), asked once
+
+func _sz(k: String) -> Variant:
+	if size_.is_empty():
+		size_ = sizes()
+	return size_.get(k)
+
 func _init() -> void:
 	kind = "targonca_full"
 	fly = Flight.new()
 	fly.set("heli", self)
+	fly.set("HUB", _sz("hub"))
+	fly.set("TAIL", _sz("tail"))
+	fly.set("SWEEP", _sz("sweep"))
+	fly.set("MOST", _sz("carries"))
 
 # While you drive, the game builds the cars further on bit by bit. This one is made out of another car, so it has to be finished in one go.
 func put_up(parent: Node3D, at: Transform3D) -> void:
@@ -68,10 +128,13 @@ func put_up(parent: Node3D, at: Transform3D) -> void:
 func _build() -> void:
 	if Body.donor == null:
 		Body.donor = load(DONOR)
+	if not _shells.has(home()):
 		var n := Node3D.new()
 		n.set_script(Body)
-		_shell = PackedScene.new()
-		_shell.pack(n)
+		for q: Array in [["dir", home()], ["hips", hips()], ["engine_at", _sz("engine")], ["cooler_at", _sz("cooler")], ["radio_at", _sz("radio")], ["com", _sz("com")], ["cap_out", _sz("cap")]]:
+			n.set(q[0], q[1])
+		_shells[home()] = PackedScene.new()
+		(_shells[home()] as PackedScene).pack(n)
 		n.free()
 	# The game may be reading that truck in the background just now, for a building further on. Then it would hand the truck to us, and
 	# there'd be a helicopter with wheels. So what it has ordered is taken first, and ordered again afterwards.
@@ -80,7 +143,7 @@ func _build() -> void:
 		ResourceLoader.load_threaded_get(DONOR)
 		orders += 1
 	# The game builds a car from this file, so for a moment the file is the helicopter.
-	_shell.take_over_path(DONOR)
+	(_shells[home()] as PackedScene).take_over_path(DONOR)
 	var ahead := load(AHEAD_OF) as GDScript if ResourceLoader.exists(AHEAD_OF) else null
 	var spare: Variant = ahead.call("take", DONOR) if ahead else null      # the other car's body, if the game has one ready
 	super()
@@ -94,9 +157,11 @@ func _build() -> void:
 func _ready() -> void:
 	super()
 	# Around the cabin and not out to the end of the tail, or people beside the tail would be pushed away by thin air.
-	_body_box = AABB(Vector3(-1.02, 0.0, -3.3), Vector3(2.04, 2.65, 5.3))
+	_body_box = _sz("around")
 	# Where things that lie around ride along: the floor of the cabin with the seats on it, and the luggage room.
-	cargo_zones = [AABB(Vector3(-0.80, 0.55, -2.65), Vector3(1.60, 1.35, 2.55))]
+	cargo_zones.clear()
+	for z: AABB in _sz("room"):
+		cargo_zones.append(z)
 	if _bay.size != Vector3.ZERO:
 		cargo_zones.append(_bay)
 	InputSetup.add_action(ROLL_LEFT, [InputSetup.key(KEY_LEFT)])
@@ -108,19 +173,20 @@ func _ready() -> void:
 	hint.set("heli", self)
 	add_child(hint)
 	_fit_out()
+	fittings()
 
 func _after() -> void:
 	_ground = 0.0
 	handbrake_on = true
 	use_picks_up = false
-	fuel_cap = TANK
+	fuel_cap = _sz("tank")
 	if fuel == START_FUEL:
 		fuel = FIRST
 	for o: VehicleOpening in openings_():
 		o.removable = false
-		o.open_angle = deg_to_rad(95.0 if str(o.name) in ["Trunk", "Hood"] else 72.0) * signf(o.open_angle)
+		o.open_angle = deg_to_rad(float(_sz("hatch")) if str(o.name) in ["Trunk", "Hood"] else 72.0) * signf(o.open_angle)
 	for n: String in Body.APART:
-		var p := Model.piece(n)
+		var p := Model.piece(n, home())
 		if p:
 			add_child(p)
 			for m: Node in p.find_children("*", "MeshInstance3D", true, false):
@@ -134,6 +200,7 @@ func _after() -> void:
 	burning = Burn.new()
 	burning.name = "HeliBurn"
 	burning.set("heli", self)
+	_place_helper(burning, "burn.gd")
 	add_child(burning)
 	if FileAccess.file_exists(DIR + "needles.gd"):
 		_needles = (load(DIR + "needles.gd") as GDScript).new()
@@ -148,10 +215,28 @@ func _after() -> void:
 		if n is Node:
 			(n as Node).name = q[1]
 			(n as Node).set("ship" if q[0] == "gust.gd" else "heli", self)
+			_place_helper(n, q[0])
 			add_child(n)
 			_blades = _blades or q[0] == "blades.gd"
 			if q[0] == "harm.gd":
 				harm = n
+
+# Where things are on this kind, for the helpers that have to know.
+func _place_helper(n: Object, f: String) -> void:
+	var to := {}
+	match f:
+		"slice.gd":
+			to = { HUB = "hub", REACH = "reach", TAIL = "tail", TAIL_REACH = "tail_reach" }
+		"sound.gd":
+			to = { HUB = "hub", TAIL = "tail", PIPE = "pipe", ENGINE = "engine" }
+		"blades.gd":
+			to = { RPM = "rpm", TAIL_RPM = "tail_rpm" }
+		"harm.gd":
+			to = { engine = "engine_hit", tail_at = "tail_hit", smoke_at = "smoke", over = "over" }
+		"burn.gd":
+			to = { middle = "blast" }
+	for k: String in to:
+		n.set(k, _sz(to[k]))
 
 static func has(f: String) -> bool:
 	return FileAccess.file_exists(DIR + f)
@@ -175,9 +260,9 @@ func _rear_driven() -> bool:
 
 func _tune(n: int, com: Node3D) -> void:
 	super(n, com)
-	base_mass = KILOS
-	center_of_mass_offset = Vector3(0, 1.25, -0.25)
-	third_person_distance = 12.5
+	base_mass = _sz("kilos")
+	center_of_mass_offset = _sz("com")
+	third_person_distance = _sz("far")
 	third_person_height = 2.6
 	brakes_when_empty = true
 	air_drag = 0.0
@@ -188,7 +273,7 @@ func _engine() -> void:
 	engine_power = 0.0
 	_base_force = 0.0
 	_base_power = 0.0
-	fuel_cap = TANK
+	fuel_cap = _sz("tank")
 
 # What you bump into and stand on: [left, right, back, front, bottom, top], and "s" for what you can look and reach through.
 const SHAPES := [
@@ -214,19 +299,18 @@ func _take_shapes(body: Node3D, _doors: Array = []) -> void:
 	if hole.size != Vector3.ZERO:
 		# Open on the left. The wall to the cabin and the one on the right stay.
 		hole = AABB(Vector3(-1.3, _bay.position.y, -0.06), Vector3(1.92, _bay.size.y, _bay.end.z + 0.06))
-	for w: Array in SHAPES:
+	for w: Array in shapes():
 		var a := Vector3(w[0], w[4], w[2])
 		var b := Vector3(w[1], w[5], w[3])
 		for box: AABB in _around(AABB(a, b - a), hole):
 			_box_shape(i, box.size, Transform3D(Basis(), box.get_center()), w.size() > 6)
 			i += 1
-	# The front ends of the skids go up.
-	for x: float in [-1.05, 1.05]:
-		_box_shape(i, Vector3(0.12, 0.07, 0.50), Transform3D(Basis(Vector3.RIGHT, 0.45), Vector3(x, 0.14, -1.79)), false)
+	for w: Array in odd_shapes():
+		_box_shape(i, w[0], w[1], w[2])
 		i += 1
 
 	# The engine and the radiator, only while they're in: you look at them through these.
-	for q: Array in [["engine_mount", AABB(Vector3(-0.22, 2.11, 0.50), Vector3(0.44, 0.44, 0.84))], ["coolant_mount", AABB(Vector3(-0.27, 2.12, -0.76), Vector3(0.53, 0.37, 0.10))]]:
+	for q: Array in [["engine_mount", AABB((_sz("engine") as Vector3) + Vector3(-0.22, -0.235, -0.45), Vector3(0.44, 0.44, 0.84))], ["coolant_mount", AABB((_sz("cooler") as Vector3) + Vector3(-0.17, -0.10, -0.05), Vector3(0.53, 0.37, 0.10))]]:
 		_box_shape(i, (q[1] as AABB).size, Transform3D(Basis(), (q[1] as AABB).get_center()), true)
 		_part_shapes[q[0]] = get_child(-1)
 		i += 1
@@ -283,11 +367,14 @@ func _box_shape(i: int, size: Vector3, where: Transform3D, see: bool) -> void:
 	add_child(c)
 
 func _look_box(_body: Node3D) -> AABB:
-	return AABB(Vector3(-0.92, 0.45, -3.25), Vector3(1.84, 1.70, 3.15))
+	return _sz("look")
 
 func _add_seats(_sits: Array[Vector3], _steer_node: Node3D) -> void:
-	for i in Body.HIPS.size():
-		var p: Vector3 = Body.HIPS[i]
+	var at := hips()
+	var turned := turns()
+	for i in at.size():
+		var p: Vector3 = at[i]
+		var turn := float(turned[i]) if i < turned.size() else 0.0
 		var side := signf(p.x) if absf(p.x) > 0.05 else 1.0
 		var seat := VehicleSeat.new()
 		seat.name = "Seat%d" % i
@@ -307,9 +394,13 @@ func _add_seats(_sits: Array[Vector3], _steer_node: Node3D) -> void:
 		seat.cushion_offset = Vector3(0, -0.78, -0.06)
 		seat.cushion_size = Vector3(0.46, 0.2, 0.5)
 		seat.has_backrest = true
+		seat.rotation.y = turn
+		if turn != 0.0:
+			seat.position = p + Basis(Vector3.UP, turn) * EYES
 		add_child(seat)
 		var sp := Marker3D.new()
 		sp.name = "SitPoint%d" % i
+		sp.rotation.y = turn
 		add_child(sp)
 		sp.position = p
 	for q: Array in [["LeftFootRest", "Pedal_L1"], ["RightFoot", "Pedal_L2"]]:
@@ -320,8 +411,8 @@ func _add_seats(_sits: Array[Vector3], _steer_node: Node3D) -> void:
 		m.position = (ped.position if ped else Vector3(-0.52 if q[0] == "LeftFootRest" else -0.32, 0.72, -2.35)) + Vector3(0, 0.10, 0.10)
 
 func legs_setup() -> Dictionary:
-	return { pedals = { gas = "RightFoot", brake = "RightFoot" }, left_rest = "LeftFootRest", floor = 0.67, feel_seat = false,
-		sits = ["SitPoint0", "SitPoint1", "SitPoint2", "SitPoint3", "SitPoint4"] }
+	return { pedals = { gas = "RightFoot", brake = "RightFoot" }, left_rest = "LeftFootRest", floor = (hips()[0] as Vector3).y - 0.35, feel_seat = false,
+		sits = range(hips().size()).map(func(i: int) -> String: return "SitPoint%d" % i) }
 
 func hand_targets(character: Node) -> Array:
 	if seat_of(character) != 0:
@@ -355,7 +446,7 @@ func _aim_headlamps() -> void:
 	super()
 	for s in get_children():
 		if s is SpotLight3D and str(s.name).begins_with("HeadLamp"):
-			s.rotation.x = -0.28
+			s.rotation.x = -float(_sz("shade"))
 
 # ---------- getting in and out ----------
 
@@ -651,8 +742,7 @@ func _may_sleep() -> bool:
 
 # Where the tubes of the underglow go: one along the inside of each skid, and one across under the belly, front and back.
 func glow_places() -> Dictionary:
-	return { bars = [AABB(Vector3(-1.005, 0.045, -1.62), Vector3(0.024, 0.026, 2.85)), AABB(Vector3(0.981, 0.045, -1.62), Vector3(0.024, 0.026, 2.85))],
-		lamps = [Vector3(0, 0.44, -2.1), Vector3(0, 0.44, -0.9), Vector3(0, 0.46, 0.4)] }
+	return _sz("glow")
 
 # Things you let go of in here stay right there.
 func holds_at(p: Vector3) -> bool:
@@ -723,7 +813,7 @@ func blown(at: Vector3, what: int) -> void:
 		return
 	var a := to_local(at)
 	var d := INF
-	for b: AABB in HULL:
+	for b: AABB in _sz("hull"):
 		d = minf(d, a.distance_to(a.clamp(b.position, b.end)))
 	d /= 1.0 if what == 1 else 0.55
 	if d < 2.2:
@@ -784,14 +874,14 @@ func _look_broken() -> void:
 		return
 	_seen_broken = broken
 	var r := get_node_or_null(^"Rotor") as Node3D
-	for i in 3:
+	for i in 8:
 		var b := r.find_child("Blade_%d" % (i + 1), true, false) as Node3D if r else null
 		if b == null:
-			continue
+			break
 		if not b.has_meta(&"whole"):
 			b.set_meta(&"whole", b.transform)
 		var w: Transform3D = b.get_meta(&"whole")
-		b.transform = w.scaled_local(Vector3(0.22 + 0.14 * i, 1, 0.22 + 0.14 * i)) if broken else w
+		b.transform = w.scaled_local(Vector3(0.22 + 0.14 * (i % 3), 1, 0.22 + 0.14 * (i % 3))) if broken else w
 
 # ---------- for the save and for the others ----------
 
@@ -806,7 +896,7 @@ func load_data(data: Dictionary) -> void:
 		coolant = coolant_cap * 0.85
 		oil = oil_cap * 0.9
 	_had = has_engine()
-	fuel_cap = TANK
+	fuel_cap = _sz("tank")
 	var h: Variant = data.get("heli")
 	if h is Dictionary:
 		rotor = clampf(float(h.get("rotor", 0.0)), 0.0, 1.0)

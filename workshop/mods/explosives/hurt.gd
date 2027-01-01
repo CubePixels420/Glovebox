@@ -288,6 +288,6 @@ static func _in_car(n: Node) -> bool:
 
 func _from_heli() -> bool:
 	for v: Node in tree.get_nodes_in_group(&"vehicle"):
-		if v is Node3D and v.scene_file_path.ends_with("heli.tscn") and (v.get("burnt") == true or v.get("broken") == true) and (v as Node3D).global_position.distance_to(at) < 5.0:
+		if v is Node3D and v.has_method("fittings") and (v.get("burnt") == true or v.get("broken") == true) and (v as Node3D).global_position.distance_to(at) < 5.0:
 			return true
 	return false
