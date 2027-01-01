@@ -678,6 +678,7 @@ change	1.10, December 31, 2026	Camper trailer: the drawer, cupboards, fridge, ov
 change	1.10, December 31, 2026	Camper trailer: you can lie down in both beds. In a bed you can always sleep with V, also in the RV, even if you aren't tired
 change	1.10, December 31, 2026	Camper trailer: parked, it stands on two legs at the back that keep it level. The mugs on the table are gone
 change	1.10, December 31, 2026	Trailers: bare worn metal like the game's own trailer, a tool box of diamond plate, an empty rack that holds three real fuel cans, and real spare wheels you can take off and use. The camper has one on the back too.
+change	1.10, December 31, 2026	The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.
