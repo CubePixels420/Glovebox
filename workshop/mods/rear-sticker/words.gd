@@ -3,6 +3,7 @@ extends RefCounted
 # drawn for this (metal.png), letters.json says where each one is, and how deep a tusk has to go to reach it.
 
 const DIR := "res://glovebox/mods/rear-sticker/"
+const OWN := "GLOVE\nBOX"        # these two are a picture of their own, glovebox.png
 const MOST := 14             # letters in a row
 const METAL := "
 // How high the metal is there is in the picture's brightness: a ridge along the middle of every blade. This is what it mirrors.
@@ -61,6 +62,13 @@ static func picture(t: String) -> ImageTexture:
 		return _made[t]
 	if t == "" or not _ready_():
 		return null
+	if t == OWN:
+		var i := Image.new()
+		if i.load_png_from_buffer(FileAccess.get_file_as_bytes(DIR + "glovebox.png")) == OK:
+			i.convert(Image.FORMAT_RGBA8)
+			i.generate_mipmaps()
+			_made[t] = ImageTexture.create_from_image(i)
+			return _made[t]
 	var u: float = _info.cap
 	var at: Dictionary = _info.at
 	var put := []            # [where in the sheet, x, y, how wide, how tall, turned left-right]

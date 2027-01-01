@@ -13,7 +13,7 @@ var glovebox: Node
 var words := "GLOVE\nBOX"
 var color := Color.WHITE
 var size := 1.0
-var steel := true
+var steel := false
 var _scene: PackedScene      # keeps it known to the game under that name
 var _spot: Node3D
 var _car: Node3D             # whose rear window you look at with the sticker in your hands

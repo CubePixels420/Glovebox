@@ -87,7 +87,7 @@ func paint() -> void:
 	(get_node(^"Model/Words") as Node3D).visible = pic != null
 	_print.set_shader_parameter("words", pic)
 	_print.set_shader_parameter("color", m.get("color") if m else Color.WHITE)
-	_print.set_shader_parameter("steel", 1.0 if m == null or m.get("steel") else 0.0)
+	_print.set_shader_parameter("steel", 1.0 if m and m.get("steel") else 0.0)
 	if pic:          # as it is, not pulled to the shape of the paper
 		var long := float(pic.get_width()) / pic.get_height()
 		var of := (LONG * 0.94) / (TALL * 0.9)

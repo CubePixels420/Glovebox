@@ -37,7 +37,7 @@ var car: Node3D
 var words := ""              # nothing: no sticker
 var color := Color.WHITE
 var size := 1.0
-var steel := true
+var steel := false
 var _bits: Array = []        # [the glass, its number there, our sticker]
 var _was := 0
 var _until := 0
@@ -248,10 +248,11 @@ func _build(g: Node) -> void:
 		if h * long <= (c.y - c.x) * 0.9:
 			break
 		h *= 0.95
-	# Two short words in a wide window: wider letters fill it better.
+	# Two short words in a wide window: wider letters fill it better. The picture stays as it is.
 	var l := _wide(sets, up, mid + h * 0.42)
 	var r := _wide(sets, up, mid - h * 0.42)
-	long *= clampf((minf(l.y, r.y) - maxf(l.x, r.x)) * 0.86 / (h * long), 1.0, 1.4)
+	if words != Words.OWN:
+		long *= clampf((minf(l.y, r.y) - maxf(l.x, r.x)) * 0.86 / (h * long), 1.0, 1.4)
 	h *= size
 	if _shader == null:
 		_shader = paint_shader()
