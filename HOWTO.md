@@ -303,6 +303,7 @@ A small computer that tunes the engine of any car. It's in the spawn list under 
    - **Sound**: pitch and loudness of the engine.
    - **Gears**: how many gears it uses (never more than the car has), and at which revs each gear changes up.
    - **Engine**: rev limiter, idle, launch control, top speed, power and engine braking.
+   - **Steering**: how far the front wheels turn, how quickly, and whether they still turn all the way at high speed. A big angle is good for drifting.
 4. **Launch control**: stand still, hold the gas and the brake, then let go of the brake.
 
 The tune is stored in the ECU. Take it off with **F** and put it in another car, and the tune goes with it. **Copy** and **Paste** take a tune from one ECU to another.
@@ -311,7 +312,7 @@ The tune is stored in the ECU. Take it off with **F** and put it in another car,
 
 <img src="workshop/mods/fast-parts/pictures/high-grip-wheel.png" width="72" align="right" alt="">
 
-Take a wheel off and put the new one on. The settings icon on **High-grip wheel** in the spawn list picks what it's for, the rim, grip, size and width. NT03 and big rig wheels only look good, the grip is normal.
+Take a wheel off and put the new one on. The settings icon on **High-grip wheel** in the spawn list picks what it's for, the rim, grip, size and width. Grip goes from x0.10 to x3.00: x1 is a normal tire, and below that the car slides. NT03 and big rig wheels only look good, the grip is normal.
 
 ### Wheel spacers
 
