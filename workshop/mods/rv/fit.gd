@@ -61,8 +61,13 @@ func _enter_tree() -> void:
 	add_to_group(&"saveable")
 	add_to_group(&"net_sync")
 
+# What moves, and how. The camper has its own list.
+func moves() -> Dictionary:
+	return Model.moves
+
 func _ready() -> void:
-	var names := Model.moves.keys()
+	var all := moves()
+	var names := all.keys()
 	for s: String in SWITCHES:
 		if not names.has(s):
 			names.append(s)
@@ -73,7 +78,7 @@ func _ready() -> void:
 		var node := car.find_child(n, true, false) as MeshInstance3D
 		if node == null:
 			continue
-		var m: Dictionary = Model.moves.get(n, MORE.get(n, { type = "still", axis = [0, 1, 0], open = 0.0 }))
+		var m: Dictionary = all.get(n, MORE.get(n, { type = "still", axis = [0, 1, 0], open = 0.0 }))
 		var a: Array = m.axis
 		var box := node.get_aabb().grow(0.006)
 		if EDGE.has(n):
@@ -94,6 +99,8 @@ func _ready() -> void:
 			e.open = -absf(e.open)
 		by_name[n] = list.size()
 		list.append(e)
+	if not by_name.has("BathDoor"):
+		return
 	# The bathroom door is one you can't walk through.
 	_wall = CollisionShape3D.new()
 	_wall.name = "BodyShapeBathDoor"
@@ -166,7 +173,12 @@ func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
 		var lf := t * f
 		var box: AABB = e.box
 		if e.title == "drawer" and float(e.shown) > 0.3:
-			box = AABB(Vector3(box.end.x - 0.05, box.position.y, box.position.z), Vector3(0.05, box.size.y, box.size.z))
+			# only its front, or you'd never get at what's in it
+			var out := (e.rest as Transform3D).basis.inverse() * (e.axis as Vector3)
+			var k := out.abs().max_axis_index()
+			if out[k] > 0.0:
+				box.position[k] = box.end[k] - 0.05
+			box.size[k] = 0.05
 		if box.has_point(lf):
 			continue
 		var hit: Variant = box.intersects_ray(lf, t.basis * d)

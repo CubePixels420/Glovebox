@@ -56,8 +56,11 @@ var cargo: Node              # the game's own cargo keeper on this car
 var rooms: Array[Dictionary] = []
 var _t := 0.0
 
+func plan() -> Array:
+	return ROOMS
+
 func _ready() -> void:
-	for r: Array in ROOMS:
+	for r: Array in plan():
 		var a: Vector3 = r[1]
 		var b: Vector3 = r[2]
 		var e := { lids = r[0], box = AABB(a, b - a), way = WAY[r[3]], title = r[4], shift = Vector3.ZERO }
@@ -78,7 +81,7 @@ func _ready() -> void:
 		e.hand = h
 		e.mouth = (e.box as AABB).get_center() + (e.way as Vector3) * ((e.box as AABB).size * w).length() * 0.5
 		# The game only finds it in front of the car's solid wood, and the fridge stands in a whole block of that.
-		e.mouth += (e.way as Vector3) * ({ "fridge": 0.09, "freezer": 0.09, "glovebox": 0.045 }.get(e.title, 0.012) as float)
+		e.mouth += (e.way as Vector3) * ({ "fridge": 0.09, "freezer": 0.09, "glovebox": 0.045 }.get(e.title, 0.012) as float if r.size() < 6 else float(r[5]))
 		h.position = e.mouth
 		rooms.append(e)
 

@@ -2,12 +2,16 @@ extends "car.gd"
 # The small camper. You sleep in it, sit at its table and walk around in it, also while somebody drives.
 
 const Beds := preload("res://glovebox/mods/rv/beds.gd")
+const Opens := preload("opens.gd")
+const Stow := preload("cupboards.gd")
+const Level := preload("level.gd")
 const Wear := preload("res://glovebox/mods/rv/wear.gd")
 const INSIDE := AABB(Vector3(-0.91, 0.45, -0.98), Vector3(1.82, 1.95, 3.42))
 # [middle of the seat, which way] and where the eyes are of somebody lying down
 const SITS := [[Vector3(-0.66, 1.02, -0.63), -1.0], [Vector3(-0.66, 1.02, -0.19), -1.0], [Vector3(0.66, 1.02, -0.63), 1.0], [Vector3(0.66, 1.02, -0.19), 1.0]]
 const LIES := [Vector3(-0.62, 1.22, 2.02), Vector3(-0.62, 1.97, 2.02)]
 const BED := 5
+const MATTRESS := [AABB(Vector3(-0.90, 0.87, 1.60), Vector3(1.80, 0.20, 0.84)), AABB(Vector3(-0.90, 1.58, 1.58), Vector3(1.80, 0.34, 0.86))]
 const W := 0.93
 
 func _init() -> void:
@@ -23,7 +27,45 @@ func _after() -> void:
 	beds.car = self
 	beds.first = BED
 	add_child(beds)
+	var fit := Opens.new()
+	fit.name = "CamperFit"
+	fit.car = self
+	add_child(fit)
+	var stow := Stow.new()
+	stow.name = "Stow"
+	stow.car = self
+	stow.fit = fit
+	add_child(stow)
+	var level := Level.new()
+	level.name = "Level"
+	level.car = self
+	add_child(level)
 	_own_wear()
+
+func in_the_back(seat: int) -> bool:
+	return seat > 0
+
+# While you sit, E is for getting up.
+func aim_of(by: Node3D) -> Dictionary:
+	var a := super(by)
+	if seat_of(by) >= 0:
+		return {} if a.get("kind", "") == "seat" else a
+	if not a.is_empty() or not by.has_method("aim_ray"):
+		return a
+	# The boards and rails around the beds would be in the way.
+	var ray: Array = by.call("aim_ray")
+	var inv := global_transform.affine_inverse()
+	var from: Vector3 = inv * (ray[0] as Vector3)
+	var to := inv.basis * (ray[1] as Vector3).normalized()
+	var best := 2.3
+	if INSIDE.grow(0.1).has_point(from):
+		for i in MATTRESS.size():
+			var m: AABB = MATTRESS[i]
+			var t := VehicleMount.ray_box(from, to, Transform3D(Basis(), m.get_center()), m.size)
+			if t < best:
+				best = t
+				a = { kind = "seat", index = BED + i }
+	return a
 
 func _walls() -> Array:
 	var o: Array = []
@@ -57,7 +99,10 @@ func _walls() -> Array:
 	a.call(-0.62, 0.62, 1.36, 1.86, -1.00, -0.92, true)
 	a.call(-W, W, 1.86, 2.20, -0.90, -0.74)
 	a.call(-W, W, 0.46, 2.20, 2.44, 2.54)
-	a.call(-W, W, 2.35, 2.45, -0.60, 2.15)
+	a.call(-W, W, 2.35, 2.45, -0.60, 0.92)
+	a.call(-W, W, 2.35, 2.45, 1.32, 2.15)
+	a.call(-W, -0.20, 2.35, 2.45, 0.92, 1.32)
+	a.call(0.20, W, 2.35, 2.45, 0.92, 1.32)
 	# furniture: benches, table, kitchen, fridge, beds
 	for s: float in [-1.0, 1.0]:
 		a.call(minf(s * 0.47, s * 0.91), maxf(s * 0.47, s * 0.91), 0.50, 0.96, -0.86, 0.04)

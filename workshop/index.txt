@@ -448,10 +448,10 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.13	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.14	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	awning.jpg	0cee1a20e290eba8f79090b3e8e74b15ace84541d0b660b32a5bd54c9cc3898e	172769
 file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
-file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
+file	rv	beds.gd	1abf32e7ed2253654be8986d1f9a685127e463a764d5b5c6007cbf00584d93b9	2970
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
 file	rv	canopy.gd	4319f92152b59fc3f9bfc34804497b952efc6cc2fed591f667624892abfff9d5	7366
 file	rv	car.gd	ecfdf07175089c6046e8a7e85dd2f520c8ac5f8a765e2c11f82fc702c364c5cc	18502
@@ -460,19 +460,19 @@ file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e
 file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
 file	rv	extinguisher.glb	4338caf75f6686232b55ad2e6114b348539526353dbe62c7cc693422d9ada5aa	366732
 file	rv	extinguisher.png	02f56941dd10717d8b6e69d9231144caf99aa6d8361eaa231c371d91c092550a	43518
-file	rv	fit.gd	e8c15a2295c04825df6f0f37d8d69a4de27a44b5cbf3806904f23e00d6901acc	20378
+file	rv	fit.gd	0c5ffe042be1e0507aee307585faed0b2ac8ea3af18cd222d55b0691e9b3dcfd	20666
 file	rv	flare.gd	1c1f439a929ba979f798db5106da9ea41adb3b31204e2fb6d3ca529f68d7b803	1009
 file	rv	hush.gd	69267f2366b01dc65cc470ce7acbd4da317992aef4ebc1a229d83ff7e9c68f10	4223
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
 file	rv	mod.gd	555c8f3ed50cacdbeac0e342da062ad27101643edd6e1d22472de28b5198cf28	1474
-file	rv	mod.txt	bdb64bbfa96360b55d24d46a59355e0bc2bcd84f4eadf08cc6f3fc27eba85a2d	342
+file	rv	mod.txt	a6ec2ac2a23918245b4d14450846365af1714b4b76f2481081e528f3ed3071a3	342
 file	rv	model.gd	677cfff2c4fdaf23f8df43c3666ac8ad16460337156272471be70c23ae36dc45	2481
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	8071a819add27c58029457edf89225f5d6614eab469d72fe0eb7f58b509297b4	6752788
 file	rv	rv.json	f5435800d9b30642ff43db3a4bcc349a1a163392e00001eebcf976788f94d931	9464
 file	rv	rv.png	cd2bf5392f180bdd7205b2fcfb3e1cf074306d01b0b9d805b3cd9248aaffe387	72326
-file	rv	stow.gd	b17ba8d12f3c2c9eda158707cf5fdc0d2161d2f7c2ad06f82df57ba6ac648479	15047
+file	rv	stow.gd	a67bb514398167da0a56a1acb7a9860180dbc9122b9188dfde9f415f2cd80424	15118
 file	rv	toilet.gd	e76416706f261b25d1051e422c628c7326ef434006ce05fe18d910bcff83cb83	7407
 file	rv	wear.gd	63b6a3eb8b9d90b150dd43dfe7c3a0bc34fdd0125db367e02acc5536501a8d14	5134
 mod	sandy	1.3	Sandy cars	CubePixels420	Driving through the sand leaves its marks: first in the wheel arches and behind the wheels, then along the sills and up the back, and after a long way or a dust storm a film on everything. Wash it off with a sponge, or let the rain do it. Suggested by Dreizeh.
@@ -544,13 +544,15 @@ file	tow-rope	mod.txt	fbba30acc2d3e272f38e45637cb6ac0d49a8ac95d81bdd128c1d712e30
 file	tow-rope	rope.gd	a398ae9794c71b2269b8c3783e256b01e6d783e51fea460b1f2720a9903305cd	9735
 file	tow-rope	rope.glb	0a332c3d516e2d139d9aa91ab855060b4df1c3b70665e1c436d2bfe4133a335d	310080
 file	tow-rope	rope.png	3c5787b510adee47a17924c9eb86b1666ca750072d91aecae9a81d2950c1daaa	58616
-mod	trailers	1.2	Trailers	CubePixels420	A small trailer, a car trailer and a little camper. Put boards, a rack, a box or a canvas top on them.
+mod	trailers	1.3	Trailers	CubePixels420	A small trailer, a car trailer and a little camper. Put boards, a rack, a box or a canvas top on them.
 part	trailers
-file	trailers	body.gd	6a50bc76223b264f75b266cd4e1b62e31e7d22aa6ac64f10430ce1b814680f66	2649
+file	trailers	body.gd	5fb4645692a430c9b536f1926c7228aecf9e857e210da189188a6d7ec1ffc951	2670
 file	trailers	button.gd	c4c188881e4b26a7621813b6bae32bbe30e235b736813d73cd7c1b9575c1f970	754
-file	trailers	camper.gd	3b78db594ff3263ba5c97fd214f19a1d58024a4a22c5929d3705ed930a1aeaf9	7823
+file	trailers	camper.gd	750d905693fc2dab26a01be7bee8adb6379ca141ba52d605ecd47b18b4c413dd	9273
+file	trailers	camper.json	b78e87f7d3ffbb05e286d9247c7c3451c18b90bac080d3c719c45760c9bf1820	2437
 file	trailers	camper.png	99616dcda28fe2d35a5118fd46572bd94db978b758eac434c0f7b6f8752f4ba9	87833
 file	trailers	car.gd	361ad133761822ab80efed15f2c6e6771c5233b5a46676c01604f549e5178524	7009
+file	trailers	cupboards.gd	316347ff4044d182147473e0c1024632dc04dc590eec7d9921b1cff380977f25	2442
 file	trailers	fit.gd	c1bed067dc0b07c4dac552baf49683e227766344c93d39bd498097d7031ba11f	5533
 file	trailers	kit-boards.png	65225a4b93cf4c1d6ce783be4d381cf8d8080c864dfb55674ffbe42289a5d4b5	24375
 file	trailers	kit-box.png	23af9e05ae610cbdddff17555fe39a13583ed75538c7842eb96a0562e2852160	24059
@@ -560,14 +562,16 @@ file	trailers	kit-stakes.png	b5a0b5522851f8e152cfc9675ee2839cbff35cbb323d24eab41
 file	trailers	kit-tarp.png	29c350be696ef8b04038e7a41f6bd26ac5b20501fa32232d4b4f9bf80aa19c1d	16679
 file	trailers	kit-tools.png	f70d7dd5924521f900c5ae320952a8531885d89f283a86815d2e6917efa1039d	17429
 file	trailers	kit.gd	4bf415f863d99d8b1aa1eb1b5b4114165e2b114ec074ae584b2c96f1f1aeb9b9	4759
+file	trailers	level.gd	dc8ff2d9cabb5892af0bef58efb63210fd03118943253e8d60f851b8636955df	2872
 file	trailers	long.gd	9debaed711e082e60523293492d2f5a8191db2699a8d26865d1d4db1ab3f96a8	61
 file	trailers	long.png	f3194749ae8c5cb108fb87ada48a82a6ba7ca2520b5d5ef05fdf2a87b2351506	58805
 file	trailers	mod.gd	777710ffd2bb83f8febcff257abfbf8c27046810e9837cd679a2a43f333fbbcb	3782
-file	trailers	mod.txt	ef2abd74d8e22fb2e23e09df7c08a81a6a566970f8386dab5a8338d9b1accb0b	165
-file	trailers	model.gd	a7c2d6f1338a8c6f22d70ab787e1eaad8a745dd913abce9c3f7f8608bcf4adea	3768
+file	trailers	mod.txt	fa9159d6b94ad9839e69957045d6dc0da2a7728ec059ce46bd6b636de7a874f7	165
+file	trailers	model.gd	4d932623eda3cdf3e0a61357b48b6fe4af044e7db19862b1b08eb9b315baff1b	4338
+file	trailers	opens.gd	ae5b0999af5fcdf38e0cfde3683d285f6c88e73e7dfc8bfe439d6bc2dcdc7435	304
 file	trailers	small.gd	801a2609e0d63d7fa4f1a64c2be4f81433a87ee0558b87a113b456e544ae2aff	61
 file	trailers	small.png	723a220202ffdb4d5210b9828a1f7826650408ddaccef6139eb9a3e7283e0cf9	59959
-file	trailers	trailers.glb	69896b8d75047987dda354808789a2b280d5b5ba995fd3ac62ee191b28435c83	2323760
+file	trailers	trailers.glb	8ddd8c349badf62af4a9cd3d604cafcd399987d7faa069903281933117a08ad2	2574424
 mod	trip	1.0	Distance traveled	CubePixels420	Shows how far you've traveled in this world, in the top right corner. Off until you turn it on in the settings.
 part	trip
 file	trip	meter.gd	114f8d584d3c246e1940b1d21352a3f2d30bbd2f6a261a1f18a8414655cb32a4	1304
@@ -663,6 +667,9 @@ change	1.10, December 31, 2026	Glovebox no longer runs as a mod inside the TLD m
 change	1.10, December 31, 2026	The app: an old Glovebox .zip left in the TLD mod loader's folder is moved out of the way when you press Play, so it can't cover the newer files
 change	1.10, December 31, 2026	New message for people who join your game without Glovebox. To show it as a pop-up, set **People without Glovebox** to **Keep them out** in the settings
 change	1.10, December 31, 2026	Limousine: the tail lights are at the back again and not in the middle of the lounge (the game's update had moved them). The metal rods that hung in the air belong to the front headrests and are back there
+change	1.10, December 31, 2026	Camper trailer: the drawer, cupboards, fridge, oven, windows, roof hatch and lockers open and hold things. The curtains can be drawn like in the RV, and the front ones hang on a rod now
+change	1.10, December 31, 2026	Camper trailer: you can lie down in both beds. In a bed you can always sleep with V, also in the RV, even if you aren't tired
+change	1.10, December 31, 2026	Camper trailer: parked, it stands on two legs at the back that keep it level. The mugs on the table are gone
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.

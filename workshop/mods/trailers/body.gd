@@ -49,8 +49,10 @@ func _make() -> void:
 				m.name = l + s
 				add_child(m)
 	if what == "C":
-		for w: String in ["WL_k", "WL_d", "WR_d", "WR_b", "WF"]:
-			for m in Model.pieces(w):
+		Model.root()
+		for w: String in Model.moves.keys() + ["LegL", "LegR"]:
+			var m := Model.whole(w)
+			if m:
 				add_child(m)
 		_hinge("CamperDoor", ["CamperDoor", "CamperDoorGlass"])
 	else:

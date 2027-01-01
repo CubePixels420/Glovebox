@@ -5,13 +5,44 @@ extends Node
 var car: Node3D
 var first := 9               # the seats from here on are beds
 var _t := 0.0
+var _was := -1.0             # how long he had been up when he lay down, or -1
+var _up_s := 0.0
 
 func _ready() -> void:
 	process_priority = 1003  # after the game has bent the legs for sitting
 
+# In a bed you can always sleep: hold the game's own key for it. Elsewhere the game wants you to be tired first.
+func _sleepy(occ: Array, dt: float) -> void:
+	var lying := false
+	for i in range(first, occ.size()):
+		var who: Variant = occ[i]
+		lying = lying or is_instance_valid(who) and (who as Node).is_in_group(&"player") and (who as Node).get("remote") != true
+	if not lying and _was < 0.0:
+		return
+	var scene := get_tree().current_scene
+	var needs := scene.get_node_or_null(^"Needs") if scene else null
+	var sleep := scene.get_node_or_null(^"Sleep") if scene else null
+	if needs == null or sleep == null or needs.get("awake") == null or sleep.get_script() == null:
+		return
+	var tired: float = (sleep.get_script() as Script).get_script_constant_map().get("TIRED_AFTER", 840.0)
+	var now := float(needs.get("awake"))
+	if lying:
+		if sleep.has_method("is_asleep") and sleep.call("is_asleep"):
+			return
+		if now < tired:                      # just lay down, or just woke up
+			_was = now
+			_up_s = 0.0
+			needs.set("awake", tired + 1.0)
+		_up_s += dt
+	else:
+		if now >= tired:
+			needs.set("awake", _was + _up_s)
+		_was = -1.0
+
 func _process(dt: float) -> void:
 	_t += dt
 	var occ: Array = car.get("occupants")
+	_sleepy(occ, dt)
 	for i in range(first, occ.size()):
 		var who: Variant = occ[i]
 		if not is_instance_valid(who):

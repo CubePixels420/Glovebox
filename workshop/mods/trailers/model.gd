@@ -7,6 +7,7 @@ const RV := preload("res://glovebox/mods/rv/model.gd")
 # In the game's own words, so that it takes the game's paint, chrome and rust.
 const MADE_OF := { "p_paint": ["ladapaint", true], "p_steel": ["metals2", false], "p_dark": ["darkmetal", false], "p_alu": ["metals2", false], "p_chrome": ["metals", false], "p_tyre": ["gumi", false] }
 
+static var moves := {}       # what opens in the camper: { its name: { type, axis, open } }
 static var _root: Node3D
 static var _task := -1
 
@@ -28,6 +29,8 @@ static func root() -> Node3D:
 	return _root
 
 static func _read() -> void:
+	var m: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIR + "camper.json"))
+	moves = m if m is Dictionary else {}
 	var doc := GLTFDocument.new()
 	var st := GLTFState.new()
 	if doc.append_from_buffer(FileAccess.get_file_as_bytes(DIR + "trailers.glb"), "", st) != OK:
@@ -59,6 +62,19 @@ static func _dress() -> void:
 				mat.cull_mode = BaseMaterial3D.CULL_BACK
 			elif not mat.resource_name.begins_with("rv_"):
 				mat.cull_mode = BaseMaterial3D.CULL_BACK
+
+# A copy of one piece in one. Its place is its hinge.
+static func whole(n: String) -> MeshInstance3D:
+	var r := root()
+	var p := r.find_child(n, true, false) as MeshInstance3D if r else null
+	if p == null:
+		return null
+	var c := MeshInstance3D.new()
+	c.name = n
+	c.mesh = p.mesh
+	c.transform = p.transform
+	c.set_meta(&"tld_no_wear", true)
+	return c
 
 # Copies of one piece, one for everything it's made of. Their place is where they belong on the trailer.
 static func pieces(n: String) -> Array[MeshInstance3D]:
