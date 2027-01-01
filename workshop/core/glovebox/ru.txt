@@ -496,6 +496,7 @@ fuel flap	лючок бензобака
 drawer	ящик
 cupboard	шкафчик
 fridge	холодильник
+partition	перегородку
 freezer	морозилка
 oven	духовка
 tap	кран
@@ -1037,7 +1038,7 @@ Metal bends where you hit something. The window hammer knocks dents out again.	�
 Left click: knock out the dent	Левая кнопка: выправить вмятину
 Hold it, look at a broken window and click. The first tap puts the glass back, the second one takes the cracks away. It fixes shot door locks and knocks out dents too.	Возьмите в руку, посмотрите на разбитое окно и нажмите. Первый удар возвращает стекло, второй убирает трещины. Ещё он чинит простреленные замки дверей и выправляет вмятины.
 Limousine	Лимузин
-Six meters long, eight seats. In the back are a sofa, a bar, a starry ceiling and lights in six colors. The knob on the bar changes the lights.	Шесть метров в длину, восемь мест. Сзади диван, бар, звёздный потолок и подсветка шести цветов. Ручка на баре меняет подсветку.
+Six meters long, eight seats. In the back are a sofa, a bar with two fridges, curtains, a partition to the driver, a starry ceiling and lights in six colors. The knob on the bar changes the lights.	Шесть метров в длину, восемь мест. Сзади диван, бар с двумя холодильниками, занавески, перегородка до водителя, звёздный потолок и подсветка шести цветов. Ручка на баре меняет подсветку.
 Lights: %s	Подсветка: %s
 off	выключена
 warm	тёплая

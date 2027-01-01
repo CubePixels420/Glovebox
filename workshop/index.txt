@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.69
+core	1.8.70
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	52b1adc0a7ed8d9bf66513eb0628c306b50205bae063af7f4
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	87330d958cbd0808ef91dc2ff217c919fa6ea7b3a7c840d60f322edc8e387c21	10058
+corefile	core	glovebox/loader.gd	c6adf95243c9f3cee22b0d333886aa627d46a191f35d4f8332eada6426268cee	10058
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
-corefile	core	glovebox/ru.txt	4b4e61d979860da384e56fea15c58b38f709e9d8ae1878bea1c10fdf4f07ac9e	136399
+corefile	core	glovebox/ru.txt	9c150507ecb4c41d861460ffbdd7e4c372e94697e28c012eb11c94616a64e871	136595
 corefile	core	glovebox/share.gd	5744136bb30c7a4d6738b608804888e55e7a44a82ae00f50e8020b82e0a8b651	17734
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -294,17 +294,25 @@ mod	iron-sights	1.3	Iron sights	CubePixels420	Hold the right mouse button with a
 part	iron-sights
 file	iron-sights	mod.gd	942212f6440590e4cfebdc225a297e54ce10b68f6251febf87dee880fab8f490	10175
 file	iron-sights	mod.txt	9bbc8ca3ab98bac69957e2f526b9f9e98a85d26aab0ca605e796afa0ac715c1e	232
-mod	limo	1.2	Limousine	CubePixels420	A six meter limousine with a sofa, a bar and lights in the back.
+mod	limo	1.3	Limousine	CubePixels420	A six meter limousine with a sofa, a bar that opens, curtains, a partition and lights in the back.
 part	limo
-file	limo	body.gd	456f9cb861619fd2ae9ed2e6fc136c32d0eab5c78df1a75e90360e718040af78	11054
+file	limo	body.gd	815b68612a76dff74c480fb0c7b1be4a0e453109a16c4ab8e77a99d29b71fd05	11069
 file	limo	button.gd	26f8eb488ed4b9d9ae6817a4fb827ae17262af28d34c8a138a3197bca76b2768	720
-file	limo	car.gd	62eadafe30ee693bd859f36067eecb5c340f0601ff3ce0a43ab69c22a7d148a6	4576
-file	limo	limo.glb	ef9d8b85a1543099f609591b4d14460c6a80ad2c9817efd337adbfe3c7e417df	1200320
+file	limo	car.gd	30bd270b968b0a57915227c8cedf597516b3194505ee165b4ef11dfc5788dc8d	4871
+file	limo	carpet.jpg	30f605aa8ecd3ac42c87b9524b84cdce436564cc4c28d692d40b7db79bb759e9	87334
+file	limo	cloth.jpg	88365ccb7b1f14d47ee6415dc86f7438851c91301529f4c887ef4eb047322b63	55663
+file	limo	leather.jpg	3e3770494a36f88bd352270081c08f841d373eedf67325b237d47ffa818af695	45484
+file	limo	leather_n.png	97ab3987b3e854e64859c5764d501890e9b9262e0f9dc460c055c57c5949872b	599352
+file	limo	limo.glb	67244d9b63c7572309532dc5bd74795513daf98b5b582b5f1ec340a55110ee20	1455776
+file	limo	limo.json	0b6f0088f5d3529b7e0a5685266fcc7501bfd8d4e9d1c0bdb6b58cc1f2786f20	1083
 file	limo	limo.png	9f2c6be8377be0046be372f9a43fab82b32c196000b700f4cd5014e9e72a2916	19835
-file	limo	lounge.gd	137aa3ae2d04f6ee8439af9648021688d7c7c09e9eb97c6bd4a70c247c2cbae6	5694
-file	limo	mod.gd	10aed8651d49256c0b548a96c90a85b2bb7f119e9ccc398244b32af1ca81d0e9	879
-file	limo	mod.txt	bfd2b9b845c0d560cd9371982e1690e20ae64f1cb84bb2355d9d00b01c6290b2	128
-file	limo	model.gd	590152e47adb4c578ecda08516e91bf8a92ba081539c972d1eab2893025c9d2b	2780
+file	limo	lounge.gd	ce48abd5d89549b7c75a22bb9fa1ec374fdd0ee39d3b77937feb8be61adcc50c	5696
+file	limo	metal.jpg	2069d1ae3ee2243e551e2cd55f880ecd5d21a22303db7cc342ca61a701db4bed	45181
+file	limo	mod.gd	b2c12e24d522e017b9f25d61d4d016d0bafd8f56808e8332f5998d73a7f7f53f	933
+file	limo	mod.txt	33dd2d0fe91d5ce25002172718652afb65ba66d428e0f04ed5cc2168cc651a76	162
+file	limo	model.gd	6af0adbcbd07c35e43a559471e0cae8933f6763d1ee719c240016bfcf45a2245	5170
+file	limo	opens.gd	8e34ec10f1936d0398a1ee0c18f2b89447643f2d51c89a06ed83232591098e83	1930
+file	limo	stow.gd	eedca5267bfc95c7a6650a6f02abff7eb276e381dce163cc29fdbc6fe698d369	823
 file	limo	wood.jpg	d96795aa89fa6f252aea571be065b0176f691189669534f0202056045a16a72d	44067
 mod	locks	1.3	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. It only locks and unlocks from inside, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
 part	locks
@@ -450,7 +458,7 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.15	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.16	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 part	rv
 file	rv	awning.jpg	0cee1a20e290eba8f79090b3e8e74b15ace84541d0b660b32a5bd54c9cc3898e	172769
 file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
@@ -463,13 +471,13 @@ file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e
 file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
 file	rv	extinguisher.glb	4338caf75f6686232b55ad2e6114b348539526353dbe62c7cc693422d9ada5aa	366732
 file	rv	extinguisher.png	02f56941dd10717d8b6e69d9231144caf99aa6d8361eaa231c371d91c092550a	43518
-file	rv	fit.gd	0c5ffe042be1e0507aee307585faed0b2ac8ea3af18cd222d55b0691e9b3dcfd	20666
+file	rv	fit.gd	688d06e5d90b72886bf880cbf9820a932c428df66fd946df3a4cdb1d8649b256	20751
 file	rv	flare.gd	1c1f439a929ba979f798db5106da9ea41adb3b31204e2fb6d3ca529f68d7b803	1009
 file	rv	hush.gd	69267f2366b01dc65cc470ce7acbd4da317992aef4ebc1a229d83ff7e9c68f10	4223
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
 file	rv	mod.gd	555c8f3ed50cacdbeac0e342da062ad27101643edd6e1d22472de28b5198cf28	1474
-file	rv	mod.txt	f12208b1fa82d0f2894650c9ea029c8e7fc6bc01e9b1d4b3d38cc9d203a17b03	352
+file	rv	mod.txt	08b650d933895c4411b5e6c5c355844bb9c5318c9c7461e71a1f2af7bd1a147a	352
 file	rv	model.gd	677cfff2c4fdaf23f8df43c3666ac8ad16460337156272471be70c23ae36dc45	2481
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	8071a819add27c58029457edf89225f5d6614eab469d72fe0eb7f58b509297b4	6752788
@@ -681,6 +689,7 @@ change	1.10, December 31, 2026	Camper trailer: parked, it stands on two legs at 
 change	1.10, December 31, 2026	Trailers: bare worn metal like the game's own trailer, a tool box of diamond plate, an empty rack that holds three real fuel cans, and real spare wheels you can take off and use. The camper has one on the back too.
 change	1.10, December 31, 2026	The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
 change	1.10, December 31, 2026	Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
+change	1.10, December 31, 2026	Limousine: the bar's drawers, cupboards and fridges open and hold real things, the windows have curtains, and a wooden partition slides up between you and the driver. The leather, carpet and metal have real textures
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.

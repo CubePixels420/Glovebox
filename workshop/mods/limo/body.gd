@@ -19,8 +19,8 @@ const THINGS := [
 	[Vector3(0.45, 0.16, 0.05), Vector3(-0.46, 0.09, 0.37)], [Vector3(0.45, 0.16, 0.05), Vector3(-0.46, 0.09, 1.81)],
 	[Vector3(0.30, 0.44, 1.48), Vector3(0.545, 0.08, 1.09)],
 ]
-const IN_THE_LOUNGE := ["Partition", "PartGlass", "TV", "Screen", "Rug", "Sofa", "Bar", "FridgeGlow", "Bottles", "FridgeGlass", "Glasses", "Ice", "Knob", "Rocker", "Glow", "Cove", "Stars",
-	"OperaGlow_R", "OperaGlow_L", "Ledge_R", "Ledge_L"]
+const IN_THE_LOUNGE := ["Partition", "PartGlass", "TV", "Screen", "Rug", "Sofa", "Bar", "FridgeGlow", "Bottles", "Glasses", "Ice", "Knob", "Rocker", "Glow", "Cove", "Stars",
+	"OperaGlow_R", "OperaGlow_L", "Ledge_R", "Ledge_L", "Rails"]
 
 static var donor: PackedScene
 static var _cut := {}        # path of a mesh -> the long one
@@ -68,7 +68,7 @@ func _make() -> void:
 			_solid("Long%d%s" % [i, s], w[0], (w[1] as Vector3) * Vector3(k, 1.0, 1.0), w[2], 0.0 if i == 0 else 0.22 * k)
 	for i in THINGS.size():
 		_solid("Lounge%d" % i, THINGS[i][0], THINGS[i][1], false, 0.0)
-	for n: String in IN_THE_LOUNGE:
+	for n: String in IN_THE_LOUNGE + Model.moves.keys():
 		_put(n)
 
 func _put(n: String) -> MeshInstance3D:

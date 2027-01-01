@@ -53,8 +53,8 @@ func _ready() -> void:
 	_b_light = _button(Vector3(0.465, 0.316, 1.138), func() -> void: be((color + 1) % COLORS.size(), open))
 	_b_glass = _button(Vector3(0.465, 0.316, 1.182), func() -> void: be(color, not open))
 	# The driver has one too, behind his head he can't reach the other.
-	var b := _button(Vector3(0.0, 0.60, 0.27), func() -> void: be(color, not open))
-	b.reach = 0.16
+	var b := _button(Vector3(-0.38, 0.60, 0.27), func() -> void: be(color, not open))
+	b.reach = 0.10
 	b.text = "Window to the back"
 	_paint()
 

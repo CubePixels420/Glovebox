@@ -136,6 +136,10 @@ func _to_car(e: Dictionary) -> Transform3D:
 		p = p.get_parent()
 	return t
 
+# How far you get while you sit in the back.
+func reach() -> float:
+	return 1.25
+
 func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
 	_aimed = -1
 	_leaving = false
@@ -144,7 +148,7 @@ func aim_t(from: Vector3, dir: Vector3, most: float) -> float:
 	var me: Node3D = car.call("_local_occupant")
 	var near := NEAR
 	if me != null and car.call("in_the_back", car.call("seat_of", me)):
-		near = 1.25
+		near = reach()
 	var inv := car.global_transform.affine_inverse()
 	var f := inv * from
 	if absf(f.x) > 1.15 + NEAR or f.z > 3.6 + NEAR or f.z < -3.4 - NEAR or f.y > 2.6 + NEAR:

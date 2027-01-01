@@ -4,6 +4,8 @@ extends "res://addons/tld_items/tld_car.gd"
 
 const Body := preload("body.gd")
 const Lounge := preload("lounge.gd")
+const Opens := preload("opens.gd")
+const Stow := preload("stow.gd")
 const AHEAD_OF := "res://addons/tld_items/tld_car_ahead.gd"      # the game gets the bodies of cars ready before it needs them
 const DONOR := "res://assets/items/cars/full/car05_full/car05_full.tscn"
 const KILOS := 1390.0
@@ -49,6 +51,18 @@ func _build() -> void:
 	l.name = "Lounge"
 	l.car = self
 	add_child(l)
+	var fit := Opens.new()
+	fit.name = "LimoFit"
+	fit.car = self
+	add_child(fit)
+	var stow := Stow.new()
+	stow.name = "Stow"
+	stow.car = self
+	stow.fit = fit
+	add_child(stow)
+
+func in_the_back(seat: int) -> bool:
+	return seat > 1
 
 # The game hangs the tail lights where the short car ends. Here that's the middle of the lounge.
 func _tails() -> void:
