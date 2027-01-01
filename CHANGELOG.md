@@ -7,6 +7,7 @@
 - Glovebox no longer runs as a mod inside the TLD mod loader, only from its own app. Mods from TLD Workshop still work in Glovebox: import them on the Mods page
 - The app: an old Glovebox .zip left in the TLD mod loader's folder is moved out of the way when you press Play, so it can't cover the newer files
 - New message for people who join your game without Glovebox. To show it as a pop-up, set **People without Glovebox** to **Keep them out** in the settings
+- Limousine: the tail lights are at the back again and not in the middle of the lounge (the game's update had moved them). The metal rods that hung in the air belong to the front headrests and are back there
 
 ## 1.9.2, December 31, 2026
 

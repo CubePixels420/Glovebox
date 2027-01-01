@@ -292,16 +292,16 @@ mod	iron-sights	1.3	Iron sights	CubePixels420	Hold the right mouse button with a
 part	iron-sights
 file	iron-sights	mod.gd	942212f6440590e4cfebdc225a297e54ce10b68f6251febf87dee880fab8f490	10175
 file	iron-sights	mod.txt	9bbc8ca3ab98bac69957e2f526b9f9e98a85d26aab0ca605e796afa0ac715c1e	232
-mod	limo	1.1	Limousine	CubePixels420	A six meter limousine with a sofa, a bar and lights in the back.
+mod	limo	1.2	Limousine	CubePixels420	A six meter limousine with a sofa, a bar and lights in the back.
 part	limo
-file	limo	body.gd	091a0729308104d1be3cbff8ad80bcb0d90c13e5a8e09e6d923c46cf89b370df	10830
+file	limo	body.gd	456f9cb861619fd2ae9ed2e6fc136c32d0eab5c78df1a75e90360e718040af78	11054
 file	limo	button.gd	26f8eb488ed4b9d9ae6817a4fb827ae17262af28d34c8a138a3197bca76b2768	720
-file	limo	car.gd	1cd5ec6d45029e9c974ec7699c08c0e3f35f2d44765daea2683e02a221172522	3506
+file	limo	car.gd	62eadafe30ee693bd859f36067eecb5c340f0601ff3ce0a43ab69c22a7d148a6	4576
 file	limo	limo.glb	ef9d8b85a1543099f609591b4d14460c6a80ad2c9817efd337adbfe3c7e417df	1200320
 file	limo	limo.png	9f2c6be8377be0046be372f9a43fab82b32c196000b700f4cd5014e9e72a2916	19835
 file	limo	lounge.gd	137aa3ae2d04f6ee8439af9648021688d7c7c09e9eb97c6bd4a70c247c2cbae6	5694
 file	limo	mod.gd	10aed8651d49256c0b548a96c90a85b2bb7f119e9ccc398244b32af1ca81d0e9	879
-file	limo	mod.txt	5198b27ced415994b2f7726717d9d695f05fc6b8a337c0854acfab23e333ec9d	128
+file	limo	mod.txt	bfd2b9b845c0d560cd9371982e1690e20ae64f1cb84bb2355d9d00b01c6290b2	128
 file	limo	model.gd	590152e47adb4c578ecda08516e91bf8a92ba081539c972d1eab2893025c9d2b	2780
 file	limo	wood.jpg	d96795aa89fa6f252aea571be065b0176f691189669534f0202056045a16a72d	44067
 mod	locks	1.3	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. It only locks and unlocks from inside, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
@@ -662,6 +662,7 @@ change	1.10, December 31, 2026	Fixed the game closing by itself a few seconds af
 change	1.10, December 31, 2026	Glovebox no longer runs as a mod inside the TLD mod loader, only from its own app. Mods from TLD Workshop still work in Glovebox: import them on the Mods page
 change	1.10, December 31, 2026	The app: an old Glovebox .zip left in the TLD mod loader's folder is moved out of the way when you press Play, so it can't cover the newer files
 change	1.10, December 31, 2026	New message for people who join your game without Glovebox. To show it as a pop-up, set **People without Glovebox** to **Keep them out** in the settings
+change	1.10, December 31, 2026	Limousine: the tail lights are at the back again and not in the middle of the lounge (the game's update had moved them). The metal rods that hung in the air belong to the front headrests and are back there
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.

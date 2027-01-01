@@ -42,12 +42,37 @@ func _build() -> void:
 	Body.donor.take_over_path(DONOR)
 	for i in orders:
 		ResourceLoader.load_threaded_request(DONOR)
+	_tails()
 	max_steer = 0.76
 	third_person_distance = 7.6
 	var l := Lounge.new()
 	l.name = "Lounge"
 	l.car = self
 	add_child(l)
+
+# The game hangs the tail lights where the short car ends. Here that's the middle of the lounge.
+func _tails() -> void:
+	for e: Variant in get_meta(&"tails", []):
+		if not e is Array or (e as Array).size() < 4 or not is_instance_valid(e[0]):
+			continue
+		var m := e[0] as Node3D
+		if m.position.z > 1.0 and m.position.z < 2.6:
+			m.position.z += Body.LONG
+			m.set("base", m.transform)
+			e[2] = (e[2] as Transform3D).translated(Vector3(0, 0, Body.LONG))
+			if is_instance_valid(e[3]):
+				(e[3] as Node3D).transform = e[2]
+	# It also puts in the short car's glass for the indicators, because the back half of that came off with the lights.
+	var g := get_node_or_null(^"Body/Kaszni/ujcarrr-25/index") as MeshInstance3D
+	if g and g.mesh is ArrayMesh:
+		var t := g.transform
+		var up := g.get_parent()
+		while up is Node3D and up != self:
+			t = (up as Node3D).transform * t
+			up = up.get_parent()
+		var b := t * g.get_aabb()
+		if b.position.z < -0.5 and b.end.z > 1.0 and b.end.z < 2.6:
+			g.mesh = Body._longer(g.mesh, t, "index without the lights", false)
 
 # Half again as heavy, so springs, brakes and engine get that much more.
 func _tune(n: int, com: Node3D) -> void:

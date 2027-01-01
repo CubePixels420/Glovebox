@@ -164,8 +164,12 @@ static func _longer(mesh: ArrayMesh, t: Transform3D, key: String, whole: bool) -
 		if whole:
 			_pieces(p, ix, far)
 		else:
+			var chrome := key.ends_with("chrome")
 			for i in p.size():
 				far[i] = int(p[i].z > CUT)
+				# The rods of the front headrests lean over the cut, and stay with their seats.
+				if chrome and far[i] and p[i].z < 0.5 and absf(p[i].x) < 0.5 and p[i].y > 0.3:
+					far[i] = 0
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		var add := func(q: Array, back: bool) -> void:
