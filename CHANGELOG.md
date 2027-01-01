@@ -8,6 +8,7 @@
 - New: the rescue helicopter, with sliding doors and a winch that lifts a friend, a barrel or a whole car (suggested by tomatosandwhich567-debug)
 - New: the attack helicopter, with rockets, guided missiles and two miniguns (suggested by tomatosandwhich567-debug)
 - The ECU only goes into cars now, not into helicopters and planes
+- Players without Glovebox now read one message: "You need the modloader to play this server", with the link
 
 ## 1.10.1, January 1, 2027
 

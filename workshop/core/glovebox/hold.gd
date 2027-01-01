@@ -50,7 +50,7 @@ func _hold(net: Node, p: int) -> void:
 		h.said = Time.get_ticks_msec() / 1000.0
 		var chat := get_node_or_null(^"/root/Chat")
 		if chat and chat.has_method("_line"):
-			chat.rpc_id(p, &"_line", "This game runs on Glovebox. Try the better modloader at github.com/%s ;) You wait here until you join with it. You can leave any time." % share_repo())
+			chat.rpc_id(p, &"_line", "You need the modloader to play this server: github.com/%s. You wait here until you join with it. You can leave any time." % share_repo())
 	if is_instance_valid(h.car):
 		var s: Variant = who.get("seat")
 		if not is_instance_valid(s) or not is_same(s.get("vehicle"), h.car):

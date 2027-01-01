@@ -4,6 +4,7 @@ extends Node
 # Only names come from the host, never files: a mod that isn't in that list can't get onto your computer this way.
 
 const REPO := "CubePixels420/Glovebox"
+const NEEDS := "You need the modloader to play this server: github.com/" + REPO
 const SETTING := "get_mods"
 const KINDS := ["gd", "txt", "cfg", "md", "glb", "png", "jpg", "ogg", "wav", "json"]
 const MOST := 60 * 1024 * 1024
@@ -134,7 +135,7 @@ func _tell(p: int) -> void:
 	var who := bare(str(net.call("player_name_of", p)))
 	if _policy == 2:
 		_toast("%s doesn't have Glovebox and was sent to get it." % who)
-		net.call("kick", p, "This game runs on Glovebox. Try the better modloader at github.com/%s ;)" % REPO)
+		net.call("kick", p, NEEDS)
 		return
 	if _policy == 3:
 		_toast("%s doesn't have Glovebox and is held at the start." % who)
@@ -142,11 +143,11 @@ func _tell(p: int) -> void:
 	_toast("%s doesn't have Glovebox, so they can't see your mods." % who)
 	var chat := get_node_or_null(^"/root/Chat")
 	if _policy == 0 and chat and chat.has_method("_line"):
-		chat.rpc_id(p, &"_line", "This game runs on Glovebox, and you can't see its mods. Try the better modloader at github.com/%s ;)" % REPO)
+		chat.rpc_id(p, &"_line", NEEDS)
 		# Chat lines are gone after a few seconds, so once more a minute later.
 		await get_tree().create_timer(60.0, true).timeout
 		if without.has(p) and _hosting() and (_net().get("players") as Dictionary).has(p):
-			chat.rpc_id(p, &"_line", "Try the better modloader at github.com/%s ;)" % REPO)
+			chat.rpc_id(p, &"_line", NEEDS)
 
 static func bare(n: String) -> String:
 	while n.begins_with(TAG.strip_edges()):
