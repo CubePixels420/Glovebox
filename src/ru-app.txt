@@ -294,3 +294,19 @@ That mod's manifest.json can't be read, so it can't run.	Файл manifest.json 
 That's an old copy of Glovebox itself, made for TLD Workshop. You already have the real one here.	Это старая копия самого Glovebox, сделанная для TLD Workshop. Настоящий Glovebox у вас уже есть.
 "%s" changes the game's own scripts. Only the TLD Workshop app can prepare that, so install it there. It runs next to Glovebox.	«%s» меняет скрипты самой игры. Подготовить это может только приложение TLD Workshop, установите мод там. Он будет работать рядом с Glovebox.
 Glovebox can't read this one.	Glovebox не может прочитать этот мод.
+More ways to play	Другие способы запуска
+Restart the game	Перезапустить игру
+Update and play	Обновить и играть
+Closes it, gets the newest mods, starts it again.	Закроет, скачает новые моды и запустит снова.
+Gets the newest mods first.	Сначала скачает новые моды.
+Restart the game?	Перезапустить игру?
+Anything since the last save is lost. The game autosaves every few minutes, or press F6 in the game to save now. If you're hosting, your friends are disconnected.	Всё после последнего сохранения пропадёт. Игра сохраняется сама каждые несколько минут, или нажмите F6 в игре, чтобы сохранить сейчас. Если вы хост, ваши друзья отключатся.
+Restart	Перезапустить
+The game isn't where it was. Find it again in Settings.	Игры нет на прежнем месте. Найдите её снова в настройках.
+Play without Glovebox	Играть без Glovebox
+The plain game. Runs next to this one too.	Обычная игра. Может работать рядом с этой.
+The game without Glovebox is starting.	Игра без Glovebox запускается.
+Starting without Glovebox	Запуск без Glovebox
+This is the whole game without any mods, in a folder of its own. It has its own settings and worlds, and your real game stays as it is.\n\nBoth can run at the same time. To join yourself, host a LAN game in one and join it in the other. The first start takes longer, and Steam has to be open to see Steam servers.	Это вся игра без модов, в отдельной папке. У неё свои настройки и миры, а ваша настоящая игра не меняется.\n\nОбе могут работать одновременно. Чтобы зайти к себе, создайте игру LAN в одной и войдите в неё из другой. Первый запуск идёт дольше, а чтобы видеть серверы Steam, Steam должен быть открыт.
+The game without Glovebox is still running. Close it first.	Игра без Glovebox ещё работает. Сначала закройте её.
+There isn't enough free space for a second copy of the game on that drive.	На этом диске не хватает места для второй копии игры.

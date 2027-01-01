@@ -46,7 +46,7 @@ namespace Glovebox {
         case "mod": if (l.Length >= 6 && Regex.IsMatch(l[1], "^[a-z0-9]+(-[a-z0-9]+)*$")) ms.Add(new ShopMod { Id = l[1], Version = l[2], Name = l[3], Author = l[4], About = l[5], Listed = true }); break;
         case "part": foreach (var x in ms) if (l.Length > 1 && x.Id == l[1]) x.Part = true; break; // one of Glovebox's own features, not an extra mod
         case "file": var m = ms.FirstOrDefault(x => x.Id == (l.Length > 1 ? l[1] : "")); if (m != null && l.Length >= 5) m.Files.Add(FileOf(l)); break;
-        case "change": if (l.Length >= 3) { if (ch.Count == 0 || ch[ch.Count - 1].Title != l[1]) ch.Add(new Change { Title = l[1] }); ch[ch.Count - 1].Lines.Add(l[2]); } break; }
+        case "change": if (l.Length >= 3) { if (ch.Count == 0 || ch[ch.Count - 1].Title != l[1]) ch.Add(new Change { Title = l[1] }); ch[ch.Count - 1].Lines.Add(l[2].Replace("**", "")); } break; }
       coreVersion = cv; core = cf; listed = ms; Changes = ch;
     }
     static ShopFile FileOf(string[] l) { long n; long.TryParse(l[4], out n); return new ShopFile { Path = l[2], Sum = l[3].ToLowerInvariant(), Size = n }; }

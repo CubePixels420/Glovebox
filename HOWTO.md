@@ -12,6 +12,13 @@ You don't have to read all of this. Find the thing you're holding and read that 
 
 Lots of these also turn up at buildings along the road, so you don't need the menu.
 
+### The arrow next to Play
+
+In the Glovebox app, version 1.10 or newer:
+
+- **Restart the game** closes the game, gets the newest mods and starts it again. If the game isn't running it says **Update and play**.
+- **Play without Glovebox** starts the whole game without any mods, also while your own game runs. It has its own folder, settings and worlds, so your real game stays as it is. Use it to see what players without Glovebox see, like your server's name in **Multiplayer**. To join yourself, host a **LAN** game in one and join it in the other.
+
 ## Contents
 
 
@@ -31,7 +38,7 @@ Lots of these also turn up at buildings along the road, so you don't need the me
 
 **Doors and the inside of cars:** [Hand doors](#hand-doors), [Door locks](#door-locks), [Interiors, mirrors and visors](#interiors-mirrors-and-visors)
 
-**World and settings:** [Who may do what](#who-may-do-what), [Mods the others need](#mods-the-others-need), [Mods from TLD Workshop](#mods-from-tld-workshop), [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
+**World and settings:** [The arrow next to Play](#the-arrow-next-to-play), [Who may do what](#who-may-do-what), [Mods the others need](#mods-the-others-need), [Mods from TLD Workshop](#mods-from-tld-workshop), [Airfields](#airfields), [World](#world), [Weather](#weather), [Creatures](#creatures), [FPS boost](#fps-boost), [Crash damage, running, punching, extra slots, low gravity](#crash-damage-running-punching-extra-slots-low-gravity)
 
 ## Cars and other vehicles
 
