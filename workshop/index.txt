@@ -601,7 +601,7 @@ file	spoilers	mod.gd	dd8634f595de3605d56139779be636c2a1d485df192ae5d688b9e53a32f
 file	spoilers	mod.txt	bf887a8191413004f250892a9658912b79c7e1311bc9ebd7d569a2d7c9a39aa0	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.11	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.12	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
@@ -610,16 +610,16 @@ file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e67
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
 file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
-file	subwoofer	mod.txt	9a28dd5a0f8c99ab4742d64c134051556a56c1ebe58bee73614571e6ead3393c	364
+file	subwoofer	mod.txt	e9201b48dbc9b07ef1eef62128da74bc51ffddbce052d6059a4b768476a6f18a	364
 file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
 file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
 file	subwoofer	shake.gd	0acff0124c11edafb6e72d2d9ed2eb7eefe915b46542414994e4c585e0abe183	4142
-file	subwoofer	sound.gd	4b7078a8b863620bd829552fc7dc7206af4fe657b2bbeacf69d280b909954cbe	19230
+file	subwoofer	sound.gd	65bb6a1342026799dec02edeb4ac5081a17cbbbb86f77ed0c58e8446b6fceb37	20279
 file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d6588366	243240
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
-file	subwoofer	view.gd	f7c124138ad2d386ed0275703491537ab3bb730bfed2617ef8ebaec07db1e370	4462
+file	subwoofer	view.gd	7a3df115e11d6dbb02f12ac4836e56a929a8a5e52d48786cad873590c08c6635	5223
 mod	suv	1.2	SUV	CubePixels420	A big square SUV from the nineties with a V8, four driven wheels and seven seats.
 part	suv
 file	suv	body.gd	11eef270d1f18573dc1951c0730ee37fef90a77598e0704bcde13a3997fa4f89	8979
@@ -767,6 +767,7 @@ change	Mods, January 1, 2027	The ECU only goes into cars now, not into helicopte
 change	Mods, January 1, 2027	Players without Glovebox now read one message: "You need the modloader to play this server", with the link
 change	Mods, January 1, 2027	New on **Glovebox > Players**: **Dev menu**. Tick it and that player gets the game's own dev menu, also without Glovebox. Who may start weather and events can now really do it, without ghosts coming for him
 change	Mods, January 1, 2027	Our dust storm is gone. The game's new sandstorm takes its place, and **Sandstorms** in the settings (page World) switches it off. Climb over 100 meters and you see it roll along below you
+change	Mods, January 1, 2027	Subwoofer: open the trunk and the music comes out louder, for you in the car too. High bass notes hardly shake the car any more, deep ones as much as before
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

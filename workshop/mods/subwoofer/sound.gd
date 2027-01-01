@@ -30,6 +30,7 @@ var _growl: AudioEffectDistortion
 var _stop: AudioEffectHardLimiter
 var _round: AudioEffectLowPassFilter
 var _duck: AudioEffectAmplify
+var _out := 0.0              # dB, for what's open
 var _air := 1.0              # 0: you're outside and it's all shut
 var _hits := 0.0             # the bass right now, quick up and a bit slower down
 
@@ -95,6 +96,10 @@ func _ready() -> void:
 	ear.buffer_length = 0.5
 	ear.fft_size = AudioEffectSpectrumAnalyzer.FFT_SIZE_1024
 	AudioServer.add_bus_effect(i, ear, 0)
+	var pitch := AudioEffectSpectrumAnalyzer.new()
+	pitch.buffer_length = 0.5
+	pitch.fft_size = AudioEffectSpectrumAnalyzer.FFT_SIZE_4096
+	AudioServer.add_bus_effect(i, pitch, 1)
 	_view = View.new()
 	_view.name = "View"
 	add_child(_view)
@@ -148,6 +153,10 @@ func _mix(dt: float) -> void:
 	if best:
 		air = maxf(float(best.get_meta(&"glovebox_open", 1.0)), 1.0 if inside_of(best.get_parent(), cam) else 0.0)
 	_air = lerpf(_air, air, 1.0 - exp(-dt * 5.0))
+	# Shut, the car keeps some of it in. Open the trunk, a door or a window and it comes out, for you outside more than in the seat.
+	var loose := float(best.get_meta(&"glovebox_open", 1.0)) if best else 1.0
+	_out = lerpf(_out, lerpf(-3.0 if inside_of(best.get_parent(), cam) else -7.0, 0.0, loose) if best else 0.0, 1.0 - exp(-dt * 5.0))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(ALL), _out)
 	# Good speakers get through doors and glass a lot clearer than the car's own small one.
 	_wall.cutoff_hz = lerpf(lerpf(800.0, 5200.0, spk), 20000.0, _air * _air)
 	_dirt.drive = ((0.22 * loud if gain < 0.0 else 0.0) + 0.6 * rough) * (1.0 - 0.75 * spk)
@@ -159,7 +168,7 @@ func _mix(dt: float) -> void:
 	# A touch of it all the time packs the bass tighter, which only makes it louder. The filter behind it takes away what you'd hear of that.
 	_growl.drive = 0.30 * smoothstep(0.1, 0.6, hard) * (1.0 - rough) + 0.92 * rough
 	_round.cutoff_hz = lerpf(190.0, 420.0, smoothstep(0.0, 0.4, rough))
-	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(BUS), 4, _growl.drive > 0.01)
+	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(BUS), 5, _growl.drive > 0.01)
 	_stop.ceiling_db = lerpf(-6.0, -0.3, clampf(hard / 0.65, 0.0, 1.0))
 	if _duck:
 		var sat := best != null and sits_in(best.get_parent())
@@ -202,6 +211,7 @@ static func openness(car: Node) -> float:
 	if car.has_method("windows_open"):
 		return float(car.call("windows_open"))
 	var sum := 0.0
+	var behind := 1.0 if car.has_meta(&"glovebox_subs") or speakers(car) > 0.0 else 0.45      # with the boxes back there it all comes out of the trunk
 	for o: Variant in car.get("openings") if car.get("openings") is Array else []:
 		if not is_instance_valid(o):
 			continue
@@ -217,7 +227,7 @@ static func openness(car: Node) -> float:
 		elif n.contains("roof"):
 			sum += how * 0.5
 		elif n.contains("trunk") or n.contains("gate") or n.contains("hatch"):
-			sum += how * 0.45
+			sum += how * behind
 	return clampf(sum, 0.0, 1.0)
 
 # Louder than the game has them, and from outside it depends on what's open.
@@ -319,6 +329,7 @@ func _wire() -> void:
 	for c: Node in boxes:
 		if not amps.has(c):
 			continue
+		c.set_meta(&"glovebox_subs", boxes[c].size())
 		for i in boxes[c].size():
 			var b: Node3D = boxes[c][i]
 			var a: Node3D = amps[c][i % amps[c].size()]
@@ -334,6 +345,9 @@ func _wire() -> void:
 		if not keep.any(func(k: Dictionary) -> bool: return is_same(k, o)):
 			_drop(o)
 	_links = keep
+	for v: Node in get_tree().get_nodes_in_group(&"vehicle"):
+		if v.has_meta(&"glovebox_subs") and not (boxes.has(v) and amps.has(v)):
+			v.remove_meta(&"glovebox_subs")
 
 func _drop(l: Dictionary) -> void:
 	for n: Variant in [l.player] + l.wires:
@@ -410,7 +424,7 @@ func _play(l: Dictionary, peak: float) -> void:
 	l.amp.light(true, 1.0 if gain > 0.85 and peak > 0.6 else 0.0)
 	# From about half the gain, and more with every box.
 	var many := _in(l.car)
-	_shake(l, minf(smoothstep(0.4, 1.0, power(gain, many)) * smoothstep(0.15, 0.75, _hits) * (0.45 + 0.75 * _view.beat if _view else 1.0) * (0.6 + 0.4 * many), 2.6))
+	_shake(l, minf(smoothstep(0.4, 1.0, power(gain, many)) * smoothstep(0.15, 0.75, _hits) * (0.45 + 0.75 * _view.beat if _view else 1.0) * (0.6 + 0.4 * many), 2.6) * (lerpf(0.1, 1.0, _view.deep) if _view else 1.0))
 
 func _in(car: Node) -> int:
 	return _links.filter(func(l: Dictionary) -> bool: return is_same(l.car, car)).size()

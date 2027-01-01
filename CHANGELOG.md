@@ -11,6 +11,7 @@
 - Players without Glovebox now read one message: "You need the modloader to play this server", with the link
 - New on **Glovebox > Players**: **Dev menu**. Tick it and that player gets the game's own dev menu, also without Glovebox. Who may start weather and events can now really do it, without ghosts coming for him
 - Our dust storm is gone. The game's new sandstorm takes its place, and **Sandstorms** in the settings (page World) switches it off. Climb over 100 meters and you see it roll along below you
+- Subwoofer: open the trunk and the music comes out louder, for you in the car too. High bass notes hardly shake the car any more, deep ones as much as before
 
 ## 1.10.1, January 1, 2027
 

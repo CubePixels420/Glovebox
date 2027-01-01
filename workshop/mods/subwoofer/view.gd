@@ -13,7 +13,9 @@ const CALM := 0.32
 static var wanted := true
 
 var beat := 0.0              # how hard the bass note is that plays right now, 0 to 1
+var deep := 1.0              # how low it is: 1 for a deep note, 0 for one at the top of what a subwoofer plays
 var _ear: AudioEffectSpectrumAnalyzerInstance
+var _pitch: AudioEffectSpectrumAnalyzerInstance       # slower, but it can tell a low note from a high one
 var _quick := 0.0
 var _slow := 0.0
 var _most := 0.0
@@ -32,9 +34,25 @@ func _ready() -> void:
 
 func listen(bus: int, i: int) -> void:
 	_ear = AudioServer.get_bus_effect_instance(bus, i) as AudioEffectSpectrumAnalyzerInstance
+	_pitch = AudioServer.get_bus_effect_instance(bus, i + 1) as AudioEffectSpectrumAnalyzerInstance
+
+# A deep note moves a whole car. Further up there's less and less of that, it only hums.
+func _low(dt: float) -> void:
+	if _pitch == null:
+		return
+	var sum := 0.0
+	var at := 0.0
+	for hz in range(25, 190, 10):
+		var m := _pitch.get_magnitude_for_frequency_range(hz - 5.0, hz + 5.0).length()
+		m *= m
+		sum += m
+		at += m * hz
+	if sum > 0.0000000001:
+		deep = lerpf(deep, 1.0 - smoothstep(52.0, 88.0, at / sum), 1.0 - exp(-dt * 14.0))
 
 # Follows the low notes the way they are in the music, before the amplifier flattens them. Gives back how hard a new beat hits, or 0.
 func _hear(dt: float) -> float:
+	_low(dt)
 	var now := _ear.get_magnitude_for_frequency_range(32.0, 115.0).length() if _ear else 0.0
 	_most = maxf(now, _most * exp(-dt * 0.35))
 	var rel := clampf(now / maxf(_most, 0.0005), 0.0, 1.0) if _most > 0.0005 else 0.0
