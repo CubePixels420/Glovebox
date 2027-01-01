@@ -2,6 +2,7 @@
 
 ## 1.10, December 31, 2026
 
+- Camping adds a crossed-out wrench design to the outdoor carpets.
 - The app: mods from TLD Workshop work in Glovebox now. There's a new tab on the Mods page. Press **Open TLD Workshop**, download a mod for the Godot version, then press **Import** or drop the .zip on the window. Glovebox sets up what they need by itself, and they run next to your Glovebox mods. You can switch each one off or remove it.
 - Fixed the game closing by itself a few seconds after a world loads. Since the December 31 update that happened when an RV, SUV, Peel P50 or trailer from Glovebox stood near the start, or turned up further down the road. Cars along the road also get all their Glovebox parts again.
 - Glovebox no longer runs as a mod inside the TLD mod loader, only from its own app. Mods from TLD Workshop still work in Glovebox: import them on the Mods page

@@ -32,7 +32,7 @@ file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d744123520
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
 file	air-lift	remote.png	52aa61156b22891b2f3e3526bad59a4d8bd1fed7174bcfc56b14abee2823d2f8	46314
 file	air-lift	turn.gd	94419a019db132822e4db93e90f76bfd33f9a321cc36c484555d4e4ba2b99d70	1510
-mod	camping	1.4	Camping	CubePixels420	Outdoor carpets you drag as big as you want, outside, in buildings and in cars, or as the whole floor of any car, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
+mod	camping	1.5	Camping	CubePixels420	Outdoor carpets you drag as big as you want, outside, in buildings and in cars, or as the whole floor of any car, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
 part	camping
 file	camping	board.gd	cf8df781f4e0469db6ed4eb9aa192465b6ab445902897c651f92c1123cd2bf93	8760
 file	camping	camp.glb	450c1810e3c144fc708472b71fa4f50dd82c2c98aa639135a00798db083df6f9	221444
@@ -45,6 +45,7 @@ file	camping	carpet_grey.png	272adba51affe1531f1bc9f502ff4837be79c8867d6b2e034f6
 file	camping	carpet_sand.png	d9ccf9637f2fb5e4141de6e404d200f44fdae282b03aed6d18a86e173f2eb591	25236
 file	camping	carpet_sunset.png	9120d3cad25bc2b7d99658088debdfacbedb2dce649bd1b73a288a6ff71eaa11	32953
 file	camping	carpet_terracotta.png	cfe207f53c901e4b3f7239792f8f626ac3d526022d0f20b68e718ce79295bede	41315
+file	camping	carpet_wrench.png	fb7e75ea653607cb7ad3b0476e12b079ac5e10009b4252feb1518d55d5f732c0	119022
 file	camping	chair_blue.png	bc9005027a0489665a2b802ef7955d2ff7625aa20db44bbd327b4856d0513fd3	67371
 file	camping	chair_green.png	a7284fba9f4140ccc2fc9b9d5384f61c9b62a25e9d7d42f86345d4abfa90748e	67042
 file	camping	chair_orange.png	671f80dfe9eaaeece17c3e34a8682ac7ed0dec05dd0b9d44c8af4e076b91610d	67775
@@ -56,9 +57,9 @@ file	camping	fold.ogg	e546fb29046c02a5273d88cad358b1181261ffff7d20499dfd35d4c321
 file	camping	furniture.gd	b312de6dacb9ad1b7394db75904c6a92cf7b63cb8bb084da231a5791f7edb152	14546
 file	camping	hand.gd	6ad930e48b109d9ee653abc0460ecb40bb3e4115bbcb6c930fc620df12751cc9	7768
 file	camping	lawn.glb	4413823397ace801e6f81f41898550860a423ebd5cc75f8cf76901d03478385c	285736
-file	camping	look.gd	343c9f9d5af0efe6c1010d8721fb9348f3d8194abf374b35ebc958d16fba0c2a	9468
+file	camping	look.gd	26a9ea7e69738ded95696ac5914c55273e0c37c5b08ba7e123835ae5179d22b5	9537
 file	camping	mod.gd	175fd275b7c65cd7e9c017e4156aa81a8af7036c726486e265bf16d9d9fb6f24	6738
-file	camping	mod.txt	59834c33bc5d1b0649e0cb8f2572aa7313796d4e5dc1f3ad47d21e7075ff3d44	248
+file	camping	mod.txt	b10b421ec7394093a225ab45990c4f351b3b01687a05fa138f1e5cb572fe1f5f	248
 file	camping	place.gd	b3e573c88ed64e1a22020365421032e7910acbe4c3f051f542020900586cd528	8672
 file	camping	roll.ogg	b3a78d9f57067a7ded5f6d0327f4609da47e69e70b7e4cc55ec72dbad78038df	17183
 file	camping	rug_black.png	58b67c84c5ef481f15bc4eeaddd3f123fca3c69810a94777c9f3202a5732545f	28314
@@ -69,6 +70,7 @@ file	camping	rug_grey.png	c59859f078cd2ab222fbba66f586d697aa89ab4f67324486eafa73
 file	camping	rug_sand.png	a10a1837c5f29e8c0abed7b5aa6cf4ab70e0ab7ff848e85a4be76cfaf366ea88	4654
 file	camping	rug_sunset.png	d62a5418b1c2a1c9e961a6cfbdb53c57b41eda2876c7c07378f317dd2476a609	12077
 file	camping	rug_terracotta.png	3be1673987fecfddc8d6c5402cc348586fc66732393adcd4320f55d7e0766d12	48330
+file	camping	rug_wrench.png	2ee0c925285c25cd4aab110f080f675f38de2241c24c928b7aa55c560dbd7a39	3102163
 file	camping	seat.gd	c222bffb6c8f8c9f3a81c7b8180087841c0f5b7fe1ce9361bb1da9f40f77a4fa	3429
 file	camping	share.gd	c58a218f5d19493f876e0400bc4289b034f07ca7b743a05742a030285303eb01	1729
 file	camping	slat.glb	6eb2b513f8b2d88b46f203ba1474eb9f81ce02711e6c14c44adcd2ad258cdb01	187876
@@ -661,6 +663,7 @@ file	world	airfield.glb	4283d5c74b0192a71b892d28bd7fc92106263c13dd1495b38122d4ed
 file	world	mod.gd	def447da06ebf548258ea1e7b1468faf90ea6a193f53ce8a265b7a0443948407	8246
 file	world	mod.txt	9aeca27646cdeb442f10d56e30ae172f848495858eb337e90020f0d78119fb99	395
 file	world	sets.gd	58a4f35e16a71a38e3bc6a346d054efa0e56d9ef98fb7f8c70471cc30198bda7	8565
+change	1.10, December 31, 2026	Camping adds a crossed-out wrench design to the outdoor carpets.
 change	1.10, December 31, 2026	The app: mods from TLD Workshop work in Glovebox now. There's a new tab on the Mods page. Press **Open TLD Workshop**, download a mod for the Godot version, then press **Import** or drop the .zip on the window. Glovebox sets up what they need by itself, and they run next to your Glovebox mods. You can switch each one off or remove it.
 change	1.10, December 31, 2026	Fixed the game closing by itself a few seconds after a world loads. Since the December 31 update that happened when an RV, SUV, Peel P50 or trailer from Glovebox stood near the start, or turned up further down the road. Cars along the road also get all their Glovebox parts again.
 change	1.10, December 31, 2026	Glovebox no longer runs as a mod inside the TLD mod loader, only from its own app. Mods from TLD Workshop still work in Glovebox: import them on the Mods page
