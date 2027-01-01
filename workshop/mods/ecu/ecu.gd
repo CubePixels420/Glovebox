@@ -9,9 +9,9 @@ const Place := preload("place.gd")
 const DIR := "res://glovebox/mods/ecu/"
 const STOCK := { "kind": 0, "gap": 0.16, "mess": 0.5, "long": 0.8, "from": 2800.0, "loud": 1.0, "fire": 1.0, "tone": 1.0, "off_gas": true, "shifts": false, "red": false,
 	"pitch": 1.0, "volume": 1.0, "gears": 0, "own": false, "ups": [], "down": 0.0, "calm": false,
-	"limit": 0.0, "hard": false, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 1.0, "brake": 1.0, "turn": 0.0, "quick": 1.0, "far": false, "counter": 0.0 }
-const LOW := { "gap": 0.03, "mess": 0.0, "long": 0.1, "from": 1000.0, "loud": 0.1, "fire": 0.0, "tone": 0.5, "pitch": 0.5, "volume": 0.1, "down": 0.0, "limit": 0.0, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 0.3, "brake": 0.0, "turn": 0.0, "quick": 0.2, "counter": 0.0 }
-const HIGH := { "gap": 1.5, "mess": 1.0, "long": 5.0, "from": 9000.0, "loud": 3.0, "fire": 2.5, "tone": 2.0, "pitch": 2.0, "volume": 3.0, "down": 9000.0, "limit": 12000.0, "idle": 2500.0, "launch": 9000.0, "speed": 400.0, "power": 1.5, "brake": 3.0, "turn": 65.0, "quick": 4.0, "counter": 1.5 }
+	"limit": 0.0, "hard": false, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 1.0, "brake": 1.0, "turn": 0.0, "quick": 1.0, "far": false, "counter": 0.0, "loose": 0.0 }
+const LOW := { "gap": 0.03, "mess": 0.0, "long": 0.1, "from": 1000.0, "loud": 0.1, "fire": 0.0, "tone": 0.5, "pitch": 0.5, "volume": 0.1, "down": 0.0, "limit": 0.0, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 0.3, "brake": 0.0, "turn": 0.0, "quick": 0.2, "counter": 0.0, "loose": 0.0 }
+const HIGH := { "gap": 1.5, "mess": 1.0, "long": 5.0, "from": 9000.0, "loud": 3.0, "fire": 2.5, "tone": 2.0, "pitch": 2.0, "volume": 3.0, "down": 9000.0, "limit": 12000.0, "idle": 2500.0, "launch": 9000.0, "speed": 400.0, "power": 1.5, "brake": 3.0, "turn": 65.0, "quick": 4.0, "counter": 1.5, "loose": 1.0 }
 # The kinds of backfire: [name, sound, how long you have between two, how uneven, how loud, how big the fire, how long it burns]
 const KINDS := [["Off", "", 0.16, 0.5, 0.0, 0.0, 0.0], ["Pops", "pop", 0.16, 0.5, -3.0, 0.8, 0.08], ["Crackle", "crackle", 0.055, 0.9, -7.0, 0.42, 0.045],
 	["Bangs", "bang", 0.45, 0.35, 1.0, 1.35, 0.12], ["Burble", "burble", 0.10, 0.6, -5.0, 0.0, 0.05], ["Machine gun", "pop", 0.085, 0.0, -3.0, 0.7, 0.06]]
@@ -233,6 +233,9 @@ func by_wheel() -> bool:
 const SLIDES := Vector2(3.5, 11.0)      # degrees the back has to be off: from here on a little, and from there on all of it
 var _base := 0.0             # where your keys alone would have the wheels
 var _help := 0.0             # what we add
+var _at := INF               # which way the car is going, seen from where it points
+var _swing := 0.0            # and how fast that changes
+const AHEAD := 0.24          # seconds
 func _counter(dt: float) -> void:
 	var much := 0.0
 	var fwd := 0.0
@@ -249,14 +252,47 @@ func _counter(dt: float) -> void:
 		var side := body.linear_velocity.dot(body.global_basis.x.normalized())
 		var turn := body.angular_velocity.dot(body.global_basis.y.normalized())
 		var back := rad_to_deg(absf(atan2(side + turn * _tail(), fwd)))
-		# To where it's going, and a bit against the turning, so that it doesn't swing over to the other side.
-		want = clampf((atan2(-side, fwd) - turn * 0.10) * much * smoothstep(SLIDES.x, SLIDES.y, back), -most, most)
+		# To where it will be going in a moment: when the slide gets bigger it's ahead of it, and when the car comes back it lets go in time
+		# instead of throwing it over to the other side. In a steady drift it just holds.
+		var at := atan2(-side, maxf(fwd, 0.5))
+		var change := clampf(angle_difference(_at, at) / dt, -4.0, 4.0) if _at != INF else 0.0
+		_at = at
+		_swing = lerpf(_swing, change, 1.0 - exp(-dt * 22.0))
+		want = clampf((at + _swing * AHEAD) * much * smoothstep(SLIDES.x, SLIDES.y, maxf(back, rad_to_deg(absf(_swing)) * 0.12)), -most, most)
+	else:
+		_at = INF
+		_swing = 0.0
 	if _help == 0.0:
 		_base = float(car.get("steer"))
-	_help = lerpf(_help, want, 1.0 - exp(-dt * 14.0))
+	_help = lerpf(_help, want, 1.0 - exp(-dt * 20.0))
 	var fade := clampf(1.0 - absf(fwd) / maxf(float(car.get("steer_fade_speed")), 1.0), 0.35, 1.0)
 	_base = move_toward(_base, float(car.get("steer_input")) * most * fade, dt * float(car.get("steer_speed")) * Vehicle.key_steer)
 	car.set("steer", clampf(_base + _help, -most, most))
+
+# On the gas the back tyres hold less sideways, the way spinning wheels do. Off the gas they grip again and the car comes back.
+const ANGLE := Vector2(20.0, 42.0)      # degrees
+const LEAST := 0.30          # of the sideways grip, with all of it and the gas down
+var _slack := 0.0
+var _slid: Array[Node] = []
+func _slip_back(dt: float) -> void:
+	var much := 0.0
+	if not _quiet and float(tune.loose) > 0.0 and car.get("vclass") != "bike" and car.has_method("driver") and car.call("driver") != null and float(car.call("forward_speed")) > 2.0:
+		var v := (car as RigidBody3D).linear_velocity
+		var off := rad_to_deg(absf(atan2(v.dot(car.global_basis.x), maxf(-v.dot(car.global_basis.z), 0.01))))
+		# The further round it is, the more they hold again, so a drift finds its angle instead of ending in a spin.
+		much = float(tune.loose) * lerpf(0.25, 1.0, clampf(float(car.get("throttle_input")), 0.0, 1.0)) * (1.0 - 0.9 * smoothstep(ANGLE.x, ANGLE.y, off))
+	_slack = move_toward(_slack, much, dt * (3.0 if much > _slack else 4.0))
+	if _slack <= 0.001:
+		for w in _slid:
+			if is_instance_valid(w):
+				w.remove_meta(&"side_k")
+		_slid.clear()
+		return
+	for w: Variant in car.get("wheels") if car.get("wheels") is Array else []:
+		if is_instance_valid(w) and w is Node and w.get("steers") != true and (_slid.has(w) or not (w as Node).has_meta(&"side_k")):
+			(w as Node).set_meta(&"side_k", lerpf(1.0, LEAST, _slack))
+			if not _slid.has(w):
+				_slid.append(w)
 
 # How far behind the middle of the car its back wheels are.
 var _behind := -1.0
@@ -294,6 +330,7 @@ func _physics_process(dt: float) -> void:
 	if _quiet or car.get("_remote") == true:
 		return
 	_counter(dt)
+	_slip_back(dt)
 	_fit_box()
 	if not has_gearbox():
 		return

@@ -19,6 +19,7 @@
 - ECU: a **Steering** page with the steering angle, the steering speed, and full angle at any speed
 - High-grip wheels: the grip now goes down to x0.10, so you can make a car slide
 - ECU: **Auto counter steer** with its own strength slider. It catches the car when the back steps out. With a real steering wheel, that and the steering speed do nothing
+- ECU: a **Drift** tune for cars with rear-wheel drive, and a **Loose back** slider. The counter steer now lets go in time instead of throwing the car to the other side
 
 ## 1.10.1, January 1, 2027
 

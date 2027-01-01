@@ -1281,3 +1281,8 @@ Low-grip wheel	Скользкое колесо
 Auto counter steer	Автоматический контрруль
 When the back steps out, the front wheels turn to where the car is going. 0 is off. Your keys still count.	Когда заднюю часть заносит, передние колёса поворачиваются туда, куда едет машина. 0: выключено. Ваши клавиши по-прежнему действуют.
 With a real steering wheel, or your hands on the wheel in VR, the steering speed and the counter steer do nothing. Your hands do that.	С настоящим рулём или с руками на руле в VR скорость поворота и контрруль не действуют. Это делают ваши руки.
+Drift	Дрифт
+Made for cars with rear-wheel drive: the back steps out on the gas, the front wheels turn far and quickly, and it counter steers for you.	Для машин с задним приводом: на газу заднюю часть заносит, передние колёса поворачиваются далеко и быстро, а контрруль работает сам.
+Loose back	Свободный зад
+On the gas the back tires hold less sideways, so the car slides. Off the gas they grip again. 0 is off.	На газу задние шины хуже держат вбок, и машина скользит. Без газа они снова цепляются. 0: выключено.
+Tune the engine of any car: backfire, pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, speed limiter, power and engine braking, steering angle, steering speed, auto counter steer, and a drift tune.	Настройка мотора любой машины: хлопки, высота и громкость звука, число передач, обороты переключения, ограничитель, холостой ход, старт, мощность, угол и скорость поворота руля, контрруль и настройка для дрифта.

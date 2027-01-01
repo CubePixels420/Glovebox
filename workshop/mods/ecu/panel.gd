@@ -53,7 +53,7 @@ func _ready() -> void:
 	pre.add_theme_constant_override("h_separation", 6)
 	all.add_child(pre)
 	for p: Array in [["Stock", "Everything like it came out of the factory."], ["Street", "Shifts later, and pops a few times when you let off the gas."], ["Crackle", "Crackles for a long time when you let off the gas."],
-			["Drag", "Launch control, hard limiter, bangs when it shifts, late shifts and more power."], ["Economy", "Shifts early and holds back, to use less fuel."]]:
+			["Drag", "Launch control, hard limiter, bangs when it shifts, late shifts and more power."], ["Drift", "Made for cars with rear-wheel drive: the back steps out on the gas, the front wheels turn far and quickly, and it counter steers for you."], ["Economy", "Shifts early and holds back, to use less fuel."]]:
 		_button(pre, p[0], p[1], _preset.bind(str(p[0])))
 	_button(pre, "Copy", "Remembers everything that's set in this one.", func() -> void: mod.copied = ecu.kept.duplicate(true))
 	_button(pre, "Paste", "Sets what you copied from another one.", func() -> void:
@@ -186,6 +186,7 @@ func _show() -> void:
 			_slide("Steering speed", "How quickly the wheels turn when you press the keys.", "quick", 0.2, 4.0, 0.05, cent)
 			_switch("Full angle at any speed", "Off: the faster you go, the less the wheels turn, like in the plain game. On: easier to drift, and easier to spin.", "far")
 			_slide("Auto counter steer", "When the back steps out, the front wheels turn to where the car is going. 0 is off. Your keys still count.", "counter", 0.0, 1.5, 0.05, func(v: float) -> String: return tr("Off") if v <= 0.0 else cent.call(v))
+			_slide("Loose back", "On the gas the back tires hold less sideways, so the car slides. Off the gas they grip again. 0 is off.", "loose", 0.0, 1.0, 0.05, func(v: float) -> String: return tr("Off") if v <= 0.0 else cent.call(v))
 			_note("With a real steering wheel, or your hands on the wheel in VR, the steering speed and the counter steer do nothing. Your hands do that.")
 			_note("A big angle helps in drifts and tight turns. If the car gets twitchy, lower the steering speed.")
 
@@ -301,6 +302,9 @@ func _preset(n: String) -> void:
 			d.merge({ "kind": 2, "gap": 0.055, "mess": 0.9, "long": 1.8, "from": roundf(red * 0.4), "own": true, "calm": true, "ups": ups.call(0.88), "red": true }, true)
 		"Drag":
 			d.merge({ "kind": 3, "gap": 0.3, "mess": 0.35, "long": 0.6, "from": roundf(red * 0.5), "shifts": true, "red": true, "own": true, "ups": ups.call(0.94), "hard": true, "launch": roundf(red * 0.6 / 100.0) * 100.0, "power": 1.15 }, true)
+		"Drift":
+			# Tried out with the game's rear-driven cars: less and they just grip, more and they spin.
+			d.merge({ "kind": 1, "gap": 0.18, "long": 0.7, "from": roundf(red * 0.5), "red": true, "own": true, "ups": ups.call(0.95), "power": 1.5, "brake": 0.5, "turn": 55.0, "quick": 1.8, "far": true, "counter": 1.1, "loose": 0.8 }, true)
 		"Economy":
 			d.merge({ "own": true, "ups": ups.call(0.45), "power": 0.8, "speed": 110.0 }, true)
 	ecu.set_all(d)
