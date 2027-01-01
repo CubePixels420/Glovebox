@@ -72,6 +72,7 @@ Places to go to with your car: press **Glovebox > Maps**, pick one and press **G
 
 - **L** is the landing light. **K** is the searchlight: it goes where you look, press again and it stays there, once more and it's off.
 - Over your head are switches for the cabin light, the searchlight and the **gyro**. With the gyro off it stays tilted the way you leave it, and the left and right arrow keys roll it. You can do flips like that, and you can crash like that.
+- **Position hold** is the switch right behind the gyro. With it on it stays over the same spot, also when something pushes it.
 - The **red lever** over your head stops the rotor. In the air that means you fall. Click it again to let go.
 - There's a **parachute** under every seat.
 - The **engine** is under the metal cover behind the rotor. Stand on the left side, hold the flap with the left mouse button and pull it up. Then look at the engine and press **F** to take it out. It fits any car. A car's engine fits in the helicopter too, but it climbs a lot worse. The oil cap is on the engine.
@@ -83,6 +84,8 @@ Places to go to with your car: press **Glovebox > Maps**, pick one and press **G
 ### Army, rescue and attack helicopter
 
 They fly like the first one: **Space** up, **Ctrl** down, **W A S D** to tilt and turn. They're in the spawn list under **Vehicles**.
+
+In the air, get out of your seat and you stand up in the cabin. You can walk around in there, sit down somewhere else, or jump out of an open door. When the pilot gets up, position hold goes on by itself.
 
 **Army helicopter.** Seven seats and a minigun in each open door.
 - Sit at a gun and hold the **left mouse button**: it fires where you look. With nobody at the guns, the pilot fires both straight ahead.
@@ -405,7 +408,7 @@ Everybody you play with hears it.
 3. Turn the knob on the amplifier. That's how loud the bass is.
 4. Turn the radio on.
 
-More boxes are louder. In a helicopter you can leave them anywhere in the cabin.
+More boxes are louder. They work in helicopters and planes too: **G** sticks a box where you look.
 
 Stand in front of a box with the trunk open and every beat rolls over you. Too much? **Bass shakes the screen** in the settings turns it off.
 
