@@ -1,0 +1,5 @@
+name=Light film
+version=1.0
+author=CubePixels420
+about=Film for a car's lights, one light at a time: clear for that white look, smoked, yellow, red or blue. The lights still shine through it. Everybody sees it, and it's saved with the car.
+part=yes

@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.81
+core	1.8.82
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	210cef137a002884bd97d76e6d20072f3fa7065fc4a108b12
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	e8b9b15cf4dea3845598422099a94bc5e0e7c1e3642aec679bc1dbf99be639be	6249
-corefile	core	glovebox/loader.gd	19f28847e6a47d0f326d71a0568f2c2e47516f3aea8a949acd2a058d0ac8ffc0	10118
+corefile	core	glovebox/loader.gd	535df6dbe39048ea02addb6d9d1ead513cb5dadf37e5fde6648c7f18b8f00925	10118
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	4341789b3ca85f909814df8296d7f9f6130bb5e80899f7a1e172a4707674d6b2	36231
-corefile	core	glovebox/ru.txt	ba38a2de8fd8984c2533baf374fb55d722f7f48c854c2eadd4398cf9adada437	154195
+corefile	core	glovebox/ru.txt	c3a7829acbf92cb1346a993b679dc7a9cb9f7dc3f74700d7ac33126c9745b3df	157288
 corefile	core	glovebox/self.gd	33f4436abf62ed7502de51fc74c0ee543f654736f119edacbcee25c73614a4b0	1964
 corefile	core	glovebox/share.gd	8858a8f52d1c200c3616abfbb0f601e07c983c77a35b0e208733e6813c411421	17586
 corefile	core	glovebox/sign.gd	5d75e57c22e582142e0fc495a24a361cfe4cd8ba69e768c8f577e3508eb177b3	8249
@@ -378,6 +378,13 @@ mod	iron-sights	1.3	Iron sights	CubePixels420	Hold the right mouse button with a
 part	iron-sights
 file	iron-sights	mod.gd	942212f6440590e4cfebdc225a297e54ce10b68f6251febf87dee880fab8f490	10175
 file	iron-sights	mod.txt	9bbc8ca3ab98bac69957e2f526b9f9e98a85d26aab0ca605e796afa0ac715c1e	232
+mod	light-film	1.0	Light film	CubePixels420	Film for a car's lights, one light at a time: clear for that white look, smoked, yellow, red or blue. The lights still shine through it. Everybody sees it, and it's saved with the car.
+part	light-film
+file	light-film	film.gd	3707cb5a346e5de92ae95648331b873ec90262669911d8d97e2040adcfb05ce8	7729
+file	light-film	film.png	c5117dfbd04ae994d8e09729ce06c5af8a2d4b0f08fe4b88d7e75cf02c2702f9	24268
+file	light-film	item.gd	7b78cc609c689f4a06ad1e6601b4a57488dc97494cf02bf8ee5e41b9659ed0c0	3266
+file	light-film	mod.gd	b07109d2e36476c5ff8f131c324339bff343414209ebc9caeb2b356323b0fa5a	4448
+file	light-film	mod.txt	59d19b43dc73085e4b818282b68e3ebd680d2c9b529368298a981194efa7be80	249
 mod	limo	1.3	Limousine	CubePixels420	A six meter limousine with a sofa, a bar that opens, curtains, a partition and lights in the back.
 part	limo
 file	limo	body.gd	815b68612a76dff74c480fb0c7b1be4a0e453109a16c4ab8e77a99d29b71fd05	11069
@@ -538,6 +545,16 @@ part	punching
 file	punching	fingers.gd	fceb129c74d794d3a3c247713f7c05cbfb6b39311815ca26ec9efbdebd7164aa	2073
 file	punching	mod.gd	f7c0aa8433ea0d8229452557b13607718ce2b2e1632db60f7c9dc8019b06dad3	967
 file	punching	mod.txt	0ff322cd79c283197b39b7e84f935f2df8e3ab5d12e24e5b0b0afc6d541582c4	104
+mod	rear-sticker	1.0	Rear window sticker	CubePixels420	Big metal lettering across a car's rear window. Write what you want on it. Everybody sees it, and it's saved with the car.
+part	rear-sticker
+file	rear-sticker	item.gd	c1f95f84223148f3d97a14a7e45c4ad3c16ab233e33c2e5d3caa104f29f58da2	3862
+file	rear-sticker	letters.json	9b01e9bc992c5a4d5651bf84ee263e2f6697aeca6b7f8e203a70e61121003f64	4415
+file	rear-sticker	metal.png	e3904d4b8c918166f5014ece26d687c963712e41b0151d097d2761392560dbaa	117960
+file	rear-sticker	mod.gd	4312b4f3fc28bb09a3c3c4af19856b84220f3dba00753ca8aae8170b243994ab	7881
+file	rear-sticker	mod.txt	38228da1508b93d193f585f640691c09c0ff33b64f82579aa5950ae00716ba5a	196
+file	rear-sticker	sticker.gd	2fe6832efaa95e124f4d59bbf080cf51ddedf1a0217e49d33d646cf6e1abf30c	12004
+file	rear-sticker	sticker.png	cf9e32c6a40a4a2eb8ebe66a7bc9c59bc32dd8a20994d8255c996c47e9bc6be8	46040
+file	rear-sticker	words.gd	d60b56ff211add8a804cb53d213e6bf8394bf04dd19083c084e5c8cf2cc8260f	5119
 mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in the normal game. There's a switch for it in the settings.
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
@@ -788,6 +805,8 @@ change	Mods, January 1, 2027	Miniguns: the sound is made from recordings of real
 change	Mods, January 1, 2027	Miniguns: a whole new model in the game's own metal. While you aim there's a small ring in the middle instead of the seat icon
 change	Mods, January 1, 2027	Army helicopter: the openings at the sides are shorter
 change	Mods, January 1, 2027	Rescue helicopter: a proper control for the winch beside the right door, and the gap around the rear side windows is closed
+change	Mods, January 1, 2027	New: **Light film**. Put it on one headlight or tail light at a time. Clear makes a red tail light white, and there's smoked, yellow, red and blue too
+change	Mods, January 1, 2027	New: **Rear window sticker**. Lettering like a metal band's, one word on top and one below, whatever you want to write. With a steel look and any color
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

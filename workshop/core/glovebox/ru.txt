@@ -1286,3 +1286,26 @@ Made for cars with rear-wheel drive: the back steps out on the gas, the front wh
 Loose back	Свободный зад
 On the gas the back tires hold less sideways, so the car slides. Off the gas they grip again. 0 is off.	На газу задние шины хуже держат вбок, и машина скользит. Без газа они снова цепляются. 0: выключено.
 Tune the engine of any car: backfire, pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, speed limiter, power and engine braking, steering angle, steering speed, auto counter steer, and a drift tune.	Настройка мотора любой машины: хлопки, высота и громкость звука, число передач, обороты переключения, ограничитель, холостой ход, старт, мощность, угол и скорость поворота руля, контрруль и настройка для дрифта.
+Light film	Плёнка для фар
+Film for a car's lights, one light at a time: clear for that white look, smoked, yellow, red or blue. The lights still shine through it. Everybody sees it, and it's saved with the car.	Плёнка для фар и фонарей, на каждый отдельно: прозрачная (для белых фонарей), дымчатая, жёлтая, красная или синяя. Свет проходит сквозь неё. Её видят все, и она сохраняется вместе с машиной.
+A roll of film for one light at a time. Hold it, look at a headlight or a tail light and press E, F or click. Clear makes a red tail light white. Do it again to take it off. The settings icon has smoked, yellow, red and blue.	Рулон плёнки, на каждую фару отдельно. Держите его, посмотрите на фару или задний фонарь и нажмите E, F или кнопку мыши. Прозрачная делает красный фонарь белым. Повторите, чтобы снять. В настройках есть дымчатая, жёлтая, красная и синяя.
+Which film	Какая плёнка
+Clear	Прозрачная
+Smoked	Дымчатая
+Yellow	Жёлтая
+Put film on this light	Наклеить плёнку на эту фару
+Take the film off	Снять плёнку
+Pick up: light film	Взять: плёнка для фар
+Rear window sticker	Наклейка на заднее стекло
+Big metal lettering across a car's rear window. Write what you want on it. Everybody sees it, and it's saved with the car.	Большая надпись в стиле метал-групп на заднее стекло. Напишите на ней что хотите. Её видят все, и она сохраняется вместе с машиной.
+Metal band lettering for the rear window. Hold it, look at a car's rear window and press E, F or click. Do it again to take it off. The settings icon has the two words, the color, the size and a steel look.	Надпись в стиле метал-групп на заднее стекло. Держите её, посмотрите на заднее стекло машины и нажмите E, F или кнопку мыши. Повторите, чтобы снять. В настройках: два слова, цвет, размер и стальной вид.
+Top	Сверху
+Bottom	Снизу
+Plain	Обычная
+Steel	Сталь
+Take its sticker off	Снять с неё наклейку
+This one has no rear window.	У этой машины нет заднего стекла.
+Put the sticker on	Наклеить наклейку
+Take the sticker off	Снять наклейку
+Write something on it first: the settings icon next to it in the menu.	Сначала напишите что-нибудь: значок настроек рядом с ней в меню.
+Pick up: rear window sticker	Взять: наклейка на заднее стекло

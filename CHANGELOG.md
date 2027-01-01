@@ -31,6 +31,8 @@
 - Miniguns: a whole new model in the game's own metal. While you aim there's a small ring in the middle instead of the seat icon
 - Army helicopter: the openings at the sides are shorter
 - Rescue helicopter: a proper control for the winch beside the right door, and the gap around the rear side windows is closed
+- New: **Light film**. Put it on one headlight or tail light at a time. Clear makes a red tail light white, and there's smoked, yellow, red and blue too
+- New: **Rear window sticker**. Lettering like a metal band's, one word on top and one below, whatever you want to write. With a steel look and any color
 
 ## 1.10.1, January 1, 2027
 
