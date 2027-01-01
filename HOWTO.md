@@ -303,7 +303,7 @@ A small computer that tunes the engine of any car. It's in the spawn list under 
    - **Sound**: pitch and loudness of the engine.
    - **Gears**: how many gears it uses (never more than the car has), and at which revs each gear changes up.
    - **Engine**: rev limiter, idle, launch control, top speed, power and engine braking.
-   - **Steering**: how far the front wheels turn, how quickly, and whether they still turn all the way at high speed. A big angle is good for drifting.
+   - **Steering**: how far the front wheels turn, how quickly, and whether they still turn all the way at high speed. A big angle is good for drifting. **Auto counter steer** turns the front wheels to where the car is going when the back steps out: at 0 it's off, and from about 100 % it catches most slides. With a real steering wheel, the steering speed and the counter steer do nothing.
 4. **Launch control**: stand still, hold the gas and the brake, then let go of the brake.
 
 The tune is stored in the ECU. Take it off with **F** and put it in another car, and the tune goes with it. **Copy** and **Paste** take a tune from one ECU to another.
