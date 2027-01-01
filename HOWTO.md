@@ -19,6 +19,15 @@ In the Glovebox app, version 1.10 or newer:
 - **Restart the game** closes the game, gets the newest mods and starts it again. If the game isn't running it says **Update and play**.
 - **Play without Glovebox** starts the whole game without any mods, also while your own game runs. It has its own folder, settings and worlds, so your real game stays as it is. Use it to see what players without Glovebox see, like your server's name in **Multiplayer**. To join yourself, host a **LAN** game in one and join it in the other.
 
+### A fancy name for your game
+
+1. Open **Multiplayer**, then the **Host** tab, and type your **Game name**.
+2. Turn on **Fancy name** right under it.
+3. Pick the **Letters** and a picture for the **Left** and **Right**. For any other picture, click into the small box and press the Windows key and the dot.
+4. With **Change places** the two pictures swap all the time. The slider says how often.
+
+Next to the switch you see how it will look. Everybody sees it in the list, also people without Glovebox, and long names are no longer cut off. It works for Steam and local network games.
+
 ## Contents
 
 
