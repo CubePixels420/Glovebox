@@ -38,7 +38,7 @@ void fragment() {
 	float c = texture(grime, vec2(at.z + at.y * 0.7, at.x + at.y * 1.3) * 5.1).a;
 	vec4 o = vec4(0.0);
 	// The sun has bleached what looks up, the dust has run down the sides and sits thick below.
-	o = over(o, vec3(0.50, 0.47, 0.33), smoothstep(0.35, 0.9, way.y) * b * 0.16 * (0.4 + much));
+	o = over(o, vec3(0.50, 0.47, 0.33), smoothstep(0.35, 0.9, way.y) * b * 0.16 * (0.4 + much) * step(0.001, much));
 	o = over(o, vec3(0.055, 0.045, 0.030), side ? smoothstep(0.32, 0.95, a) * 0.42 * much : 0.0);
 	o = over(o, vec3(0.42, 0.31, 0.19), smoothstep(1.35, 0.50, at.y + 0.25 * a) * (0.35 + 0.65 * b) * 0.55 * much);
 	float row = 0.0;
@@ -67,7 +67,7 @@ void fragment() {
 		vec2 r = abs(vec2(at.z + 2.60, at.y - 1.30)) - vec2(0.56, 0.66);
 		d = min(d, abs(length(max(r, 0.0)) + min(max(r.x, r.y), 0.0)) + 0.02);
 		float k = smoothstep(0.075, 0.0, d) * (at.y < 0.95 ? 1.0 : 0.62);
-		o = over(o, vec3(0.21, 0.21, 0.195), smoothstep(0.66, 0.74, c * 0.72 + k * 0.36 * (0.55 + 0.45 * much)) * step(0.01, k) * 0.8);
+		o = over(o, vec3(0.21, 0.21, 0.195), smoothstep(0.66, 0.74, c * 0.72 + k * 0.36 * (0.55 + 0.45 * much)) * step(0.01, k) * 0.8 * step(0.001, much));
 	}
 	ALBEDO = o.rgb;
 	ROUGHNESS = 0.92;
@@ -134,7 +134,7 @@ func _process(dt: float) -> void:
 	for s: Array in (cond as Dictionary).get("Body", []) if cond is Dictionary else []:
 		if is_instance_valid(s[0]) and str((s[0] as Node).get_meta(&"wear_part", "Body")) == "Body":
 			level = maxi(level, int(s[3]))
-	_mat.set_shader_parameter("much", [0.22, 0.5, 0.75, 1.0, 1.15][clampi(level, 0, 4)])
+	_mat.set_shader_parameter("much", 0.0 if level == 0 and ship.get("clean") == true else [0.22, 0.5, 0.75, 1.0, 1.15][clampi(level, 0, 4)])
 
 func _make(body: MeshInstance3D) -> void:
 	if _sheet == null or _from != body.mesh:

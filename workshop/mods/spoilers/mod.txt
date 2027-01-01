@@ -1,5 +1,5 @@
 name=Spoilers
-version=1.4
+version=1.5
 author=CubePixels420
 about=Four spoilers that fit the back of every car: a lip, a ducktail, a GT wing and a double wing. Hold one near the trunk and put it on like any other part. It follows the lid when you open it. Paint it with the game's spray paint cans.
 part=yes

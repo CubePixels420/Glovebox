@@ -42,7 +42,7 @@ void fragment() {
 	// The black in front is dull, so that it doesn't dazzle the pilot.
 	o = over(o, vec3(0.040, 0.041, 0.044) * (0.75 + 0.5 * b), 0.62 * matte);
 	// The sun has bleached what looks up, the dust has run down the sides and sits thick below.
-	o = over(o, vec3(0.62, 0.50, 0.40), smoothstep(0.35, 0.9, way.y) * b * 0.15 * (0.3 + much));
+	o = over(o, vec3(0.62, 0.50, 0.40), smoothstep(0.35, 0.9, way.y) * b * 0.15 * (0.3 + much) * step(0.001, much));
 	o = over(o, vec3(0.07, 0.045, 0.03), side ? smoothstep(0.34, 0.95, a) * 0.34 * much : 0.0);
 	o = over(o, vec3(0.42, 0.31, 0.19), smoothstep(1.25, 0.45, at.y + 0.25 * a) * (0.35 + 0.65 * b) * 0.50 * much);
 	float row = 0.0;
@@ -64,7 +64,7 @@ void fragment() {
 	if (side && at.z < 0.2 && at.y < 2.2) {
 		float d = min(edge(at.zy, vec2(-1.655, 0.905), vec2(-0.305, 2.10)), edge(at.zy, vec2(-2.56, 0.905), vec2(-1.70, 2.07)) + 0.02);
 		float k = smoothstep(0.07, 0.0, d) * (at.y < 0.97 ? 1.0 : 0.6);
-		o = over(o, vec3(0.30, 0.29, 0.28), smoothstep(0.66, 0.74, c * 0.72 + k * 0.36 * (0.5 + 0.5 * much)) * step(0.01, k) * 0.8);
+		o = over(o, vec3(0.30, 0.29, 0.28), smoothstep(0.66, 0.74, c * 0.72 + k * 0.36 * (0.5 + 0.5 * much)) * step(0.01, k) * 0.8 * step(0.001, much));
 	}
 	ALBEDO = o.rgb;
 	ROUGHNESS = 0.92;
@@ -167,7 +167,7 @@ func _process(dt: float) -> void:
 		if is_instance_valid(s[0]) and str((s[0] as Node).get_meta(&"wear_part", "Body")) == "Body":
 			level = maxi(level, int(s[3]))
 	for m in _mats:
-		m.set_shader_parameter("much", [0.18, 0.5, 0.75, 1.0, 1.15][clampi(level, 0, 4)])
+		m.set_shader_parameter("much", 0.0 if level == 0 and ship.get("clean") == true else [0.18, 0.5, 0.75, 1.0, 1.15][clampi(level, 0, 4)])
 
 func _make() -> void:
 	var w := load("res://glovebox/mods/heli/wear.gd") as GDScript

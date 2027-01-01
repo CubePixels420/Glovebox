@@ -17,6 +17,9 @@ func home() -> String:
 func hips() -> Array:
 	return [Vector3(-0.45, 1.21, -2.0), Vector3(0.45, 1.21, -2.0), Vector3(-0.58, 1.21, 0.54), Vector3(0.0, 1.21, 0.54), Vector3(0.58, 1.21, 0.54)]
 
+func aisle() -> AABB:
+	return AABB(Vector3(-0.48, 0.85, -1.25), Vector3(0.96, 0, 1.0))
+
 func sizes() -> Dictionary:
 	return super().merged({ hub = Vector3(0, 3.72, 0), reach = 5.7, sweep = 5.2, rpm = 350.0, tail = Vector3(0.03, 1.90, 6.60), tail_reach = 0.6, tail_rpm = 3600.0, pipe = Vector3(0, 2.515, 2.42),
 		engine = Vector3(-0.27, 2.55, 1.205), cooler = Vector3(-0.095, 2.345, -1.33), radio = Vector3(0.145, 1.36, -2.74), com = Vector3(0, 1.25, -0.30), hatch = 95.0, cap = 1.0, kilos = 2000.0, tank = 190.0, carries = 3000.0, far = 14.5,

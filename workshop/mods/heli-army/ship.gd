@@ -12,6 +12,9 @@ func home() -> String:
 func hips() -> Array:
 	return [Vector3(-0.55, 1.16, -2.45), Vector3(0.55, 1.16, -2.45), Vector3(-0.50, 1.16, -0.84), Vector3(0.0, 1.16, -0.84), Vector3(0.50, 1.16, -0.84), Vector3(-0.75, 1.16, 0.05), Vector3(0.75, 1.16, 0.05)]
 
+func aisle() -> AABB:
+	return AABB(Vector3(-0.75, 0.80, -1.80), Vector3(1.5, 0, 0.30))
+
 func turns() -> Array:
 	return [0.0, 0.0, 0.0, 0.0, 0.0, PI * 0.5, -PI * 0.5]
 

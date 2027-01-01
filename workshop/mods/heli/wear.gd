@@ -24,6 +24,8 @@ static var _grime_solid: Texture2D
 var heli: Node3D
 var _t := 0.0
 var _now := -1
+var _body := 0
+var _lived := 0.0
 var _soot: ShaderMaterial
 
 static func pick(seed_: int, what: String, of: int) -> int:
@@ -93,7 +95,16 @@ func _process(dt: float) -> void:
 				continue
 			var k := piece if piece != "Body" else str(m.get_meta(&"wear_part", "Body"))
 			how[k] = maxi(int(how.get(k, 0)), int(s[3]))
-	var now := how.hash()
+	# Once it's been cleaned (the button, or a brush), the dust and the scratches over the paint are gone too, until it gets old again.
+	var body := int(how.get("Body", 0))
+	_lived += 1.0
+	if heli.get("_remote") != true:
+		if body > 0:
+			heli.set("clean", false)
+		elif _body > 0 and _lived > 5.0:
+			heli.set("clean", true)
+	_body = body
+	var now := [how, heli.get("clean")].hash()
 	if now == _now:
 		return
 	_now = now
@@ -211,7 +222,7 @@ func _smoke(level: int) -> void:
 		m.visibility_range_end = 160.0
 		m.set_meta(&"tld_no_wear", true)
 		body.add_child(m)
-	_soot.set_shader_parameter("much", [0.25, 0.7, 1.1, 1.5, 1.9][clampi(level, 0, 4)])
+	_soot.set_shader_parameter("much", 0.0 if level == 0 and heli.get("clean") == true else [0.25, 0.7, 1.1, 1.5, 1.9][clampi(level, 0, 4)])
 
 # The end of the exhaust.
 func _pipe() -> Vector3:

@@ -107,6 +107,8 @@ static func _new(car: Node) -> void:
 	for piece: String in (cond as Dictionary).keys():
 		if not piece.ends_with(":tyre"):
 			car.call("set_condition", piece, (cond[piece] as Array).map(func(s: Array) -> int: return mini(int(s[3]), 0)))
+	if "clean" in car:
+		car.set("clean", true)       # the helicopters have dust and scratches of their own over the paint
 	var coat := car.get_node_or_null(^"GloveboxCoat")
 	if coat and coat.get("chosen") == true:
 		coat.call("show_it")

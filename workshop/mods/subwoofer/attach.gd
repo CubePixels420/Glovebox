@@ -13,7 +13,7 @@ func _input(event: InputEvent) -> void:
 	var f := event.is_action_pressed(&"pick_up", false)
 	if (f or event.is_action_pressed(&"throw", false)) and Core.mouse_should_be_captured() and is_instance_valid(player):
 		var h := _ours()
-		if h and (_insert(h) or f and (_leave_in(h) or _put_in(h)) or not f and _aimed_at_car(h)):
+		if h and (_insert(h) or f and not inside(h) and _put_in(h) or not f and _aimed_at_car(h)):
 			get_viewport().set_input_as_handled()
 			return
 	super(event)
@@ -25,11 +25,7 @@ func tips() -> PackedStringArray:
 		return out
 	if h.get("kind") == "sub" and _empty_box():
 		out.insert(0, Controls.hint("{pick_up}  ") + tr("Put it in the box"))
-	elif inside(h):
-		out.insert(0, Controls.hint("{pick_up}  ") + tr("Leave it here"))
-	elif h.get("kind") == "sub":
-		pass
-	else:
+	elif h.get("kind") != "sub" and not inside(h):
 		var t := _trunk()
 		if not t.is_empty():
 			out.insert(0, Controls.hint("{pick_up}  ") + tr("Put it in the trunk") if t.open else tr("Open the trunk to put it in"))
@@ -71,16 +67,6 @@ func inside(h: RigidBody3D) -> Vehicle:
 			return c
 	return null
 
-# Nothing, then steps to the sides and up, the short ones first.
-static func _around() -> Array:
-	var out := []
-	for y: float in [0.0, 0.04, 0.09]:
-		for x in range(-4, 5):
-			for z in range(-4, 5):
-				out.append(Vector3(x * 0.05, y, z * 0.05))
-	out.sort_custom(func(a: Vector3, c: Vector3) -> bool: return a.length_squared() < c.length_squared())
-	return out
-
 func _shape(h: RigidBody3D) -> CollisionShape3D:
 	for c in h.get_children():
 		if c is CollisionShape3D and not c.has_meta(&"stuck_copy") and (c as CollisionShape3D).shape:
@@ -90,53 +76,6 @@ func _shape(h: RigidBody3D) -> CollisionShape3D:
 func _box_of(h: RigidBody3D) -> Transform3D:
 	var cs := _shape(h)
 	return h.global_transform * cs.transform if cs else h.global_transform
-
-# It stays where you hold it. If there's nothing right under it, it goes down onto what is.
-func _leave_in(h: RigidBody3D) -> bool:
-	var v := inside(h)
-	var cs := _shape(h)
-	if v == null or cs == null:
-		return false
-	_let_go()
-	var up := v.global_basis.y.normalized()
-	var held := h.global_transform
-	var b := h.global_basis.orthonormalized()
-	var q := PhysicsShapeQueryParameters3D.new()
-	if cs.shape is BoxShape3D:
-		var s := BoxShape3D.new()
-		s.size = ((cs.shape as BoxShape3D).size - Vector3.ONE * 0.03).max(Vector3.ONE * 0.02)
-		q.shape = s
-	else:
-		q.shape = cs.shape
-	q.collision_mask = Layers.VEHICLE_CARGO | Layers.PROPS
-	q.exclude = [h.get_rid(), v.get_rid()]
-	var space := player.get_world_3d().direct_space_state
-	if b.y.dot(up) > 0.7:                 # nearly upright: then all the way
-		var z := (b.z - up * b.z.dot(up)).normalized()
-		var mid := _box_of(h).origin
-		b = Basis(up.cross(z).normalized(), up, z)
-		h.global_transform = Transform3D(b, mid - b * cs.position)
-	# Is something in the way now, like the back of a seat? Then a little to the side.
-	var from := h.global_position
-	var free := false
-	for o: Vector3 in _around():
-		h.global_position = from + v.global_basis.orthonormalized() * o
-		q.transform = _box_of(h)
-		if space.intersect_shape(q, 1).is_empty():
-			free = true
-			break
-	if free:
-		q.motion = -up * 1.3
-		var far := space.cast_motion(q)
-		if far.size() == 2 and far[0] < 1.0:
-			h.global_position -= up * maxf(1.3 * far[0] - 0.015, 0.0)
-	else:
-		h.global_transform = held
-	h.get_node(^"Attachable").call("attach_to", v, h.global_position, up, ATTACHABLE.SNAP_ORIGIN)
-	var m := get_node_or_null(^"/root/Glovebox/subwoofer")
-	if m:
-		m.call("_noise", h)
-	return true
 
 func _insert(h: RigidBody3D) -> bool:
 	if h.get("kind") != "sub":

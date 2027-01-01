@@ -31,6 +31,7 @@ var _roll := 0.0
 var _roll_v := 0.0
 var _az := 0.0
 var _hold := NAN             # the height it keeps
+var _spot := Vector3.INF     # and the place over the ground, with position hold on
 var _t := 0.0
 var _touch := 0.0
 var _off := 0.0
@@ -46,11 +47,14 @@ var _ball: SphereShape3D
 func calm(s: float) -> void:
 	_calm = maxf(_calm, s)
 	_hold = NAN
+	_spot = Vector3.INF
 
 func shifted(offset: Vector3) -> void:
 	if not is_nan(_hold):
 		_hold -= offset.y
 	_ground -= offset.y
+	if _spot.is_finite():
+		_spot -= offset
 
 func step(dt: float) -> void:
 	_t = fmod(_t + dt, 1000.0)
@@ -157,13 +161,30 @@ func _fly(dt: float) -> void:
 	var hold := smoothstep(0.35, 0.8, r)                    # how much the rotor does for him
 	var pilot: bool = heli.call("driver") != null
 	var stick: Vector2 = heli.get("stick") if pilot else Vector2.ZERO
-	var lift: float = heli.get("collective") if pilot else -0.4      # with nobody at the stick it comes down by itself
+	var keeps: bool = heli.get("hover") == true
+	var lift: float = heli.get("collective") if pilot else 0.0 if keeps else -0.4      # with nobody at the stick it comes down by itself
 	var runs: bool = heli.get("engine_on") == true
 	var flat := Vector3(-basis.z.x, 0, -basis.z.z)
 	flat = flat.normalized() if flat.length() > 0.05 else Vector3.FORWARD
 	var right := flat.cross(Vector3.UP)
 	var ahead := v.dot(flat)
 	var aside := v.dot(right)
+
+	# Position hold: it stops, remembers the place and keeps going back to it. Any key for a tilt takes over until you let go.
+	var drift := Vector2(ahead, aside)
+	if keeps and absf(stick.y) <= 0.05:
+		if not _spot.is_finite() and Vector2(v.x, v.z).length() < 0.5:
+			_spot = heli.global_position
+		if _spot.is_finite():
+			var back := _spot - heli.global_position
+			back.y = 0.0
+			if back.length() > 25.0:          # something took it away from there
+				_spot = Vector3.INF
+			var go := (back * 0.22).limit_length(3.0)
+			drift -= Vector2(go.dot(flat), go.dot(right))
+	else:
+		_spot = Vector3.INF
+	var firm := 2.6 if keeps and absf(stick.y) <= 0.05 else 1.0
 
 	# Turning: quick on the spot, wide when it's fast.
 	var most := clampf(13.0 / maxf(absf(ahead), 0.1), 0.24, 1.15)
@@ -176,14 +197,14 @@ func _fly(dt: float) -> void:
 		if want > 0.0:
 			want *= 1.0 - smoothstep(BACK * 0.6, BACK, -ahead)
 	else:
-		want = clampf(ahead * 0.032, -0.20, 0.20)
+		want = clampf(drift.x * 0.032 * firm, -0.20, 0.20 * minf(firm, 1.6))
 	want = lerpf(want, 0.3, _steep)          # a mountain it can't climb that fast
 	want = clampf(want, -lerpf(0.16, NOSE, smoothstep(0.5, 6.0, h)), lerpf(0.06, NOSE, smoothstep(0.8, 7.0, h)))
 	# Leaning: as much as the turn needs at this speed, and against drifting sideways.
-	var lean := clampf(atan(ahead * -_yaw / G), -BANK, BANK) - clampf(aside * 0.030, -0.14, 0.14) * (1.0 - 0.7 * absf(stick.x))
+	var lean := clampf(atan(ahead * -_yaw / G), -BANK, BANK) - clampf(drift.y * 0.030 * firm, -0.14, 0.14) * (1.0 - 0.7 * absf(stick.x))
 	lean = clampf(lean, -BANK, BANK) * smoothstep(0.2, 3.0, h)
 	# It's never quite still.
-	var shake := (0.006 + 0.03 * hurt) * smoothstep(0.3, 3.0, h)
+	var shake := (0.006 / firm + 0.03 * hurt) * smoothstep(0.3, 3.0, h)
 	want += (sin(_t * 1.3) * 0.6 + sin(_t * 2.9 + 1.0) * 0.4) * shake
 	lean += (sin(_t * 1.7 + 2.0) * 0.6 + sin(_t * 3.7) * 0.4) * shake
 	_pitch_v += ((want - _pitch) * 5.3 - _pitch_v * 4.4) * dt
@@ -324,7 +345,7 @@ func _drop(dt: float, v: Vector3, h: float) -> void:
 func _mind_landing(dt: float) -> void:
 	var h: float = heli.get("height")
 	var v := heli.linear_velocity
-	var lift: float = heli.get("collective") if heli.call("driver") != null else -0.4
+	var lift: float = heli.get("collective") if heli.call("driver") != null else 0.0 if heli.get("hover") == true else -0.4
 	if heli.get("landed") == true:
 		_off = _off + dt if h > 0.9 and not (still_(v) and (heli.get("broken") == true or heli.global_basis.y.y < 0.5)) else 0.0
 		if lift > 0.1 and heli.get("engine_on") == true and float(heli.get("rotor")) > 0.93 and heli.get("broken") != true or _off > 0.25:

@@ -1,5 +1,5 @@
 name=SUV
-version=1.5
+version=1.6
 author=CubePixels420
 about=A big square SUV from the nineties with a V8, four driven wheels and seven seats.
 part=yes

@@ -1,5 +1,5 @@
 name=Attack helicopter
-version=1.0
+version=1.1
 author=CubePixels420
 about=A big military transport helicopter with two engines and eight seats. The two in front fire rockets and guided missiles: X changes the weapon, the left mouse button fires. Two more sit at the miniguns in the side windows. It needs the Helicopter mod, the explosives mod for the rockets and missiles, and the Army helicopter mod for the miniguns.
 part=yes

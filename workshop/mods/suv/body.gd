@@ -7,6 +7,7 @@ const Model := preload("model.gd")
 const RV := preload("res://glovebox/mods/rv/model.gd")
 const UP := 0.60              # how far the ground is below the middle of the car
 const PARTS := "res://assets/items/pickupable/parts/"
+const CLOSER := Vector3(0, 0.085, 0.105)      # the steering wheel, out of the dash and up to the hands
 const MOVED := Vector3(0.06, -0.15, 1.40)      # from the RV's cab to this one, for the driver's side
 
 static var donor: PackedScene
@@ -143,11 +144,22 @@ func _make() -> void:
 
 	# Controls.
 	var column := Basis(Vector3.RIGHT, deg_to_rad(55.0))     # the wheel's axis points at the driver
-	var sw := _mk("SteeringWheelRot/SteeringWheel", at(-0.44, 1.21, -0.72), column)
-	_rv("SteeringWheel", sw, MOVED, "steering wheel")
-	_mk("SteeringWheelRot/SteeringWheel/LH", at(-0.63, 1.25, -0.74))
-	_mk("SteeringWheelRot/SteeringWheel/RH", at(-0.25, 1.25, -0.74))
-	_mk("SteeringWheelRot/SteeringWheel/InteractHorn", at(-0.44, 1.19, -0.70))
+	var sw := _mk("SteeringWheelRot/SteeringWheel", at(-0.44, 1.21, -0.72) + CLOSER, column)
+	_rv("SteeringWheel", sw, MOVED + CLOSER, "steering wheel")
+	# What it sits on, from behind its middle into the dash. This part doesn't turn.
+	var tube := CylinderMesh.new()
+	tube.top_radius = 0.032
+	tube.bottom_radius = 0.046
+	tube.height = 0.24
+	tube.material = Model.material("p_trim")
+	var post := MeshInstance3D.new()
+	post.name = "Column"
+	post.mesh = tube
+	_mk("Fit").add_child(post)
+	post.transform = Transform3D(column, at(-0.44, 1.21, -0.72) + CLOSER - column.y * 0.155)
+	_mk("SteeringWheelRot/SteeringWheel/LH", at(-0.63, 1.25, -0.74) + CLOSER)
+	_mk("SteeringWheelRot/SteeringWheel/RH", at(-0.25, 1.25, -0.74) + CLOSER)
+	_mk("SteeringWheelRot/SteeringWheel/InteractHorn", at(-0.44, 1.19, -0.70) + CLOSER)
 	_rv("Pedal_Gas", _mk("GasRot/Gas", at(-0.285, 0.625, -0.785)), MOVED, "gas")
 	_mk("GasRot/Gas/GasPos", at(-0.285, 0.71, -0.84))
 	_rv("Pedal_Brake", _mk("BrakeRot/Brake", at(-0.412, 0.96, -1.0)), MOVED, "brake")

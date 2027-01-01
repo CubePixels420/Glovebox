@@ -2,6 +2,7 @@ extends Node3D
 # The helicopter's lights apart from the landing lamp, which is the car's headlight: the lamp in the cabin and the glow of the dash, the
 # searchlight under the nose, the coloured ones at the tail and the beacon. Shared with the other players and saved.
 
+const HOLD_AT := Vector3(0.029, 0, 0.078)      # from the gyro switch: the place behind it
 const ACTION := &"heli_search"
 const CLICK := "res://assets/items/cars/_shared/loff02.ogg"
 const FAR := 60.0            # metres. From further off the small ones are only a dot
@@ -49,6 +50,8 @@ class Press extends Node3D:
 	func get_interact_text() -> String:
 		if what == "gyro":
 			return tr("Gyro off") if lights.heli.get("gyro") == true else tr("Gyro on")
+		if what == "hold":
+			return tr("Position hold off") if lights.heli.get("hover") == true else tr("Position hold on")
 		if what == "brake":
 			return tr("Let the brake go") if lights.heli.get("brake") == true else tr("Rotor brake")
 		return tr("Cabin light") if what == "cabin" else tr("Searchlight")
@@ -70,6 +73,7 @@ func _ready() -> void:
 	_switch("Switch_Search", "search", Vector3.INF)
 	_switch("Lever_Brake", "brake", Vector3.INF)
 	_switch("Switch_Gyro", "gyro", Vector3.INF)
+	_hold_switch()
 	_lever = _piece("Lever_Brake")
 	_lever_was = _lever.transform if _lever else Transform3D()
 	# The one on top doesn't reach far: without shadows it would shine through the roof.
@@ -82,6 +86,17 @@ func _ready() -> void:
 		_small.append([l, _star(at + out * 0.35, q[1], 0.34 if q[4] else 0.22), q[0], q[1], q[4]])
 	_make_search()
 	_landing()
+
+# One more switch on that panel, next to the gyro.
+func _hold_switch() -> void:
+	var g := _piece("Switch_Gyro")
+	if g == null:
+		return
+	var s := g.duplicate() as Node3D
+	s.name = "Switch_Hold"
+	g.get_parent().add_child(s)
+	s.transform = g.transform.translated_local(HOLD_AT)
+	_switch("Switch_Hold", "hold", Vector3.INF)
 
 # The game makes two headlights. Here it's one lamp, wherever its glass is.
 func _landing() -> void:
@@ -214,13 +229,24 @@ func press(what: String) -> void:
 	elif what == "gyro":
 		_claim()
 		heli.set("gyro", heli.get("gyro") != true)
+		if heli.get("gyro") != true:
+			heli.set("hover", false)
 		_hint("Gyro on: it levels out by itself again." if heli.get("gyro") == true else "Gyro off! It stays how you tilt it. {vehicle_throttle} {vehicle_brake} tilt, {heli_roll_left} {heli_roll_right} roll, {vehicle_steer_left} {vehicle_steer_right} turn. It can roll over.")
+	elif what == "hold":
+		hold(heli.get("hover") != true)
 	elif what == "brake":
 		_claim()
 		heli.set("brake", heli.get("brake") != true)
 	else:
 		next()
 	_click()
+
+func hold(on: bool) -> void:
+	_claim()
+	heli.set("hover", on)
+	if on:
+		heli.set("gyro", true)
+	_hint("Position hold on: let go of the keys and it stays right there, also when you get up." if on else "Position hold off.")
 
 # Off, then it goes where you look, then it stays there, then off again.
 func next() -> void:
@@ -294,8 +320,12 @@ func _process(dt: float) -> void:
 		_glow("Lamp_Dome", Color(1.0, 0.86, 0.62), 1.6, cabin and power)
 		_show(_dash, (awake or lamps) and _far < 15.0)
 		_glow("Lamp_Front", Color(1.0, 0.96, 0.85), 3.0, lamps)
+		var gyro := _piece("Switch_Gyro") as MeshInstance3D
+		var hold_ := _piece("Switch_Hold") as MeshInstance3D
+		if gyro and hold_ and hold_.get_surface_override_material(0) != gyro.get_surface_override_material(0):
+			hold_.set_surface_override_material(0, gyro.get_surface_override_material(0))      # as old as the others
 		for s: Array in _switches:
-			var on: bool = cabin if s[2] == "cabin" else heli.get("gyro") == true if s[2] == "gyro" else search != OFF
+			var on: bool = cabin if s[2] == "cabin" else heli.get("gyro") == true if s[2] == "gyro" else heli.get("hover") == true if s[2] == "hold" else search != OFF
 			(s[0] as Node3D).transform = (s[1] as Transform3D) * Transform3D(Basis(Vector3.RIGHT, 0.45 if on else -0.45), Vector3.ZERO)
 	var pull := move_toward(_pull, 1.0 if heli.get("brake") == true else 0.0, dt * 5.0)
 	if _lever and pull != _pull:
@@ -377,19 +407,21 @@ func _follow() -> void:
 
 func save_data() -> Dictionary:
 	var on: bool = heli.get("brake") == true
-	return { cabin = cabin, search = FIXED if search != OFF else OFF, dir = dir, brake = on, gyro = heli.get("gyro") == true } if cabin or search != OFF or on or heli.get("gyro") != true else {}
+	return { cabin = cabin, search = FIXED if search != OFF else OFF, dir = dir, brake = on, gyro = heli.get("gyro") == true, hold = heli.get("hover") == true } if cabin or search != OFF or on or heli.get("hover") == true or heli.get("gyro") != true else {}
 
 func load_data(d: Dictionary) -> void:
-	_take(d.get("cabin", false), d.get("search", OFF), 0, d.get("dir", dir), d.get("brake", false), d.get("gyro", true))
+	_take(d.get("cabin", false), d.get("search", OFF), 0, d.get("dir", dir), d.get("brake", false), d.get("gyro", true), d.get("hold", false))
 
 func get_net_state() -> Array:
-	return [cabin, search, who, dir.snapped(Vector2.ONE * 0.005), heli.get("brake") == true, heli.get("gyro") == true]
+	return [cabin, search, who, dir.snapped(Vector2.ONE * 0.005), heli.get("brake") == true, heli.get("gyro") == true, heli.get("hover") == true]
 
 func apply_net_state(state: Array, _age := 0.0) -> void:
 	if state.size() >= 4 and Time.get_ticks_msec() >= _until:
-		_take(state[0], state[1], state[2], state[3], state[4] if state.size() > 4 else false, state[5] if state.size() > 5 else true)
+		_take(state[0], state[1], state[2], state[3], state[4] if state.size() > 4 else false, state[5] if state.size() > 5 else true, state[6] if state.size() > 6 else false)
 
-func _take(c: Variant, s: Variant, w: Variant, d: Variant, b: Variant, y: Variant) -> void:
+func _take(c: Variant, s: Variant, w: Variant, d: Variant, b: Variant, y: Variant, k: Variant = false) -> void:
+	if k is bool:
+		heli.set("hover", k)
 	if y is bool:
 		heli.set("gyro", y)
 	if b is bool:

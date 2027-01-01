@@ -1,5 +1,5 @@
 name=Rescue helicopter
-version=1.1
+version=1.2
 author=CubePixels420
 about=A fast red rescue helicopter with room for five, sliding doors and wheels. The winch over the right door lets down 30 metres of cable with a seat and a hook on it: lift up a friend, a barrel or a whole car. Needs the Helicopter mod.
 part=yes

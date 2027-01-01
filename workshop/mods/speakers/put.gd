@@ -48,7 +48,7 @@ func _input(event: InputEvent) -> void:
 	if not f and not event.is_action_pressed(&"throw", false) or not Core.mouse_should_be_captured():
 		return
 	var h := held()
-	if h and (_insert(h) or f and (_leave_in(h) or _put_in(h)) or not f and _put_down(h)):
+	if h and (_insert(h) or f and not _in_cabin(h) and _put_in(h) or not f and _put_down(h)):
 		get_viewport().set_input_as_handled()
 
 func _process(dt: float) -> void:
@@ -61,9 +61,7 @@ func _process(dt: float) -> void:
 	if h and not Core.ui_hidden:
 		if h.get("kind") == "spk" and free_box():
 			s = Controls.hint("{pick_up}  ") + tr("Put it in the box")
-		elif _attach() and _attach().has_method("inside") and _attach().call("inside", h):
-			s = Controls.hint("{pick_up}  ") + tr("Leave it here")
-		else:
+		elif not _in_cabin(h):
 			var t := _trunk()
 			if not t.is_empty():
 				s = Controls.hint("{pick_up}  ") + tr("Put it in the trunk") if t.open else tr("Open the trunk to put it in")
@@ -101,9 +99,10 @@ func _insert(h: RigidBody3D) -> bool:
 	h.get_node(^"Attachable").call("attach_to", b, b.to_global(Vector3(-0.158 if int(b.get("loaded")) == 0 else 0.158, 0.15, 0.075)), b.global_basis.z)
 	return true
 
-func _leave_in(h: RigidBody3D) -> bool:
+# In a helicopter F only drops it, and G is what sticks it somewhere.
+func _in_cabin(h: RigidBody3D) -> bool:
 	var a := _attach()
-	return a != null and a.has_method("_leave_in") and is_instance_valid(a.get("player")) and bool(a.call("_leave_in", h))
+	return a != null and a.has_method("inside") and a.call("inside", h) != null
 
 func _trunk() -> Dictionary:
 	var a := _attach()

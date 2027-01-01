@@ -38,11 +38,13 @@ var hurt := 0.0              # 0 to 1
 var broken := false          # the rotor hit something
 var landed := true
 var brake := false           # the red lever over the seats: the rotor stops dead, in the air too, and then it falls
+var hover := false           # position hold, the switch beside that one: with no key pressed it stays over the same spot, also with nobody at the stick
 var gyro := true             # the switch over the seats. Off, nothing levels it: it stays how you tilt it, and it can roll over
 var bank := 0.0              # to the right, with the arrow keys, only without the gyro
 var adrift := false          # its pilot jumped out while it was flying
 var _pilot: Variant
 var asks := false            # somebody works the controls all the same
+var clean := false           # somebody took the rust and the dirt off
 var burnt := false           # it came down from high up and there's only a wreck left
 
 var fly: RefCounted
@@ -299,7 +301,7 @@ func _take_shapes(body: Node3D, _doors: Array = []) -> void:
 	if hole.size != Vector3.ZERO:
 		# Open on the left. The wall to the cabin and the one on the right stay.
 		hole = AABB(Vector3(-1.3, _bay.position.y, -0.06), Vector3(1.92, _bay.size.y, _bay.end.z + 0.06))
-	for w: Array in shapes():
+	for w: Array in shapes() + _seat_shapes():
 		var a := Vector3(w[0], w[4], w[2])
 		var b := Vector3(w[1], w[5], w[3])
 		for box: AABB in _around(AABB(a, b - a), hole):
@@ -715,7 +717,8 @@ func _physics_process(dt: float) -> void:
 	_mind_pilot()
 	fly.call("step", step_dt)
 
-# Changing seats is all right, then it comes down by itself. With nobody left who flew it, it's lost.
+# Changing seats is all right, then it comes down by itself. Standing up in the back is too, then it holds its position. With nobody left
+# who flew it, it's lost, unless it was told to stay where it is.
 func _mind_pilot() -> void:
 	var d: Variant = driver()
 	if d != null or landed:
@@ -723,7 +726,11 @@ func _mind_pilot() -> void:
 		_pilot = d
 	elif not adrift and _pilot != null:
 		if not is_instance_valid(_pilot) or not occupants.has(_pilot):
-			adrift = true
+			if not hover and is_instance_valid(_pilot) and keeps_rider((_pilot as Node3D).global_position) and engine_on and not broken:
+				var l := get_node_or_null(^"HeliLights")
+				if l:
+					l.call("hold", true)
+			adrift = not hover
 			_pilot = null
 	if adrift and not _remote and (engine_on or starter):
 		engine_on = false
@@ -743,6 +750,70 @@ func _may_sleep() -> bool:
 # Where the tubes of the underglow go: one along the inside of each skid, and one across under the belly, front and back.
 func glow_places() -> Dictionary:
 	return _sz("glow")
+
+# ---------- standing up ----------
+
+# The floor somebody can walk on in a crouch, in the helicopter's measures. Nothing when there's no room, like in the first one.
+func aisle() -> AABB:
+	return AABB()
+
+# In the air you get up and not out. Out is through an open door, on your own feet.
+func exit_position(seat: int) -> Vector3:
+	if aisle().size != Vector3.ZERO and not landed and height > 1.0 and global_basis.y.y > 0.6:
+		var at := _stand_by(seat)
+		var who: Variant = _leaving.get(seat)
+		if at.is_finite():
+			if is_instance_valid(who):
+				(who as Node).set(&"exit_low", true)
+			return at
+	return super(seat)
+
+# The free place nearest to the seat.
+func _stand_by(seat: int) -> Vector3:
+	var all := hips()
+	var from: Vector3 = all[clampi(seat, 0, all.size() - 1)]
+	var a := aisle()
+	var spots: Array[Vector3] = []
+	for i in 9:
+		for j in 7:
+			spots.append(a.position + Vector3(a.size.x * i / 8.0, 0.03, a.size.z * j / 6.0))
+	spots.sort_custom(func(p: Vector3, q: Vector3) -> bool: return Vector2(p.x - from.x, p.z - from.z).length_squared() < Vector2(q.x - from.x, q.z - from.z).length_squared())
+	var s := CapsuleShape3D.new()
+	s.radius = 0.38
+	s.height = 1.06
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = s
+	q.collision_mask = Layers.VEHICLES | Layers.PROPS | Layers.CHARACTERS
+	var skip: Array[RID] = []
+	for o: Variant in occupants + _leaving.values():
+		if is_instance_valid(o) and o is CollisionObject3D:
+			skip.append((o as CollisionObject3D).get_rid())
+	q.exclude = skip
+	# Between two steps the physics is already a bit further on than what you see.
+	var st := PhysicsServer3D.body_get_direct_state(get_rid())
+	var now := (st.transform if st else global_transform).orthonormalized()
+	for p in spots:
+		q.transform = now * Transform3D(Basis(), p + Vector3(0, 0.58, 0))
+		if get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty():
+			return global_transform.orthonormalized() * p
+	return Vector3.INF
+
+# Whoever stands in the cabin goes along with it, however it moves.
+func keeps_rider(at: Vector3) -> bool:
+	if aisle().size == Vector3.ZERO:
+		return super(at)
+	var room: Array = _sz("room")
+	return (room[0] as AABB).grow(0.08).has_point(global_transform.affine_inverse() * at)
+
+# You don't walk through the seats.
+func _seat_shapes() -> Array:
+	var out := []
+	if aisle().size == Vector3.ZERO:
+		return out
+	var low := aisle().position.y
+	for p: Vector3 in hips():
+		out.append([p.x - 0.23, p.x + 0.23, p.z - 0.24, p.z + 0.26, low, p.y + 0.16, "s"])
+	return out
 
 # Things you let go of in here stay right there.
 func holds_at(p: Vector3) -> bool:
@@ -887,7 +958,7 @@ func _look_broken() -> void:
 
 func save_data() -> Dictionary:
 	var d := super()
-	d["heli"] = { rotor = rotor, hurt = hurt, broken = broken, landed = landed, burnt = burnt }
+	d["heli"] = { rotor = rotor, hurt = hurt, broken = broken, landed = landed, burnt = burnt, clean = clean }
 	return d
 
 func load_data(data: Dictionary) -> void:
@@ -903,6 +974,7 @@ func load_data(data: Dictionary) -> void:
 		hurt = clampf(float(h.get("hurt", 0.0)), 0.0, 1.0)
 		broken = h.get("broken", false) == true
 		landed = h.get("landed", true) == true
+		clean = h.get("clean", false) == true
 		if h.get("burnt", false) == true:
 			burnt = true
 			broken = true
@@ -916,7 +988,7 @@ func net_spawn_extra() -> Dictionary:
 
 func get_net_extra() -> Array:
 	var x := super()
-	x.insert(x.size() - 1, ["heli", snappedf(rotor, 0.01), snappedf(collective, 0.1), stick, snappedf(hurt, 0.01), broken, landed, 0 if not burnt else 2 if float(burning.get("left")) > 0.0 else 1])
+	x.insert(x.size() - 1, ["heli", snappedf(rotor, 0.01), snappedf(collective, 0.1), stick, snappedf(hurt, 0.01), broken, landed, 0 if not burnt else 2 if float(burning.get("left")) > 0.0 else 1, clean])
 	return x
 
 func apply_net_extra(x: Array) -> void:
@@ -931,6 +1003,7 @@ func apply_net_extra(x: Array) -> void:
 	hurt = clampf(float(h[4]), 0.0, 1.0)
 	broken = h[5] == true
 	landed = h[6] == true
+	clean = h.size() > 8 and h[8] == true
 	if h.size() > 7 and h[7] is int and int(h[7]) > 0 and not burnt:
 		burnt = true
 		rotor = 0.0

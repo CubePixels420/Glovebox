@@ -35,6 +35,12 @@
 - Subwoofer: stand in front of one, outside the car, and every beat comes at you as a wave. It shoves you back, runs through the picture in rings and darkens the edges. Further back it reaches you a moment later. **Bass shakes the screen** in the settings switches it off
 - Fixed: subwoofers and speaker boxes stuck in a car rattled back and forth, braked the car and could flip it, mostly after undoing a delete
 - Subwoofer cones move a lot more, right on the beat, and further the higher the gain. The rubber around them stretches and folds with the cone, on the car speakers too
+- Helicopters: **position hold**, the switch behind the gyro. It stays over the same spot, also when something pushes it
+- Army, rescue and attack helicopter: get up in the air and walk around in the cabin. When the pilot gets up, it holds its position
+- **Remove its rust** works on helicopters
+- SUV: the steering wheel sits higher and out of the dash, and the handbrake lever comes up when you pull it
+- Spoilers go on tall cars from further away, and on the SUV also without its tailgate
+- **F** just drops a subwoofer or speaker box in a helicopter or plane. **G** sticks it somewhere
 
 ## 1.10.1, January 1, 2027
 

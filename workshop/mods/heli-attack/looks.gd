@@ -44,13 +44,13 @@ void fragment() {
 	bool fin = at.z > 6.6;
 	vec4 o = vec4(0.0);
 	// The sun has bleached what looks up, dust has run down the sides and sits thick below.
-	o = over(o, vec3(0.50, 0.48, 0.38), smoothstep(0.35, 0.9, n.y) * b * 0.20 * (0.4 + much));
+	o = over(o, vec3(0.50, 0.48, 0.38), smoothstep(0.35, 0.9, n.y) * b * 0.20 * (0.4 + much) * step(0.001, much));
 	o = over(o, vec3(0.050, 0.045, 0.035), side ? smoothstep(0.32, 0.95, a) * 0.40 * much : 0.0);
 	if (!wing && !tail) { o = over(o, vec3(0.42, 0.32, 0.20), smoothstep(1.30, 0.45, at.y + 0.25 * a) * (0.35 + 0.65 * b) * 0.55 * much); }
 	// What comes out of the two exhausts ends up along the tail.
 	float back = at.z - 1.95;
 	float soot = back > 0.0 ? smoothstep(0.0, 0.5, back) * exp(-back * 0.42) * smoothstep(1.0, 0.25, abs(at.y - 2.25 + back * 0.05)) : 0.0;
-	o = over(o, vec3(0.018, 0.017, 0.016), soot * (0.45 + 0.55 * a) * (0.45 + 0.45 * much));
+	o = over(o, vec3(0.018, 0.017, 0.016), soot * (0.45 + 0.55 * a) * (0.45 + 0.45 * much) * step(0.001, much));
 	float line = 0.0;
 	float row = 0.0;
 	float along = side ? at.y : at.x;
@@ -84,7 +84,7 @@ void fragment() {
 	}
 	if (wing && n.z < -0.4 || fin && n.z < -0.5) { k = 0.22; }
 	if (hood && at.z < -0.60) { k = 0.25; }
-	o = over(o, vec3(0.20, 0.205, 0.195), smoothstep(0.66, 0.74, c * 0.72 + k * 0.36 * (0.55 + 0.45 * much)) * step(0.01, k) * (k < 0.3 && (wing || fin || hood) ? 0.3 : 0.8));
+	o = over(o, vec3(0.20, 0.205, 0.195), smoothstep(0.66, 0.74, c * 0.72 + k * 0.36 * (0.55 + 0.45 * much)) * step(0.01, k) * (k < 0.3 && (wing || fin || hood) ? 0.3 : 0.8) * step(0.001, much));
 	ALBEDO = o.rgb;
 	ROUGHNESS = 0.9;
 	SPECULAR = 0.25;
@@ -190,7 +190,7 @@ func _cover(m: MeshInstance3D, part: String, off: Vector3) -> void:
 					if is_instance_valid(s[0]) and (part != "Body" or str((s[0] as Node).get_meta(&"wear_part", "Body")) == "Body"):
 						level = maxi(level, int(s[3]))
 	if _mats.get(part):
-		(_mats[part] as ShaderMaterial).set_shader_parameter("much", [0.22, 0.5, 0.75, 1.0, 1.15][clampi(level, 0, 4)])
+		(_mats[part] as ShaderMaterial).set_shader_parameter("much", 0.0 if level == 0 and ship.get("clean") == true else [0.22, 0.5, 0.75, 1.0, 1.15][clampi(level, 0, 4)])
 
 # What's painted of it, a hair further out.
 static func _over(from: Mesh) -> ArrayMesh:

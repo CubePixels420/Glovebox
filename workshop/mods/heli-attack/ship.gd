@@ -13,6 +13,9 @@ func hips() -> Array:
 	return [Vector3(-0.50, 1.06, -2.82), Vector3(0.50, 1.06, -2.82), Vector3(-0.62, 1.06, -1.98), Vector3(0.62, 1.06, -1.98),
 		Vector3(-0.81, 1.06, 0.18), Vector3(-0.27, 1.06, 0.18), Vector3(0.27, 1.06, 0.18), Vector3(0.81, 1.06, 0.18)]
 
+func aisle() -> AABB:
+	return AABB(Vector3(-0.70, 0.69, -1.30), Vector3(1.4, 0, 0.90))
+
 func turns() -> Array:
 	return [0.0, 0.0, PI / 2, -PI / 2, 0.0, 0.0, 0.0, 0.0]
 

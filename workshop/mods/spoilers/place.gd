@@ -85,9 +85,9 @@ func find_place() -> void:
 	var box: AABB = vehicle.get("_body_box")
 	if box.size.z < 0.5:
 		return
+	var bare := false
 	for o in vehicle.get("openings"):
-		if str(o.name).begins_with("Trunk") and o.get("mounted") == false:
-			return             # without its lid there's nothing to measure
+		bare = bare or str(o.name).begins_with("Trunk") and o.get("mounted") == false
 	var tris := _strip(box, 0.30, true)
 	var from := box.end.z + 0.05
 	var z := from
@@ -99,7 +99,8 @@ func find_place() -> void:
 			break
 		y = -INF
 		z -= 0.04
-	if y == -INF:
+	# Without its lid there's nothing to measure, unless the roof goes all the way to the back anyway.
+	if y == -INF or bare and (y < box.position.y + box.size.y * 0.72 or z < from - 0.70):
 		return
 	_known = true
 	var hit: Array = _top(tris, 0.30, z - 0.03)
@@ -122,6 +123,8 @@ func find_place() -> void:
 	home = Transform3D(Basis(Vector3.RIGHT, tilt), Vector3(0, y - 0.002, z))
 	base = home
 	transform = home
+	# The higher up it goes, the further you may be from it: nobody can hold a spoiler right at the edge of a tall roof.
+	set_meta(&"reach_more", clampf(y - box.position.y - 0.95, 0.15, 1.7))
 	set_process(true)
 	_process(0.0)
 

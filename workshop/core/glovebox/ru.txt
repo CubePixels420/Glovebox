@@ -1307,3 +1307,7 @@ Put the sticker on	Наклеить наклейку
 Take the sticker off	Снять наклейку
 Write something on it first: the settings icon next to it in the menu.	Сначала напишите что-нибудь: значок настроек рядом с ней в меню.
 Pick up: rear window sticker	Взять: наклейка на заднее стекло
+Position hold on	Включить удержание места
+Position hold off	Выключить удержание места
+Position hold on: let go of the keys and it stays right there, also when you get up.	Удержание места включено: отпустите клавиши, и вертолёт останется на месте, даже если вы встанете.
+Position hold off.	Удержание места выключено.

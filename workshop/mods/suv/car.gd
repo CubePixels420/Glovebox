@@ -66,7 +66,7 @@ func _after() -> void:
 			"brake": p[3] = -13.0
 			"handbrake":
 				p[2] = [1, 0, 0]
-				p[3] = -24.0
+				p[3] = 24.0
 				p[5] = false
 	for w in get_children():
 		if w is VehicleWheel:
