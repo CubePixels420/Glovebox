@@ -103,6 +103,9 @@ Two in front, six in the back: three on the sofa and three on the bench. Get in 
 
 - The **knob on the bar** changes the lights: off, warm, purple, blue, pink, green and party.
 - The **switch next to it** lowers the window to the driver. The driver can do it too, by looking at that window and pressing **E**.
+- The **bar opens**: two drawers, two cupboards and two fridges. Look at one and press **E**, or hold **E** and move the mouse. Hold something in front of an open one and press **E** to put it in. It stays in while you drive.
+- The **curtains** on all four windows of the lounge work the same way.
+- The **partition to the driver** is a wooden panel that slides up and down. Open, you find its brass handle at the bottom of the opening. The driver can slide it too. Shut, nothing gets through.
 - The television shows how fast you go and who drives.
 - It turns in about 13 meters, so leave yourself some room.
 
