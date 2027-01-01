@@ -2,6 +2,8 @@
 
 ## Mods, January 1, 2027
 
+- The crossed-out wrench carpet now appears as FM in the spawn menu.
+
 - New: an ECU for every car. Bolt it into the engine bay with **F**, look at it and press **G**: backfire (pops, crackle, bangs, burble, machine gun, with the time between them), pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, top speed, power and engine braking. The tune stays in the ECU when you move it to another car.
 - New on the **Host** tab: **Fancy name**. Other letters for your game's name in the list, a picture on each side, and the two change places. Everybody sees it, also without Glovebox, and long names are no longer cut off.
 - New: the army helicopter, with seven seats and a minigun in each open door. The guns come off and can be fired by hand (suggested by tomatosandwhich567-debug)

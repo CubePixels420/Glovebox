@@ -33,7 +33,7 @@ file	air-lift	remote.gd	5373b038613c66d97bf7d36d1d1e9504126b331ae6dd73d744123520
 file	air-lift	remote.glb	5a60a3c6b4e96fd70621927341ed7ba4324465c6f72711c18f89dc72f1a38f9f	420248
 file	air-lift	remote.png	52aa61156b22891b2f3e3526bad59a4d8bd1fed7174bcfc56b14abee2823d2f8	46314
 file	air-lift	turn.gd	94419a019db132822e4db93e90f76bfd33f9a321cc36c484555d4e4ba2b99d70	1510
-mod	camping	1.5	Camping	CubePixels420	Outdoor carpets you drag as big as you want, outside, in buildings and in cars, or as the whole floor of any car, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
+mod	camping	1.6	Camping	CubePixels420	Outdoor carpets you drag as big as you want, outside, in buildings and in cars, or as the whole floor of any car, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
 part	camping
 file	camping	board.gd	cf8df781f4e0469db6ed4eb9aa192465b6ab445902897c651f92c1123cd2bf93	8760
 file	camping	camp.glb	450c1810e3c144fc708472b71fa4f50dd82c2c98aa639135a00798db083df6f9	221444
@@ -58,9 +58,9 @@ file	camping	fold.ogg	e546fb29046c02a5273d88cad358b1181261ffff7d20499dfd35d4c321
 file	camping	furniture.gd	b312de6dacb9ad1b7394db75904c6a92cf7b63cb8bb084da231a5791f7edb152	14546
 file	camping	hand.gd	6ad930e48b109d9ee653abc0460ecb40bb3e4115bbcb6c930fc620df12751cc9	7768
 file	camping	lawn.glb	4413823397ace801e6f81f41898550860a423ebd5cc75f8cf76901d03478385c	285736
-file	camping	look.gd	26a9ea7e69738ded95696ac5914c55273e0c37c5b08ba7e123835ae5179d22b5	9537
+file	camping	look.gd	29347937310aa3288b60968e9767c65c844783fb29a3bb0c753dbf8345f24609	9505
 file	camping	mod.gd	175fd275b7c65cd7e9c017e4156aa81a8af7036c726486e265bf16d9d9fb6f24	6738
-file	camping	mod.txt	b10b421ec7394093a225ab45990c4f351b3b01687a05fa138f1e5cb572fe1f5f	248
+file	camping	mod.txt	5e56a438c834bfdc4d140b0a1a22cc7ed90aec2796728f4fa747ee84d29b7619	248
 file	camping	place.gd	b3e573c88ed64e1a22020365421032e7910acbe4c3f051f542020900586cd528	8672
 file	camping	roll.ogg	b3a78d9f57067a7ded5f6d0327f4609da47e69e70b7e4cc55ec72dbad78038df	17183
 file	camping	rug_black.png	58b67c84c5ef481f15bc4eeaddd3f123fca3c69810a94777c9f3202a5732545f	28314
@@ -758,6 +758,7 @@ file	world	airfield.glb	4283d5c74b0192a71b892d28bd7fc92106263c13dd1495b38122d4ed
 file	world	mod.gd	def447da06ebf548258ea1e7b1468faf90ea6a193f53ce8a265b7a0443948407	8246
 file	world	mod.txt	9aeca27646cdeb442f10d56e30ae172f848495858eb337e90020f0d78119fb99	395
 file	world	sets.gd	58a4f35e16a71a38e3bc6a346d054efa0e56d9ef98fb7f8c70471cc30198bda7	8565
+change	Mods, January 1, 2027	The crossed-out wrench carpet now appears as FM in the spawn menu.
 change	Mods, January 1, 2027	New: an ECU for every car. Bolt it into the engine bay with **F**, look at it and press **G**: backfire (pops, crackle, bangs, burble, machine gun, with the time between them), pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, top speed, power and engine braking. The tune stays in the ECU when you move it to another car.
 change	Mods, January 1, 2027	New on the **Host** tab: **Fancy name**. Other letters for your game's name in the list, a picture on each side, and the two change places. Everybody sees it, also without Glovebox, and long names are no longer cut off.
 change	Mods, January 1, 2027	New: the army helicopter, with seven seats and a minigun in each open door. The guns come off and can be fired by hand (suggested by tomatosandwhich567-debug)

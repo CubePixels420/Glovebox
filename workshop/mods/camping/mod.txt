@@ -1,5 +1,5 @@
 name=Camping
-version=1.5
+version=1.6
 author=CubePixels420
 about=Outdoor carpets you drag as big as you want, outside, in buildings and in cars, or as the whole floor of any car, lawn chairs you can sit on, and folding tables. Suggested by maxyman629.
 part=yes

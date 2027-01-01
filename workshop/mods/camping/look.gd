@@ -19,7 +19,7 @@ const RUGS := {
 	black = ["Outdoor carpet, black and white", Color(0, 0, 0, 0)],
 	sand = ["Outdoor carpet, sand", Color(0.70, 0.60, 0.43)],
 	sunset = ["Outdoor carpet, sunset", Color(0, 0, 0, 0)],
-	wrench = ["Outdoor carpet, crossed-out wrench", Color(0, 0, 0, 0)],
+	wrench = ["FM", Color(0, 0, 0, 0)],
 }
 
 static var _parts := {}
