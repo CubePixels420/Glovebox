@@ -185,6 +185,8 @@ func _show() -> void:
 			_slide("Steering angle", "How far the front wheels turn.", "turn", 10.0, 65.0, 1.0, func(v: float) -> String: return "%d°" % roundi(v), float(k.turn) if float(k.turn) > 0.0 else own, own)
 			_slide("Steering speed", "How quickly the wheels turn when you press the keys.", "quick", 0.2, 4.0, 0.05, cent)
 			_switch("Full angle at any speed", "Off: the faster you go, the less the wheels turn, like in the plain game. On: easier to drift, and easier to spin.", "far")
+			_slide("Auto counter steer", "When the back steps out, the front wheels turn to where the car is going. 0 is off. Your keys still count.", "counter", 0.0, 1.5, 0.05, func(v: float) -> String: return tr("Off") if v <= 0.0 else cent.call(v))
+			_note("With a real steering wheel, or your hands on the wheel in VR, the steering speed and the counter steer do nothing. Your hands do that.")
 			_note("A big angle helps in drifts and tight turns. If the car gets twitchy, lower the steering speed.")
 
 func _gear(g: int, red: float, rpm: Callable) -> void:

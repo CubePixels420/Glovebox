@@ -18,6 +18,7 @@
 - The game's green performance numbers don't pop up any more when you pee while running (**Shift + P** in developer mode). There's a switch for them in the settings, page FPS boost
 - ECU: a **Steering** page with the steering angle, the steering speed, and full angle at any speed
 - High-grip wheels: the grip now goes down to x0.10, so you can make a car slide
+- ECU: **Auto counter steer** with its own strength slider. It catches the car when the back steps out. With a real steering wheel, that and the steering speed do nothing
 
 ## 1.10.1, January 1, 2027
 

@@ -9,9 +9,9 @@ const Place := preload("place.gd")
 const DIR := "res://glovebox/mods/ecu/"
 const STOCK := { "kind": 0, "gap": 0.16, "mess": 0.5, "long": 0.8, "from": 2800.0, "loud": 1.0, "fire": 1.0, "tone": 1.0, "off_gas": true, "shifts": false, "red": false,
 	"pitch": 1.0, "volume": 1.0, "gears": 0, "own": false, "ups": [], "down": 0.0, "calm": false,
-	"limit": 0.0, "hard": false, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 1.0, "brake": 1.0, "turn": 0.0, "quick": 1.0, "far": false }
-const LOW := { "gap": 0.03, "mess": 0.0, "long": 0.1, "from": 1000.0, "loud": 0.1, "fire": 0.0, "tone": 0.5, "pitch": 0.5, "volume": 0.1, "down": 0.0, "limit": 0.0, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 0.3, "brake": 0.0, "turn": 0.0, "quick": 0.2 }
-const HIGH := { "gap": 1.5, "mess": 1.0, "long": 5.0, "from": 9000.0, "loud": 3.0, "fire": 2.5, "tone": 2.0, "pitch": 2.0, "volume": 3.0, "down": 9000.0, "limit": 12000.0, "idle": 2500.0, "launch": 9000.0, "speed": 400.0, "power": 1.5, "brake": 3.0, "turn": 65.0, "quick": 4.0 }
+	"limit": 0.0, "hard": false, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 1.0, "brake": 1.0, "turn": 0.0, "quick": 1.0, "far": false, "counter": 0.0 }
+const LOW := { "gap": 0.03, "mess": 0.0, "long": 0.1, "from": 1000.0, "loud": 0.1, "fire": 0.0, "tone": 0.5, "pitch": 0.5, "volume": 0.1, "down": 0.0, "limit": 0.0, "idle": 0.0, "launch": 0.0, "speed": 0.0, "power": 0.3, "brake": 0.0, "turn": 0.0, "quick": 0.2, "counter": 0.0 }
+const HIGH := { "gap": 1.5, "mess": 1.0, "long": 5.0, "from": 9000.0, "loud": 3.0, "fire": 2.5, "tone": 2.0, "pitch": 2.0, "volume": 3.0, "down": 9000.0, "limit": 12000.0, "idle": 2500.0, "launch": 9000.0, "speed": 400.0, "power": 1.5, "brake": 3.0, "turn": 65.0, "quick": 4.0, "counter": 1.5 }
 # The kinds of backfire: [name, sound, how long you have between two, how uneven, how loud, how big the fire, how long it burns]
 const KINDS := [["Off", "", 0.16, 0.5, 0.0, 0.0, 0.0], ["Pops", "pop", 0.16, 0.5, -3.0, 0.8, 0.08], ["Crackle", "crackle", 0.055, 0.9, -7.0, 0.42, 0.045],
 	["Bangs", "bang", 0.45, 0.35, 1.0, 1.35, 0.12], ["Burble", "burble", 0.10, 0.6, -5.0, 0.0, 0.05], ["Machine gun", "pop", 0.085, 0.0, -3.0, 0.7, 0.06]]
@@ -203,7 +203,7 @@ func _steer() -> void:
 # what you set for your keyboard, and that's where this goes. It's one number for all cars, so only the one you drive yourself touches it.
 static var _keys := [0.0, 1.0]      # [as we left it, what the game wanted]
 func _hurry() -> void:
-	var me: bool = not _quiet and float(tune.quick) != 1.0 and car.has_method("driver") and car.call("driver") != null and car.has_method("_local_occupant") and car.call("_local_occupant") == car.call("driver")
+	var me: bool = not _quiet and float(tune.quick) != 1.0 and car.has_method("driver") and car.call("driver") != null and car.has_method("_local_occupant") and car.call("_local_occupant") == car.call("driver") and not by_wheel()
 	if not me:
 		_let_go()
 		return
@@ -213,6 +213,60 @@ func _hurry() -> void:
 	Vehicle.key_steer = float(_keys[1]) * float(tune.quick)
 	_keys[0] = Vehicle.key_steer
 var _hurried := false
+
+# A real steering wheel, or your hands on the one in VR: the wheels go where your hands are, and the car gives no advice.
+# Steering with the mouse looks the same to the game, but that isn't a wheel.
+func by_wheel() -> bool:
+	if car.get("_steer_direct") != true:
+		return false
+	# The wheel and VR each hand on to whoever was there before them, and the first one is the mouse.
+	var m: Object = Vehicle.driver_extra.get_object() if Vehicle.driver_extra.is_valid() else null
+	for i in 4:
+		if m == null or str((m.get_script() as Script).resource_path if m.get_script() else "").ends_with("/tld_mouse_drive.gd"):
+			break
+		var next: Variant = m.get("_before") if m.get("_before") is Callable else m.get("_prev")
+		m = (next as Callable).get_object() if next is Callable and (next as Callable).is_valid() else null
+	return m == null or m.get("on") != true or Input.is_action_pressed(&"head_move")
+
+# The back of the car steps out, and the front wheels turn to where the car is really going, the way a good driver does it. Your own keys
+# still count on top. Everything here happens just before the car works out its tyres for this step.
+const SLIDES := Vector2(3.5, 11.0)      # degrees the back has to be off: from here on a little, and from there on all of it
+var _base := 0.0             # where your keys alone would have the wheels
+var _help := 0.0             # what we add
+func _counter(dt: float) -> void:
+	var much := 0.0
+	var fwd := 0.0
+	var body := car as RigidBody3D
+	if not _quiet and float(tune.counter) > 0.0 and body and not body.freeze and car.has_method("driver") and car.call("driver") != null and car.get("vclass") != "bike" and not by_wheel():
+		fwd = -body.linear_velocity.dot(body.global_basis.z.normalized())
+		much = float(tune.counter) * smoothstep(3.0, 7.0, fwd)
+	if much <= 0.0 and absf(_help) < 0.002:
+		_help = 0.0
+		return
+	var most := float(car.get("max_steer"))
+	var want := 0.0
+	if much > 0.0:
+		var side := body.linear_velocity.dot(body.global_basis.x.normalized())
+		var turn := body.angular_velocity.dot(body.global_basis.y.normalized())
+		var back := rad_to_deg(absf(atan2(side + turn * _tail(), fwd)))
+		# To where it's going, and a bit against the turning, so that it doesn't swing over to the other side.
+		want = clampf((atan2(-side, fwd) - turn * 0.10) * much * smoothstep(SLIDES.x, SLIDES.y, back), -most, most)
+	if _help == 0.0:
+		_base = float(car.get("steer"))
+	_help = lerpf(_help, want, 1.0 - exp(-dt * 14.0))
+	var fade := clampf(1.0 - absf(fwd) / maxf(float(car.get("steer_fade_speed")), 1.0), 0.35, 1.0)
+	_base = move_toward(_base, float(car.get("steer_input")) * most * fade, dt * float(car.get("steer_speed")) * Vehicle.key_steer)
+	car.set("steer", clampf(_base + _help, -most, most))
+
+# How far behind the middle of the car its back wheels are.
+var _behind := -1.0
+func _tail() -> float:
+	if _behind < 0.0:
+		_behind = 1.2
+		for w: Variant in car.get("wheels") if car.get("wheels") is Array else []:
+			if is_instance_valid(w) and w is Node3D and w.get("steers") != true:
+				_behind = maxf(_behind, (car as Node3D).to_local((w as Node3D).global_position).z)
+	return _behind
 
 func _let_go() -> void:
 	if _hurried:
@@ -239,6 +293,7 @@ func _physics_process(dt: float) -> void:
 	_hurry()
 	if _quiet or car.get("_remote") == true:
 		return
+	_counter(dt)
 	_fit_box()
 	if not has_gearbox():
 		return
