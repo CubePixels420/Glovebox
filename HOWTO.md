@@ -298,13 +298,15 @@ A small computer that tunes the engine of any car. It's in the spawn list under 
 
 1. Open the hood. Hold the ECU over the engine bay and press **F**. In vans, buses and the RV its place is inside, next to the engine cover.
 2. Look at it and press **G**. The menu opens, and the game goes on behind it, so you hear what you change.
-3. Pick a ready-made tune (**Street**, **Crackle**, **Drag**, **Economy**), or set everything yourself:
+3. Pick a ready-made tune (**Street**, **Crackle**, **Drag**, **Drift**, **Economy**), or set everything yourself:
    - **Backfire**: pops, crackle, bangs, burble or machine gun. Set the time between two, how long it goes on, from which revs, how loud and how much fire. **Try it** lets you hear it right away.
    - **Sound**: pitch and loudness of the engine.
    - **Gears**: how many gears it uses (never more than the car has), and at which revs each gear changes up.
    - **Engine**: rev limiter, idle, launch control, top speed, power and engine braking.
-   - **Steering**: how far the front wheels turn, how quickly, and whether they still turn all the way at high speed. A big angle is good for drifting. **Auto counter steer** turns the front wheels to where the car is going when the back steps out: at 0 it's off, and from about 100 % it catches most slides. With a real steering wheel, the steering speed and the counter steer do nothing.
+   - **Steering**: how far the front wheels turn, how quickly, and whether they still turn all the way at high speed. A big angle is good for drifting. **Auto counter steer** turns the front wheels to where the car is going when the back steps out: at 0 it's off, and from about 100 % it catches most slides. **Loose back** lets the back tires slide while you're on the gas. With a real steering wheel, the steering speed and the counter steer do nothing.
 4. **Launch control**: stand still, hold the gas and the brake, then let go of the brake.
+
+To drift, pick **Drift** in a car with rear-wheel drive. Get to about 60 km/h, steer in, tap the handbrake and stay on the gas. Keep steering into the turn in short presses: the counter steer does the rest.
 
 The tune is stored in the ECU. Take it off with **F** and put it in another car, and the tune goes with it. **Copy** and **Paste** take a tune from one ECU to another.
 
