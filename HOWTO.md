@@ -557,7 +557,7 @@ Sliders for how often buildings, towers and modded things turn up. Set them **be
 
 ### Weather
 
-How often dust storms come and how thick they are is in the settings. A closed car keeps the dust out, and in a helicopter you can climb out of a storm: over 100 meters the air is clear. The Tools tab can start one, change the weather and set the time of day.
+The storms are the game's own sandstorms. **Sandstorms** in the settings, page World, switches them off, and the slider below it makes them come more often. In multiplayer the host's setting counts. In a helicopter or a plane you can climb out of one: 100 meters up the air is clear and the storm rolls along below you. The Tools tab can start one, change the weather and set the time of day.
 
 ### Creatures
 
