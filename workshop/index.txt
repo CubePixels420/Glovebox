@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.74
+core	1.8.75
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	210cef137a002884bd97d76e6d20072f3fa7065fc4a108b12
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	e8b9b15cf4dea3845598422099a94bc5e0e7c1e3642aec679bc1dbf99be639be	6249
-corefile	core	glovebox/loader.gd	dbcaf89b46872a016689abe3485652001384fe32b022c2ebdb2bdb0c070f2a40	10088
+corefile	core	glovebox/loader.gd	5f4e41bebd19bd5398a67d471b916c979023c3c253ddf16e61fa9c2a8d56339f	10088
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
-corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
-corefile	core	glovebox/ru.txt	c7d1cd9169fc11ab92b69657f89ce15027256aee541fe9078a0700b2aa315dc3	149736
+corefile	core	glovebox/rights.gd	4341789b3ca85f909814df8296d7f9f6130bb5e80899f7a1e172a4707674d6b2	36231
+corefile	core	glovebox/ru.txt	e7d8b9a4f0254c509c71ef23ff3244fdafa67ad802781a909cfe90f147a5a35a	150214
 corefile	core	glovebox/share.gd	8858a8f52d1c200c3616abfbb0f601e07c983c77a35b0e208733e6813c411421	17586
 corefile	core	glovebox/sign.gd	5d75e57c22e582142e0fc495a24a361cfe4cd8ba69e768c8f577e3508eb177b3	8249
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
@@ -765,6 +765,7 @@ change	Mods, January 1, 2027	New: the rescue helicopter, with sliding doors and 
 change	Mods, January 1, 2027	New: the attack helicopter, with rockets, guided missiles and two miniguns (suggested by tomatosandwhich567-debug)
 change	Mods, January 1, 2027	The ECU only goes into cars now, not into helicopters and planes
 change	Mods, January 1, 2027	Players without Glovebox now read one message: "You need the modloader to play this server", with the link
+change	Mods, January 1, 2027	New on **Glovebox > Players**: **Dev menu**. Tick it and that player gets the game's own dev menu, also without Glovebox. Who may start weather and events can now really do it, without ghosts coming for him
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

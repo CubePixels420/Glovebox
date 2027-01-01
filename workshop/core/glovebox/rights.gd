@@ -5,13 +5,13 @@ extends Node
 
 const KEY := "glovebox/rights"
 const OLD := "glovebox/spawners"      # up to 1.6 there was only a list of who may spawn
-const ALL := [["spawn", "Spawn", "Spawn things, also with the game's own dev menu"], ["delete", "Delete", "Delete cars and things"], ["god", "God mode", "Never get hurt, hungry or tired"],
-		["fly", "Fly", "Fly through everything"], ["teleport", "Teleport", "Go to people, cars and places"], ["speed", "Game speed", "Make their own game run slower or faster"],
+const ALL := [["menu", "Dev menu", "Turns on the game's own dev menu for them, the one on F1. Players without Glovebox need this tick for everything else too"], ["spawn", "Spawn", "Spawn things, also with the game's own dev menu"], ["delete", "Delete", "Delete cars and things"], ["god", "God mode", "Never get hurt, hungry or tired"],
+		["fly", "Flying", "Fly through everything"], ["teleport", "Teleport", "Go to people, cars and places"], ["speed", "Game speed", "Make their own game run slower or faster"],
 		["weather", "Weather and events", "Start and stop rain, and other events"], ["look", "Other tools", "Hitboxes, wireframe, markers and the other developer settings"]]
 # These the game asks for by itself, in normal play.
 const FREE := ["res://addons/tld_items/tld_turd.tscn", "res://addons/tld_items/tld_tumbleweed.tscn"]
 const PROP := "res://addons/alapok_menu/dev_prop.tscn"
-const KEYS := { &"dev_delete": "delete", &"dev_undo": "spawn", &"spawn_again": "spawn", &"dev_menu": "", &"show_colliders": "look" }
+const KEYS := { &"dev_delete": "delete", &"dev_undo": "spawn", &"spawn_again": "spawn", &"dev_menu": "menu", &"show_colliders": "look" }
 
 var glovebox: Node
 var guard := true
@@ -63,6 +63,13 @@ func _ready() -> void:
 				data[l.get_slice("\t", 1) if l.contains("\t") else "name " + who] = { name = who, may = ids() }
 	if not data.get("*") is Array:
 		data["*"] = []
+	# Up to 1.8.74 there was no tick for the dev menu. Whoever could do about everything keeps having it.
+	if not data.has("menu"):
+		data["menu"] = true
+		for k: String in data:
+			var was: Variant = data[k].get("may") if data[k] is Dictionary else data[k]
+			if was is Array and was.has("teleport") and not was.has("menu"):
+				was.append("menu")
 	glovebox.add_switch("guard_spawns", "Limit what others can do", "The game has a hidden dev mode that anyone who joins can turn on. In your games they only get what you tick on Glovebox > Players.", true, func(on: bool) -> void:
 		guard = on
 		_send_all())
@@ -81,6 +88,8 @@ func _ready() -> void:
 			_let.clear()
 			limited = false
 			mine = []
+			_open_mine(false)
+			_opened.clear()
 			_fly.clear()
 			_stood.clear()
 			_fetching.clear()
@@ -123,7 +132,37 @@ func _group(g: int) -> Array:
 
 # The game's own switch for everybody who joins.
 func all_dev() -> bool:
-	return _net() != null and _net().get("clients_dev") == true
+	if _net() == null or _settings() == null:
+		return false
+	return _net().get("clients_dev") == true if _net().get("_took_over") == true else bool(_settings().call("get_value", "dev/clients_dev", false))
+
+# Rain, storms and the other events the host's game only starts for somebody else while its own switch is on. So it's on, without telling anyone,
+# as long as somebody is here who may start them. The others can't: their games still hear that they may not.
+func _let_events() -> void:
+	var net := _net()
+	if not "clients_dev" in net or not "_hosting" in net or not bool(net.call("is_hosting")) or net.get("_took_over") == true:
+		return
+	var on: bool = all_dev() or guard and (net.get("players") as Dictionary).keys().any(func(p: int) -> bool: return p != 1 and lets(p, "weather"))
+	if on != bool(net.get("clients_dev")):
+		net.set("_hosting", false)
+		net.set("clients_dev", on)
+		net.set("_hosting", true)
+
+# Somebody I picked myself for the dev menu, not just everyone.
+func picked(peer: int) -> bool:
+	var e: Variant = entry(peer)
+	return guard and e is Dictionary and e.get("may") is Array and (e.may as Array).has("menu")
+
+var _opened := {}
+# His game turns the dev menu on by itself if he has Glovebox. Without it he has to click it on, and nobody knows where.
+func _say_how(p: int) -> void:
+	if not picked(p):
+		_opened.erase(p)
+	elif not _opened.has(p) and glovebox.get_node("Share").without.has(p):
+		_opened[p] = true
+		var chat := get_node_or_null(^"/root/Chat")
+		if chat and chat.has_method("_line"):
+			chat.rpc_id(p, &"_line", "You can use the dev menu now. Press Esc, click the D of Drive in the game's name at the top right, then press F1.")
 
 # Tells the game of each player whether he may use developer mode. It has no word for "only this one", but it listens to the host.
 var ghosts := true
@@ -136,13 +175,17 @@ func _tell_games() -> void:
 	for p: int in _let.keys():
 		if not (net.get("players") as Dictionary).has(p):
 			_let.erase(p)
+			_opened.erase(p)
+	_let_events()
 	for p: int in net.get("players"):
 		if p == 1:
 			continue
-		var yes: bool = all_dev() if not guard else not rights(p).is_empty()
-		if yes != bool(_let.get(p, all_dev())):
+		# A game without Glovebox knows only all or nothing, and that's the tick for the dev menu.
+		var yes: bool = all_dev() if not guard else lets(p, "menu") if glovebox.get_node("Share").without.has(p) else not rights(p).is_empty()
+		if not _let.has(p) or yes != bool(_let[p]):
 			_let[p] = yes
 			net.call("send_big", p, "clients_dev", yes)
+		_say_how(p)
 
 # Somebody who may delete things may delete cars too, but nobody deletes a player.
 func gone_ok(id: int) -> bool:
@@ -188,6 +231,8 @@ func give(peer: int, right: String, on: bool) -> void:
 		now.append(right)
 	elif not on:
 		now.erase(right)
+	if peer > 0 and on and not now.has("menu") and glovebox.get_node("Share").without.has(peer):
+		now.append("menu")           # his game can't do anything without it
 	if peer <= 0 and all_dev() and now.size() < ids().size():
 		_no_all_dev()
 	if peer == 0:
@@ -206,7 +251,7 @@ func forget(peer: int) -> void:
 
 func nobody() -> void:
 	_no_all_dev()
-	data = { "*": [], "friends": [] }
+	data = { "*": [], "friends": [], "menu": true }
 	_keep_data()
 
 # Ticking boxes for somebody means it's not the game's switch any more that counts.
@@ -225,7 +270,7 @@ func _send_all() -> void:
 	if online() and host():
 		for p: int in _net().get("players"):
 			if p != 1:
-				_rights.rpc_id(p, rights(p))
+				_rights.rpc_id(p, rights(p) + (["open"] if picked(p) else []))
 	_tell_games()
 
 @rpc("authority", "call_remote", "reliable")
@@ -234,8 +279,21 @@ func _rights(list: Array) -> void:
 		return
 	limited = true
 	mine = list.filter(func(r: Variant) -> bool: return r is String)
+	_open_mine(mine.has("open"))
 	_told.clear()
 	glovebox.get_node("ModMenu").call("_redraw")
+
+# The host picked me for the dev menu, so developer mode goes on here, and off again when he takes it back.
+var _by_host := false
+func _open_mine(on: bool) -> void:
+	var st := _settings()
+	if on and not bool(st.call("get_value", "dev/enabled", false)):
+		_by_host = true
+		st.call("set_value", "dev/enabled", true)
+		_toast("The host gave you the dev menu. Press F1.")
+	elif not on and _by_host:
+		_by_host = false
+		st.call("set_value", "dev/enabled", false)
 
 # ---------- the host's door ----------
 
@@ -484,9 +542,13 @@ func _keep() -> void:
 		me.call("set_noclip", false)
 		_no("fly", "flying")
 	var menu: Variant = get_node(^"/root/Menu").get("dev_menu")
-	if menu is Control and menu.visible and _barred_any():
+	if menu is Control and menu.visible and _no_menu():
 		get_node(^"/root/Menu").call("close_dev_menu")
-		_no("menu", "everything in the dev menu. What you may do is on the Glovebox page")
+		_no("menu", "the dev menu. What you may do is on the Glovebox page")
+
+# A host with an older Glovebox doesn't know the tick, so there it's all or nothing.
+func _no_menu() -> bool:
+	return barred("menu") and ids().any(func(r: String) -> bool: return r != "menu" and not mine.has(r))
 
 func _barred_any() -> bool:
 	return online() and not boss() and limited and ids().any(func(r: String) -> bool: return not mine.has(r))
@@ -522,7 +584,7 @@ func _input(event: InputEvent) -> void:
 	if not _barred_any() or not event.is_pressed() or not bool(get_node(^"/root/Core").call("is_dev")):
 		return
 	for a: StringName in KEYS:
-		if InputMap.has_action(a) and event.is_action_pressed(a) and (KEYS[a] == "" or not mine.has(KEYS[a])):
+		if InputMap.has_action(a) and event.is_action_pressed(a) and (_no_menu() if KEYS[a] == "menu" else not mine.has(KEYS[a])):
 			var f := get_viewport().gui_get_focus_owner()
 			if f is LineEdit or f is TextEdit:
 				return

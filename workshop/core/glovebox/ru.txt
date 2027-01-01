@@ -84,7 +84,7 @@ The host doesn't allow %s.	Хост не разрешает это: %s.
 god mode	бессмертие
 flying	полёт
 changing the game speed	скорость игры
-everything in the dev menu. What you may do is on the Glovebox page	не всё в меню разработчика. Что вам можно, видно на странице Glovebox
+the dev menu. What you may do is on the Glovebox page	меню разработчика. Что вам можно, видно на странице Glovebox
 What other people may do in your game. It's remembered for everyone you change.	Что другие могут делать в вашей игре. Для каждого, кому вы что-то поменяли, это запоминается.
 Everybody may do everything, because Limit what others can do is off in the settings.	Всем можно всё: в настройках выключено «Ограничить других игроков».
 Everyone else	Все остальные
@@ -1262,3 +1262,7 @@ Winch: %d m	Лебёдка: %d м
 Winch down (rescue helicopter)	Лебёдка вниз (спасательный вертолёт)
 Winch up (rescue helicopter)	Лебёдка вверх (спасательный вертолёт)
 Winch hook on and off (rescue helicopter)	Крюк лебёдки: прицепить/снять (спасательный вертолёт)
+Dev menu	Меню разработчика
+Turns on the game's own dev menu for them, the one on F1. Players without Glovebox need this tick for everything else too	Включает им меню разработчика самой игры, то, что на F1. Игрокам без Glovebox эта галочка нужна и для всего остального
+The host gave you the dev menu. Press F1.	Хост дал вам меню разработчика. Нажмите F1.
+Flying	Полёт
