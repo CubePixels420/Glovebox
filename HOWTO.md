@@ -268,7 +268,7 @@ Take the car's own engine out (open the hood, look at it, **F**), then hold the 
 
 <img src="workshop/mods/fast-parts/pictures/jet-engine.png" width="72" align="right" alt="">
 
-The one from the helicopter. Goes in like any other engine. It needs a moment to spin up, then it pushes the car by itself. Don't stand behind it.
+The one from the helicopter. Goes in like any other engine. It needs a moment to spin up, then it pushes the car by itself. The fire comes out of the exhaust, so don't stand behind it.
 
 ### Supercharger and turbocharger
 
