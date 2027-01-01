@@ -1064,8 +1064,8 @@ Trailer rack	Решётка для прицепа
 Trailer box	Фургон для прицепа
 Trailer canvas top	Тент для прицепа
 Trailer tool box	Ящик для инструментов на прицеп
-Trailer spare wheel	Запасное колесо на прицеп
-Trailer can rack	Канистры на прицеп
+Trailer spare wheel holder	Держатель запасного колеса на прицеп
+Trailer can rack	Стойка для канистр на прицеп
 Sides	Борта
 Boards	Борта
 Rack	Решётка
@@ -1073,7 +1073,7 @@ Box	Фургон
 Canvas top	Тент
 Tool box	Ящик для инструментов
 Spare wheel	Запасное колесо
-Can rack	Канистры
+Can rack	Стойка для канистр
 Ramp	Трап
 Front of the trailer	Перёд прицепа
 Sides of the trailer	Борта прицепа
@@ -1089,8 +1089,8 @@ High wooden sides with gaps. Fits the small trailer and the car trailer: hold it
 Closed all round, with a roller door at the back. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Закрыт со всех сторон, сзади рольставни. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
 A canvas over hoops, open at the back. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Тент на дугах, сзади открыт. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
 Opens, and what you put in stays in. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Открывается, и всё положенное остаётся внутри. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
-A wheel on a post. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Колесо на стойке. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
-Three cans in a rack. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Три канистры в раме. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
+Any wheel of the game hangs on it: hold one, look at the holder and press F. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	На него вешается любое колесо из игры: держите колесо в руках, посмотрите на держатель и нажмите F. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
+Room for three fuel cans. Put real ones in, they ride along. Fits the small trailer and the car trailer: hold it, look at the trailer and press F.	Место для трёх канистр. Ставьте настоящие, они поедут с вами. Подходит на маленький прицеп и автовоз: держите в руках, посмотрите на прицеп и нажмите F.
 SUV	Внедорожник
 A big square one from the nineties with a V8 and four driven wheels. Seven seats, a tailgate and a ball for a trailer.	Большой квадратный внедорожник девяностых с V8 и полным приводом. Семь мест, задняя дверь вверх и шар для прицепа.
 Tailgate	Задняя дверь

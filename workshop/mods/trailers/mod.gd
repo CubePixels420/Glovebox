@@ -41,7 +41,7 @@ func _ready() -> void:
 			glovebox.add_item(t[2], _order.bind(DIR + t[0] + ".tscn"), t[3], "Vehicles", "Trailers")
 		glovebox.items[-1]["picture"] = DIR + t[0] + ".png"
 	for k: Array in [["Boards", "Low wooden sides."], ["Stakes", "High wooden sides with gaps."], ["Box", "Closed all round, with a roller door at the back."], ["Tarp", "A canvas over hoops, open at the back."],
-			["Tools", "Opens, and what you put in stays in."], ["Spare", "A wheel on a post."], ["Cans", "Three cans in a rack."]]:
+			["Tools", "Opens, and what you put in stays in."], ["Spare", "Any wheel of the game hangs on it: hold one, look at the holder and press F."], ["Cans", "Room for three fuel cans. Put real ones in, they ride along."]]:
 		glovebox.add_item(Kit.KINDS[k[0]][1], func() -> Dictionary: return { scene = PART, data = Kit.data(k[0]) }, k[1] + " Fits the small trailer and the car trailer: hold it, look at the trailer and press F.", "Vehicle parts")
 		glovebox.items[-1]["picture"] = DIR + "kit-%s.png" % str(k[0]).to_lower()
 		glovebox.items[-1]["found"] = { chance = 0.2 }

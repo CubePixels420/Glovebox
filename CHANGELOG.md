@@ -12,6 +12,7 @@
 - Camper trailer: the drawer, cupboards, fridge, oven, windows, roof hatch and lockers open and hold things. The curtains can be drawn like in the RV, and the front ones hang on a rod now
 - Camper trailer: you can lie down in both beds. In a bed you can always sleep with V, also in the RV, even if you aren't tired
 - Camper trailer: parked, it stands on two legs at the back that keep it level. The mugs on the table are gone
+- Trailers: bare worn metal like the game's own trailer, a tool box of diamond plate, an empty rack that holds three real fuel cans, and real spare wheels you can take off and use. The camper has one on the back too.
 
 ## 1.9.2, December 31, 2026
 

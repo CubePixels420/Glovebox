@@ -8,7 +8,7 @@ const SIDES := "glovebox_trailer_sides"
 const NOSE := "glovebox_trailer_nose"
 const KINDS := {
 	"Boards": [SIDES, "Trailer boards", 24.0], "Stakes": [SIDES, "Trailer rack", 32.0], "Box": [SIDES, "Trailer box", 70.0], "Tarp": [SIDES, "Trailer canvas top", 28.0],
-	"Tools": [NOSE, "Trailer tool box", 14.0], "Spare": [NOSE, "Trailer spare wheel", 18.0], "Cans": [NOSE, "Trailer can rack", 16.0],
+	"Tools": [NOSE, "Trailer tool box", 14.0], "Spare": [NOSE, "Trailer spare wheel holder", 12.0], "Cans": [NOSE, "Trailer can rack", 14.0],
 }
 # Half the bed's width, its front, its back, and how high the box and the canvas are.
 const BED := { "S": [0.64, -0.85, 1.65, 1.25, 1.25], "L": [0.93, -0.85, 3.55, 1.70, 1.60] }
@@ -66,9 +66,14 @@ func _walls(k: String) -> void:
 				add_box(b[0], (b[1] as Vector3) - o)
 			_door = (_shapes[-1] as Array)[0]
 		elif k == "Spare":
-			add_box(Vector3(0.6, 0.6, 0.18), Vector3(0, 0.80, -1.195) - o)
+			add_box(Vector3(0.3, 0.05, 0.26), Vector3(0, 0.475, -1.06) - o)
+			add_box(Vector3(0.10, 0.42, 0.06), Vector3(0, 0.67, -1.06) - o)
 		elif k == "Cans":
-			add_box(Vector3(0.66, 0.42, 0.38), Vector3(-0.04, 0.66, -1.05) - o)
+			add_box(Vector3(0.64, 0.03, 0.32), Vector3(0, 0.455, -1.06) - o)      # open at the top: a can stands in each place
+			for z: float in [-1.217, -0.903]:
+				add_box(Vector3(0.64, 0.33, 0.012), Vector3(0, 0.635, z) - o)
+			for x: float in [-0.317, -0.105, 0.105, 0.317]:
+				add_box(Vector3(0.012, 0.33, 0.32), Vector3(x, 0.635, -1.06) - o)
 	elif k != "":
 		var bed: Array = BED.get(vehicle.get("what") if vehicle else "S", BED["S"])
 		var w: float = bed[0]
@@ -105,7 +110,9 @@ static func make(into: Node3D, k: String) -> void:
 		o = Vector3(0, DECK, 0)
 	else:
 		list = ["K_" + k]
+	var like := Model.metals(car)
 	for n: String in list:
 		for m in Model.pieces(n):
+			Model.wear(m, like)
 			into.add_child(m)
 			m.position -= o

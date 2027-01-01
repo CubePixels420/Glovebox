@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.68
+core	1.8.69
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	52b1adc0a7ed8d9bf66513eb0628c306b50205bae063af7f4
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	1d84e3c1b268fddcb823aada0e8f420c30113fccd67b56db58fd573d536e5302	10058
+corefile	core	glovebox/loader.gd	87330d958cbd0808ef91dc2ff217c919fa6ea7b3a7c840d60f322edc8e387c21	10058
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
-corefile	core	glovebox/ru.txt	089bc64a10f802ed65700560c9914fa92886c4af1d67668f31fe79830568a7ab	136017
+corefile	core	glovebox/ru.txt	4b4e61d979860da384e56fea15c58b38f709e9d8ae1878bea1c10fdf4f07ac9e	136399
 corefile	core	glovebox/share.gd	5744136bb30c7a4d6738b608804888e55e7a44a82ae00f50e8020b82e0a8b651	17734
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
@@ -546,34 +546,38 @@ file	tow-rope	mod.txt	fbba30acc2d3e272f38e45637cb6ac0d49a8ac95d81bdd128c1d712e30
 file	tow-rope	rope.gd	a398ae9794c71b2269b8c3783e256b01e6d783e51fea460b1f2720a9903305cd	9735
 file	tow-rope	rope.glb	0a332c3d516e2d139d9aa91ab855060b4df1c3b70665e1c436d2bfe4133a335d	310080
 file	tow-rope	rope.png	3c5787b510adee47a17924c9eb86b1666ca750072d91aecae9a81d2950c1daaa	58616
-mod	trailers	1.3	Trailers	CubePixels420	A small trailer, a car trailer and a little camper. Put boards, a rack, a box or a canvas top on them.
+mod	trailers	1.4	Trailers	CubePixels420	A small trailer, a car trailer and a little camper. Put boards, a rack, a box or a canvas top on them.
 part	trailers
 file	trailers	body.gd	5fb4645692a430c9b536f1926c7228aecf9e857e210da189188a6d7ec1ffc951	2670
 file	trailers	button.gd	c4c188881e4b26a7621813b6bae32bbe30e235b736813d73cd7c1b9575c1f970	754
-file	trailers	camper.gd	750d905693fc2dab26a01be7bee8adb6379ca141ba52d605ecd47b18b4c413dd	9273
+file	trailers	camper.gd	466f9b7ea3407a0d63ae24c06f0810061c0154755804dce85a8612be4249cb76	9366
 file	trailers	camper.json	b78e87f7d3ffbb05e286d9247c7c3451c18b90bac080d3c719c45760c9bf1820	2437
 file	trailers	camper.png	99616dcda28fe2d35a5118fd46572bd94db978b758eac434c0f7b6f8752f4ba9	87833
-file	trailers	car.gd	361ad133761822ab80efed15f2c6e6771c5233b5a46676c01604f549e5178524	7009
+file	trailers	car.gd	85121dfe5be41c989fcb10057b9ce64159770cb9f4ea750e3677f439418135f3	7359
 file	trailers	cupboards.gd	316347ff4044d182147473e0c1024632dc04dc590eec7d9921b1cff380977f25	2442
-file	trailers	fit.gd	c1bed067dc0b07c4dac552baf49683e227766344c93d39bd498097d7031ba11f	5533
-file	trailers	kit-boards.png	65225a4b93cf4c1d6ce783be4d381cf8d8080c864dfb55674ffbe42289a5d4b5	24375
-file	trailers	kit-box.png	23af9e05ae610cbdddff17555fe39a13583ed75538c7842eb96a0562e2852160	24059
-file	trailers	kit-cans.png	61b4d56fb109468d8b502371b72f35fcbd4baa52bbd5911e862899168c0df159	42655
-file	trailers	kit-spare.png	d3a6e7ce22e464821874426b3cdd6281a28b47cff4630598d83e8a87e2bc7d68	17184
-file	trailers	kit-stakes.png	b5a0b5522851f8e152cfc9675ee2839cbff35cbb323d24eab4182e50888a850d	45893
+file	trailers	fit.gd	8d0f8c8b5ed445a03bf9aacbc6c2847353ec21d79150f6c28fe8cb282b0c2f2f	5093
+file	trailers	holder.gd	05dbdc4a8711e0cc394041655b6a25c64d903c0a4da32d56a780d3dd0ab07ebb	1387
+file	trailers	kit-boards.png	4e0a4c085e688dc58a7c317a8900cb4e37694bd5538e56a81d35759df1b67092	25576
+file	trailers	kit-box.png	a5db1db40c5fb28f7700c0480b7c64b94dd09d941a8f852c64ae9e04814fc09b	25231
+file	trailers	kit-cans.png	4409eaa60ff1e7b3cd3b094a51b40fde1351154f62d3c20a70f19668f924aae6	47001
+file	trailers	kit-spare.png	d546107fe3af19e923520546c679e56662b050548ac976dc1100c3c8f143a060	15711
+file	trailers	kit-stakes.png	317b4388487b370fae97df4c4d774386cd080a82b2b227064079ead7c983c908	47305
 file	trailers	kit-tarp.png	29c350be696ef8b04038e7a41f6bd26ac5b20501fa32232d4b4f9bf80aa19c1d	16679
-file	trailers	kit-tools.png	f70d7dd5924521f900c5ae320952a8531885d89f283a86815d2e6917efa1039d	17429
-file	trailers	kit.gd	4bf415f863d99d8b1aa1eb1b5b4114165e2b114ec074ae584b2c96f1f1aeb9b9	4759
+file	trailers	kit-tools.png	c4498281f62809667fce479a133508a5ff4cb9826b0c93120b4fa2a3a1e787f6	49177
+file	trailers	kit.gd	8d232f6aca934ea6954b266274401796f27e58467b3d835c0f79c3f6a642c438	5160
 file	trailers	level.gd	dc8ff2d9cabb5892af0bef58efb63210fd03118943253e8d60f851b8636955df	2872
 file	trailers	long.gd	9debaed711e082e60523293492d2f5a8191db2699a8d26865d1d4db1ab3f96a8	61
-file	trailers	long.png	f3194749ae8c5cb108fb87ada48a82a6ba7ca2520b5d5ef05fdf2a87b2351506	58805
-file	trailers	mod.gd	777710ffd2bb83f8febcff257abfbf8c27046810e9837cd679a2a43f333fbbcb	3782
-file	trailers	mod.txt	fa9159d6b94ad9839e69957045d6dc0da2a7728ec059ce46bd6b636de7a874f7	165
-file	trailers	model.gd	4d932623eda3cdf3e0a61357b48b6fe4af044e7db19862b1b08eb9b315baff1b	4338
+file	trailers	long.png	b2cc25e32922d6d40c539b4b7500521ef0020f4d99868ba8ac21f8edaa4b1cbb	59418
+file	trailers	mod.gd	4bc9f99c57da67f49bddf1832ad162e23ff570f848782a18f48b7cfa32e4d6fe	3879
+file	trailers	mod.txt	8c9ab82d8f4920206dbe5de2976526e71a0424ebbcd70a2063acd3e8f9edd9a6	165
+file	trailers	model.gd	7366ca0a2050228b6f1a94e28044550ecd81129c3020282e168aba00685400c8	6452
 file	trailers	opens.gd	ae5b0999af5fcdf38e0cfde3683d285f6c88e73e7dfc8bfe439d6bc2dcdc7435	304
+file	trailers	plate.jpg	778cf75d43abb60378c31de5a15e40aecb15bcf427355837254febd7e6853092	40941
+file	trailers	plate_n.png	2232d53944293736bf4521dd7e9d2a3d90eef3c2de3ba776d2094338e6c3b4b1	279740
+file	trailers	plate_r.jpg	1e4a915ecace6e6323b6b46b330725a3c7bd2bc918fefa90eda051b8bfb4dc8a	47241
 file	trailers	small.gd	801a2609e0d63d7fa4f1a64c2be4f81433a87ee0558b87a113b456e544ae2aff	61
-file	trailers	small.png	723a220202ffdb4d5210b9828a1f7826650408ddaccef6139eb9a3e7283e0cf9	59959
-file	trailers	trailers.glb	8ddd8c349badf62af4a9cd3d604cafcd399987d7faa069903281933117a08ad2	2574424
+file	trailers	small.png	f8928548737a921b63510eb2a67628158abc107772239dc44265f6695d6a96be	59850
+file	trailers	trailers.glb	b515e244ecdb4f9b70919eb97d32ffd205c8c34f16c64a1cb682f3037ae270df	2607184
 mod	trip	1.0	Distance traveled	CubePixels420	Shows how far you've traveled in this world, in the top right corner. Off until you turn it on in the settings.
 part	trip
 file	trip	meter.gd	114f8d584d3c246e1940b1d21352a3f2d30bbd2f6a261a1f18a8414655cb32a4	1304
@@ -673,6 +677,7 @@ change	1.10, December 31, 2026	Limousine: the tail lights are at the back again 
 change	1.10, December 31, 2026	Camper trailer: the drawer, cupboards, fridge, oven, windows, roof hatch and lockers open and hold things. The curtains can be drawn like in the RV, and the front ones hang on a rod now
 change	1.10, December 31, 2026	Camper trailer: you can lie down in both beds. In a bed you can always sleep with V, also in the RV, even if you aren't tired
 change	1.10, December 31, 2026	Camper trailer: parked, it stands on two legs at the back that keep it level. The mugs on the table are gone
+change	1.10, December 31, 2026	Trailers: bare worn metal like the game's own trailer, a tool box of diamond plate, an empty rack that holds three real fuel cans, and real spare wheels you can take off and use. The camper has one on the back too.
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.

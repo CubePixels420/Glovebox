@@ -2,6 +2,7 @@ extends Node3D
 # What opens on a trailer apart from its gate and its door: the roller door of the box, the lid of the tool box, and the light in the
 # camper. Everybody sees the same, and it's saved.
 
+const Model := preload("model.gd")
 const Button_ := preload("button.gd")
 const ROLL := "res://assets/shared/sounds/collide08.ogg"
 
@@ -134,23 +135,13 @@ func _process(dt: float) -> void:
 		if s and s.disabled != (_lid_at > 0.3):
 			s.disabled = _lid_at > 0.3
 
-# The parts have the color of the trailer they're on.
+# What's put on is as worn as the trailer it's on.
 func _paint(on: Array) -> void:
-	var body := car.get_node_or_null(^"Body")
-	var like: MeshInstance3D = null
-	for c in body.get_children() if body else []:
-		if c is MeshInstance3D and str((c.get_meta(&"tld_cond", [""]) as Array)[0]).ends_with("p_paint"):
-			like = c
-			break
-	var m := like.get_active_material(0) if like else null
-	if m == null:
-		return
+	var like := Model.metals(car)
 	for p: Variant in on:
-		if not is_instance_valid(p) or not p.mounted:
-			continue
-		for g: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
-			if g.has_meta(&"tld_cond") and str((g.get_meta(&"tld_cond") as Array)[0]).ends_with("p_paint") and g.get_surface_override_material(0) != m:
-				g.set_surface_override_material(0, m)
+		if is_instance_valid(p) and p.mounted:
+			for g: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
+				Model.wear(g, like)
 
 func _click(at: Vector3, pitch: float) -> void:
 	if not ResourceLoader.exists(ROLL):

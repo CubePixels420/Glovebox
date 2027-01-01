@@ -40,6 +40,8 @@ func _after() -> void:
 	level.name = "Level"
 	level.car = self
 	add_child(level)
+	_spare = Holder.put_on(self, null, Vector3(0, 0.98, 2.655), true)
+	_spare.set_mounted(true)
 	_own_wear()
 
 func in_the_back(seat: int) -> bool:

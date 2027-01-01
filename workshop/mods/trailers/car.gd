@@ -4,6 +4,7 @@ extends "res://addons/tld_items/tld_car.gd"
 
 const Body := preload("body.gd")
 const Kit := preload("kit.gd")
+const Holder := preload("holder.gd")
 const Fit := preload("fit.gd")
 const AHEAD_OF := "res://addons/tld_items/tld_car_ahead.gd"      # the game gets the bodies of cars ready before it needs them
 const DONOR := "res://assets/items/cars/full/utan_futo_full/utan_futo_full.tscn"
@@ -23,6 +24,7 @@ static var _shell: PackedScene
 
 var what := "S"
 var _hold := Vector3.ZERO
+var _spare: VehicleWheel
 
 func _init() -> void:
 	kind = "utan_futo_full"
@@ -57,6 +59,10 @@ func _build() -> void:
 		ResourceLoader.load_threaded_request(DONOR)
 	_after()
 
+func _ready() -> void:
+	super()
+	wheels.erase(_spare)      # that one only hangs there
+
 func _after() -> void:
 	third_person_distance = 6.0
 	if what != "C":
@@ -66,12 +72,14 @@ func _after() -> void:
 			if k != "":
 				m.set_look(Kit.src(k))
 				m.set_mounted(true)
+		_spare = Holder.put_on(self, get_node(^"TrailerNose"), Vector3(0, 0.80, -1.205))
+		_spare.set_mounted(on_it(paint_seed, true) == "Spare" and (paint_seed >= MARK or hash([paint_seed, 7]) % 2 == 0))
 		var d := Node.new()
 		d.name = "Deck"
 		d.set_script(load("res://addons/tld_items/tld_car_deck.gd"))      # cars that stand on it stay there
 		add_child(d)
 		var bed: Array = Kit.BED[what]
-		var zones: Array[AABB] = [AABB(Vector3(-float(bed[0]) - 0.05, 0.45, bed[1]), Vector3(float(bed[0]) * 2.0 + 0.1, 1.9, float(bed[2]) - float(bed[1]) + 0.1)), AABB(Vector3(-0.45, 0.45, -1.30), Vector3(0.9, 0.5, 0.42))]
+		var zones: Array[AABB] = [AABB(Vector3(-float(bed[0]) - 0.05, 0.45, bed[1]), Vector3(float(bed[0]) * 2.0 + 0.1, 1.9, float(bed[2]) - float(bed[1]) + 0.1)), AABB(Vector3(-0.45, 0.44, -1.30), Vector3(0.9, 0.62, 0.42))]
 		cargo_zones = zones
 	var f := Fit.new()
 	f.name = "TrailerFit"
