@@ -62,12 +62,28 @@ func _ready() -> void:
 	add_child(check)
 	glovebox.add_tool("Check my FPS", check.start, "Finds out what costs the most on your PC. Stand still. It takes about a minute, and the picture flickers.")
 	glovebox.add_switch("fps/log", "Write FPS to the log", "Once a minute, for finding out what's slow.", true, func(v: bool) -> void: check.logging = v, PAGE)
+	glovebox.add_switch("fps/monitor", "Performance monitor on Shift + P", "The game's own green numbers at the top right, in developer mode. Off: running and peeing at the same time doesn't bring them up.", false, func(v: bool) -> void:
+		_wanted = v
+		_monitor(), PAGE)
 	get_tree().node_added.connect(_added)
 	var st := get_node_or_null(^"/root/Settings")
 	if st:
 		st.connect(&"changed", func(key: String, _v: Variant) -> void:
 			if key.begins_with("video/"):
 				later())
+
+# ---------- the game's performance monitor ----------
+
+const MONITOR := "res://addons/tld_items/tld_perf.gd"
+var _wanted := false
+var _numbers: Node
+
+# It only loses its key. What it writes to the log stays.
+func _monitor() -> void:
+	if is_instance_valid(_numbers):
+		_numbers.set_process_input(_wanted)
+		if not _wanted and _numbers.has_method("_stop"):
+			_numbers.call("_stop")
 
 func _slider(key: String, label: String, about: String, low: float, high: float, step: float) -> void:
 	if glovebox.has_method("add_slider"):
@@ -170,6 +186,11 @@ func _process(dt: float) -> void:
 	_t -= dt
 	if _t <= 0.0:
 		_t = 0.5
+		if not is_instance_valid(_numbers) and get_tree().current_scene:
+			for n in get_tree().current_scene.get_children():
+				if n.get_script() and (n.get_script() as Script).resource_path == MONITOR:
+					_numbers = n
+					_monitor()
 		var list := glows
 		glows = []
 		for n: Variant in list:

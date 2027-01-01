@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.76
+core	1.8.77
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	210cef137a002884bd97d76e6d20072f3fa7065fc4a108b12
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	e8b9b15cf4dea3845598422099a94bc5e0e7c1e3642aec679bc1dbf99be639be	6249
-corefile	core	glovebox/loader.gd	e78541045fc9fdc330e8c4d2453d08644dd6155d5dfc7456e2bf592f325559a7	10088
+corefile	core	glovebox/loader.gd	323cdddcaafcb55f6da1f3141365035fe13b491e59fee1167f68a4ca2c181335	10088
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	4341789b3ca85f909814df8296d7f9f6130bb5e80899f7a1e172a4707674d6b2	36231
-corefile	core	glovebox/ru.txt	4df39fb1c3e0fdfc15cb792f59b513ff1643c0e63bc9c968f046be52c983e761	150311
+corefile	core	glovebox/ru.txt	35d9700ab5d3186bf395b148d0e0c82d96dca0f99ecc92229b6700ba8ed92916	150774
 corefile	core	glovebox/share.gd	8858a8f52d1c200c3616abfbb0f601e07c983c77a35b0e208733e6813c411421	17586
 corefile	core	glovebox/sign.gd	5d75e57c22e582142e0fc495a24a361cfe4cd8ba69e768c8f577e3508eb177b3	8249
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
@@ -233,11 +233,11 @@ file	flat-tires	mod.gd	6aceb92a63ec7fd5d948093d7df3aa7421edd08214c8eb9bb6b55091f
 file	flat-tires	mod.txt	8cd29c8ffd37a3f391307b4bc3f2e1e7fb788e1169f98cb24eced25ca252eca8	259
 file	flat-tires	pop.wav	85f001fad1290f759c1900c0eb1e7348ab5075a1d7a7691af14edbbe1718edb6	132344
 file	flat-tires	slap.wav	f64288da71fbdaa4a13772651acc9f277923d7bff17963006e6049574cddd2d9	14156
-mod	fps-boost	1.5	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
+mod	fps-boost	1.6	FPS boost	CubePixels420	Makes the most expensive drawing cheaper where you won't notice: car shadows, mirrors, reflections, fog and tiny far-off parts. Every part of it can be adjusted in the game.
 part	fps-boost
 file	fps-boost	check.gd	b4ee4bcd10205053b5f98adb9ba62f4c8b55656ee2b810b35cbe917f69a2ebde	6661
-file	fps-boost	mod.gd	a7ed37d5b44cbab5e00a0f9e51da1051f787e1ff7e69e36fac5ab4b4198308cd	15914
-file	fps-boost	mod.txt	2e7e5d1e0289f389bb8fea90e3af7282184e17779be7eee6e3784c029dc86f3e	237
+file	fps-boost	mod.gd	3c6868f79067af3bcb172beba99a587cf2647a8870f189d23ce8dea82c17c8cd	16799
+file	fps-boost	mod.txt	48bb829626987c564824abac61d3eb5810cf74a629fbeafbe7013f59ff5a4f45	237
 file	fps-boost	rest.gd	240c2612d1cfb3739d4a7bf9489a2f249cdd72da4b5acaacb7596923f5f199a3	5189
 mod	garage	1.6	Saved cars	CubePixels420	Look at a car and save it with its parts, engine, paint, dents, fuel, mods and everything that lies in it, and spawn it again later in any world. Every saved car has its picture. Mod menu, Tools, Saved cars. Undo after deleting a car brings back that same car and everything that was in it.
 part	garage
@@ -771,6 +771,7 @@ change	Mods, January 1, 2027	Subwoofer: open the trunk and the music comes out l
 change	Mods, January 1, 2027	No more flame out of the helicopters' engines. Hot gas comes out instead, and the air behind the pipe swims
 change	Mods, January 1, 2027	Jet engine in a car: the flame looks like real fire now and comes out of the exhaust pipes
 change	Mods, January 1, 2027	Subwoofer and speakers: right behind them the music carries more than twice as far, most of all with the trunk open
+change	Mods, January 1, 2027	The game's green performance numbers don't pop up any more when you pee while running (**Shift + P** in developer mode). There's a switch for them in the settings, page FPS boost
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

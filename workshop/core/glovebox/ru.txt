@@ -1266,3 +1266,5 @@ A sandstorm is coming. Get in a car.	Идёт песчаная буря. Сад�
 Starts a sandstorm, or ends the one that's blowing.	Начинает песчаную бурю или останавливает ту, что идёт.
 Clear up stops the rain and the sandstorm.	«Прояснить» прекращает дождь и песчаную бурю.
 Weather that stays outside: no rain or splashes in a closed car. Switch the game's sandstorms off or make them come more often, and climb out of them: 100 meters up you see the storm roll along below you.	Погода, которая остаётся снаружи: в закрытой машине нет дождя и брызг. Песчаные бури игры можно выключить или сделать чаще, и из них можно вылететь: на высоте 100 метров видно, как буря катится под вами.
+Performance monitor on Shift + P	Монитор производительности на Shift + P
+The game's own green numbers at the top right, in developer mode. Off: running and peeing at the same time doesn't bring them up.	Зелёные цифры самой игры справа вверху, в режиме разработчика. Выключено: они не появляются, если бежать и писать одновременно.
