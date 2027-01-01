@@ -37,7 +37,7 @@ Next to the switch you see how it will look. Everybody sees it in the list, also
 
 **Engines and wheels:** [Fast engine](#fast-engine), [Jet engine](#jet-engine), [Supercharger and turbocharger](#supercharger-and-turbocharger), [Blow-off valves](#blow-off-valves), [NOS](#nos), [ECU](#ecu), [High-grip, NT03 and big rig wheels](#high-grip-nt03-and-big-rig-wheels), [Wheel spacers](#wheel-spacers), [Air lift](#air-lift), [Extra gear](#extra-gear), [Flat tires](#flat-tires)
 
-**How a car looks:** [Car paint](#car-paint), [Window tint](#window-tint), [Windshield banner](#windshield-banner), [Spoilers](#spoilers), [Underglow](#underglow), [Sandy cars](#sandy-cars)
+**How a car looks:** [Car paint](#car-paint), [Window tint](#window-tint), [Light film](#light-film), [Rear window sticker](#rear-window-sticker), [Windshield banner](#windshield-banner), [Spoilers](#spoilers), [Underglow](#underglow), [Sandy cars](#sandy-cars)
 
 **Music:** [Your own music](#your-own-music), [Subwoofer and amplifier](#subwoofer-and-amplifier), [Car speakers](#car-speakers)
 
@@ -348,6 +348,22 @@ In the spawn list, press the settings icon on a car. You can paint cars before y
 ### Window tint
 
 Hold the roll of film, look at a window and press **E**. All windows get darker. Do it again to take it off. How dark, the color and the windshield are behind the settings icon.
+
+### Light film
+
+<img src="workshop/mods/light-film/film.png" width="72" align="right" alt="">
+
+Hold the roll, look at **one** headlight or tail light and press **E**, **F** or click. Every light is done by itself. Do it again to take the film off.
+- **Clear** makes a red tail light white. It still glows red when you brake.
+- The settings icon also has smoked, yellow, red and blue. On a headlight the beam takes that color.
+- Take the lamp out of the car and its film is gone.
+
+### Rear window sticker
+
+<img src="workshop/mods/rear-sticker/sticker.png" width="72" align="right" alt="">
+
+Lettering like a metal band's. Hold it, look at a car's rear window and press **E**, **F** or click. Do it again to take it off.
+- The settings icon has the word on top and the one below it (leave one empty for a single row), the color, the size, and a **Steel** look.
 
 ### Windshield banner
 
