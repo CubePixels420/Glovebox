@@ -407,6 +407,8 @@ Everybody you play with hears it.
 
 More boxes are louder. In a helicopter you can leave them anywhere in the cabin.
 
+Stand in front of a box with the trunk open and every beat rolls over you. Too much? **Bass shakes the screen** in the settings turns it off.
+
 ### Car speakers
 
 <img src="workshop/mods/speakers/speaker-box.png" width="72" align="right" alt="">
