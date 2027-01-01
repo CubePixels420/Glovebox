@@ -450,7 +450,8 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.14	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.15	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+part	rv
 file	rv	awning.jpg	0cee1a20e290eba8f79090b3e8e74b15ace84541d0b660b32a5bd54c9cc3898e	172769
 file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
 file	rv	beds.gd	1abf32e7ed2253654be8986d1f9a685127e463a764d5b5c6007cbf00584d93b9	2970
@@ -468,7 +469,7 @@ file	rv	hush.gd	69267f2366b01dc65cc470ce7acbd4da317992aef4ebc1a229d83ff7e9c68f10
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
 file	rv	mod.gd	555c8f3ed50cacdbeac0e342da062ad27101643edd6e1d22472de28b5198cf28	1474
-file	rv	mod.txt	a6ec2ac2a23918245b4d14450846365af1714b4b76f2481081e528f3ed3071a3	342
+file	rv	mod.txt	f12208b1fa82d0f2894650c9ea029c8e7fc6bc01e9b1d4b3d38cc9d203a17b03	352
 file	rv	model.gd	677cfff2c4fdaf23f8df43c3666ac8ad16460337156272471be70c23ae36dc45	2481
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	8071a819add27c58029457edf89225f5d6614eab469d72fe0eb7f58b509297b4	6752788
@@ -679,6 +680,7 @@ change	1.10, December 31, 2026	Camper trailer: you can lie down in both beds. In
 change	1.10, December 31, 2026	Camper trailer: parked, it stands on two legs at the back that keep it level. The mugs on the table are gone
 change	1.10, December 31, 2026	Trailers: bare worn metal like the game's own trailer, a tool box of diamond plate, an empty rack that holds three real fuel cans, and real spare wheels you can take off and use. The camper has one on the back too.
 change	1.10, December 31, 2026	The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
+change	1.10, December 31, 2026	Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.

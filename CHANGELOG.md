@@ -14,6 +14,7 @@
 - Camper trailer: parked, it stands on two legs at the back that keep it level. The mugs on the table are gone
 - Trailers: bare worn metal like the game's own trailer, a tool box of diamond plate, an empty rack that holds three real fuel cans, and real spare wheels you can take off and use. The camper has one on the back too.
 - The app: a small arrow next to **Play**. **Restart** closes the game, gets the newest mods and starts it again. **Play without Glovebox** starts the whole game without mods, also next to your own, to see what players without Glovebox see
+- Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
 
 ## 1.9.2, December 31, 2026
 
