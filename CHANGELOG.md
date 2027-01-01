@@ -24,7 +24,6 @@
 - ECU: a **Drift** tune for cars with rear-wheel drive, and a **Loose back** slider. The counter steer now lets go in time instead of throwing the car to the other side
 - SUV rebuilt: the game's own head lights and tail lights that come off and fit other cars, real number plates and exhaust, and the game's paint, rust, leather, cloth and wood everywhere. New front seats and benches, door panels, seat belts and a fuel flap. No more gaps around the doors, windows and tailgate, and both head lights shine from the right spot.
 - SUV seats: the headrests sit right on the seats without metal rods, and the backs aren't black any more.
-- Army helicopter minigun sounds deeper and punchier, with a real low thump instead of a thin buzz, and no click where the sound loops.
 - Fixed: after the host left the game, the icons in the middle of the screen were gone and you couldn't punch, grab or open anything until a restart
 - SUV: a lot more grip on sand and other loose ground. It turns in tighter and stops from 80 km/h in 36 meters instead of 56
 - Miniguns: the sound is made from recordings of real machine guns now, shot by shot, with the echo over the desert when you let go. They fire 33 rounds a second instead of 50, so a box lasts a minute
@@ -32,14 +31,8 @@
 - Army helicopter: the openings at the sides are shorter
 - Rescue helicopter: a proper control for the winch beside the right door, and the gap around the rear side windows is closed
 - New: **Light film**. Put it on one headlight or tail light at a time. Clear makes a red tail light white, and there's smoked, yellow, red and blue too
-- New: **Rear window sticker**. Lettering like a metal band's, one word on top and one below, whatever you want to write. With a steel look and any color
+- New: **Rear window sticker**. GLOVE BOX in metal band lettering across the whole rear window, or your own words, one on top and one below, in any color
 - Subwoofer: stand in front of one, outside the car, and every beat comes at you as a wave. It shoves you back, runs through the picture in rings and darkens the edges. Further back it reaches you a moment later. **Bass shakes the screen** in the settings switches it off
-- Rear window sticker: the lettering is shining, forged steel now, with an edge down the middle of every blade and light that runs over it as you walk past. **Plain** is still there in its settings
-- Rear window sticker: GLOVE BOX has a new drawing of its own, in plain white. Steel is in its settings, and any other words still work
-- Rear window sticker: GLOVE BOX is bigger and wider and fills the window. It no longer ends up on the window behind the driver when a van has no back doors
-- Rear window sticker: the steel look is gone, it's plain color everywhere. Stickers that were steel change by themselves
-- Rear window sticker: GLOVE BOX goes across the whole window, from edge to edge
-- Rear window sticker: the edges are a tiny bit soft now, so it looks printed on
 
 ## 1.10.1, January 1, 2027
 
