@@ -13,7 +13,7 @@ A free mod loader and mod manager for The Long Drive (TLD), with 50+ mods that w
 ## Play with mods
 
 1. In Steam, right-click The Long Drive, choose **Properties**, then **Game Versions & Betas**, and pick **new-test**.
-2. Download `Glovebox.exe` from the [latest release](https://github.com/CubePixels420/Glovebox/releases/latest) and open it. It isn't signed, so Windows may warn you: choose **More info**, then **Run anyway**.
+2. Download `Glovebox.exe` from the [latest release](https://github.com/CubePixels420/Glovebox/releases/latest) and open it. It isn't signed, so Windows may warn you: choose **More info**, then **Run anyway**. [Why that happens](#why-does-windows-or-my-antivirus-warn-me)
 3. Press **Install mods**, then **Play**.
 4. Not sure how something works? **[How to use the mods](HOWTO.md)**
 
@@ -28,6 +28,23 @@ Mods for the Godot version from [TLD Workshop](https://tldworkshop.com) work in 
 ### Without the app
 
 Download [Glovebox-new-test.zip](https://github.com/CubePixels420/Glovebox/raw/main/download/Glovebox-new-test.zip). In Steam, right-click the game and choose **Manage**, then **Browse local files**. Unzip everything into that folder, so `override.cfg` is next to `TheLongDrive.exe`. To take the mods out, delete `override.cfg` and the `glovebox` folder.
+
+### Why does Windows or my antivirus warn me?
+
+**"Windows protected your PC"** means Windows doesn't know the file yet. Glovebox isn't signed, and every update is a new file that few people have downloaded so far.
+
+**An antivirus alert** is usually a guess from what a program does. A mod loader does some things that harmful programs do too. Glovebox:
+
+- downloads mods and its own updates from GitHub, and mods from TLD Workshop if you import them
+- unpacks them into the game's folder
+- starts the game, and starts itself again after an update
+- reads from the registry where Steam is installed
+
+You can check all of it: the app's code is in [`src/`](src/).
+
+**To check your download:** only get `Glovebox.exe` from the [releases page](https://github.com/CubePixels420/Glovebox/releases). Each release also has a `version.txt` with the file's SHA-256. Open PowerShell in your download folder, run `Get-FileHash Glovebox.exe`, and compare the two. If they're different, delete the file.
+
+**If your antivirus still blocks it,** leave your antivirus on. [Open an issue](https://github.com/CubePixels420/Glovebox/issues) with the name of the antivirus and the exact name of what it found, so it can be looked into. You can also play [without the app](#without-the-app), which has no `.exe`.
 
 ## The mods
 
