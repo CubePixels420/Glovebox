@@ -159,8 +159,55 @@ func _build_steering(old: Node3D, colliders: Array) -> void:
 			m.transform = right.affine_inverse() * p.transform * m.transform
 	p.transform = right
 
+const LAMPS := "res://addons/tld_items/tld_headlamps.gd"
+const TAILS := "res://addons/tld_items/tld_taillamps.gd"
+const TAIL_LAMP := "tld_car11tail"
+
+# Two of the game's square head lights on top of each other on each side. They come off and go onto other cars like all of them.
+func _hang_head_lamps() -> void:
+	var L := load(LAMPS) as GDScript
+	for s: String in ["L", "R"]:
+		for i in 2:
+			var m := L.call("_place", self, "HeadLamp%s%d" % [s, i], "tld_squareheadlight", Transform3D(Basis(), at((-1.0 if s == "L" else 1.0) * 0.724, 0.859 + 0.146 * i, -2.343))) as VehicleMount
+			L.call("make_lamp", m, m.part_type)
+			L.call("_aimed", m)
+
+# One of the game's long tail lights on each side, stood on end. It only knows how to hang them on the car they're from, so that's done here the same way.
+func _hang_tail_lamps() -> void:
+	var T := load(TAILS) as GDScript
+	var P := load("res://addons/tld_items/car01_parts.gd") as GDScript
+	var every: Array = (load(LAMPS) as GDScript).call("every")
+	var list := []
+	for s: String in ["l", "r"]:
+		var d: Dictionary = T.call("_of", TAIL_LAMP, s)
+		var m := VehicleMount.new()
+		m.name = "TailLamp" + s.to_upper()
+		m.title = "Tail light"
+		m.part_type = TAIL_LAMP
+		m.part_mass = 1.0
+		m.transform = Transform3D(Basis(Vector3.RIGHT, -0.1046) * Basis(Vector3.BACK, PI * 0.5 * (1.0 if s == "l" else -1.0)), at((-1.0 if s == "l" else 1.0) * 0.868, 1.04, 2.568 + 0.006))
+		m.vehicle = self
+		m.set_meta(&"tail_place", s)
+		m.set_meta(&"lamp_late", true)
+		m.set_meta(&"open_side", Vector3(0, 0, 1))
+		m.set_meta(&"takes", every)
+		m.set_meta(&"also_fits", every)
+		VehicleMount.turners[TAIL_LAMP] = T.resource_path
+		add_child(m)
+		m.base = m.transform
+		T.call("_draw", m, d)
+		var b: Array = P.call("solid", d.box)
+		m.add_box(b[0], b[1], false)
+		var hole := T.call("_mesh", self, "TailHole" + s.to_upper(), d.hole, T.call("_dark")) as MeshInstance3D
+		hole.transform = m.transform
+		hole.visible = false
+		list.append([m, null, hole.transform, hole, []])
+	set_meta(&"tails", list)
+
 func _add_battery() -> void:
 	super()
+	_hang_head_lamps()
+	_hang_tail_lamps()
 	var b := get_node_or_null(^"Battery") as VehicleMount
 	if b == null:
 		return

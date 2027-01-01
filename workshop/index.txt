@@ -620,16 +620,16 @@ file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
 file	subwoofer	view.gd	7a3df115e11d6dbb02f12ac4836e56a929a8a5e52d48786cad873590c08c6635	5223
-mod	suv	1.2	SUV	CubePixels420	A big square SUV from the nineties with a V8, four driven wheels and seven seats.
+mod	suv	1.3	SUV	CubePixels420	A big square SUV from the nineties with a V8, four driven wheels and seven seats.
 part	suv
-file	suv	body.gd	11eef270d1f18573dc1951c0730ee37fef90a77598e0704bcde13a3997fa4f89	8979
-file	suv	car.gd	a7b106916d395a6834ad69226b800e632bc3794484b2fa9691070571e669f9b2	7506
-file	suv	gauges.gd	f2ca9632221d8e27183dacc1b8629e532537158f1f85c81942a901463b7512ba	2505
+file	suv	body.gd	f64d237f1ca58513324c172ed83005d2f3f358f57317d0a33de1c44c952f03f2	9131
+file	suv	car.gd	62e3db5702fe5dc532904997426f900e0dec795f331b30981bdd4f11316b7824	9570
+file	suv	gauges.gd	67fda7f2d9fc7f6d28752ab2c3015b023199ebbeaabe4986fb63ba8862968835	2588
 file	suv	mod.gd	8e75f4249e2b836c51a13dd9c011c6903dded7ba6a85ed7f9ddc180841237e5e	799
-file	suv	mod.txt	a6748f597dfbdfdee04aef472a60d57d435959a3c28f14bca0497755a0a83299	139
-file	suv	model.gd	5eb082a26110189122f55257237c9e4ad52cb0bd1e20488d485a6fc462770c17	3238
-file	suv	suv.glb	54c6004b0b0a9eff7b85168f38b2ccb96738d4521596d495d8663a6d322043d6	1095556
-file	suv	suv.png	abbd2469d4a868ade1d0e73b6250e76a81f514fa9d7d218dbcb4f912fdb775d9	46610
+file	suv	mod.txt	b00393252fae8f2cce4293662f9e55c5798a46186a52724d6c08b4d9b071d229	139
+file	suv	model.gd	1037c3c8f9002499b47f20ecdbe39b6530d190af45bd1e57d1e2e0dc8fafd602	3736
+file	suv	suv.glb	75f4b8e59383c6f6a85a17359e85f5bfe0dbf1fa77fdacc78812b63d99e718cc	1972188
+file	suv	suv.png	280be1fe441bc39a452f868c4e6a83552f8a183a002546a374980a6efb4eebae	49973
 mod	tow-rope	1.3	Tow rope	CubePixels420	A five metre tow rope. Hook it to the front of a car and to the hitch of another one, and drive. An empty car steers after you and brakes by itself, or a friend can sit in it.
 file	tow-rope	line.gd	85946ee27668926816fc7235340de9197ce520a6ecc6656cadf450e291760ad4	12902
 file	tow-rope	mod.gd	7be580c328c5aa7c9cd0bde3f8bc0ec09e63285f656ba3bd5a0885d8123c3e09	861
@@ -776,6 +776,7 @@ change	Mods, January 1, 2027	ECU: a **Steering** page with the steering angle, t
 change	Mods, January 1, 2027	High-grip wheels: the grip now goes down to x0.10, so you can make a car slide
 change	Mods, January 1, 2027	ECU: **Auto counter steer** with its own strength slider. It catches the car when the back steps out. With a real steering wheel, that and the steering speed do nothing
 change	Mods, January 1, 2027	ECU: a **Drift** tune for cars with rear-wheel drive, and a **Loose back** slider. The counter steer now lets go in time instead of throwing the car to the other side
+change	Mods, January 1, 2027	SUV rebuilt: the game's own head lights and tail lights that come off and fit other cars, real number plates and exhaust, and the game's paint, rust, leather, cloth and wood everywhere. New front seats and benches, door panels, seat belts and a fuel flap. No more gaps around the doors, windows and tailgate, and both head lights shine from the right spot.
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

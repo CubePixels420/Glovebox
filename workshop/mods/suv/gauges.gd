@@ -22,6 +22,7 @@ func _ready() -> void:
 		var m := car.find_child("reverse light " + s, true, false)
 		if m:
 			_back.append(m)
+			m.set_meta(&"was", (m as MeshInstance3D).material_override)
 	if _white == null:
 		_white = StandardMaterial3D.new()
 		_white.albedo_color = Color.WHITE
@@ -50,7 +51,7 @@ func _process(dt: float) -> void:
 		if on != _lit:
 			_lit = on
 			for m: MeshInstance3D in _back:
-				m.material_override = _white if on else null
+				m.material_override = _white if on else m.get_meta(&"was", null)
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or cam.global_position.distance_squared_to(car.global_position) > 100.0:
 		return

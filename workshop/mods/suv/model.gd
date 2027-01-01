@@ -1,11 +1,14 @@
 extends RefCounted
-# The SUV's own pieces. Read once, on a thread while the game starts. The front seats, the gauges, the steering wheel and the wheels
+# The SUV's own pieces. Read once, on a thread while the game starts. The gauges, the steering wheel and the wheels
 # are the RV's.
 
 const DIR := "res://glovebox/mods/suv/"
 const RV := preload("res://glovebox/mods/rv/model.gd")
 # In the game's own words, so that it takes the game's paint, chrome and rust.
-const MADE_OF := { "p_paint": ["car07paint", true], "p_chrome": ["metals", false], "p_dark": ["darkmetal", false], "p_steel": ["metals2", false] }
+const MADE_OF := { "p_paint": ["car07paint", true], "p_chrome": ["metals", false], "p_dark": ["darkmetal", false], "p_steel": ["metals2", false],
+	"p_trim": ["darkmetal", false], "p_rubber": ["darkmetal", false], "p_belly": ["darkmetal", false], "wood": ["wood", false],
+	"grey": ["coloredleather", false], "dkgrey": ["leather", false], "cloth": ["huzat03", false], "liner": ["karpit", false], "carpet": ["tarbanckarpit", false] }
+const GAME := { "p_amber": "res://assets/shared/materials/index.tres", "p_white": "res://assets/shared/materials/lamp_off.tres" }
 
 static var _root: Node3D
 static var _task := -1
@@ -80,6 +83,8 @@ static func pieces(n: String) -> Array[MeshInstance3D]:
 		var what := mat.resource_name if mat else ""
 		m.name = n if i == 0 else "%s_%s" % [n, what.trim_prefix("p_")]
 		var of: Array = MADE_OF.get(what, [])
+		if GAME.has(what) and ResourceLoader.exists(GAME[what]):
+			m.material_override = load(GAME[what])
 		if of.is_empty():
 			m.set_meta(&"tld_no_wear", true)
 		else:

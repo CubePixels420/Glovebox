@@ -1,7 +1,7 @@
 extends Node3D
 # Stands in for the scene of a car's body. The game looks for things by name in there: wheels, slots, pedals, lamps, seats. This builds
-# the same tree with the SUV's own pieces in it. The engine, the radio, the mirror and the visors are the V8 car's, the front seats, the
-# gauges and the wheels the RV's.
+# the same tree with the SUV's own pieces in it. The engine, the radio, the mirror and the visors are the V8 car's, so are the exhaust and
+# the number plates. The gauges and the wheels are the RV's. The lamps are the game's too, see car.gd.
 
 const Model := preload("model.gd")
 const RV := preload("res://glovebox/mods/rv/model.gd")
@@ -83,10 +83,17 @@ func _make() -> void:
 	_borrow(d, "Slots/EngineSlot", at(0.0, 0.74, -1.62))
 	_borrow(d, "Slots/CoolantSlot", at(-0.1, 0.86, -2.17))
 	_borrow(d, "Slots/RadioSlot", at(0.0, 1.085, -0.755), tilt)
-	_borrow(d, "CarStuff/particles/Smoke", at(0.74, 0.36, 2.62), Basis(Vector3.UP, PI)).name = "Smoke"
+	(get_node(^"Slots/EngineSlot/Muffler") as Node3D).transform = Transform3D(Basis.from_scale(Vector3(1, 1, 0.965)), Vector3.ZERO) * (get_node(^"Slots/EngineSlot/Muffler") as Node3D).transform
+	_borrow(d, "CarStuff/particles/Smoke", at(-0.392, 0.312, 2.74), Basis(Vector3.UP, PI)).name = "Smoke"
 	_borrow(d, "Slots/FrontMirrorCraft", at(0.0, 1.80, -0.47), Basis(Vector3.UP, PI))
 	for s: String in ["Left", "Right"]:
 		_borrow(d, "Slots/Napellenzo%sSlot" % s, at(-0.60 if s == "Left" else 0.60, 1.845, -0.41), Basis(Vector3.UP, PI))
+	var plates: Array[Node3D] = []
+	for s: String in ["Front", "Rear"]:
+		var pl := d.get_node(NodePath("Slots/%sLicensePlate/plate" % s)) as Node3D
+		pl.get_parent().remove_child(pl)
+		pl.owner = null
+		plates.append(pl)
 	d.free()
 	_mk("centerofmass", at(0.0, 0.70, -0.10))
 	_mk("Seats/FrontSeat/Seat/SitPos", at(-0.44, 1.05, -0.20))
@@ -124,16 +131,15 @@ func _make() -> void:
 	gate.set_meta(&"tld_title", "Tailgate")
 	for q: String in ["Gate", "GateTrim", "GateGlass", "GateIn"]:
 		put(q, gate)
+	_plate(plates[1], gate, Transform3D(Basis(Vector3.RIGHT, -0.1046), at(0, 1.013, 2.582)))
 	for b: Array in [["Front", -2.50, 0.62], ["Rear", 2.70, 0.60]]:
 		var bn := _mk("Slots/%sBumperSlot/SuvBumper" % b[0], at(0, b[2], b[1]))
 		bn.scene_file_path = PARTS + "suv/suv_%s_bumper.tscn" % str(b[0]).to_lower()
 		put("Bumper" + str(b[0]), bn)
+		if b[0] == "Front":
+			_plate(plates[0], bn, Transform3D(Basis(Vector3.UP, PI), at(0, 0.620, -2.588)))
 	for s: String in ["L", "R"]:
-		var k := -1.0 if s == "L" else 1.0
-		var ln := _mk("Slots/%sHeadLightSlot/HeadLight" % ("Left" if s == "L" else "Right"), at(k * 0.74, 0.95, -2.38))
-		ln.scene_file_path = PARTS + "head_light.tscn"
-		put("Lamp_" + s, ln, "Lamp2")
-		put("Glass_" + s, ln, "Lamp1")
+		_mk("HeadLight" + s, at((-1.0 if s == "L" else 1.0) * 0.724, 0.93, -2.38))      # where the beams start
 
 	# Controls.
 	var column := Basis(Vector3.RIGHT, deg_to_rad(55.0))     # the wheel's axis points at the driver
@@ -153,8 +159,6 @@ func _make() -> void:
 
 	for s: String in ["L", "R"]:
 		var k := -1.0 if s == "L" else 1.0
-		put("tail light " + s, self)
-		put("brake light " + s, self)
 		_mk("FLamp" + s, at(k * 0.88, 1.08, 2.62))
 		_mk("RLamp" + s, at(k * 0.88, 0.79, 2.64))
 	_mk("CarStuff/TankCap", at(-0.972, 1.02, 1.42))
@@ -169,23 +173,19 @@ func _make() -> void:
 	ball.position = at(0, 0.0, 2.84)
 	ball.set_meta(&"tld_no_wear", true)
 
-	# The RV's things: seats in grey cloth, gauges and the gear lever.
+	# The RV's things: gauges and the gear lever.
 	var rest := _mk("Fit")
-	var cloth := Model.material("cloth")
-	var grey := Model.material("dkgrey")
-	for e: Array in [["SeatDriver", MOVED], ["SeatPassenger", MOVED * Vector3(-1, 1, 1)]]:
-		var m := _rv(e[0], rest, e[1])
-		for i in m.mesh.get_surface_count():
-			var was := m.mesh.surface_get_material(i).resource_name if m.mesh.surface_get_material(i) else ""
-			if was == "fabric_plaid":
-				m.set_surface_override_material(i, cloth)
-			elif was == "vinyl_brown":
-				m.set_surface_override_material(i, grey)
 	for n: String in ["GaugeCluster", "GearLever", "Needle_Speed", "Needle_Rpm", "Needle_Fuel", "Needle_Temp", "Needle_Oil"]:
 		_rv(n, rest, MOVED)
 	for m: Node in Model.root().get_children():
 		if not used.has(str(m.name)):
 			put(str(m.name), rest)
+
+# A number plate, on what it's screwed to.
+func _plate(p: Node3D, onto: Node3D, where: Transform3D) -> void:
+	p.name = "LicensePlate"
+	onto.add_child(p)
+	p.transform = _over(p).affine_inverse() * where
 
 static var _ball_mesh: ArrayMesh
 
