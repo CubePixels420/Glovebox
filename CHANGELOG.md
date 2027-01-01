@@ -34,6 +34,7 @@
 - New: **Light film**. Put it on one headlight or tail light at a time. Clear makes a red tail light white, and there's smoked, yellow, red and blue too
 - New: **Rear window sticker**. Lettering like a metal band's, one word on top and one below, whatever you want to write. With a steel look and any color
 - Subwoofer: stand in front of one, outside the car, and every beat comes at you as a wave. It shoves you back, runs through the picture in rings and darkens the edges. Further back it reaches you a moment later. **Bass shakes the screen** in the settings switches it off
+- Rear window sticker: the lettering is shining, forged steel now, with an edge down the middle of every blade and light that runs over it as you walk past. **Plain** is still there in its settings
 
 ## 1.10.1, January 1, 2027
 

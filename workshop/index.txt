@@ -545,16 +545,16 @@ part	punching
 file	punching	fingers.gd	fceb129c74d794d3a3c247713f7c05cbfb6b39311815ca26ec9efbdebd7164aa	2073
 file	punching	mod.gd	f7c0aa8433ea0d8229452557b13607718ce2b2e1632db60f7c9dc8019b06dad3	967
 file	punching	mod.txt	0ff322cd79c283197b39b7e84f935f2df8e3ab5d12e24e5b0b0afc6d541582c4	104
-mod	rear-sticker	1.0	Rear window sticker	CubePixels420	Big metal lettering across a car's rear window. Write what you want on it. Everybody sees it, and it's saved with the car.
+mod	rear-sticker	1.1	Rear window sticker	CubePixels420	Big metal lettering across a car's rear window. Write what you want on it. Everybody sees it, and it's saved with the car.
 part	rear-sticker
-file	rear-sticker	item.gd	c1f95f84223148f3d97a14a7e45c4ad3c16ab233e33c2e5d3caa104f29f58da2	3862
-file	rear-sticker	letters.json	9b01e9bc992c5a4d5651bf84ee263e2f6697aeca6b7f8e203a70e61121003f64	4415
-file	rear-sticker	metal.png	e3904d4b8c918166f5014ece26d687c963712e41b0151d097d2761392560dbaa	117960
-file	rear-sticker	mod.gd	4312b4f3fc28bb09a3c3c4af19856b84220f3dba00753ca8aae8170b243994ab	7881
-file	rear-sticker	mod.txt	38228da1508b93d193f585f640691c09c0ff33b64f82579aa5950ae00716ba5a	196
-file	rear-sticker	sticker.gd	2fe6832efaa95e124f4d59bbf080cf51ddedf1a0217e49d33d646cf6e1abf30c	12004
-file	rear-sticker	sticker.png	cf9e32c6a40a4a2eb8ebe66a7bc9c59bc32dd8a20994d8255c996c47e9bc6be8	46040
-file	rear-sticker	words.gd	d60b56ff211add8a804cb53d213e6bf8394bf04dd19083c084e5c8cf2cc8260f	5119
+file	rear-sticker	item.gd	5ca7d02d55597604c630bcee9c5c020a98fe64c58704102a45a48c7621e850ce	3916
+file	rear-sticker	letters.json	a42d34f6d8cce1509b6fc3db1902787167af72ccfe9ef4a1660d175292ed71f9	4485
+file	rear-sticker	metal.png	93feab599d043fa90f49f109ec1fde0e25556eee7be6091a111a8537ad8a480f	366310
+file	rear-sticker	mod.gd	6c0f28a35b0eb9c88d3d67eb8d1234dbb80f4b8a89c6880e32b921b258731321	8631
+file	rear-sticker	mod.txt	2e42f7edd4361d5a1758a00243d869bca09829a8396901c8354fa8e07576bb74	196
+file	rear-sticker	sticker.gd	f5924257fb23f86ff71a3566235ecc168f304220fc7601d96bc461a0d2e2d377	11879
+file	rear-sticker	sticker.png	19f88da4230f5f18fc279c51cbc37205f23229c91e33f683dedce596616bbfc2	66504
+file	rear-sticker	words.gd	c9e82aa675b01de43e3ce5f151dd2e8da78dfd46376ac23396f9720d6b279d71	6406
 mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in the normal game. There's a switch for it in the settings.
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
@@ -808,6 +808,7 @@ change	Mods, January 1, 2027	Rescue helicopter: a proper control for the winch b
 change	Mods, January 1, 2027	New: **Light film**. Put it on one headlight or tail light at a time. Clear makes a red tail light white, and there's smoked, yellow, red and blue too
 change	Mods, January 1, 2027	New: **Rear window sticker**. Lettering like a metal band's, one word on top and one below, whatever you want to write. With a steel look and any color
 change	Mods, January 1, 2027	Subwoofer: stand in front of one, outside the car, and every beat comes at you as a wave. It shoves you back, runs through the picture in rings and darkens the edges. Further back it reaches you a moment later. **Bass shakes the screen** in the settings switches it off
+change	Mods, January 1, 2027	Rear window sticker: the lettering is shining, forged steel now, with an edge down the middle of every blade and light that runs over it as you walk past. **Plain** is still there in its settings
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

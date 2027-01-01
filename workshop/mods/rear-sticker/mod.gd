@@ -13,7 +13,7 @@ var glovebox: Node
 var words := "GLOVE\nBOX"
 var color := Color.WHITE
 var size := 1.0
-var steel := false
+var steel := true
 var _scene: PackedScene      # keeps it known to the game under that name
 var _spot: Node3D
 var _car: Node3D             # whose rear window you look at with the sticker in your hands
@@ -83,7 +83,16 @@ func _panel() -> Control:
 	show.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	show.custom_minimum_size = Vector2(0, 190)
 	show.texture = Words.picture(words)
-	show.modulate = color
+	var look := ShaderMaterial.new()
+	look.shader = Shader.new()
+	look.shader.code = "shader_type canvas_item;\nuniform sampler2D words : filter_linear_mipmap, repeat_disable;\nuniform vec4 hue : source_color = vec4(1.0);\nuniform float steel = 0.0;\n" + Words.METAL + "void fragment() {\n	vec2 wide = vec2(textureSize(words, 0));\n	float lod = max(log2(max(length(dFdx(UV) * wide), length(dFdy(UV) * wide))), 0.6);\n	COLOR = vec4(mix(hue.rgb, forged(words, UV, lod, vec2(0.0), hue.rgb), steel), texture(words, UV).a);\n}"
+	var fresh := func() -> void:
+		show.texture = Words.picture(words)
+		look.set_shader_parameter("words", show.texture)
+		look.set_shader_parameter("hue", color)
+		look.set_shader_parameter("steel", 1.0 if steel else 0.0)
+	show.material = look
+	fresh.call()
 	var two := words.split("\n")
 	var rows := []
 	for k in 2:
@@ -95,7 +104,7 @@ func _panel() -> Control:
 		rows.append(t)
 		t.text_changed.connect(func(_v: String) -> void:
 			words = Words.clean(str(rows[0].text) + "\n" + str(rows[1].text))
-			show.texture = Words.picture(words)
+			fresh.call()
 			glovebox.keep("sticker_words", words)
 			_new_look())
 		row.add_child(t)
@@ -105,7 +114,9 @@ func _panel() -> Control:
 	f.selected = 1 if steel else 0
 	f.item_selected.connect(func(i: int) -> void:
 		steel = i == 1
-		glovebox.keep("sticker_steel", steel))
+		fresh.call()
+		glovebox.keep("sticker_steel", steel)
+		_new_look())
 	row.add_child(f)
 	var pick := ColorPickerButton.new()
 	pick.color = color
@@ -114,7 +125,7 @@ func _panel() -> Control:
 	pick.tooltip_text = "Color"
 	pick.color_changed.connect(func(c: Color) -> void:
 		color = Color(c, 1.0)
-		show.modulate = color
+		fresh.call()
 		glovebox.keep("sticker_color", color)
 		_new_look())
 	row.add_child(pick)

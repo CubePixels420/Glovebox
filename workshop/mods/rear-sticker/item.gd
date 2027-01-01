@@ -2,10 +2,11 @@ extends RigidBody3D
 # The sticker before it's on a window: the lettering on its backing paper. Hold it, look at a rear window, press E, F or click. It lasts.
 
 const Words := preload("words.gd")
+const Sticker := preload("sticker.gd")
 const LONG := 0.40
 const TALL := 0.34
 
-var _print: StandardMaterial3D
+var _print: ShaderMaterial
 
 func _init() -> void:
 	name = "RearSticker"
@@ -66,10 +67,8 @@ func model() -> Node3D:
 	t.color_ramp.colors = PackedColorArray([Color(0.17, 0.17, 0.175), Color(0.24, 0.24, 0.245)])
 	paper.albedo_texture = t
 	paper.roughness = 0.75
-	_print = StandardMaterial3D.new()
-	_print.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_print.roughness = 0.35
-	_print.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	_print = ShaderMaterial.new()
+	_print.shader = Sticker.paint_shader("cull_back")
 	for q: Array in [["Paper", _sheet(Vector2.ONE, 0.0, true), paper], ["Words", _sheet(Vector2(0.94, 0.9), 0.0012, false), _print]]:
 		var p := MeshInstance3D.new()
 		p.name = q[0]
@@ -85,8 +84,10 @@ func model() -> Node3D:
 func paint() -> void:
 	var m := get_node_or_null(^"/root/Glovebox/rear-sticker")
 	var pic := Words.picture(m.get("words") if m else "GLOVE\nBOX")
-	_print.albedo_texture = pic
-	_print.albedo_color = (m.get("color") if m else Color.WHITE) if pic else Color(1, 1, 1, 0)
+	(get_node(^"Model/Words") as Node3D).visible = pic != null
+	_print.set_shader_parameter("words", pic)
+	_print.set_shader_parameter("color", m.get("color") if m else Color.WHITE)
+	_print.set_shader_parameter("steel", 1.0 if m == null or m.get("steel") else 0.0)
 	if pic:          # as it is, not pulled to the shape of the paper
 		var long := float(pic.get_width()) / pic.get_height()
 		var of := (LONG * 0.94) / (TALL * 0.9)

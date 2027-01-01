@@ -4,29 +4,32 @@ extends Node
 const Words := preload("words.gd")
 const NOT := ["mirror", "tukor", "lamp", "light", "clock", "gauge", "lampa", "index", "kmh", "bodyin"]
 const OUT := 0.0032          # in front of the glass, and of window film
-const CODE := "shader_type spatial;
-render_mode cull_disabled, depth_draw_never;
-uniform sampler2D words : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+const HEAD := "shader_type spatial;
+render_mode %s;
+uniform sampler2D words : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform vec4 color : source_color = vec4(1.0);
 uniform float steel = 0.0;
-void fragment() {
+"
+const BODY := "void fragment() {
 	if (UV.x < 0.0 || UV.x > 1.0 || UV.y < 0.0 || UV.y > 1.0) discard;
-	float a = texture(words, UV).a;
 	float front = FRONT_FACING ? 1.0 : 0.0;
-	// Steel: its edges are rounded off, so they catch the light, and what it mirrors runs across it.
-	vec2 d = 5.0 / vec2(textureSize(words, 0));
-	float l = textureLod(words, UV - vec2(d.x, 0.0), 2.6).a - textureLod(words, UV + vec2(d.x, 0.0), 2.6).a;
-	float u = textureLod(words, UV - vec2(0.0, d.y), 2.6).a - textureLod(words, UV + vec2(0.0, d.y), 2.6).a;
-	float way = clamp(0.5 - (l * 0.6 + u) * 1.5, 0.0, 1.0);
-	float sky = 0.5 + 0.5 * sin(UV.y * 15.0 + way * 3.0 + dot(VIEW, NORMAL) * 7.0);
-	float lit = mix(1.0, 0.10 + 0.95 * clamp(way * 0.7 + sky * 0.42, 0.0, 1.0), steel);
-	ALBEDO = color.rgb * lit * mix(0.5, 1.0, front);
-	EMISSION = color.rgb * lit * 0.05 * front;
-	METALLIC = 0.55 * steel * front;
-	ALPHA = a;
-	ROUGHNESS = mix(0.38, 0.22, steel);
-	SPECULAR = 0.4;
+	// Walk past it and the light walks over it.
+	vec2 lean = vec2(dot(VIEW, normalize(dFdx(VERTEX))), dot(VIEW, normalize(dFdy(VERTEX))));
+	vec2 wide = vec2(textureSize(words, 0));
+	float lod = max(log2(max(length(dFdx(UV) * wide), length(dFdy(UV) * wide))), 0.6);
+	vec3 m = forged(words, UV, lod, lean, color.rgb);
+	ALBEDO = mix(color.rgb, m * m, steel) * mix(0.5, 1.0, front);
+	EMISSION = mix(color.rgb * 0.05, m * m * 0.2, steel) * front;
+	METALLIC = 0.2 * steel * front;
+	ALPHA = texture(words, UV).a;
+	ROUGHNESS = mix(0.38, 0.2, steel);
+	SPECULAR = mix(0.4, 0.7, steel);
 }"
+
+static func paint_shader(how := "cull_disabled, depth_draw_never") -> Shader:
+	var s := Shader.new()
+	s.code = HEAD % how + Words.METAL + BODY
+	return s
 
 static var _shader: Shader
 
@@ -34,7 +37,7 @@ var car: Node3D
 var words := ""              # nothing: no sticker
 var color := Color.WHITE
 var size := 1.0
-var steel := false
+var steel := true
 var _bits: Array = []        # [the glass, its number there, our sticker]
 var _was := 0
 var _until := 0
@@ -251,8 +254,7 @@ func _build(g: Node) -> void:
 	long *= clampf((minf(l.y, r.y) - maxf(l.x, r.x)) * 0.86 / (h * long), 1.0, 1.4)
 	h *= size
 	if _shader == null:
-		_shader = Shader.new()
-		_shader.code = CODE
+		_shader = paint_shader()
 	for s: Array in sets:
 		var back := (s[1] as Transform3D).affine_inverse()
 		var st := SurfaceTool.new()
