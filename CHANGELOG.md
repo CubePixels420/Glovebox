@@ -45,6 +45,10 @@
 - Old plane: a broken propeller looks broken, with curled and torn blades. Take it off, put on another one that you found or spawned, or straighten it with the window hammer
 - New: a propeller, in the spawn menu under Vehicle parts and around the world
 
+## 1.10.2, January 1, 2027
+
+- New background: the door of a glovebox instead of the brick wall
+
 ## 1.10.1, January 1, 2027
 
 - Fixed the "Still there" message after the game was already closed
