@@ -181,7 +181,7 @@ file	farmers	mod.gd	c3e4bced442aff6827d293a4a3464c40a73fb400a677a880670d6fbe078f
 file	farmers	mod.txt	c5e6b104054cbabdc7b00273a4e4df7de463e06fbf0dd3461fa3c4308087b29d	393
 file	farmers	slump.gd	b0c17f1e30a047df0584551e16c2e730427b7ef3c8aa6046d34bfd4627249b07	7235
 file	farmers	wheel.gd	0d48c155eccb06ba5999415522f651b9499fc716f2fb4a6adec89e7915f987eb	2787
-mod	fast-parts	3.8	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, the jet engine from the helicopter, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
+mod	fast-parts	3.9	Fast engine, grip wheels and spacers	CubePixels420	A very fast V8 that runs on any fuel, the jet engine from the helicopter, a supercharger, turbochargers and four blow-off valves for every engine, high-grip wheels in three looks, NT03 and big rig wheels, and wheel spacers. The settings icons in the spawn list have the details.
 part	fast-parts
 file	fast-parts	boost.gd	c6f8269b281eb80558454e671409de1328049fe32183a39a52d8d3bedd5f724a	34237
 file	fast-parts	fitting.gd	06de8f09a5a0aa8dafdf39e097a5cb086c30053c886f6eed9a5860615da2fa3f	11997
@@ -192,10 +192,10 @@ file	fast-parts	flutter_mid1.ogg	52f2ede37cf74390d3d1d9ec28ca6826714fb887fc5ed10
 file	fast-parts	flutter_mid2.ogg	69359675c7630514f4405310a1e21cd47cbae6fff2657c72872197f06d9b6117	15741
 file	fast-parts	flutter_short1.ogg	7df5313a87c75e308c707fca6b1efc228496e2ca19418eb703c44964e32b4904	10819
 file	fast-parts	flutter_short2.ogg	098a28ef9c77371f57a26a67bcf5429890aebda71e596abc67ee9dad807dc2db	11535
-file	fast-parts	jet.gd	0ced39f595f4cd9284bda2c2261a06d866820f65994b96cb6dfd62b151067073	10188
+file	fast-parts	jet.gd	8bbd4b73c88ee2c7b72a14ca368aca5aabbe7494748c05b8728341bcf088604f	14921
 file	fast-parts	jet.glb	bcb34754c5726450e36335ad29b81b3094616986a8ee648b2e361a565e4699c5	1468376
 file	fast-parts	mod.gd	253e16c829165a4e7962cb184ab9f90a4de5a58ff70aee88aaae48a51257fb16	9844
-file	fast-parts	mod.txt	60c3d76525f9f3b56aa43d717e95cf67ad66c2c1f178352cd5db68ced7a9e77b	643
+file	fast-parts	mod.txt	3e28f31f08a123b2bc322a4359991122241faf73f6577b6596b685540c6a84dd	643
 file	fast-parts	parts.gd	aced1bdf94d6e3bf768cd3fe59b5520aae82d3ce50be93eb57c9a3f0dd1c856d	24130
 file	fast-parts	spacer.gd	99978fb48ec83798b871f567c593877322b58485b8e46295eb13e97a9767e3e2	12521
 file	fast-parts	v8.glb	44aab76f45228fa6187e8e2ee0ee7ede8575871efce22ab9998033a8f9490263	1951608
@@ -768,6 +768,7 @@ change	Mods, January 1, 2027	Players without Glovebox now read one message: "You
 change	Mods, January 1, 2027	New on **Glovebox > Players**: **Dev menu**. Tick it and that player gets the game's own dev menu, also without Glovebox. Who may start weather and events can now really do it, without ghosts coming for him
 change	Mods, January 1, 2027	Our dust storm is gone. The game's new sandstorm takes its place, and **Sandstorms** in the settings (page World) switches it off. Climb over 100 meters and you see it roll along below you
 change	Mods, January 1, 2027	Subwoofer: open the trunk and the music comes out louder, for you in the car too. High bass notes hardly shake the car any more, deep ones as much as before
+change	Mods, January 1, 2027	No more flame out of the helicopters' engines. Hot gas comes out instead, and the air behind the pipe swims
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

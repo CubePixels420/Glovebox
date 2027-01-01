@@ -1,7 +1,7 @@
 extends Node3D
 # The jet engine. It's in the helicopter from the start, and it goes into any car like every other engine does. The game takes it for the
 # big V8, so a save or a friend without Glovebox still gets something that runs. One copy of this sits on everything with an engine: it
-# turns the fan, blows fire out of the pipe and makes the sound.
+# turns the fan, blows fire out of the pipe (only hot gas in something that flies) and makes the sound.
 
 const SELF := "res://glovebox/mods/fast-parts/jet.gd"
 const PARTS := "res://glovebox/mods/fast-parts/parts.gd"
@@ -118,7 +118,7 @@ func _process(dt: float) -> void:
 		_t = 0.5
 		_find()
 	if _look == null or not is_instance_valid(_look) or not _look.is_inside_tree():
-		if _jet and _jet.visible or spool > 0.0:
+		if _jet and _jet.visible or _haze and _haze.visible or spool > 0.0:
 			_quiet()
 		return
 	var on: bool = car.get("engine_on") == true
@@ -137,7 +137,10 @@ func _process(dt: float) -> void:
 	var fan := _look.get_node_or_null(^"JetSpin") as Node3D
 	if fan and not far and spool > 0.01:
 		fan.rotate_object_local(Vector3.BACK, minf(spool * 95.0, 0.9 / maxf(dt, 0.004)) * dt)
-	_burn(far)
+	if _heli():
+		_shimmer(dt, far)
+	else:
+		_burn(far)
 
 # It pushes the car along, whatever the wheels stand on.
 func _physics_process(_dt: float) -> void:
@@ -154,9 +157,129 @@ func _quiet() -> void:
 	if _jet:
 		_jet.visible = false
 		_glow.visible = false
+	if _haze:
+		_haze.visible = false
 	for p: AudioStreamPlayer3D in [_whine, _roar]:
 		if p:
 			p.stop()
+
+# ---------- hot gas, in something that flies ----------
+
+# What comes out of the pipe there is no fire, only hot air that makes everything behind it swim, with a trace of soot in it.
+const REACH := 3.6           # metres of it at full power
+const HAZE := """shader_type spatial;
+render_mode unshaded, cull_back, depth_draw_never, shadows_disabled, fog_disabled;
+uniform sampler2D seen : hint_screen_texture, repeat_disable, filter_linear;
+uniform sampler2D deep : hint_depth_texture, repeat_disable, filter_nearest;
+uniform sampler2D puffs : repeat_enable, filter_linear_mipmap;
+uniform float much = 0.0;
+uniform float run = 0.0;
+varying float along;
+varying vec3 at;
+float far_at(vec2 uv, mat4 inv) {
+	float d = texture(deep, uv).r;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	vec4 p = inv * vec4(vec3(uv, d) * 2.0 - 1.0, 1.0);
+#else
+	vec4 p = inv * vec4(uv * 2.0 - 1.0, d, 1.0);
+#endif
+	return -p.z / p.w;
+}
+void vertex() {
+	along = UV.y;
+	at = VERTEX;
+	VERTEX.xy *= 1.0 + 0.16 * along * sin(along * 9.0 - run * 7.0 + UV.x * 6.2832);
+	VERTEX.y += along * along * 0.22;      // hot air goes up
+}
+void fragment() {
+	vec2 p = vec2(at.x + at.y * 0.7, at.z * 0.55);
+	vec2 n = vec2(texture(puffs, p * 0.9 + vec2(0.13, -run * 1.3)).r, texture(puffs, p * 1.1 + vec2(0.61, -run * 1.05)).r) - 0.5;
+	vec2 m = vec2(texture(puffs, p * 2.7 + vec2(0.37, -run * 2.6)).r, texture(puffs, p * 2.3 + vec2(0.83, -run * 2.2)).r) - 0.5;
+	float side = smoothstep(0.04, 0.75, abs(dot(normalize(NORMAL), normalize(VIEW))));
+	float fade = side * smoothstep(0.0, 0.05, along) * pow(1.0 - along, 1.25) * much;
+	float near = clamp(3.0 / max(-VERTEX.z, 0.5), 0.10, 1.6);
+	vec2 uv = SCREEN_UV + (n * 0.055 + m * 0.030) * fade * near;
+	if (far_at(uv, INV_PROJECTION_MATRIX) < -VERTEX.z) {
+		uv = SCREEN_UV;            // never anything that's in front of it
+	}
+	vec3 c = textureLod(seen, uv, 0.0).rgb;
+	float soot = clamp(0.5 + n.x * 1.4 + m.y * 0.8, 0.0, 1.0);
+	float grey = dot(c, vec3(0.3, 0.55, 0.15));
+	c = mix(c, vec3(grey) * vec3(0.98, 0.93, 0.86), 0.52 * soot * fade);
+	ALBEDO = c * (1.0 - 0.30 * soot * fade);
+	ALPHA = clamp(fade * 3.0, 0.0, 1.0);
+}
+"""
+static var _plume: ArrayMesh
+static var _puffs: ImageTexture
+var _haze: MeshInstance3D
+var _run := 0.0
+
+func _shimmer(dt: float, far: bool) -> void:
+	var much := clampf(smoothstep(0.06, 0.9, spool) * 0.75 + fire * 0.7, 0.0, 1.0)
+	if _haze == null:
+		if much < 0.03 or far:
+			return
+		_haze = MeshInstance3D.new()
+		_haze.name = "HotGas"
+		_haze.mesh = _trail()
+		_haze.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_haze.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		_haze.set_meta(&"tld_no_wear", true)
+		var sh := Shader.new()
+		sh.code = HAZE
+		var m := ShaderMaterial.new()
+		m.shader = sh
+		m.render_priority = -20           # before the rotor, glass and smoke, or it would wipe them out
+		if _puffs == null:
+			var n := FastNoiseLite.new()
+			n.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+			n.seed = 5
+			n.frequency = 0.03
+			n.fractal_octaves = 3
+			var img := n.get_seamless_image(128, 128)
+			img.generate_mipmaps()
+			_puffs = ImageTexture.create_from_image(img)
+		m.set_shader_parameter(&"puffs", _puffs)
+		_haze.material_override = m
+		add_child(_haze)
+	_haze.visible = much > 0.03 and not far
+	if not _haze.visible:
+		return
+	_run = fmod(_run + dt * lerpf(0.5, 1.5, much), 1000.0)
+	var k := _look.global_basis.get_scale().x
+	_haze.global_transform = Transform3D(_look.global_basis.orthonormalized() * Basis.from_scale(Vector3(k, k, lerpf(0.45, 1.0, much) * REACH)), _out_of())
+	var mat := _haze.material_override as ShaderMaterial
+	mat.set_shader_parameter(&"much", much)
+	mat.set_shader_parameter(&"run", _run)
+
+# Narrow at the pipe and wider further on. One long, it's stretched to what it needs.
+static func _trail() -> ArrayMesh:
+	if _plume == null:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var rows := 14
+		var round_ := 24
+		for i in rows + 1:
+			var t := float(i) / rows
+			var wide := lerpf(0.105, 0.46, pow(t, 0.8))
+			for j in round_ + 1:
+				var a := TAU * j / round_
+				st.set_uv(Vector2(float(j) / round_, t))
+				st.set_normal(Vector3(cos(a), sin(a), 0.0))
+				st.add_vertex(Vector3(cos(a) * wide, sin(a) * wide, t))
+		for i in rows:
+			for j in round_:
+				var q := i * (round_ + 1) + j
+				for x: int in [q, q + 1, q + round_ + 1, q + 1, q + round_ + 2, q + round_ + 1]:
+					st.add_index(x)
+		_plume = st.commit()
+		_plume.custom_aabb = AABB(Vector3(-0.9, -0.9, -0.1), Vector3(1.8, 2.0, 1.2))
+	return _plume
+
+# The end of the pipe. In the helicopter that's a long one.
+func _out_of() -> Vector3:
+	return _look.global_transform * (Vector3(0, 0.01, 0.98) if _heli() and car.has_method("break_rotor") and "adrift" in car else Vector3(0, 0, 0.42))
 
 # ---------- fire ----------
 
@@ -178,7 +301,7 @@ func _burn(far: bool) -> void:
 	_glow.visible = fire > 0.12 and not far
 	if not _jet.visible:
 		return
-	var at := _look.global_transform * (Vector3(0, 0.01, 0.98) if _heli() and car.has_method("break_rotor") and "adrift" in car else Vector3(0, 0, 0.42))       # there it comes out of the long pipe
+	var at := _out_of()
 	var b := _look.global_basis.orthonormalized()
 	var k := _look.global_basis.get_scale().x
 	var wave := 1.0 + 0.13 * sin(Time.get_ticks_msec() * 0.071) + 0.08 * sin(Time.get_ticks_msec() * 0.043)
