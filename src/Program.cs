@@ -1,5 +1,5 @@
 using System; using System.Drawing; using System.IO; using System.Reflection; using System.Runtime.InteropServices; using System.Runtime.Versioning; using System.Threading; using System.Windows.Forms;
-[assembly: AssemblyTitle("Glovebox")] [assembly: AssemblyDescription("Mod loader for The Long Drive")] [assembly: AssemblyProduct("Glovebox")] [assembly: AssemblyCompany("CubePixels420")] [assembly: AssemblyCopyright("CubePixels420, github.com/CubePixels420/Glovebox")] [assembly: AssemblyVersion("1.10.0.0")] [assembly: AssemblyFileVersion("1.10.0.0")] [assembly: TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
+[assembly: AssemblyTitle("Glovebox")] [assembly: AssemblyDescription("Mod loader for The Long Drive")] [assembly: AssemblyProduct("Glovebox")] [assembly: AssemblyCompany("CubePixels420")] [assembly: AssemblyCopyright("CubePixels420, github.com/CubePixels420/Glovebox")] [assembly: AssemblyVersion("1.10.1.0")] [assembly: AssemblyFileVersion("1.10.1.0")] [assembly: TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 namespace Glovebox {
   static class Program {
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int s);

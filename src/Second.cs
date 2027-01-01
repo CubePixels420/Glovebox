@@ -29,11 +29,15 @@ namespace Glovebox {
 
     // The first time it gets your graphics, sound, keys, name and server password, so it runs like yours. Not your player number: the host would take it for you.
     void Settle() {
-      try { Directory.CreateDirectory(Mine); string mine = Path.Combine(Mine, "settings.cfg"), yours = Path.Combine(data, "TLD", "settings.cfg"); if (!File.Exists(mine) && File.Exists(yours)) File.WriteAllText(mine, Copy(File.ReadAllText(yours)), new UTF8Encoding(false)); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+      try { Directory.CreateDirectory(Mine); string mine = Path.Combine(Mine, "settings.cfg"), yours = Path.Combine(data, "TLD", "settings.cfg"); if (!File.Exists(mine) && File.Exists(yours)) File.WriteAllText(mine, Copy(File.ReadAllText(yours)), new UTF8Encoding(false)); else { string was = File.Exists(mine) ? File.ReadAllText(mine) : "", now = Calm(was); if (now != was) File.WriteAllText(mine, now, new UTF8Encoding(false)); } } catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
     public static string Copy(string t) {
       var o = new List<string>(); string at = ""; foreach (var l in t.Replace("\r\n", "\n").Split('\n')) { var h = Regex.Match(l, "^\\[([a-z_]+)\\]$"); if (h.Success) at = h.Groups[1].Value;
-        if (at == "net" ? h.Success || Regex.IsMatch(l, "^(player_name|password)=\".*\"$") : !new[] { "", "glovebox", "dev", "tld", "game" }.Contains(at)) o.Add(l); } return string.Join("\n", o.ToArray()) + "\n"; }
+        if (at == "net" ? h.Success || Regex.IsMatch(l, "^(player_name|password)=\".*\"$") : !new[] { "", "glovebox", "dev", "tld", "game" }.Contains(at)) o.Add(l); } return Calm(string.Join("\n", o.ToArray()) + "\n"); }
+    // Two games at full speed are too much for some graphics cards, so this one always runs at 60.
+    public static string Calm(string t) {
+      var o = new List<string>(); string at = ""; bool done = false; foreach (var l in t.Replace("\r\n", "\n").TrimEnd('\n').Split('\n')) { var h = Regex.Match(l, "^\\[([a-z_]+)\\]$"); if (h.Success) at = h.Groups[1].Value; if (at == "video" && Regex.IsMatch(l, "^fps_limit(_enabled)?=")) continue;
+        o.Add(l); if (h.Success && at == "video") { o.Add("fps_limit_enabled=true"); o.Add("fps_limit=60"); done = true; } } if (!done) o.AddRange(new[] { "", "[video]", "fps_limit_enabled=true", "fps_limit=60" }); return string.Join("\n", o.ToArray()).TrimStart('\n') + "\n"; }
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern bool CreateHardLink(string to, string from, IntPtr no);
     static bool HardLink(string to, string from) { try { return CreateHardLink(to, from, IntPtr.Zero); } catch (DllNotFoundException) { return false; } catch (EntryPointNotFoundException) { return false; } }
     // Steam gives a game its number when it starts it. This one starts without Steam, and needs the number to find the Steam servers.

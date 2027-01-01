@@ -154,7 +154,9 @@ It may be busy or frozen. Force it to close? Anything you haven't saved is lost.
 Force close	Закрыть силой
 The game is closed.	Игра закрыта.
 Still there	Всё ещё работает
-Not even Windows can end it. Restart your PC before you play again.	Её не может закрыть даже Windows. Перезагрузите компьютер, прежде чем играть снова.
+Windows can't close it. Close it yourself in Task Manager, or restart your PC.	Windows не может её закрыть. Закройте её в Диспетчере задач или перезагрузите компьютер.
+The game didn't start	Игра не запустилась
+Steam thinks the last game is still running. Close Steam completely (right-click its icon next to the clock, then Exit), open it again and press Play. If that doesn't help, restart your PC.	Steam считает, что прошлая игра ещё работает. Закройте Steam полностью (правой кнопкой по значку у часов, затем «Выход»), откройте его снова и нажмите «Играть». Если не поможет, перезагрузите компьютер.
 Mods reported %d errors on that drive.	Моды сообщили об ошибках: %d.
 Mods reported %d or more errors on that drive.	Моды сообщили об ошибках: %d или больше.
 Mods reported %d error on that drive.	Моды сообщили об ошибках: %d.
@@ -310,3 +312,4 @@ Starting without Glovebox	Запуск без Glovebox
 This is the whole game without any mods, in a folder of its own. It has its own settings and worlds, and your real game stays as it is.\n\nBoth can run at the same time. To join yourself, host a LAN game in one and join it in the other. The first start takes longer, and Steam has to be open to see Steam servers.	Это вся игра без модов, в отдельной папке. У неё свои настройки и миры, а ваша настоящая игра не меняется.\n\nОбе могут работать одновременно. Чтобы зайти к себе, создайте игру LAN в одной и войдите в неё из другой. Первый запуск идёт дольше, а чтобы видеть серверы Steam, Steam должен быть открыт.
 The game without Glovebox is still running. Close it first.	Игра без Glovebox ещё работает. Сначала закройте её.
 There isn't enough free space for a second copy of the game on that drive.	На этом диске не хватает места для второй копии игры.
+The game is closed, but a piece of it is stuck in Windows. Restart your PC when you can.	Игра закрыта, но её часть зависла в Windows. Перезагрузите компьютер, когда сможете.

@@ -3,7 +3,7 @@ using System; using System.Diagnostics; using System.IO; using System.Net; using
 namespace Glovebox {
   public class Updater {
     public const string Repo = "CubePixels420/Glovebox"; const string Base = "https://github.com/" + Repo + "/releases/"; public const string Page = Base + "latest"; const int Most = 80 * 1024 * 1024;
-    public readonly Version Now; public readonly string Exe; public Version Next; string sum; public Func<string, byte[]> Get = Http; public Action<string> Start = p => Process.Start(new ProcessStartInfo(p, "--updated") { UseShellExecute = false });
+    public readonly Version Now; public readonly string Exe; public Version Next; public string Notes = ""; string sum; public Func<string, byte[]> Get = Http; public Action<string> Start = p => Process.Start(new ProcessStartInfo(p, "--updated") { UseShellExecute = false });
     public Updater(Version now, string exe) { Now = Trim(now); Exe = exe; }
     static Version Trim(Version v) { return new Version(v.Major, v.Minor, Math.Max(0, v.Build)); }
     public static byte[] Http(string url) {
@@ -13,7 +13,14 @@ namespace Glovebox {
     public bool Check(bool quiet) {
       string t; try { t = System.Text.Encoding.UTF8.GetString(Get(Base + "latest/download/version.txt")); } catch (Exception e) { if (!(e is WebException || e is IOException)) throw; if (quiet) return false; throw new UserError("Couldn't reach the update page. Check your internet connection and try again."); }
       var m = Regex.Match(t, @"^\s*version=(\d+\.\d+(\.\d+)?)\s+sha256=([0-9a-fA-F]{64})\s*$"); if (!m.Success) { if (quiet) return false; throw new UserError("The update page had something unexpected on it, so nothing was changed."); }
-      var v = Trim(new Version(m.Groups[1].Value)); if (v <= Now) { Next = null; return false; } Next = v; sum = m.Groups[3].Value.ToLowerInvariant(); return true;
+      var v = Trim(new Version(m.Groups[1].Value)); if (v <= Now) { Next = null; return false; } Next = v; sum = m.Groups[3].Value.ToLowerInvariant(); Notes = Said(v); return true;
+    }
+    // What's written under the release on GitHub, so both places say the same. Empty when it can't be had.
+    string Said(Version v) {
+      try { var d = new System.Web.Script.Serialization.JavaScriptSerializer { MaxJsonLength = 4 << 20 }.DeserializeObject(System.Text.Encoding.UTF8.GetString(Get("https://api.github.com/repos/" + Repo + "/releases/tags/v" + Tag(v)))) as System.Collections.Generic.Dictionary<string, object>; object b; return d != null && d.TryGetValue("body", out b) && b is string ? Plain((string)b) : ""; } catch (Exception) { return ""; }
+    }
+    public static string Plain(string t) {
+      t = Regex.Replace(t.Replace("\r", ""), @"!\[[^\]]*\]\([^)]*\)|<[^>\n]*>", ""); t = Regex.Replace(t, @"\[([^\]]*)\]\([^)]*\)", "$1"); t = Regex.Replace(t, @"^\s*#+\s*|\*\*|`", "", RegexOptions.Multiline); t = Regex.Replace(t, @"^\s*[-*]\s+", "- ", RegexOptions.Multiline); t = Regex.Replace(t, @"\n{3,}", "\n\n").Trim(); return t.Length > 900 ? t.Substring(0, t.LastIndexOf('\n', 900) > 200 ? t.LastIndexOf('\n', 900) : 900).TrimEnd() + "\n..." : t;
     }
     public static string Tag(Version v) { return v.Build > 0 ? v.ToString(3) : v.ToString(2); }
     // Downloads and checks the new version, swaps it in under the same name, then starts it. The old file is put back if anything fails.

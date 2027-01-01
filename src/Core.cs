@@ -78,8 +78,12 @@ namespace Glovebox {
     // Force close: ends what's left of the game and looks whether it's really gone.
     public static bool EndAll() {
       for (int go = 0; go < 3; go++) { foreach (int id in Left()) try { using (var p = Process.GetProcessById(id)) { p.Kill(); p.WaitForExit(1500); } } catch (ArgumentException) { } catch (InvalidOperationException) { } catch (System.ComponentModel.Win32Exception) { } if (Left().Count == 0) return true; }
-      for (int i = 0; i < 12 && Left().Count > 0; i++) Thread.Sleep(250); var left = Left(); foreach (int id in left) stone.Add(id); return left.Count == 0;
+      for (int i = 0; i < 12 && Left().Count > 0; i++) Thread.Sleep(250); // What has no window any more isn't a game you could play. Windows sometimes keeps such a rest until the next restart, and it doesn't count.
+      bool open = false; foreach (int id in Left()) if (Windowed(id)) open = true; else stone.Add(id); return !open;
     }
+    static bool Windowed(int id) { try { using (var p = Process.GetProcessById(id)) return !p.HasExited && p.MainWindowHandle != IntPtr.Zero; } catch (ArgumentException) { return false; } catch (InvalidOperationException) { return false; } catch (System.ComponentModel.Win32Exception) { return false; } }
+    // A rest of an old game is still in Windows. Steam can take it for a running game and not start another one.
+    public static bool Rest { get { return stone.Count > 0 && Process.GetProcessesByName("TheLongDrive").Any(p => { using (p) return stone.Contains(p.Id); }); } }
     public Func<bool> ForceEnd = EndAll;
     public Action Tidy = EndLeftover;
     // Asks the game to quit the way its own Quit button does. With force it's ended on the spot. False when there was no window to ask.
