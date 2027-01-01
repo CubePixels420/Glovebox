@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.71
+core	1.8.72
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,11 +11,12 @@ corefile	core	glovebox/hold.gd	52b1adc0a7ed8d9bf66513eb0628c306b50205bae063af7f4
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	24b5778c0c19689d70d1546f2f1143b318d01cd66f70e4034fb930aee07c89c9	10058
+corefile	core	glovebox/loader.gd	fb6e507b6514efdfd1d78a8d611d502d7403ed5164e4bb82b7a615dd57031c44	10088
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
-corefile	core	glovebox/ru.txt	a76294b717a8eace993bf4eb34a426b6e18edc39feb9e5844dd27e669ff8644c	142834
+corefile	core	glovebox/ru.txt	8746871a8211540673890ef425e1d2895cd2408a77c781e796dad8575401b87d	143684
 corefile	core	glovebox/share.gd	5744136bb30c7a4d6738b608804888e55e7a44a82ae00f50e8020b82e0a8b651	17734
+corefile	core	glovebox/sign.gd	5d75e57c22e582142e0fc495a24a361cfe4cd8ba69e768c8f577e3508eb177b3	8249
 corefile	core	glovebox/steady.gd	dded1a9ce3b5f501da2cb2561770a43f489e59dd7a9d14eacd17ba42baa5c9b3	4117
 corefile	core	glovebox/tags.gd	6d8894118400f5b5e3cb67cbc044c2ae63a6a28aba06c36042fccf3cc00c37ed	3593
 corefile	core	glovebox/tags.txt	aaae20f36cf9e181c9fa09ccc1973565eb7dc4892808cac264b54850066fd4d9	378
@@ -720,6 +721,7 @@ change	Mods, December 31, 2026	The app: a small arrow next to **Play**. **Restar
 change	Mods, December 31, 2026	Fixed: without the RV mod, the SUV and the trailers didn't show up at all. The RV now comes with Glovebox by itself
 change	Mods, December 31, 2026	Limousine: the bar's drawers, cupboards and fridges open and hold real things, the windows have curtains, and a wooden partition slides up between you and the driver. The leather, carpet and metal have real textures
 change	Mods, December 31, 2026	New: an ECU for every car. Bolt it into the engine bay with **F**, look at it and press **G**: backfire (pops, crackle, bangs, burble, machine gun, with the time between them), pitch and loudness of the engine, how many gears it uses, the revs each gear shifts at, rev limiter, idle, launch control, top speed, power and engine braking. The tune stays in the ECU when you move it to another car.
+change	Mods, December 31, 2026	New on the **Host** tab: **Fancy name**. Other letters for your game's name in the list, a picture on each side, and the two change places. Everybody sees it, also without Glovebox, and long names are no longer cut off.
 change	1.10, December 31, 2026	A small arrow next to Play: Restart the game, or Play without Glovebox to see what other players see
 change	1.10, December 31, 2026	Mods from TLD Workshop can be imported on the Mods page
 change	1.10, December 31, 2026	Fixed the crash a few seconds after a world loads

@@ -1207,3 +1207,11 @@ No limit	Без ограничения
 Power	Мощность
 Engine braking	Торможение двигателем
 For manual gears: how hard the engine slows the car down when you let off the gas.	Для механики: насколько сильно двигатель тормозит машину, когда вы отпускаете газ.
+Fancy name	Красивое название
+Other letters and moving pictures for your game's name in the list. Everybody sees it, also without Glovebox.	Другие буквы и меняющиеся картинки для названия вашей игры в списке. Это видят все, даже без Glovebox.
+Letters	Буквы
+Left	Слева
+Right	Справа
+Any picture or letters. Windows key + . opens the list of pictures.	Любая картинка или буквы. Клавиша Windows + . открывает список картинок.
+Change places	Меняются местами
+How long until they change places. Others see it when their list refreshes.	Через сколько они меняются местами. Другие увидят это, когда обновится их список.
