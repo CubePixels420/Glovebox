@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.82
+core	1.8.83
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,10 +11,10 @@ corefile	core	glovebox/hold.gd	210cef137a002884bd97d76e6d20072f3fa7065fc4a108b12
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	e8b9b15cf4dea3845598422099a94bc5e0e7c1e3642aec679bc1dbf99be639be	6249
-corefile	core	glovebox/loader.gd	535df6dbe39048ea02addb6d9d1ead513cb5dadf37e5fde6648c7f18b8f00925	10118
+corefile	core	glovebox/loader.gd	c42c5844431175416cc8cb5290f56dc463ffd70bf6e8d3e97456584fd86a97e7	10118
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	4341789b3ca85f909814df8296d7f9f6130bb5e80899f7a1e172a4707674d6b2	36231
-corefile	core	glovebox/ru.txt	c3a7829acbf92cb1346a993b679dc7a9cb9f7dc3f74700d7ac33126c9745b3df	157288
+corefile	core	glovebox/ru.txt	25cbc6cd1c90d2d19e4c647c95082b7bebe290a68c7a84d3a56ca122bf269f94	157498
 corefile	core	glovebox/self.gd	33f4436abf62ed7502de51fc74c0ee543f654736f119edacbcee25c73614a4b0	1964
 corefile	core	glovebox/share.gd	8858a8f52d1c200c3616abfbb0f601e07c983c77a35b0e208733e6813c411421	17586
 corefile	core	glovebox/sign.gd	5d75e57c22e582142e0fc495a24a361cfe4cd8ba69e768c8f577e3508eb177b3	8249
@@ -620,7 +620,7 @@ file	spoilers	mod.gd	dd8634f595de3605d56139779be636c2a1d485df192ae5d688b9e53a32f
 file	spoilers	mod.txt	bf887a8191413004f250892a9658912b79c7e1311bc9ebd7d569a2d7c9a39aa0	295
 file	spoilers	place.gd	79aec3dd97a4fe683311cda7c251d2bf73ad396f4ea66884df155130de3b871e	7515
 file	spoilers	spoilers.glb	52589097abb41eb12b6c85f6893d45b7de0aa35b9e5c639753e605e84fb56307	180956
-mod	subwoofer	1.13	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
+mod	subwoofer	1.14	Subwoofer and music	CubePixels420	A subwoofer in a ported box and an amplifier with a gain knob. Put them anywhere in a car: trunk, back seat, truck bed. And your own music on every car radio: tune all the way down and keep scrolling. Everyone you play with hears it. Put mp3, ogg or wav files in the glovebox/music folder.
 part	subwoofer
 file	subwoofer	amp.glb	c2184880b47b997ec0c4c10f16a5405126654bbe83fa55b2c28907e1e5f2cd71	248244
 file	subwoofer	amp.png	6f04c76e7652f860a711292ae4f9a1f3bbcbe1907b69288c3eb7ccb11247f656	57466
@@ -628,8 +628,8 @@ file	subwoofer	attach.gd	6b171557b5904b04b0f9a8798b04e9e02b2091097a624353c87fef7
 file	subwoofer	box.glb	99e5f3888aa176c3832efcd4460ce7cea06a4821b8dec69fa51159e673d3173a	71068
 file	subwoofer	box.png	8e1fe5157f7dba7ab2e6462713b058bcaaa639f0bf7cf6dc1cd690e607c35e7f	46869
 file	subwoofer	look.gd	d6ea29c69e78bfcd9181f0fed58c46e63cd74c5b08826e6565eb4b97f8d50b7b	2677
-file	subwoofer	mod.gd	e243e79560ee3dd8eff0de7982cac1f1f0016c5902dff74e815d343e8da7e5b1	5924
-file	subwoofer	mod.txt	5dbfb137a150d5dd682e7e1d5612916b0aea639d326824e6813c9ddc40db4d75	364
+file	subwoofer	mod.gd	5347e6c2d386a1c20281c939482bf8ee4465db90ff83e41799d843dfe759187c	5996
+file	subwoofer	mod.txt	288d39ab60dc4b8b5e7314030506cfe431afebaa09fca114487a1c4018742869	364
 file	subwoofer	music.gd	ae255fe71e640cfba9d78dafde17c19e4f498b4410ff22a2a3b69fcccb7a8199	13238
 file	subwoofer	radio.gd	cf4da37be3dfee710356fea7f2eb055b0a64b3fe7e1391547b643c1f8e8cd3f9	8059
 file	subwoofer	safe.gd	71c90902dd5d79de7b667e3d0b84fead26cd29fa9f385cda2fe330e5d39805df	1988
@@ -638,7 +638,7 @@ file	subwoofer	sound.gd	b8f2af9421c9bdbc49756f3705da1f8b891fc44ae03c410218517ae9
 file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d6588366	243240
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
-file	subwoofer	view.gd	7a3df115e11d6dbb02f12ac4836e56a929a8a5e52d48786cad873590c08c6635	5223
+file	subwoofer	view.gd	3902c836e97dd5e44f3ea3a6635d6a6a8521dc7664f139ed2ba72a9e528c1f90	9714
 mod	suv	1.5	SUV	CubePixels420	A big square SUV from the nineties with a V8, four driven wheels and seven seats.
 part	suv
 file	suv	body.gd	f64d237f1ca58513324c172ed83005d2f3f358f57317d0a33de1c44c952f03f2	9131
@@ -807,6 +807,7 @@ change	Mods, January 1, 2027	Army helicopter: the openings at the sides are shor
 change	Mods, January 1, 2027	Rescue helicopter: a proper control for the winch beside the right door, and the gap around the rear side windows is closed
 change	Mods, January 1, 2027	New: **Light film**. Put it on one headlight or tail light at a time. Clear makes a red tail light white, and there's smoked, yellow, red and blue too
 change	Mods, January 1, 2027	New: **Rear window sticker**. Lettering like a metal band's, one word on top and one below, whatever you want to write. With a steel look and any color
+change	Mods, January 1, 2027	Subwoofer: stand in front of one, outside the car, and every beat comes at you as a wave. It shoves you back, runs through the picture in rings and darkens the edges. Further back it reaches you a moment later. **Bass shakes the screen** in the settings switches it off
 change	1.10.1, January 1, 2027	Fixed the "Still there" message after the game was already closed
 change	1.10.1, January 1, 2027	Play without Glovebox runs at 60 FPS now, so two games at once are easier on your graphics card
 change	1.10.1, January 1, 2027	The update window shows the same text as the release on GitHub

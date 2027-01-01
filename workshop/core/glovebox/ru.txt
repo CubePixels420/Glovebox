@@ -762,7 +762,7 @@ Locked. The back windows don't go down	Заперто. Задние окна н�
 Lock the rear doors for the inside	Запереть задние двери изнутри
 Unlock the rear doors for the inside	Отпереть задние двери изнутри
 Bass shakes the screen	Басы трясут экран
-With three or more subwoofers on full, and right next to one. Off: only the car shakes.	С тремя и более сабвуферами на полной громкости и рядом с любым из них. Выкл: трясётся только машина.
+With three or more subwoofers on full, right next to one, and in front of one, where every beat rolls over you and darkens the edges. Off: only the car shakes.	С тремя и более сабвуферами на полной громкости, рядом с любым из них и прямо перед ним: там каждый удар накатывает волной и затемняет края экрана. Выкл: трясётся только машина.
 Cars get sandy	Машины покрываются песком
 Driving in the sand leaves it on the car, most of all round the wheels. A sponge, the rain or anything wet takes it off.	При езде по песку он остаётся на машине, больше всего вокруг колёс. Его смывает губка, дождь или любая жидкость.
 How fast cars get sandy	Как быстро машины покрываются песком

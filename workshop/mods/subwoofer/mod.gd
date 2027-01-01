@@ -46,7 +46,7 @@ func _ready() -> void:
 		a.take_over_path("res://addons/tld_items/tld_attach.gd")
 	else:
 		glovebox.say("Putting the subwoofer in with F didn't load. G still works.")
-	glovebox.add_switch("bass_view", "Bass shakes the screen", "With three or more subwoofers on full, and right next to one. Off: only the car shakes.", true, func(v: bool) -> void:
+	glovebox.add_switch("bass_view", "Bass shakes the screen", "With three or more subwoofers on full, right next to one, and in front of one, where every beat rolls over you and darkens the edges. Off: only the car shakes.", true, func(v: bool) -> void:
 		(load(DIR + "view.gd") as GDScript).set("wanted", v))
 	glovebox.add_panel(_panel, "My music")
 	set_process(true)
