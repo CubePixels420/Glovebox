@@ -1,7 +1,7 @@
 extends Node
 # Glovebox for The Long Drive (new-test). It starts with the game, loads the mods in glovebox/mods and tells them about every car.
 
-const VERSION := "1.8.66"
+const VERSION := "1.8.67"
 # Something was spawned from the Mods page. It's null when the host still has to make it.
 signal spawned(node: Node)
 
@@ -191,6 +191,10 @@ static func _is_car(n: Node) -> bool:
 
 func _car(car: Node) -> void:
 	if not is_instance_valid(car) or car.has_meta(&"glovebox"):
+		return
+	# While you drive, the game builds the cars further on bit by bit. It calls them ready long before they are, and says so when they're whole.
+	if car.get("_in_steps") == true and car.has_signal(&"built"):
+		car.connect(&"built", _car.bind(car), CONNECT_ONE_SHOT)
 		return
 	car.set_meta(&"glovebox", true)
 	for m in mods:

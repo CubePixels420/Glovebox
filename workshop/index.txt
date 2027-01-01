@@ -1,5 +1,5 @@
 glovebox-workshop	1
-core	1.8.66
+core	1.8.67
 corefile	core	override.cfg	20a459ef0af88f63005d8e243e645f862e0aeb55c6ee10718c9dda8ca1e6ce22	207
 corefile	core	glovebox/README.txt	e7e7160c20bfc76eb8231aba9175eaefb5d3ea69c56e060daea0c7b5068921ec	416
 corefile	core	glovebox/applink.gd	f8750ab3773a99de7eb8cbd0b99718c2b42b36a1c2a1091456760190965379b3	2198
@@ -11,7 +11,7 @@ corefile	core	glovebox/hold.gd	77a78976510b172f51933bc755db0cfef7166d92f1371d060
 corefile	core	glovebox/keep.gd	5115345da45357830bbcfd252dc3b5904d938ddeb572b17aa0a150da945dc184	909
 corefile	core	glovebox/lang.gd	8b630af431adfc381d177c9c2e338f3cb94cd5bef8562b1ff0261991992651aa	6825
 corefile	core	glovebox/lend.gd	bd00ecc6d3700ab93d35b6e5360701b43475811e08aacafdc1d98a1809ecc516	6050
-corefile	core	glovebox/loader.gd	6f1d42d9e99d826976a1bae171f901af6b803dc56133da4e7bc580143db114b5	9785
+corefile	core	glovebox/loader.gd	47bdf176f8db81b369d5d004a4f229b5fd62c169cb93cde9e9a3a99e2e932853	10057
 corefile	core	glovebox/menu.gd	c92e298c46c1ed12acae5fa1f8a285a351e1335d6936c1567a505a0c1abf5c7f	35308
 corefile	core	glovebox/rights.gd	af87dd97a6aa6ddbfb08f633354e5ae74100b8b198f0fa30ac95df081ef86c1f	32957
 corefile	core	glovebox/ru.txt	c531d07e6bb0bde86e89f30c65b3dffc39607ba17e50affd798b07346fd2196c	136035
@@ -227,7 +227,7 @@ file	handcuffs	look.gd	f73ae8fba0f33998007a1d1f129d5f662bf3737e1ca74a9c0427b9623
 file	handcuffs	mod.gd	893a188369f89ebede89f72eb7418063b424f0e496bcccce89be53ad7f63d91a	13367
 file	handcuffs	mod.txt	60a9e1ccace8eba19c97baad383f504b2db602ffa7a689b22c911f4d2ddda139	311
 file	handcuffs	worn.gd	196c113241ce3dfc8a9eed044ffd024dd214372b3c5d8cf3424f2e95619de957	6791
-mod	heli	1.18	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
+mod	heli	1.19	Helicopter	CubePixels420	A small old turbine helicopter with five seats. Space goes up, Ctrl goes down, W and S tilt it, A and D turn it, and it leans into turns and levels out by itself.
 part	heli
 file	heli	beep.ogg	67202d749f8172773246b05afee45d91014dd8e7bd2355b8082497c0fdda28f4	4004
 file	heli	blades.gd	61b22566f5c9b309740ab982c0a042ebb4015168a756b3ced302e941937c4f27	7798
@@ -242,14 +242,14 @@ file	heli	gauges.png	762ef5c6fef6c6619a4462702c4bb56c37188ed74323a72ce86c4d43cb5
 file	heli	gust.gd	06a1d601325ad4a0a9eb91f0f1712ec5b6da1ba31ca04448278323de549f7aec	3134
 file	heli	gust.ogg	0c83ae768b6dca64209a3eca3774c451c19bb1e02f2cc7e0cab3afe5647d6eee	83802
 file	heli	harm.gd	e2fb186c0b7afde9c4da6e51121539e0d6285dc4269f765cc99cf95df322bf99	3200
-file	heli	heli.gd	f61edb95984a4b5959edae27f43e46d31bfd0cb9ef9d7a140d0630af72ac6c78	29284
+file	heli	heli.gd	a756292a365c661f6f304c420ba174250847621e91210cc4690c84f5e65c4c20	30016
 file	heli	heli.glb	ce89a5cad00228560c903e48c3c99e4b7033cbdbbeedd9888cc3d56cbf40f598	1025244
 file	heli	heli.png	76e40c3594d4d6b30f4883b8e50b3cfeef3bd6c33d60f6ebc037a394016129ec	21524
 file	heli	hint.gd	f23faa4a88cdc46697c59e2492eba6c4f1bee5fb597b0091b7bd202cabde189e	3549
 file	heli	light.ogg	072b0242b347fc1d8d9eaed3a62b96427d9e2f0c333c2f21f815db785cd8ad9e	22303
 file	heli	lights.gd	457cd8d27697ec03688801d99909137d0f22f6b5c9fda40b145cf8461793b110	14745
 file	heli	mod.gd	7812ef965c054edd584c93d803e78df208371d00923dd5a1b5dc5cf070fcda82	1379
-file	heli	mod.txt	408de466a3be7052504a73f8c9291a85c994620b5034efb1c7c667a11ac663f6	228
+file	heli	mod.txt	9b781b19497a87d769290a17f520a73a2b794b601ec218af81f89b4da7762f17	228
 file	heli	model.gd	8105ace03a335174a82b6aa1d633876a06500142575b60e3e480ff8542d24f07	9678
 file	heli	needles.gd	536446fd415fbdbb5d17bc08bf679b3aedcba9a0fd6c600f6dadb77de734a138	5669
 file	heli	roar.ogg	fdf15a74caa9c114e32d66eed2026bd2e8a02dddb833bc92b6854b3b0622c592	84592
@@ -292,16 +292,16 @@ mod	iron-sights	1.3	Iron sights	CubePixels420	Hold the right mouse button with a
 part	iron-sights
 file	iron-sights	mod.gd	942212f6440590e4cfebdc225a297e54ce10b68f6251febf87dee880fab8f490	10175
 file	iron-sights	mod.txt	9bbc8ca3ab98bac69957e2f526b9f9e98a85d26aab0ca605e796afa0ac715c1e	232
-mod	limo	1.0	Limousine	CubePixels420	A six meter limousine with a sofa, a bar and lights in the back.
+mod	limo	1.1	Limousine	CubePixels420	A six meter limousine with a sofa, a bar and lights in the back.
 part	limo
 file	limo	body.gd	091a0729308104d1be3cbff8ad80bcb0d90c13e5a8e09e6d923c46cf89b370df	10830
 file	limo	button.gd	26f8eb488ed4b9d9ae6817a4fb827ae17262af28d34c8a138a3197bca76b2768	720
-file	limo	car.gd	f981dc72d1da17f1dc4bbf82d0273d1e4f0064f0cb99dc46052962027bb1b7ec	2774
+file	limo	car.gd	1cd5ec6d45029e9c974ec7699c08c0e3f35f2d44765daea2683e02a221172522	3506
 file	limo	limo.glb	ef9d8b85a1543099f609591b4d14460c6a80ad2c9817efd337adbfe3c7e417df	1200320
 file	limo	limo.png	9f2c6be8377be0046be372f9a43fab82b32c196000b700f4cd5014e9e72a2916	19835
 file	limo	lounge.gd	137aa3ae2d04f6ee8439af9648021688d7c7c09e9eb97c6bd4a70c247c2cbae6	5694
 file	limo	mod.gd	10aed8651d49256c0b548a96c90a85b2bb7f119e9ccc398244b32af1ca81d0e9	879
-file	limo	mod.txt	01e42b77beecd389ffee5df681adf9afb8c5a84e1777d0b9e75c88ce792daa3d	128
+file	limo	mod.txt	5198b27ced415994b2f7726717d9d695f05fc6b8a337c0854acfab23e333ec9d	128
 file	limo	model.gd	590152e47adb4c578ecda08516e91bf8a92ba081539c972d1eab2893025c9d2b	2780
 file	limo	wood.jpg	d96795aa89fa6f252aea571be065b0176f691189669534f0202056045a16a72d	44067
 mod	locks	1.3	Door locks	CubePixels420	Every car door gets a lock: a knob under the window inside and a keyhole by the handle outside. The driver's one locks all doors. It only locks and unlocks from inside, and a locked door doesn't come off. To get in, shoot the lock, or break the windshield or a front window and climb through.
@@ -374,12 +374,12 @@ file	parachute	look.gd	57257d6f7a50558067eb45fab452c51be2659f8651f825824867e5449
 file	parachute	mod.gd	3acbcec717e3fa56f9024781d87fb69db7694528d53c4841d9c16dbd44415268	9919
 file	parachute	mod.txt	b1b405c7faa36cc2b3bb91f31b18aa6abbe33022a6e6c3dbeb88872d05b03c7c	293
 file	parachute	open.ogg	f61d47362baef609bd80dcad1fa12caa852f92e7fbc2fa906d5b734879d28d91	21095
-mod	peel	1.9	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
+mod	peel	1.10	Peel P50	CubePixels420	The smallest car ever made. One seat, one door, three wheels and a moped engine next to you. Everything works like on every other car. Based on "Peel P50 Low Poly" by alexabbbb on Sketchfab (CC BY 4.0), cut into parts and changed.
 file	peel	body.gd	98732dec78b1f9d94e3208ae03e060d47c83ce6e831fe2698e91e34ae693c355	7902
-file	peel	car.gd	8157b3d5b4336c0c419f501b25d4efdb1268d75c8b6344e441531795ad495a80	15463
+file	peel	car.gd	b9e55e27d6804fc95f75cf08000277400e114f8d47ca728caf5bf3c194644da9	16195
 file	peel	dial.png	7b4d83edc2033769c1841263e1771a161e3f928baec6ba3417035658107ace7f	14442
 file	peel	mod.gd	33cb00e9513ca6b7b60656855e4a5c9f231ec6c0242e6b9d7f3873c35dacc9b5	694
-file	peel	mod.txt	1ba87b34c2e89f54dbe2304faaadbd7595e875224d758872aa66fc1d7ff1ce92	284
+file	peel	mod.txt	3d3841859c35d17f969e96929f5567aa81c4c9a25af7922df9195a6867ebcf2f	285
 file	peel	model.gd	36e97616bdad45507e2e50d9e86bcd0daeecc0a30b0c4d6f768768f21fe621ca	2468
 file	peel	peel.glb	f1c5b532d20765f6393892d64c323e37a1766b870a91f50ce87b0ee685c27105	667704
 file	peel	peel.png	4284c2cbed2c0deba1eb70af07b170ff578422ca30ed2e096f024d7e354aae06	46890
@@ -388,7 +388,7 @@ part	people
 file	people	fall.gd	d949ed0ae3c8226e2970af293a00d0e4619fa72feb0c39b72dd4ee62c5296999	4458
 file	people	mod.gd	d92179f91805bca9e3f211642bb30d76c132400988b9aba37a885d16f03736b7	467
 file	people	mod.txt	316a6afd6b87b05b559aeb66d398d928eec7af4a2b9cb4be9ced15ec125d1610	215
-mod	plane	1.5	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
+mod	plane	1.6	Old plane	CubePixels420	A worn-out little plane from long ago with two seats and a car's V8 in the nose. W and S nose down and up, A and D roll, and a gyro switch in the dash for those who don't want to end upside down.
 part	plane
 file	plane	body.gd	d398d3ed6ceb6a63ee767276dc552d45b5f352f39fdfdbb8284eec143eae6862	5296
 file	plane	cabin.gd	087dbdc083044b900d877d25037762057d2bc11631b8fbae2be1aa57310347a1	6428
@@ -401,9 +401,9 @@ file	plane	hull.gd	0efa34fefe165a1ac22cd47534a6ced413a9b5fba9ab38f4ecabfd7d5f468
 file	plane	idle.ogg	5c9194952aad1e3cca8cc6416657edb3cd90e5d51c8d4dabf87d961148c736bf	44091
 file	plane	lights.gd	ab27fa796f75b4ea5215a7b212a5b495d92aea219946c6b67be24e454f8f30ba	992
 file	plane	mod.gd	849dea28db6e91141fda4ec396995c9198c40d435c912a1b7dc3e72467eec75a	1317
-file	plane	mod.txt	8cfa4c49d02c256bac6f720dcd94845b72d964c5c3e9fb679882e6704373beac	259
+file	plane	mod.txt	d6da285839ac77a6d41c45a9a87451d4cfc3b1374a150c9c86b9080561b61840	259
 file	plane	model.gd	2206049ca58e8bd3ecffd2a69e0ce837ac67376e84c54375778af6d23709babe	5972
-file	plane	plane.gd	8a2447d3261b2f9ef26a78cc72343a531ab044e210feaadc51661cca95e3615e	27027
+file	plane	plane.gd	3a1072e70b352523833d620968bf3b482e55789d8dfb517c2dc5d50dbcdabc8a	27759
 file	plane	plane.glb	a8dc5cfb68f5e67751d0b56c5a0413afa6ad247d2609d50245817154deee538e	1324296
 file	plane	plane.png	4b272c44394cef9e76075a26175a2b40511df34f14651a6ae65455349511cf23	23596
 file	plane	prop.gd	6502eb3927a7cab366d55562f09c13072d8ac560051c58c3b14b3fc49a15e742	3590
@@ -448,13 +448,13 @@ mod	running	1.0	Running	CubePixels420	You run one and a half times as fast as in
 part	running
 file	running	mod.gd	3210f669e69652b6d8f97d53ec396dc461eb5717586cedee05971f1910541fdf	1017
 file	running	mod.txt	adf612e9888ab066c73046eb778da8a5647dd1c25d99efb16f39ca069c149eef	162
-mod	rv	1.12	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
+mod	rv	1.13	RV	CubePixels420	A 1970s camper you can drive and live in. Kitchen, dinette, sofa, a toilet that works, and beds you can sleep in. Every door, window, drawer and cupboard opens, a fire extinguisher hangs by the door, and the engine, radiator, headlights, radio, battery and wheels work like on every other car.
 file	rv	awning.jpg	0cee1a20e290eba8f79090b3e8e74b15ace84541d0b660b32a5bd54c9cc3898e	172769
 file	rv	awning.wav	d5a58b26d489be58f26d6399b34c48a411f4bb0c94ca599db9669fae8c3cf8a6	88244
 file	rv	beds.gd	a4dcc974fdc0afd608014dc59627554206b037afac700e87ba92f8220eb6484e	1723
 file	rv	body.gd	4cfb1a8da6b81b46bfcaf00fec24d2ed633211f2ed925929023a61e778313398	8249
 file	rv	canopy.gd	4319f92152b59fc3f9bfc34804497b952efc6cc2fed591f667624892abfff9d5	7366
-file	rv	car.gd	d4e79da77318eac7081206fb59cea7097487c91789194d11a487e7f7d660ba09	17770
+file	rv	car.gd	ecfdf07175089c6046e8a7e85dd2f520c8ac5f8a765e2c11f82fc702c364c5cc	18502
 file	rv	charge.gd	f41c621c1c58e474a56069f6e9a6bfd839a257e74ce8f7699e4c813ec9ee1ca5	1197
 file	rv	dash.gd	1179cf4c1677700f2ba6652a03b28878abac2082da7e2dabe4194e0999b41d9e	8302
 file	rv	extinguisher.gd	8ac54dae613671004ee6435be7dfdeabe8513851d5bc89f17980b2ced57ebd12	8823
@@ -466,7 +466,7 @@ file	rv	hush.gd	69267f2366b01dc65cc470ce7acbd4da317992aef4ebc1a229d83ff7e9c68f10
 file	rv	kit.gd	78d89bc761b8357d0926aed05b95f384da6ad30310c4065d80994d7fa1ae697a	3435
 file	rv	loft.gd	7ee0e73f1a679868668bc1e46b3622bd62dbeb103de261ecadd7f0d365841931	2892
 file	rv	mod.gd	555c8f3ed50cacdbeac0e342da062ad27101643edd6e1d22472de28b5198cf28	1474
-file	rv	mod.txt	962691ce8479a2062dfb2d717126281d3819488586aa1d9fd74fe49980f90bb7	342
+file	rv	mod.txt	bdb64bbfa96360b55d24d46a59355e0bc2bcd84f4eadf08cc6f3fc27eba85a2d	342
 file	rv	model.gd	677cfff2c4fdaf23f8df43c3666ac8ad16460337156272471be70c23ae36dc45	2481
 file	rv	pull.gd	4665bfac23b5dd8b9dd9cfff4a5d4b3cb47a169e1771b3a3be89c69d7dd3e0db	3123
 file	rv	rv.glb	8071a819add27c58029457edf89225f5d6614eab469d72fe0eb7f58b509297b4	6752788
@@ -527,13 +527,13 @@ file	subwoofer	sub.glb	010c1153481fb4de76eba2705325518e89a2db94e3833700cdda38c3d
 file	subwoofer	sub.png	c79fcdd0f69f51300a6e2c461c3073477239cd66ef83483f7936dbc36aa92277	65278
 file	subwoofer	thing.gd	ff8e2aff4aa191bf8ee7eb78d3edee764494ffafe1808429ef82354e2d882315	8088
 file	subwoofer	view.gd	f7c124138ad2d386ed0275703491537ab3bb730bfed2617ef8ebaec07db1e370	4462
-mod	suv	1.1	SUV	CubePixels420	A big square SUV from the nineties with a V8, four driven wheels and seven seats.
+mod	suv	1.2	SUV	CubePixels420	A big square SUV from the nineties with a V8, four driven wheels and seven seats.
 part	suv
 file	suv	body.gd	11eef270d1f18573dc1951c0730ee37fef90a77598e0704bcde13a3997fa4f89	8979
-file	suv	car.gd	bc17253a7b289f2cebac84fec345217057024f519fdb0eb0428ab6f818b09adf	6774
+file	suv	car.gd	a7b106916d395a6834ad69226b800e632bc3794484b2fa9691070571e669f9b2	7506
 file	suv	gauges.gd	f2ca9632221d8e27183dacc1b8629e532537158f1f85c81942a901463b7512ba	2505
 file	suv	mod.gd	8e75f4249e2b836c51a13dd9c011c6903dded7ba6a85ed7f9ddc180841237e5e	799
-file	suv	mod.txt	afc107e03fb36b4583671f794389187c63c0fa9592c62a33790a92aeb975fba9	139
+file	suv	mod.txt	a6748f597dfbdfdee04aef472a60d57d435959a3c28f14bca0497755a0a83299	139
 file	suv	model.gd	5eb082a26110189122f55257237c9e4ad52cb0bd1e20488d485a6fc462770c17	3238
 file	suv	suv.glb	54c6004b0b0a9eff7b85168f38b2ccb96738d4521596d495d8663a6d322043d6	1095556
 file	suv	suv.png	abbd2469d4a868ade1d0e73b6250e76a81f514fa9d7d218dbcb4f912fdb775d9	46610
@@ -544,13 +544,13 @@ file	tow-rope	mod.txt	fbba30acc2d3e272f38e45637cb6ac0d49a8ac95d81bdd128c1d712e30
 file	tow-rope	rope.gd	a398ae9794c71b2269b8c3783e256b01e6d783e51fea460b1f2720a9903305cd	9735
 file	tow-rope	rope.glb	0a332c3d516e2d139d9aa91ab855060b4df1c3b70665e1c436d2bfe4133a335d	310080
 file	tow-rope	rope.png	3c5787b510adee47a17924c9eb86b1666ca750072d91aecae9a81d2950c1daaa	58616
-mod	trailers	1.1	Trailers	CubePixels420	A small trailer, a car trailer and a little camper. Put boards, a rack, a box or a canvas top on them.
+mod	trailers	1.2	Trailers	CubePixels420	A small trailer, a car trailer and a little camper. Put boards, a rack, a box or a canvas top on them.
 part	trailers
 file	trailers	body.gd	6a50bc76223b264f75b266cd4e1b62e31e7d22aa6ac64f10430ce1b814680f66	2649
 file	trailers	button.gd	c4c188881e4b26a7621813b6bae32bbe30e235b736813d73cd7c1b9575c1f970	754
 file	trailers	camper.gd	3b78db594ff3263ba5c97fd214f19a1d58024a4a22c5929d3705ed930a1aeaf9	7823
 file	trailers	camper.png	99616dcda28fe2d35a5118fd46572bd94db978b758eac434c0f7b6f8752f4ba9	87833
-file	trailers	car.gd	44af0d679afa3caf8efe35e5e92ec0a104e27e45f10d6ac5d8b132153614a79e	6277
+file	trailers	car.gd	361ad133761822ab80efed15f2c6e6771c5233b5a46676c01604f549e5178524	7009
 file	trailers	fit.gd	c1bed067dc0b07c4dac552baf49683e227766344c93d39bd498097d7031ba11f	5533
 file	trailers	kit-boards.png	65225a4b93cf4c1d6ce783be4d381cf8d8080c864dfb55674ffbe42289a5d4b5	24375
 file	trailers	kit-box.png	23af9e05ae610cbdddff17555fe39a13583ed75538c7842eb96a0562e2852160	24059
@@ -563,7 +563,7 @@ file	trailers	kit.gd	4bf415f863d99d8b1aa1eb1b5b4114165e2b114ec074ae584b2c96f1f1a
 file	trailers	long.gd	9debaed711e082e60523293492d2f5a8191db2699a8d26865d1d4db1ab3f96a8	61
 file	trailers	long.png	f3194749ae8c5cb108fb87ada48a82a6ba7ca2520b5d5ef05fdf2a87b2351506	58805
 file	trailers	mod.gd	777710ffd2bb83f8febcff257abfbf8c27046810e9837cd679a2a43f333fbbcb	3782
-file	trailers	mod.txt	2c70a7d1b06d14002124354f608e6d5bee35ef6424c5f88e7549af4626717ce8	165
+file	trailers	mod.txt	ef2abd74d8e22fb2e23e09df7c08a81a6a566970f8386dab5a8338d9b1accb0b	165
 file	trailers	model.gd	a7c2d6f1338a8c6f22d70ab787e1eaad8a745dd913abce9c3f7f8608bcf4adea	3768
 file	trailers	small.gd	801a2609e0d63d7fa4f1a64c2be4f81433a87ee0558b87a113b456e544ae2aff	61
 file	trailers	small.png	723a220202ffdb4d5210b9828a1f7826650408ddaccef6139eb9a3e7283e0cf9	59959
@@ -658,6 +658,7 @@ file	world	mod.gd	def447da06ebf548258ea1e7b1468faf90ea6a193f53ce8a265b7a04439484
 file	world	mod.txt	9aeca27646cdeb442f10d56e30ae172f848495858eb337e90020f0d78119fb99	395
 file	world	sets.gd	58a4f35e16a71a38e3bc6a346d054efa0e56d9ef98fb7f8c70471cc30198bda7	8565
 change	1.10, December 31, 2026	The app: mods from TLD Workshop work in Glovebox now. There's a new tab on the Mods page. Press **Open TLD Workshop**, download a mod for the Godot version, then press **Import** or drop the .zip on the window. Glovebox sets up what they need by itself, and they run next to your Glovebox mods. You can switch each one off or remove it.
+change	1.10, December 31, 2026	Fixed the game closing by itself a few seconds after a world loads. Since the December 31 update that happened when an RV, SUV, Peel P50 or trailer from Glovebox stood near the start, or turned up further down the road. Cars along the road also get all their Glovebox parts again.
 change	1.9.2, December 31, 2026	The app: force feedback for steering wheels like the Logitech G920. Press Play in Glovebox and leave it open while you play. There's a switch for it in Settings, on the Game tab.
 change	1.9.2, December 31, 2026	Glovebox and all its mods update by themselves now. You can switch either off in Settings, on the Glovebox page.
 change	1.9.2, December 31, 2026	New: a box for suggestions on the same page. It opens GitHub with your text filled in. One every ten minutes, three a day.

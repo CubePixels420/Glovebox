@@ -5,6 +5,7 @@ extends "res://addons/tld_items/tld_car.gd"
 const Body := preload("body.gd")
 const Kit := preload("kit.gd")
 const Fit := preload("fit.gd")
+const AHEAD_OF := "res://addons/tld_items/tld_car_ahead.gd"      # the game gets the bodies of cars ready before it needs them
 const DONOR := "res://assets/items/cars/full/utan_futo_full/utan_futo_full.tscn"
 const MARK := 7800000        # a paint number from here on also says what's on it
 const SIDES := ["", "Boards", "Stakes", "Box", "Tarp"]
@@ -26,6 +27,11 @@ var _hold := Vector3.ZERO
 func _init() -> void:
 	kind = "utan_futo_full"
 
+# While you drive, the game builds the cars further on bit by bit. This one is made out of another car, so it has to be finished in one go.
+func put_up(parent: Node3D, at: Transform3D) -> void:
+	transform = parent.global_transform.affine_inverse() * at
+	parent.add_child(self)
+
 func _build() -> void:
 	if Body.donor == null:
 		Body.donor = load(DONOR)
@@ -41,7 +47,11 @@ func _build() -> void:
 		ResourceLoader.load_threaded_get(DONOR)
 		orders += 1
 	_shell.take_over_path(DONOR)
+	var ahead := load(AHEAD_OF) as GDScript if ResourceLoader.exists(AHEAD_OF) else null
+	var spare: Variant = ahead.call("take", DONOR) if ahead else null      # the other car's body, if the game has one ready
 	super()
+	if is_instance_valid(spare) and ahead.get("_made") is Dictionary:
+		(ahead.get("_made") as Dictionary)[DONOR] = spare
 	Body.donor.take_over_path(DONOR)
 	for i in orders:
 		ResourceLoader.load_threaded_request(DONOR)
